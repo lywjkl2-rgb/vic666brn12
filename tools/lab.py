@@ -17,7 +17,9 @@ ORDERS = ("미가입", "교역", "탐구", "의례", "수호")
 COLUMNS = ("seed", "turn", "cities", "second_city", "population", "supply",
            "knowledge", "guards", "seen", "contacts", "warnings", "raids",
            "losses", "breaches", "cleared", "improvements",
-           "interceptions", "failed_sites", "first_warning", "first_raid", "joined_turn", "society")
+           "interceptions", "failed_sites", "first_warning", "first_raid", "joined_turn",
+           "first_war", "battles", "fallen", "taken", "ceded", "eliminated",
+           "survived", "home_held", "region_held", "society")
 
 
 def check_profile(profile):
@@ -35,6 +37,8 @@ def check_profile(profile):
     if target != required:
         raise ValueError("This build supports only the GS Online Standard reference profile")
     exp = profile["experiment"]
+    if type(exp.get("warfare")) is not bool:
+        raise ValueError("Invalid warfare flag")
     if exp["player_policy"] not in POLICIES:
         raise ValueError("Unknown policy")
     for key, lo, hi in (("rival_supply_bonus_pct", 0, 100), ("rounds", 1, 250), ("first_seed", 0, 2_000_000_000)):
@@ -44,7 +48,7 @@ def check_profile(profile):
 
 def engine(exp, games, threads, enabled=True, trace=False):
     args = [exp["first_seed"], games, exp["rounds"], threads, int(enabled),
-            POLICIES.index(exp["player_policy"]), int(trace), exp["rival_supply_bonus_pct"]]
+            POLICIES.index(exp["player_policy"]), int(trace), exp["rival_supply_bonus_pct"], int(exp["warfare"])]
     binary = ROOT / "build" / ("frontier.exe" if os.name=="nt" else "frontier")
     run = subprocess.run([binary, *map(str, args)],
                          capture_output=True, text=True)
@@ -75,7 +79,7 @@ def engine(exp, games, threads, enabled=True, trace=False):
 
 def summarize(rows, seconds):
     events = {}
-    for key in ("first_warning", "first_raid", "joined_turn"):
+    for key in ("first_warning", "first_raid", "joined_turn", "first_war", "eliminated"):
         dates = [r[key] for r in rows if r[key]]
         events[key] = {"pct": round(100 * len(dates) / len(rows), 2),
                        "median_if_observed": stats.median(dates) if dates else None}
@@ -85,7 +89,7 @@ def summarize(rows, seconds):
     return {
         "games": n, "rounds": turns, "engine_seconds": seconds,
         "episodes_per_second": round(n / seconds, 1),
-        "player_turns_per_second": round(n * turns * 8 / seconds),
+        "scheduled_player_turns_per_second": round(n * turns * 8 / seconds),
         "settled_pct": round(100 * len(settled) / n, 2),
         "second_city_median_if_settled": stats.median(settled) if settled else None,
         "events": events,
@@ -97,7 +101,7 @@ def summarize(rows, seconds):
 
 def differences(on, off):
     result = {}
-    for field in ("cities", "population", "contacts", "breaches", "knowledge", "raids", "interceptions"):
+    for field in ("cities", "population", "contacts", "breaches", "knowledge", "raids", "interceptions", "survived", "ceded", "taken", "battles"):
         deltas = []
         for a, b in zip(on, off, strict=True):
             if a["seed"] != b["seed"] or a["turn"] != b["turn"]:
@@ -121,12 +125,15 @@ def main():
     parser.add_argument("--rounds", type=int)
     parser.add_argument("--rival-bonus", type=int, help="extra rival supply percent (0..100)")
     parser.add_argument("--policy", choices=POLICIES)
+    parser.add_argument("--peace", action="store_true", help="disable wars between major factions")
     parser.add_argument("--paired", action="store_true", help="also run with orders disabled")
     parser.add_argument("--report", action="store_true")
     parser.add_argument("--out", type=Path, default=ROOT / "out")
     args = parser.parse_args()
     profile = json.loads(PROFILE.read_text(encoding="utf-8"))
     exp = profile["experiment"]
+    if args.peace:
+        exp["warfare"] = False
     for arg, key in ((args.rival_bonus, "rival_supply_bonus_pct"), (args.seed, "first_seed"), (args.rounds, "rounds"),
                      (args.policy, "player_policy")):
         if arg is not None:
@@ -135,7 +142,7 @@ def main():
         parser.error("Expected 1..1000000 games and 1..64 threads")
     check_profile(profile)
     rows, seconds, raw = engine(exp, args.games, args.threads)
-    summary = {"model": "Frontier 0.2 • independent opening simulation", "profile": profile,
+    summary = {"model": "Frontier 0.3 • independent opening simulation", "profile": profile,
                "threads": args.threads, "on": summarize(rows, seconds)}
     outputs = {"societies-on.csv": raw}
     if args.paired:

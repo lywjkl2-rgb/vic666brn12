@@ -11,7 +11,22 @@ struct Expedition {
     std::vector<int> route; // Destination first, next step last.
     bool operator==(const Expedition&) const = default;
 };
+constexpr int max_squads=3;
+struct Squad {
+    int pos=-1, hp=0, wait=0;
+    bool operator==(const Squad&) const = default;
+};
+struct Contact {
+    int pos, owner, hp;
+    bool operator==(const Contact&) const = default;
+};
 struct Player {
+    std::array<Squad,max_squads> troops{};
+    std::vector<Contact> rivals;
+    std::bitset<majors> wars;
+    int first_war=0, battles=0, fallen=0, taken=0, ceded=0, eliminated=0;
+    int home=-1;
+
     Expedition settler;
     int scout_wait=0, builder=-1, work_left=0, improvements=0;
     int interceptions=0, failed_sites=0, first_warning=0, first_raid=0, joined_turn=0;
@@ -107,7 +122,7 @@ inline Action decide(const Player& v, Policy style) {
             if(value>best) { best=value; a.site=p; }
         }
         if(a.site<0 && v.guards<2) a.recruit=true;
-    } else if(v.cities.size()==max_cities && v.guards<4 && v.supply>=guard_cost) {
+    } else if(v.cities.size()>=max_cities && v.guards<4 && v.supply>=guard_cost) {
         a.recruit=true;
     }
     return a;

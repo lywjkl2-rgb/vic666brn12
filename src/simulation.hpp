@@ -1,22 +1,23 @@
 #pragma once
-#include "transit.hpp"
+#include "war.hpp"
 
 namespace lab {
 struct Game {
     World world;
     std::array<Player,majors> players{};
     std::array<Patrol,camps> patrols{};
-    bool societies;
+    Conflict conflict;
+    bool societies, warfare;
     int rival_bonus;
     int round=0;
 
-    explicit Game(uint64_t seed,bool enabled=true,int bonus=30):
-        world(seed),societies(enabled),rival_bonus(bonus) {
+    explicit Game(uint64_t seed,bool enabled=true,int bonus=30,bool combat=true):
+        world(seed),societies(enabled),warfare(combat),rival_bonus(bonus) {
         for(int i=0;i<camps;i++) patrols[i].due=1+i%5;
         for(int i=0;i<majors;i++) {
             auto& v=players[i];
             v.id=i;
-            v.scout=world.starts[i];
+            v.home=v.scout=world.starts[i];
             v.cities.push_back(v.scout);
             observe(v);
         }
@@ -28,6 +29,8 @@ struct Game {
 
     void observe(Player& v) const {
         v.visible.reset();
+        v.rivals.clear();
+        if(v.eliminated) return;
         auto reveal=[&](int center){
             for(int p:geometry.sight[center]) {
                 if(v.visible[p] || !sightline(world,center,p)) continue;
@@ -50,6 +53,11 @@ struct Game {
         reveal(v.scout);
         for(int c:v.cities) reveal(c);
         if(v.settler.pos>=0) reveal(v.settler.pos);
+        for(auto& u:v.troops) if(u.hp) reveal(u.pos);
+        for(const auto& rival:players) if(rival.id!=v.id) {
+            for(auto& u:rival.troops)
+                if(u.hp && v.visible[u.pos]) v.rivals.push_back({u.pos,rival.id,u.hp});
+        }
         v.threats.clear();
         for(const Patrol& r:patrols) {
             if(r.pos>=0 && v.visible[r.pos]) v.threats.push_back(r.pos);
@@ -80,11 +88,14 @@ struct Game {
             return;
         }
         const int p=trip.pos;
-        if(clear_site(p)) {
+        bool occupied=false;
+        for(auto& rival:players) if(rival.id!=v.id)
+            for(auto& u:rival.troops) occupied|=u.pos==p;
+        if(!occupied && clear_site(p)) {
             world.tiles[p].feature=Town;
             world.tiles[p].owner=v.id;
             v.cities.push_back(p);
-            if(v.cities.size()==2) v.second_city=round;
+            if(v.cities.size()==2 && !v.second_city) v.second_city=round;
             v.population++;
         } else {
             v.blocked.set(p);
@@ -220,23 +231,42 @@ struct Game {
             income+=v.bonus_credit/100;
             v.bonus_credit%=100;
         }
-        v.supply+=income;
+        // Deployed units consume income before it can fund replacements.
+        int upkeep=0;
+        for(auto& u:v.troops) if(u.hp) upkeep+=2;
+        v.supply=std::max(0,v.supply+income-upkeep);
         v.knowledge+=v.population+(v.order==Inquiry?2*n:0);
     }
 
     void step(Policy style) {
         round++;
         std::array<Action,majors> actions;
+        std::array<Orders,majors> orders;
         // All players submit from the previous end-of-round observation.
-        for(int i=0;i<majors;i++)
-            actions[i]=decide(players[i],i==0?style:Policy(i%3));
+        for(auto& v:players) {
+            if(v.eliminated) continue;
+            Policy role=v.id==0?style:Policy(v.id%3);
+            actions[v.id]=decide(v,role);
+            if(warfare) orders[v.id]=plan_war(v,role);
+        }
+        for(auto& v:players) {
+            auto& o=orders[v.id];
+            if(o.declare_on>=0) Conflict::declare(v,players[o.declare_on],round);
+        }
         for(int j=0;j<majors;j++) {
             int i=(round+j)%majors;
+            if(players[i].eliminated) continue;
+            if(orders[i].muster_at>=0) Conflict::muster(players[i],orders[i].muster_at);
             execute(players[i],actions[i]);
+        }
+        if(warfare) for(int j=0;j<majors;j++) {
+            auto& a=players[(j+round)%majors];
+            for(int k=0;k<max_squads;k++)
+                conflict.resolve(world,players,a,a.troops[k],orders[a.id].moves[k],round);
         }
         advance_patrols();
         for(auto& v:players) {
-            grow(v);
+            if(!v.eliminated) grow(v);
             v.round=round;
             observe(v);
         }

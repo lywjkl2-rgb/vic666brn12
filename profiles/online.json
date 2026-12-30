@@ -22,6 +22,7 @@
   },
   "experiment": {
     "rounds": 50,
+    "warfare": true,
     "rival_supply_bonus_pct": 30,
     "first_seed": 42,
     "player_policy": "adaptive"

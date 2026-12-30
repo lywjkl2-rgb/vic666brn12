@@ -14,13 +14,21 @@ def compare(summary, source):
     profile = summary["profile"]
     check_profile(profile)
     reader = csv.DictReader(source)
-    if tuple(reader.fieldnames or ()) != FIELDS:
+    extended = tuple(reader.fieldnames or ()) == FIELDS + ("first_war",)
+    war = []
+    if not extended and tuple(reader.fieldnames or ()) != FIELDS:
         raise ValueError(f"Expected exactly {','.join(FIELDS)}")
     rows = []
     seen = set()
     build = None
     turn = summary["on"]["rounds"]
     for i, row in enumerate(reader, 2):
+        if extended:
+            first = row.pop("first_war")
+            if first is None or (first and not 0 <= int(first) <= turn):
+                raise ValueError(f"Row {i}: invalid war turn")
+            if first:
+                war.append(int(first))
         if None in row or not all(v and v.strip() for v in row.values()):
             raise ValueError(f"Row {i}: extra or missing data")
         if row["profile_id"] != profile["id"] or int(row["turn"]) != turn:
@@ -46,7 +54,12 @@ def compare(summary, source):
     measured["joined_pct"] = 100 * stats.mean(r["joined"] for r in rows)
     model = dict(sim["mean"], settled_pct=sim["settled_pct"],
                  joined_pct=100 * (1 - sim["societies"].get("미가입", 0) / sim["games"]))
-    return {"game_build": build, "turn": turn, "observations": len(rows),
+    measured["survival_pct"] = 100 * stats.mean(r["cities"]>0 for r in rows)
+    model["survival_pct"] = 100 * sim["mean"]["survived"]
+    if war:
+        measured["war_pct"] = 100 * stats.mean(t>0 for t in war)
+        model["war_pct"] = sim["events"]["first_war"]["pct"]
+    return {"war_observations":len(war), "game_build": build, "turn": turn, "observations": len(rows),
             "model_episodes": sim["games"],
             "means": {k: {"model": round(model[k], 4), "observed": round(value, 4),
                           "model_minus_observed": round(model[k] - value, 4)}

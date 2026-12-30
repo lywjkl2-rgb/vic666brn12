@@ -19,22 +19,35 @@ static int number(std::string_view s, int lo,int hi) {
     return x;
 }
 
-static void metrics(std::ostream& out, int seed, const Player& v) {
+static void metrics(std::ostream& out, int seed, const Game& game) {
+    const auto& v=game.players[0];
     out<<seed<<','<<v.round<<','<<v.cities.size()<<','<<v.second_city<<','
        <<v.population<<','<<v.supply<<','<<v.knowledge<<','<<v.guards<<','
        <<v.discovered.size()<<','<<v.contacts<<','<<v.warnings<<','<<v.raids<<','
        <<v.losses<<','<<v.breaches<<','<<v.cleared<<','
        <<v.improvements<<','<<v.interceptions<<','<<v.failed_sites<<','
-       <<v.first_warning<<','<<v.first_raid<<','<<v.joined_turn<<','<<v.order;
+       <<v.first_warning<<','<<v.first_raid<<','<<v.joined_turn<<','
+       <<v.first_war<<','<<v.battles<<','<<v.fallen<<','<<v.taken<<','<<v.ceded<<','
+       <<v.eliminated<<','<<int(!v.eliminated)<<','<<int(std::find(v.cities.begin(),v.cities.end(),v.home)!=v.cities.end())
+       <<','<<int(controls_region(v))<<','<<v.order;
 }
 
-static void snapshot(std::ostream& out, int seed, const Player& v) {
+static void snapshot(std::ostream& out, int seed, const Game& game) {
+    const auto& v=game.players[0];
     out<<"{\"metrics\":[";
-    metrics(out,seed,v);
+    metrics(out,seed,game);
     out<<"],\"settler\":"<<v.settler.pos<<",\"builder\":"<<v.builder<<",\"threats\":[";
     for(size_t i=0;i<v.threats.size();i++) out<<(i?",":"")<<v.threats[i];
     out<<"],\"scout\":"<<v.scout<<",\"city_tiles\":[";
     for(size_t i=0;i<v.cities.size();i++) out<<(i?",":"")<<v.cities[i];
+    out<<"],\"soldiers\":[";
+    bool comma=false;
+    auto write=[&](int pos,int owner,int hp) {
+        out<<(comma?",":"")<<'['<<pos<<','<<owner<<','<<hp<<']';
+        comma=true;
+    };
+    for(auto u:v.troops) if(u.hp) write(u.pos,v.id,u.hp);
+    for(auto r:v.rivals) write(r.pos,r.owner,r.hp);
     out<<"],\"tiles\":[";
     for(size_t i=0;i<v.discovered.size();i++) {
         int p=v.discovered[i];
@@ -46,21 +59,22 @@ static void snapshot(std::ostream& out, int seed, const Player& v) {
 }
 
 int main(int argc,char** argv) try {
-    if(argc!=9) throw std::invalid_argument(
-        "usage: frontier FIRST_SEED GAMES ROUNDS THREADS SOCIETIES POLICY TRACE RIVAL_BONUS");
+    if(argc!=9 && argc!=10) throw std::invalid_argument(
+        "usage: frontier FIRST_SEED GAMES ROUNDS THREADS SOCIETIES POLICY TRACE RIVAL_BONUS [WAR]");
     int seed=number(argv[1],0,2000000000), count=number(argv[2],1,1000000);
     int rounds=number(argv[3],1,250), threads=number(argv[4],1,64);
     bool societies=number(argv[5],0,1);
     Policy policy=Policy(number(argv[6],0,2));
     bool trace=number(argv[7],0,1);
     int bonus=number(argv[8],0,100);
+    bool combat=argc==9 || number(argv[9],0,1);
     if(trace) {
         if(count!=1) throw std::invalid_argument("trace requires exactly one episode");
-        Game game(seed,societies,bonus);
-        snapshot(std::cout,seed,game.players[0]);
+        Game game(seed,societies,bonus,combat);
+        snapshot(std::cout,seed,game);
         for(int i=0;i<rounds;i++) {
             game.step(policy);
-            snapshot(std::cout,seed,game.players[0]);
+            snapshot(std::cout,seed,game);
         }
         return 0;
     }
@@ -73,10 +87,10 @@ int main(int argc,char** argv) try {
         int i=0;
         try {
             while((i=next.fetch_add(1))<count) {
-                Game game(seed+i,societies,bonus);
+                Game game(seed+i,societies,bonus,combat);
                 for(int t=0;t<rounds;t++) game.step(policy);
                 std::ostringstream out;
-                metrics(out,seed+i,game.players[0]);
+                metrics(out,seed+i,game);
                 rows[i]=out.str();
             }
         } catch(const std::exception& e) {
@@ -93,7 +107,7 @@ int main(int argc,char** argv) try {
     if(error) std::rethrow_exception(error);
     double seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
     std::cout<<"seed,turn,cities,second_city,population,supply,knowledge,guards,"
-               "seen,contacts,warnings,raids,losses,breaches,cleared,improvements,interceptions,failed_sites,first_warning,first_raid,joined_turn,society\n";
+               "seen,contacts,warnings,raids,losses,breaches,cleared,improvements,interceptions,failed_sites,first_warning,first_raid,joined_turn,first_war,battles,fallen,taken,ceded,eliminated,survived,home_held,region_held,society\n";
     for(auto& row:rows) std::cout<<row<<'\n';
     std::cerr<<seconds<<'\n';
 } catch(const std::exception& e) {

@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import lab
+from competition import contrasts
 from compare import compare
 
 
@@ -64,6 +65,36 @@ class TestLab(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             lab.engine(self.exp, 0, 1)
 
+    def test_war_control_and_pairing(self):
+        groups = {}
+        for flag in (False, True):
+            for bonus in (0, 30):
+                exp = dict(self.exp, warfare=flag, rival_supply_bonus_pct=bonus)
+                rows = lab.engine(exp, 60, 2)[0]
+                groups[("war" if flag else "peace") + str(bonus)] = rows
+                self.assertEqual(any(r["first_war"] for r in rows), flag)
+                if not flag:
+                    self.assertFalse(any(r["taken"] or r["ceded"] or r["battles"] for r in rows))
+                for r in rows:
+                    self.assertEqual(r["survived"], int(r["cities"] > 0))
+        self.assertEqual(contrasts(groups)["survived"]["peace"][0], 0)
+        groups["war30"].reverse()
+        with self.assertRaises(ValueError):
+            contrasts(groups)
+
+    def test_elimination_replay(self):
+        self.exp.update(first_seed=171)
+        trace = lab.engine(self.exp, 1, 1, trace=True)
+        self.assertGreater(trace[-1]["eliminated"], 0)
+        for frame in trace:
+            visible = {t[0] for t in frame["tiles"] if t[-1]}
+            for pos, side, hp in frame["soldiers"]:
+                self.assertIn(pos, visible)
+                self.assertTrue(1 <= hp <= 5)
+            if frame["eliminated"]:
+                self.assertFalse(visible or frame["soldiers"] or frame["population"])
+                self.assertEqual(frame["scout"], -1)
+
     def test_observation_validation(self):
         rows, seconds, _ = lab.engine(self.exp, 5, 1)
         summary = {"profile": self.profile, "on": lab.summarize(rows, seconds)}
@@ -71,6 +102,13 @@ class TestLab(unittest.TestCase):
         sample = f'{self.profile["id"]},test-only,trial,50,2,5,3,26,1\n'
         result = compare(summary, io.StringIO(header+sample))
         self.assertEqual(result["means"]["cities"]["observed"], 2)
+        extended = header.strip()+",first_war\n"+sample.strip()+",0\n"
+        result = compare(summary, io.StringIO(extended))
+        self.assertEqual(result["means"]["war_pct"]["observed"], 0)
+        self.assertEqual(result["means"]["survival_pct"]["observed"], 100)
+        self.assertEqual(compare(summary, io.StringIO(extended[:-2]+"\n"))["war_observations"], 0)
+        with self.assertRaises(ValueError):
+            compare(summary, io.StringIO(extended[:-2]+"51\n"))
         for text in ("", sample*2, sample.replace(",50,", ",30,"), sample.rstrip()+",hidden\n"):
             with self.assertRaises(ValueError):
                 compare(summary, io.StringIO(header+text))

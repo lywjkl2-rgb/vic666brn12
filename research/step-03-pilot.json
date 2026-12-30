@@ -1,0 +1,250 @@
+{
+  "pilot": {
+    "games": 1000,
+    "rounds": 50,
+    "engine_seconds": 0.364815,
+    "episodes_per_second": 2741.1,
+    "player_turns_per_second": 1096446,
+    "settled_pct": 98.4,
+    "second_city_median_if_settled": 22.0,
+    "events": {
+      "first_warning": {
+        "pct": 96.2,
+        "median_if_observed": 9.0
+      },
+      "first_raid": {
+        "pct": 58.0,
+        "median_if_observed": 33.0
+      },
+      "joined_turn": {
+        "pct": 99.7,
+        "median_if_observed": 9
+      },
+      "first_war": {
+        "pct": 59.4,
+        "median_if_observed": 35.0
+      },
+      "eliminated": {
+        "pct": 0.3,
+        "median_if_observed": 43
+      }
+    },
+    "societies": {
+      "수호": 379,
+      "의례": 269,
+      "교역": 121,
+      "탐구": 228,
+      "미가입": 3
+    },
+    "mean": {
+      "cities": 4.001,
+      "population": 16.805,
+      "supply": 136.152,
+      "knowledge": 416.961,
+      "guards": 1.7,
+      "seen": 184.256,
+      "contacts": 0.7,
+      "warnings": 0.265,
+      "raids": 0.934,
+      "losses": 1.887,
+      "breaches": 0.384,
+      "cleared": 1.495,
+      "improvements": 3.687,
+      "interceptions": 0.85,
+      "failed_sites": 0.119,
+      "battles": 3.352,
+      "fallen": 1.203,
+      "taken": 0.042,
+      "ceded": 0.042,
+      "survived": 0.997,
+      "home_held": 0.99,
+      "region_held": 0
+    }
+  },
+  "pilot-zero": {
+    "games": 1000,
+    "rounds": 50,
+    "engine_seconds": 0.484026,
+    "episodes_per_second": 2066.0,
+    "player_turns_per_second": 826402,
+    "settled_pct": 98.5,
+    "second_city_median_if_settled": 22,
+    "events": {
+      "first_warning": {
+        "pct": 96.5,
+        "median_if_observed": 9
+      },
+      "first_raid": {
+        "pct": 58.0,
+        "median_if_observed": 33.0
+      },
+      "joined_turn": {
+        "pct": 99.7,
+        "median_if_observed": 9
+      },
+      "first_war": {
+        "pct": 56.8,
+        "median_if_observed": 38.0
+      },
+      "eliminated": {
+        "pct": 0.2,
+        "median_if_observed": 45.0
+      }
+    },
+    "societies": {
+      "수호": 379,
+      "의례": 269,
+      "교역": 121,
+      "탐구": 228,
+      "미가입": 3
+    },
+    "mean": {
+      "cities": 4.091,
+      "population": 17,
+      "supply": 141.674,
+      "knowledge": 418.93,
+      "guards": 1.746,
+      "seen": 184.43,
+      "contacts": 0.699,
+      "warnings": 0.287,
+      "raids": 0.935,
+      "losses": 1.901,
+      "breaches": 0.377,
+      "cleared": 1.498,
+      "improvements": 3.756,
+      "interceptions": 0.86,
+      "failed_sites": 0.109,
+      "battles": 2.668,
+      "fallen": 0.95,
+      "taken": 0.036,
+      "ceded": 0.025,
+      "survived": 0.998,
+      "home_held": 0.994,
+      "region_held": 0
+    }
+  },
+  "pilot100": {
+    "games": 1000,
+    "rounds": 100,
+    "engine_seconds": 0.841826,
+    "episodes_per_second": 1187.9,
+    "player_turns_per_second": 950315,
+    "settled_pct": 99.1,
+    "second_city_median_if_settled": 22,
+    "events": {
+      "first_warning": {
+        "pct": 99.3,
+        "median_if_observed": 10
+      },
+      "first_raid": {
+        "pct": 82.7,
+        "median_if_observed": 39
+      },
+      "joined_turn": {
+        "pct": 99.7,
+        "median_if_observed": 9
+      },
+      "first_war": {
+        "pct": 88.2,
+        "median_if_observed": 43.0
+      },
+      "eliminated": {
+        "pct": 2.5,
+        "median_if_observed": 70
+      }
+    },
+    "societies": {
+      "수호": 379,
+      "의례": 269,
+      "교역": 121,
+      "탐구": 228,
+      "미가입": 3
+    },
+    "mean": {
+      "cities": 5.503,
+      "population": 34.346,
+      "supply": 601.002,
+      "knowledge": 1850.57,
+      "guards": 3.125,
+      "seen": 335.394,
+      "contacts": 1.363,
+      "warnings": 0.187,
+      "raids": 2.864,
+      "losses": 7.352,
+      "breaches": 1.234,
+      "cleared": 2.523,
+      "improvements": 5.531,
+      "interceptions": 1.36,
+      "failed_sites": 0.366,
+      "battles": 39.041,
+      "fallen": 15.163,
+      "taken": 0.255,
+      "ceded": 0.332,
+      "survived": 0.975,
+      "home_held": 0.939,
+      "region_held": 0
+    }
+  },
+  "logistics": {
+    "games": 1000,
+    "rounds": 100,
+    "engine_seconds": 1.024,
+    "episodes_per_second": 976.6,
+    "player_turns_per_second": 781250,
+    "settled_pct": 98.4,
+    "second_city_median_if_settled": 22.0,
+    "events": {
+      "first_warning": {
+        "pct": 99.2,
+        "median_if_observed": 10.0
+      },
+      "first_raid": {
+        "pct": 81.9,
+        "median_if_observed": 39
+      },
+      "joined_turn": {
+        "pct": 99.7,
+        "median_if_observed": 9
+      },
+      "first_war": {
+        "pct": 88.2,
+        "median_if_observed": 43.0
+      },
+      "eliminated": {
+        "pct": 3.2,
+        "median_if_observed": 71.0
+      }
+    },
+    "societies": {
+      "수호": 379,
+      "의례": 269,
+      "교역": 121,
+      "탐구": 228,
+      "미가입": 3
+    },
+    "mean": {
+      "cities": 5.157,
+      "population": 32.974,
+      "supply": 450.28,
+      "knowledge": 1799.347,
+      "guards": 2.904,
+      "seen": 333.948,
+      "contacts": 1.35,
+      "warnings": 0.189,
+      "raids": 2.756,
+      "losses": 6.857,
+      "breaches": 1.276,
+      "cleared": 2.53,
+      "improvements": 5.2,
+      "interceptions": 1.356,
+      "failed_sites": 0.267,
+      "battles": 33.557,
+      "fallen": 12.761,
+      "taken": 0.294,
+      "ceded": 0.394,
+      "survived": 0.968,
+      "home_held": 0.929,
+      "region_held": 0
+    }
+  }
+}

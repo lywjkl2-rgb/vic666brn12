@@ -161,6 +161,119 @@ void mechanic_checks() {
     CHECK(!v.invitations);
 }
 
+void military_visibility() {
+    Game a(43);
+    auto& p=a.players[0];
+    auto& enemy=a.players[1];
+    p.supply=80;
+    Player old=p;
+    enemy.troops[0]={enemy.home,5,0};
+    a.observe(p);
+    CHECK(p==old && plan_war(p,Policy::Adaptive)==plan_war(old,Policy::Adaptive));
+    int point=geometry.adjacent[p.home][0];
+    a.world.tiles[point].land=Plain;
+    enemy.troops[0].pos=point;
+    a.observe(p);
+    CHECK(p.rivals.size()==1 && p.rivals[0].pos==point);
+    enemy.troops[0].pos=enemy.home;
+    a.observe(p);
+    CHECK(p.rivals.empty());
+    p.scout=enemy.home;
+    a.observe(p);
+    p.scout=p.home;
+    a.observe(p);
+    CHECK(!p.visible[enemy.home] && p.memory[enemy.home].owner==enemy.id);
+    old=p;
+    a.world.tiles[enemy.home].owner=4;
+    enemy.troops[0].hp=1;
+    a.observe(p);
+    CHECK(p==old && plan_war(p,Policy::Watch)==plan_war(old,Policy::Watch));
+}
+
+void siege() {
+    Game g(12);
+    auto& a=g.players[0];
+    auto& b=*std::min_element(g.players.begin()+1,g.players.end(),[&](auto& x,auto& y) {
+        return distance(a.home,x.home)<distance(a.home,y.home);
+    });
+    CHECK(distance(a.home,b.home)<=18);
+    int city=b.home, near=geometry.adjacent[city][0];
+    g.world.tiles[near].land=Plain;
+    g.world.tiles[city].land=Plain;
+    a.troops[0]={near,5,0};
+    b.troops[0]={city,2,0};
+    b.guards=0;
+    b.population=3;
+    b.settler.pos=city;
+    g.observe(a);
+    Move strike{city,b.id};
+    auto resolve=[&](int turn){
+        g.conflict.resolve(g.world,g.players,a,a.troops[0],strike,turn);
+    };
+    resolve(1);
+    CHECK(!a.battles && b.troops[0].hp==2);
+    auto orders=plan_war(a,Policy::Adaptive);
+    CHECK(orders.declare_on==b.id && orders.moves[0]==strike);
+    Conflict::declare(a,b,2);
+    CHECK(a.first_war==2 && b.wars[a.id]);
+    resolve(2);
+    CHECK(b.fallen==1 && a.troops[0].hp==3 && !a.taken);
+    resolve(3);
+    resolve(4);
+    CHECK(!a.taken);
+    resolve(5);
+    CHECK(a.fallen==1 && !a.taken);
+    a.troops[0]={near,5,0};
+    resolve(6);
+    CHECK(a.taken==1 && b.ceded==1 && b.eliminated==6);
+    CHECK(a.second_city==6 && a.population==4 && !b.population);
+    CHECK(g.world.tiles[city].owner==a.id && b.cities.empty());
+    CHECK(b.settler.pos<0 && b.scout<0 && b.visible.none());
+    CHECK(b.memory[city].owner==a.id && b.rivals.empty());
+    g.round=6;
+    g.step(Policy::Watch);
+    CHECK(b.round==7 && !b.supply && !b.population && b.visible.none());
+    for(int x:g.world.starts) if((x%width<width/2)==(a.home%width<width/2)) {
+        if(std::find(a.cities.begin(),a.cities.end(),x)==a.cities.end())
+            a.cities.push_back(x);
+        a.memory[x]={Plain,Capital,a.id};
+    }
+    CHECK(controls_region(a));
+}
+
+void battle_invariants() {
+    int captures=0, eliminations=0;
+    for(int seed=42;seed<242;seed++) {
+        Game g(seed);
+        for(int turn=1;turn<=100;turn++) {
+            g.step(Policy::Adaptive);
+            int held=0, taken=0, ceded=0;
+            std::bitset<cells> claimed;
+            for(auto& v:g.players) {
+                CHECK(bool(v.eliminated)==v.cities.empty());
+                CHECK(v.population>=int(v.cities.size()));
+                for(int p:v.cities) {
+                    CHECK(!claimed[p] && g.world.tiles[p].owner==v.id);
+                    claimed.set(p);
+                    held++;
+                }
+                for(auto& u:v.troops) if(u.hp) {
+                    CHECK(!v.eliminated && v.visible[u.pos]);
+                    CHECK(g.world.tiles[u.pos].owner<0 || g.world.tiles[u.pos].owner==v.id);
+                }
+                for(auto& r:v.rivals) CHECK(v.visible[r.pos]);
+                for(auto& other:g.players) CHECK(v.wars[other.id]==other.wars[v.id]);
+                taken+=v.taken;
+                ceded+=v.ceded;
+                eliminations+=v.eliminated==turn;
+            }
+            CHECK(held>=majors && taken==ceded);
+            if(turn==100) captures+=taken;
+        }
+    }
+    CHECK(captures>0 && eliminations>0);
+}
+
 void replay_and_population() {
     std::set<Order> orders;
     for(int seed=0;seed<100;seed++) {
@@ -170,11 +283,11 @@ void replay_and_population() {
             a.step(Policy::Adaptive);
             b.step(Policy::Adaptive);
             off.step(Policy::Adaptive);
-            CHECK(a.players==b.players && a.world.tiles==b.world.tiles && a.patrols==b.patrols);
+            CHECK(a.players==b.players && a.world.tiles==b.world.tiles && a.patrols==b.patrols && a.conflict.damage==b.conflict.damage && a.conflict.last_hit==b.conflict.last_hit);
             for(auto& v:off.players) CHECK(!v.invitations && v.order==Unaffiliated);
             for(auto& v:a.players) {
                 CHECK(v.guards>=0 && v.food>=0 && v.supply>=0);
-                CHECK(v.population>=int(v.cities.size()) && v.cities.size()<=max_cities);
+                CHECK(v.population>=int(v.cities.size()) && int(v.cities.size())<=max_cities+v.taken);
                 CHECK(v.known.count()==v.discovered.size());
                 CHECK((v.visible & ~v.known).none());
                 CHECK(v.warnings==std::count_if(a.patrols.begin(),a.patrols.end(),
@@ -199,6 +312,9 @@ int main() {
     hidden_conflict();
     transit();
     mechanic_checks();
+    military_visibility();
+    siege();
+    battle_invariants();
     replay_and_population();
-    std::cout<<"6 suites passed: transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"9 suites passed: military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

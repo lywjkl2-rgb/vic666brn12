@@ -1,0 +1,114 @@
+{
+  "model": "Frontier 0.1 • independent opening simulation",
+  "profile": {
+    "id": "gs-online-standard-societies-v1",
+    "target": {
+      "ruleset": "Gathering Storm",
+      "content": "All official DLC including Leader Pass",
+      "community_mods": [],
+      "game_modes": [
+        "Secret Societies"
+      ],
+      "game_speed": "Online",
+      "difficulty": "Deity",
+      "start_era": "Ancient",
+      "map": "Continents",
+      "map_size": "Standard",
+      "width": 84,
+      "height": 54,
+      "major_players": 8,
+      "city_states": 12,
+      "player_leader": "Seondeok",
+      "opponents": "Random",
+      "barbarians": true,
+      "victories": "Default",
+      "vision": "player_observable_history_only"
+    },
+    "experiment": {
+      "rounds": 50,
+      "first_seed": 42,
+      "player_policy": "adaptive"
+    }
+  },
+  "threads": 4,
+  "on": {
+    "games": 10000,
+    "rounds": 50,
+    "engine_seconds": 1.77826,
+    "episodes_per_second": 5623.5,
+    "player_turns_per_second": 2249390,
+    "settled_pct": 94.61,
+    "second_city_median_if_settled": 18,
+    "societies": {
+      "수호": 3535,
+      "의례": 3018,
+      "탐구": 2165,
+      "교역": 1272,
+      "미가입": 10
+    },
+    "mean": {
+      "cities": 4.8805,
+      "population": 15.0879,
+      "supply": 91.1756,
+      "knowledge": 387.8417,
+      "guards": 2.6683,
+      "seen": 251.6097,
+      "contacts": 0.9826,
+      "warnings": 1.2976,
+      "raids": 6.461,
+      "losses": 8.4957,
+      "breaches": 0.5517,
+      "cleared": 2.0654
+    },
+    "csv_sha256": "bc076347df559abf054514c4199732f5c43a66646698c03b7a8c0440628cb9ed"
+  },
+  "off": {
+    "games": 10000,
+    "rounds": 50,
+    "engine_seconds": 1.64897,
+    "episodes_per_second": 6064.4,
+    "player_turns_per_second": 2425757,
+    "settled_pct": 91.11,
+    "second_city_median_if_settled": 20,
+    "societies": {
+      "미가입": 10000
+    },
+    "mean": {
+      "cities": 4.568,
+      "population": 13.0987,
+      "supply": 68.9039,
+      "knowledge": 290.7185,
+      "guards": 2.5496,
+      "seen": 250.9177,
+      "contacts": 0.9795,
+      "warnings": 1.307,
+      "raids": 6.4046,
+      "losses": 8.2209,
+      "breaches": 0.8194,
+      "cleared": 2.0553
+    },
+    "csv_sha256": "5f74ca51ebdbfcc615616619c672c5031b97deb63fd7a6f24f2c8547683fb45e"
+  },
+  "paired": {
+    "cities": {
+      "mean_on_minus_off": 0.3125,
+      "approx_95_half_width": 0.0146
+    },
+    "population": {
+      "mean_on_minus_off": 1.9892,
+      "approx_95_half_width": 0.0499
+    },
+    "contacts": {
+      "mean_on_minus_off": 0.0031,
+      "approx_95_half_width": 0.004
+    },
+    "breaches": {
+      "mean_on_minus_off": -0.2677,
+      "approx_95_half_width": 0.0166
+    },
+    "knowledge": {
+      "mean_on_minus_off": 97.1232,
+      "approx_95_half_width": 1.8142
+    }
+  }
+}

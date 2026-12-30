@@ -1,0 +1,157 @@
+{
+  "model": "Frontier 0.2 • independent opening simulation",
+  "profile": {
+    "id": "gs-online-standard-societies-v1",
+    "target": {
+      "ruleset": "Gathering Storm",
+      "content": "All official DLC including Leader Pass",
+      "community_mods": [],
+      "game_modes": [
+        "Secret Societies"
+      ],
+      "game_speed": "Online",
+      "difficulty": "Deity",
+      "start_era": "Ancient",
+      "map": "Continents",
+      "map_size": "Standard",
+      "width": 84,
+      "height": 54,
+      "major_players": 8,
+      "city_states": 12,
+      "player_leader": "Seondeok",
+      "opponents": "Random",
+      "barbarians": true,
+      "victories": "Default",
+      "vision": "player_observable_history_only"
+    },
+    "experiment": {
+      "rounds": 50,
+      "rival_supply_bonus_pct": 30,
+      "first_seed": 42,
+      "player_policy": "adaptive"
+    }
+  },
+  "threads": 4,
+  "on": {
+    "games": 10000,
+    "rounds": 50,
+    "engine_seconds": 2.64934,
+    "episodes_per_second": 3774.5,
+    "player_turns_per_second": 1509810,
+    "settled_pct": 99.97,
+    "second_city_median_if_settled": 22,
+    "events": {
+      "first_warning": {
+        "pct": 96.59,
+        "median_if_observed": 9
+      },
+      "first_raid": {
+        "pct": 56.49,
+        "median_if_observed": 33
+      },
+      "joined_turn": {
+        "pct": 99.45,
+        "median_if_observed": 9
+      }
+    },
+    "societies": {
+      "수호": 3760,
+      "의례": 2807,
+      "교역": 1237,
+      "탐구": 2141,
+      "미가입": 55
+    },
+    "mean": {
+      "cities": 4.2848,
+      "population": 17.4913,
+      "supply": 214.3883,
+      "knowledge": 425.764,
+      "guards": 1.8014,
+      "seen": 182.0813,
+      "contacts": 0.7207,
+      "warnings": 0.2763,
+      "raids": 0.8985,
+      "losses": 1.8422,
+      "breaches": 0.3572,
+      "cleared": 1.4723,
+      "improvements": 3.9466,
+      "interceptions": 0.8803,
+      "failed_sites": 0.1777
+    },
+    "csv_sha256": "a3b56a4e5c3bda546d6a988e82ddd49a42623ba295021a55aca9e573b6171d03"
+  },
+  "off": {
+    "games": 10000,
+    "rounds": 50,
+    "engine_seconds": 2.60499,
+    "episodes_per_second": 3838.8,
+    "player_turns_per_second": 1535515,
+    "settled_pct": 99.97,
+    "second_city_median_if_settled": 22,
+    "events": {
+      "first_warning": {
+        "pct": 96.54,
+        "median_if_observed": 9.0
+      },
+      "first_raid": {
+        "pct": 56.28,
+        "median_if_observed": 33.0
+      },
+      "joined_turn": {
+        "pct": 0.0,
+        "median_if_observed": null
+      }
+    },
+    "societies": {
+      "미가입": 10000
+    },
+    "mean": {
+      "cities": 4.2442,
+      "population": 16.4447,
+      "supply": 192.7258,
+      "knowledge": 356.5194,
+      "guards": 1.7934,
+      "seen": 181.9504,
+      "contacts": 0.7199,
+      "warnings": 0.2775,
+      "raids": 0.8885,
+      "losses": 1.9522,
+      "breaches": 0.4749,
+      "cleared": 1.4712,
+      "improvements": 3.9037,
+      "interceptions": 0.8803,
+      "failed_sites": 0.1743
+    },
+    "csv_sha256": "fdae19bfc8dd49f8cd413e191ffdd1d45ed8a94eab12f9b534a68cd8285b156e"
+  },
+  "paired": {
+    "cities": {
+      "mean_on_minus_off": 0.0406,
+      "approx_95_half_width": 0.0045
+    },
+    "population": {
+      "mean_on_minus_off": 1.0466,
+      "approx_95_half_width": 0.03
+    },
+    "contacts": {
+      "mean_on_minus_off": 0.0008,
+      "approx_95_half_width": 0.0014
+    },
+    "breaches": {
+      "mean_on_minus_off": -0.1177,
+      "approx_95_half_width": 0.0079
+    },
+    "knowledge": {
+      "mean_on_minus_off": 69.2446,
+      "approx_95_half_width": 1.5247
+    },
+    "raids": {
+      "mean_on_minus_off": 0.01,
+      "approx_95_half_width": 0.0025
+    },
+    "interceptions": {
+      "mean_on_minus_off": 0,
+      "approx_95_half_width": 0.0023
+    }
+  }
+}

@@ -31,7 +31,7 @@ def build():
 def measure(binary, exp, games, threads):
     # A fresh Python process isolates RUSAGE_CHILDREN from compiler/high-water marks.
     args = [exp["first_seed"], games, exp["rounds"], threads, 1,
-            POLICIES.index(exp["player_policy"]), 0, exp["rival_supply_bonus_pct"]]
+            POLICIES.index(exp["player_policy"]), 0, exp["rival_supply_bonus_pct"], int(exp["warfare"])]
     cmd = [str(binary), *map(str, args)]
     start = time.perf_counter()
     with tempfile.TemporaryFile() as f:

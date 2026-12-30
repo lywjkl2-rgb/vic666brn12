@@ -17,12 +17,16 @@ inline bool sightline(const World& world,int from,int to) {
 
 // Multi-source BFS through observed land only. A route is planned once, at dispatch.
 // The travel cost affects arrival time, not the shortest-hop routing criterion.
-inline Expedition dispatch(const Player& v,int goal) {
+inline Expedition dispatch(const Player& v,int goal,int source=-1) {
     if(goal<0 || goal>=cells || !v.known[goal]) return {};
     std::bitset<cells> visited;
     std::array<int,cells> parent, queue;
     int count=0;
-    for(int p:v.cities) {
+    if(source>=0) {
+        visited.set(source);
+        parent[source]=-1;
+        queue[count++]=source;
+    } else for(int p:v.cities) {
         visited.set(p);
         parent[p]=-1;
         queue[count++]=p;

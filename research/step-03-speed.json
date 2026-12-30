@@ -1,0 +1,26 @@
+[
+  {
+    "threads": 1,
+    "games": 1000,
+    "wall_seconds": 1.0725,
+    "engine_episodes_per_second": 938.2,
+    "peak_child_mib": 13.88,
+    "csv_sha256": "6d1b3044fe7c0df095923a8fc2fc0d675eda85965a5fdb4743bac36576b6aec7"
+  },
+  {
+    "threads": 2,
+    "games": 1000,
+    "wall_seconds": 0.6061,
+    "engine_episodes_per_second": 1666.8,
+    "peak_child_mib": 13.88,
+    "csv_sha256": "6d1b3044fe7c0df095923a8fc2fc0d675eda85965a5fdb4743bac36576b6aec7"
+  },
+  {
+    "threads": 4,
+    "games": 1000,
+    "wall_seconds": 0.329,
+    "engine_episodes_per_second": 3088.1,
+    "peak_child_mib": 13.88,
+    "csv_sha256": "6d1b3044fe7c0df095923a8fc2fc0d675eda85965a5fdb4743bac36576b6aec7"
+  }
+]
