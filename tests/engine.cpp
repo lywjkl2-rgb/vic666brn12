@@ -55,46 +55,106 @@ void hidden_conflict() {
     auto& v=g.players[0];
     int origin=v.scout;
     int p=tile(origin%width+5,origin/width);
-    g.world.tiles[p]={Plain,Empty,-1};
-    v.scout=p;
-    g.observe(v);
+    for(int j=0;j<=5;j++) {
+        int q=tile(origin%width+j,origin/width);
+        if(j) g.world.tiles[q]={Plain,Empty,-1};
+        v.scout=q;
+        g.observe(v);
+    }
     v.scout=origin;
     v.supply=50;
     g.observe(v);
     Game other=g;
+    auto& w=other.players[0];
     other.world.tiles[p]={Plain,Town,3};
-    other.observe(other.players[0]);
-    CHECK(other.players[0]==v);
-    CHECK(decide(other.players[0],Policy::Expansion)==decide(v,Policy::Expansion));
+    other.patrols[0].pos=p;
+    other.patrols[0].target=origin;
+    other.observe(w);
+    CHECK(w==v);
+    CHECK(decide(w,Policy::Expansion)==decide(v,Policy::Expansion));
     Action a;
     a.site=p;
-    other.execute(other.players[0],a);
-    CHECK(other.players[0].blocked[p]);
-    CHECK(other.players[0].memory[p]==v.memory[p]);
-    CHECK(other.players[0].supply==50);
+    other.execute(w,a);
+    g.execute(v,a);
+    CHECK(w==v && w.settler.pos==origin && !w.blocked[p]);
+    for(int i=0;i<5;i++) other.advance_settler(w);
+    CHECK(w.settler.pos==p && w.cities.size()==1);
+    other.advance_settler(w);
+    CHECK(w.failed_sites==1 && w.blocked[p] && w.settler.pos==-1);
+    CHECK(w.memory[p]==v.memory[p]);
+}
+
+void transit() {
+    Game g(100);
+    auto& v=g.players[0];
+    int start=v.scout, mid=geometry.adjacent[start][0], end=geometry.adjacent[mid][0];
+    g.world.tiles[start].land=Plain;
+    g.world.tiles[mid]={Ridge,Empty,-1};
+    g.world.tiles[end]={Plain,Empty,-1};
+    g.observe(v);
+    CHECK(v.visible[mid] && !v.visible[end]);
+    v.known.reset();
+    v.known.set(start);
+    v.known.set(end);
+    v.memory[end]=g.world.tiles[end];
+    CHECK(dispatch(v,end).pos==-1);
+    v.known.set(mid);
+    v.settler=dispatch(v,end);
+    CHECK(v.settler.route.size()==2);
+    g.advance_settler(v);
+    CHECK(v.settler.pos==mid);
+    g.advance_settler(v);
+    CHECK(v.settler.pos==mid);
+    g.advance_settler(v);
+    CHECK(v.settler.pos==end);
+    v.supply=builder_cost;
+    g.advance_builder(v,mid);
+    CHECK(v.builder==mid && v.supply==0);
+    for(int i=0;i<3;i++) g.advance_builder(v,-1);
+    CHECK(v.improvements==1 && v.improved[mid] && v.builder==-1);
+    Game zero(100,true,0);
+    g.grow(g.players[1]);
+    zero.grow(zero.players[1]);
+    CHECK(g.players[1].supply*100+g.players[1].bonus_credit==130*zero.players[1].supply);
 }
 
 void mechanic_checks() {
     Game g(1);
     auto& v=g.players[0];
-    for(int base:g.world.bases) g.world.tiles[base].feature=Empty;
-    int p=tile(v.scout%width+3,v.scout/width);
-    g.world.bases[0]=p;
-    g.world.tiles[p]={Plain,Camp,-1};
-    g.round=5;
-    g.advance_patrols();
-    CHECK(v.warnings==1 && v.raids==0);
-    g.round=g.patrols[0].due;
-    g.advance_patrols();
-    CHECK(v.raids==1 && v.warnings==0 && v.losses==1);
-    g.round=20;
-    g.advance_patrols();
-    CHECK(v.warnings==1);
-    v.scout=p;
+    int target=v.scout;
+    for(auto& t:g.world.tiles) t=Tile{};
+    int base=tile(target%width-4,target/width);
+    for(int j=0;j<4;j++) g.world.tiles[tile(base%width+j,base/width)]={Plain,Empty,-1};
+    g.world.tiles[base].feature=Camp;
+    g.world.tiles[target]={Plain,Capital,0};
+    g.world.bases[0]=base;
+    auto& patrol=g.patrols[0];
+    for(int i=1;i<=3;i++) { g.round=i; g.advance_patrols(); }
+    CHECK(patrol.phase==Phase::Return && patrol.length==2);
+    g.observe(v);
+    CHECK(v.warnings==1 && v.first_warning==3);
+    auto seen=v;
+    patrol.target=-1;
+    g.observe(v);
+    CHECK(v==seen);
+    patrol.target=target;
+    Game intercepted=g;
+    auto& scout=intercepted.players[0];
+    scout.scout=intercepted.patrols[0].pos;
+    intercepted.execute(scout,{});
+    CHECK(scout.interceptions==1 && intercepted.patrols[0].phase==Phase::Rest);
+    for(int i=4;i<=10;i++) {
+        g.round=intercepted.round=i;
+        g.advance_patrols();
+        intercepted.advance_patrols();
+        if(i==6) CHECK(patrol.pos==base && patrol.phase==Phase::Muster);
+        if(i==8) CHECK(patrol.phase==Phase::Assault);
+    }
+    CHECK(!scout.raids && v.raids==1 && v.first_raid==10 && v.breaches==1);
+    v.scout=base;
     v.guards=1;
     g.execute(v,{});
-    CHECK(v.cleared==1 && v.warnings==0);
-    CHECK(v.invitations & (1<<Vanguard));
+    CHECK(v.cleared==1 && v.invitations & (1<<Vanguard));
     g.execute(v,decide(v,Policy::Watch));
     CHECK(v.order==Vanguard && !v.invitations);
     g.invite(v,Trade);
@@ -110,7 +170,7 @@ void replay_and_population() {
             a.step(Policy::Adaptive);
             b.step(Policy::Adaptive);
             off.step(Policy::Adaptive);
-            CHECK(a.players==b.players && a.world.tiles==b.world.tiles);
+            CHECK(a.players==b.players && a.world.tiles==b.world.tiles && a.patrols==b.patrols);
             for(auto& v:off.players) CHECK(!v.invitations && v.order==Unaffiliated);
             for(auto& v:a.players) {
                 CHECK(v.guards>=0 && v.food>=0 && v.supply>=0);
@@ -118,7 +178,7 @@ void replay_and_population() {
                 CHECK(v.known.count()==v.discovered.size());
                 CHECK((v.visible & ~v.known).none());
                 CHECK(v.warnings==std::count_if(a.patrols.begin(),a.patrols.end(),
-                    [&](auto r){return r.target==v.id;}));
+                    [&](auto r){return r.pos>=0 && v.visible[r.pos];}));
                 for(int c:v.cities) {
                     CHECK(v.visible[c] && a.world.tiles[c].owner==v.id);
                     for(int q:geometry.sight[c]) if(q!=c) {
@@ -137,7 +197,8 @@ int main() {
     geography();
     fog();
     hidden_conflict();
+    transit();
     mechanic_checks();
     replay_and_population();
-    std::cout<<"5 suites passed: geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"6 suites passed: transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

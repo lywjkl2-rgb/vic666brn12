@@ -6,7 +6,18 @@ namespace lab {
 // Independent research rules. Names describe functional proxies, not game data.
 enum Order { Unaffiliated, Trade, Inquiry, Ritual, Vanguard };
 enum class Policy { Adaptive, Expansion, Watch };
+struct Expedition {
+    int pos=-1, wait=0;
+    std::vector<int> route; // Destination first, next step last.
+    bool operator==(const Expedition&) const = default;
+};
 struct Player {
+    Expedition settler;
+    int scout_wait=0, builder=-1, work_left=0, improvements=0;
+    int interceptions=0, failed_sites=0, first_warning=0, first_raid=0, joined_turn=0;
+    int bonus_credit=0;
+    std::vector<int> threats;
+    std::bitset<cells> improved;
     int id=0, scout=0, heading=0, round=0;
     int population=1, food=0, supply=0, guards=1, knowledge=0;
     int contacts=0, invitations=0, warnings=0;
@@ -22,11 +33,12 @@ struct Player {
 struct Action {
     int heading=-1, site=-1;
     bool recruit=false;
+    int work=-1;
     Order join=Unaffiliated;
     bool operator==(const Action&) const = default;
 };
 
-constexpr int settlement_cost=38, guard_cost=13, max_cities=6;
+constexpr int settlement_cost=38, builder_cost=10, guard_cost=13, max_cities=6;
 inline int nearest(const std::vector<int>& towns,int p) {
     int best=width+height;
     for(int t:towns) best=std::min(best,distance(t,p));
@@ -48,10 +60,13 @@ inline Action decide(const Player& v, Policy style) {
     }
 
     int best=-10000;
-    for(int d=0;d<6;d++) {
+    for(int d=0;!v.scout_wait && d<6;d++) {
         int q=geometry.adjacent[v.scout][d];
         if(q<0 || !v.known[q] || v.memory[q].land==Sea) continue;
-        int value=(d==v.heading?3:0);
+        int value=(d==v.heading?3:0)-(v.memory[q].land==Plain?0:2);
+        if(style!=Policy::Expansion && v.guards>0)
+            for(int threat:v.threats)
+                if(q==threat) value+=60;
         // Explore the frontier, then seek known points of interest.
         for(int p:geometry.sight[q]) {
             if(!v.known[p]) { value+=3; continue; }
@@ -66,7 +81,20 @@ inline Action decide(const Player& v, Policy style) {
     if(threatened && style!=Policy::Expansion) reserve+=v.warnings;
     if(v.guards<reserve && v.supply>=guard_cost) {
         a.recruit=true;
-    } else if(v.supply>=settlement_cost && v.cities.size()<max_cities) {
+    } else if(v.builder<0 && v.improvements<int(v.cities.size()) &&
+              v.supply>=builder_cost && (v.cities.size()>1 || style!=Policy::Expansion)) {
+        for(int c:v.cities) {
+            for(int q:geometry.adjacent[c]) {
+                if(q>=0 && v.known[q] && v.memory[q].land!=Sea &&
+                   v.memory[q].feature==Empty && !v.improved[q]) {
+                    a.work=q;
+                    return a;
+                }
+            }
+        }
+    }
+    if(a.recruit) return a;
+    if(v.settler.pos<0 && v.supply>=settlement_cost && v.cities.size()<max_cities) {
         best=-1;
         for(int p:v.discovered) {
             auto t=v.memory[p];

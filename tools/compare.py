@@ -33,6 +33,8 @@ def compare(summary, source):
         if not (0 <= r["cities"] <= r["population"] and 0 <= r["contacts"] <= 12
                 and 0 <= r["second_city"] <= turn and r["joined"] in (0, 1)):
             raise ValueError(f"Row {i}: invalid observation")
+        if not r["cities"] and r["population"]:
+            raise ValueError(f"Row {i}: population without a city")
         if r["cities"] >= 2 and not r["second_city"]:
             raise ValueError(f"Row {i}: missing second city turn")
         rows.append(r)
@@ -57,4 +59,4 @@ if __name__ == "__main__":
     parser.add_argument("records", type=Path)
     args = parser.parse_args()
     with args.records.open(encoding="utf-8-sig", newline="") as f:
-        print(dump(compare(json.loads(args.summary.read_text()), f)))
+        print(dump(compare(json.loads(args.summary.read_text(encoding="utf-8")), f)))

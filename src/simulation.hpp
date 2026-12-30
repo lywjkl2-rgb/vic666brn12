@@ -1,19 +1,18 @@
 #pragma once
-#include "policy.hpp"
+#include "transit.hpp"
 
 namespace lab {
-struct Patrol {
-    int target=-1, due=0;
-};
-
 struct Game {
     World world;
     std::array<Player,majors> players{};
     std::array<Patrol,camps> patrols{};
     bool societies;
+    int rival_bonus;
     int round=0;
 
-    explicit Game(uint64_t seed,bool enabled=true):world(seed),societies(enabled) {
+    explicit Game(uint64_t seed,bool enabled=true,int bonus=30):
+        world(seed),societies(enabled),rival_bonus(bonus) {
+        for(int i=0;i<camps;i++) patrols[i].due=1+i%5;
         for(int i=0;i<majors;i++) {
             auto& v=players[i];
             v.id=i;
@@ -31,6 +30,7 @@ struct Game {
         v.visible.reset();
         auto reveal=[&](int center){
             for(int p:geometry.sight[center]) {
+                if(v.visible[p] || !sightline(world,center,p)) continue;
                 v.visible.set(p);
                 const Tile& tile=world.tiles[p];
                 if(tile.feature!=v.memory[p].feature &&
@@ -49,11 +49,15 @@ struct Game {
         };
         reveal(v.scout);
         for(int c:v.cities) reveal(c);
-    }
-
-    void cancel(Patrol& r) {
-        if(r.target>=0) players[r.target].warnings--;
-        r.target=-1;
+        if(v.settler.pos>=0) reveal(v.settler.pos);
+        v.threats.clear();
+        for(const Patrol& r:patrols) {
+            if(r.pos>=0 && v.visible[r.pos]) v.threats.push_back(r.pos);
+        }
+        // Public locations only. No target, route, camp ID or unseen countdown.
+        std::sort(v.threats.begin(),v.threats.end());
+        v.warnings=int(v.threats.size());
+        if(v.warnings && !v.first_warning) v.first_warning=round;
     }
 
     bool clear_site(int p) const {
@@ -65,37 +69,81 @@ struct Game {
         return true;
     }
 
+    void advance_settler(Player& v) {
+        auto& trip=v.settler;
+        if(trip.pos<0) return;
+        if(trip.wait>0) { trip.wait--; return; }
+        if(!trip.route.empty()) {
+            trip.pos=trip.route.back();
+            trip.route.pop_back();
+            trip.wait=travel_time(v.memory[trip.pos].land)-1;
+            return;
+        }
+        const int p=trip.pos;
+        if(clear_site(p)) {
+            world.tiles[p].feature=Town;
+            world.tiles[p].owner=v.id;
+            v.cities.push_back(p);
+            if(v.cities.size()==2) v.second_city=round;
+            v.population++;
+        } else {
+            v.blocked.set(p);
+            v.failed_sites++;
+            v.supply+=settlement_cost/2;
+        }
+        trip={};
+    }
+
+    void advance_builder(Player& v,int work) {
+        if(v.builder>=0) {
+            if(--v.work_left==0) {
+                v.improved.set(v.builder);
+                v.improvements++;
+                v.builder=-1;
+            }
+        } else if(work>=0 && work<cells && v.supply>=builder_cost &&
+                  v.known[work] && !v.improved[work] && nearest(v.cities,work)==1 &&
+                  v.memory[work].feature==Empty && v.memory[work].land!=Sea) {
+            v.supply-=builder_cost;
+            v.builder=work;
+            v.work_left=1+travel_time(v.memory[work].land);
+        }
+    }
+
     void execute(Player& v,const Action& a) {
         if(a.join!=Unaffiliated && v.order==Unaffiliated &&
            (v.invitations & (1<<a.join))) {
             v.order=a.join;
+            v.joined_turn=round;
             v.invitations=0;
         }
+        advance_settler(v);
+        advance_builder(v,a.work);
         if(a.recruit && v.supply>=guard_cost) {
             v.supply-=guard_cost;
             v.guards++;
         } else if(a.site>=0 && a.site<cells && v.known[a.site] &&
-                  v.supply>=settlement_cost && v.cities.size()<max_cities) {
-            auto& t=world.tiles[a.site];
+                  v.settler.pos<0 && v.supply>=settlement_cost && v.cities.size()<max_cities) {
             int d=nearest(v.cities,a.site);
-            if(d>=4 && d<=7 && clear_site(a.site)) {
-                t.feature=Town;
-                t.owner=v.id;
-                v.cities.push_back(a.site);
-                if(v.cities.size()==2) v.second_city=round;
-                v.population++;
-                v.supply-=settlement_cost;
-            } else {
-                // A failed expedition reveals only that this site is blocked.
-                // Don't infer the owner or copy its hidden world tile.
-                v.blocked.set(a.site);
+            if(d>=4 && d<=7 && v.memory[a.site].feature==Empty) {
+                v.settler=dispatch(v,a.site);
+                if(v.settler.pos>=0) v.supply-=settlement_cost;
+                else v.blocked.set(a.site);
             }
         }
-        if(a.heading>=0 && a.heading<6) {
+        if(v.scout_wait>0) v.scout_wait--;
+        else if(a.heading>=0 && a.heading<6) {
             int dest=geometry.adjacent[v.scout][a.heading];
             if(dest>=0 && world.tiles[dest].land!=Sea) {
                 v.scout=dest;
+                v.scout_wait=travel_time(world.tiles[dest].land)-1;
                 v.heading=a.heading;
+            }
+        }
+        for(auto& r:patrols) {
+            if(r.pos==v.scout && v.guards>0) {
+                r.rest(round+6);
+                v.interceptions++;
             }
         }
         auto& t=world.tiles[v.scout];
@@ -108,44 +156,49 @@ struct Game {
             v.cleared++;
             invite(v,Vanguard);
             for(int i=0;i<camps;i++)
-                if(world.bases[i]==v.scout) cancel(patrols[i]);
+                if(world.bases[i]==v.scout) patrols[i].rest(round+1);
         }
     }
 
-    // A camp probes its neighbourhood, then grants the target a warning window.
-    // Patrol travel is a timer, not a simulation of the commercial game's units.
+    void attack(int target) {
+        auto& city=world.tiles[target];
+        auto& v=players[city.owner];
+        int force=2+(round>=26)+(round>=46);
+        int cover=(city.land==Ridge)+(v.order==Vanguard);
+        int spent=std::min(force-cover,v.guards);
+        v.guards-=spent;
+        v.losses+=spent;
+        if(!v.raids) v.first_raid=round;
+        v.raids++;
+        if(spent+cover<force) {
+            v.breaches++;
+            v.supply=std::max(0,v.supply-10);
+            v.food=0;
+        }
+    }
+
     void advance_patrols() {
         for(int i=0;i<camps;i++) {
             int base=world.bases[i];
             if(world.tiles[base].feature!=Camp) continue;
             Patrol& r=patrols[i];
             if(r.due>round) continue;
-            if(r.target<0) {
-                if((round+i)%5!=0) continue;
-                int range=10;
-                for(auto& v:players) {
-                    int d=nearest(v.cities,base);
-                    if(d<range) { range=d; r.target=v.id; }
-                }
-                if(r.target>=0) {
-                    players[r.target].warnings++;
-                    r.due=round+2+range/2;
-                }
-                continue;
+            if(r.phase==Phase::Rest || r.phase==Phase::Search) {
+                r.search(world,base,i,round);
+            } else if(r.phase==Phase::Return && r.cursor>0) {
+                r.pos=r.trail[--r.cursor];
+                r.due=round+travel_time(world.tiles[r.pos].land);
+            } else if(r.phase==Phase::Return) {
+                r.phase=Phase::Muster;
+                r.due=round+2;
+            } else if(r.cursor<r.length) {
+                r.phase=Phase::Assault;
+                r.pos=r.trail[++r.cursor];
+                r.due=round+travel_time(world.tiles[r.pos].land);
+            } else {
+                attack(r.target);
+                r.rest(round+6);
             }
-            auto& v=players[r.target];
-            int force=1+(round>=26)+(round>=46);
-            int spent=std::min(force,v.guards);
-            v.guards-=spent;
-            v.losses+=spent;
-            v.raids++;
-            if(spent+(v.order==Vanguard)<force) {
-                v.breaches++;
-                v.supply=std::max(0,v.supply-10);
-                v.food=0;
-            }
-            cancel(r);
-            r.due=round+8;
         }
     }
 
@@ -155,13 +208,19 @@ struct Game {
             fields+=world.tiles[c].land==Plain;
             hills+=world.tiles[c].land==Ridge;
         }
-        v.food+=n+fields+(v.order==Ritual?2:0);
+        v.food+=n+fields+v.improvements+(v.order==Ritual?2:0);
         if(v.food>=10+v.population) {
             v.food-=10+v.population;
             v.population++;
         }
-        v.supply+=2+n+hills+v.population/3+std::min(2,v.contacts)
+        int income=2+n+hills+v.improvements+v.population/3+std::min(2,v.contacts)
                     +(v.order==Trade?2:0);
+        if(v.id!=0) {
+            v.bonus_credit+=income*rival_bonus;
+            income+=v.bonus_credit/100;
+            v.bonus_credit%=100;
+        }
+        v.supply+=income;
         v.knowledge+=v.population+(v.order==Inquiry?2*n:0);
     }
 

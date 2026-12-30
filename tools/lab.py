@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import math
+import os
 import statistics as stats
 import subprocess
 from collections import Counter
@@ -15,7 +16,8 @@ POLICIES = ("adaptive", "expansion", "watch")
 ORDERS = ("미가입", "교역", "탐구", "의례", "수호")
 COLUMNS = ("seed", "turn", "cities", "second_city", "population", "supply",
            "knowledge", "guards", "seen", "contacts", "warnings", "raids",
-           "losses", "breaches", "cleared", "society")
+           "losses", "breaches", "cleared", "improvements",
+           "interceptions", "failed_sites", "first_warning", "first_raid", "joined_turn", "society")
 
 
 def check_profile(profile):
@@ -35,15 +37,16 @@ def check_profile(profile):
     exp = profile["experiment"]
     if exp["player_policy"] not in POLICIES:
         raise ValueError("Unknown policy")
-    for key, lo, hi in (("rounds", 1, 250), ("first_seed", 0, 2_000_000_000)):
+    for key, lo, hi in (("rival_supply_bonus_pct", 0, 100), ("rounds", 1, 250), ("first_seed", 0, 2_000_000_000)):
         if type(exp[key]) is not int or not lo <= exp[key] <= hi:
             raise ValueError(f"Invalid {key}")
 
 
 def engine(exp, games, threads, enabled=True, trace=False):
     args = [exp["first_seed"], games, exp["rounds"], threads, int(enabled),
-            POLICIES.index(exp["player_policy"]), int(trace)]
-    run = subprocess.run([ROOT / "build/frontier", *map(str, args)],
+            POLICIES.index(exp["player_policy"]), int(trace), exp["rival_supply_bonus_pct"]]
+    binary = ROOT / "build" / ("frontier.exe" if os.name=="nt" else "frontier")
+    run = subprocess.run([binary, *map(str, args)],
                          capture_output=True, text=True)
     if run.returncode:
         raise RuntimeError(run.stderr.strip())
@@ -71,6 +74,11 @@ def engine(exp, games, threads, enabled=True, trace=False):
 
 
 def summarize(rows, seconds):
+    events = {}
+    for key in ("first_warning", "first_raid", "joined_turn"):
+        dates = [r[key] for r in rows if r[key]]
+        events[key] = {"pct": round(100 * len(dates) / len(rows), 2),
+                       "median_if_observed": stats.median(dates) if dates else None}
     settled = [r["second_city"] for r in rows if r["second_city"]]
     turns = rows[0]["turn"]
     n = len(rows)
@@ -80,15 +88,16 @@ def summarize(rows, seconds):
         "player_turns_per_second": round(n * turns * 8 / seconds),
         "settled_pct": round(100 * len(settled) / n, 2),
         "second_city_median_if_settled": stats.median(settled) if settled else None,
+        "events": events,
         "societies": dict(Counter(ORDERS[r["society"]] for r in rows)),
         "mean": {k: round(stats.mean(r[k] for r in rows), 4) for k in COLUMNS[2:-1]
-                 if k != "second_city"},
+                 if k != "second_city" and k not in events},
     }
 
 
 def differences(on, off):
     result = {}
-    for field in ("cities", "population", "contacts", "breaches", "knowledge"):
+    for field in ("cities", "population", "contacts", "breaches", "knowledge", "raids", "interceptions"):
         deltas = []
         for a, b in zip(on, off, strict=True):
             if a["seed"] != b["seed"] or a["turn"] != b["turn"]:
@@ -110,14 +119,15 @@ def main():
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--seed", type=int)
     parser.add_argument("--rounds", type=int)
+    parser.add_argument("--rival-bonus", type=int, help="extra rival supply percent (0..100)")
     parser.add_argument("--policy", choices=POLICIES)
     parser.add_argument("--paired", action="store_true", help="also run with orders disabled")
     parser.add_argument("--report", action="store_true")
     parser.add_argument("--out", type=Path, default=ROOT / "out")
     args = parser.parse_args()
-    profile = json.loads(PROFILE.read_text())
+    profile = json.loads(PROFILE.read_text(encoding="utf-8"))
     exp = profile["experiment"]
-    for arg, key in ((args.seed, "first_seed"), (args.rounds, "rounds"),
+    for arg, key in ((args.rival_bonus, "rival_supply_bonus_pct"), (args.seed, "first_seed"), (args.rounds, "rounds"),
                      (args.policy, "player_policy")):
         if arg is not None:
             exp[key] = arg
@@ -125,7 +135,7 @@ def main():
         parser.error("Expected 1..1000000 games and 1..64 threads")
     check_profile(profile)
     rows, seconds, raw = engine(exp, args.games, args.threads)
-    summary = {"model": "Frontier 0.1 • independent opening simulation", "profile": profile,
+    summary = {"model": "Frontier 0.2 • independent opening simulation", "profile": profile,
                "threads": args.threads, "on": summarize(rows, seconds)}
     outputs = {"societies-on.csv": raw}
     if args.paired:
@@ -137,12 +147,12 @@ def main():
         raise RuntimeError("Replay diverged from first episode")
     outputs.update({"summary.json": dump(summary), "player-view.json": dump(frames)})
     if args.report:
-        template = (ROOT / "tools/report.html").read_text()
+        template = (ROOT / "tools/report.html").read_text(encoding="utf-8")
         data = json.dumps({"summary": summary, "frames": frames}, ensure_ascii=False)
         outputs["report.html"] = template.replace("/*DATA*/null", data.replace("<", "\\u003c"))
     args.out.mkdir(parents=True, exist_ok=True)
     for name, content in outputs.items():
-        (args.out / name).write_text(content)
+        (args.out / name).write_text(content, encoding="utf-8")
     print(dump(summary))
 
 

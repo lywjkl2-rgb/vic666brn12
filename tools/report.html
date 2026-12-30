@@ -51,15 +51,19 @@ i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px}
 .note{margin-top:12px;font-size:13px;color:var(--muted)}
 footer{margin-top:16px;line-height:1.8}
 @media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:16px}#chart{min-height:475px}h1{font-size:24px}.intro{margin:14px 0}.stat b{font-size:23px}header small{font-size:11px}article{padding:15px}.stats{gap:4px}.stat{font-size:12px}}
+#capture{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;align-items:end;margin:16px 0}
+#capture input,#capture select{display:block;margin-top:6px;width:100%;height:36px;border:1px solid #b4c4c1;border-radius:6px;padding:0 8px;cursor:auto;background:white;color:var(--ink)}
+#capture button,#export{font-size:14px;height:36px;padding:0 12px;white-space:nowrap}
+#capture label,#feedback{font-size:13px}
 </style>
 <main>
-<header><div class="mark"><svg width="32" height="36" viewBox="0 0 32 36"><path fill="#185f51" d="M16 0 32 9V27L16 36 0 27V9Z"/><path fill="#f4d080" d="M5 23 14 8 19 16 22 12 28 23Z"/></svg>FRONTIER LAB</div><small>4X 연구용 시뮬레이터　/　0.1</small></header>
-<div class="line intro"><div><h1>초반 <span id="end"></span>턴 관측 보고서</h1><p class="muted">비교 기준 · 몰려드는 폭풍　/　온라인　/　중형 대륙　/　문명 8 · 도시국가 12</p></div><span class="tag">자체 규칙 실험 · 비밀결사 켬</span></div>
+<header><div class="mark"><svg width="32" height="36" viewBox="0 0 32 36"><path fill="#185f51" d="M16 0 32 9V27L16 36 0 27V9Z"/><path fill="#f4d080" d="M5 23 14 8 19 16 22 12 28 23Z"/></svg>FRONTIER LAB</div><small>4X 연구용 시뮬레이터　/　0.2</small></header>
+<div class="line intro"><div><h1>초반 <span id="end"></span>턴 관측 보고서</h1><p class="muted">실전 기준 · 몰려드는 폭풍　/　온라인　/　중형 대륙　/　문명 8 · 도시국가 12</p></div><span class="tag">자체 규칙 실험 · 비밀결사 켬</span></div>
 <div class="grid">
 <section class="map">
 <div class="line"><h2>플레이어 시야</h2><small id="seed"></small></div>
 <div id="chart"><canvas aria-label="발견 지형 및 정찰 경로"></canvas></div>
-<div class="legend"><span><b style="color:#ffdb86">◆</b>우리 도시</span><span><b style="color:#fc8e79">▲</b>야영지</span><span><b style="color:#c7acfd">■</b>도시국가</span><span><b>◎</b>정찰대</span><span>어두운 곳은 과거 관측</span></div>
+<div class="legend"><span><b style="color:#ffdb86">◆</b>우리 도시</span><span><b style="color:#fc8e79">▲</b>야영지</span><span><b style="color:#c7acfd">■</b>도시국가</span><span><b>◎</b>정찰대</span><span style="color:#FFADA2">✕ 순찰대</span><span style="color:#fff">△ 개척자</span><span style="color:#70eafa">■ 건설자</span><span>어두운 곳은 과거 관측</span></div>
 <div class="scrub"><button id="prev" aria-label="이전 턴">‹</button><input type="range" id="turn" min="0" aria-label="관측 턴"><button id="next" aria-label="다음 턴">›</button><output id="now"></output></div>
 </section>
 <aside>
@@ -80,20 +84,35 @@ footer{margin-top:16px;line-height:1.8}
 </article>
 </aside>
 </div>
-<footer>자체 규칙으로 생성한 초반 모의실험입니다. 결사 효과, 야만인 습격과 도시 성장은 단순화했습니다. 실제 게임의 승률이나 강화학습 처리량을 나타내지 않습니다.</footer>
+<article style="margin-top:20px">
+<div class="line"><h2>실제 게임 관측 입력</h2><small id="phase"></small></div>
+<p class="note">선덕 · 신 · 고대 시작 · 비밀결사만 켬 · 비공식 모드 없음. 자기 행동 직후 화면에서 확인한 값만 입력하세요. 기록은 이 창에만 남으므로 닫기 전에 CSV로 저장하세요.</p>
+<form id="capture">
+<label>게임 빌드<input required name="game_build" pattern="[A-Za-z0-9][A-Za-z0-9._]{0,49}" placeholder="빌드 번호"></label>
+<label>대국 ID<input required name="run_id" pattern="[A-Za-z0-9][A-Za-z0-9._]{0,49}" placeholder="예: KR01"></label>
+<label>도시 수<input required name="cities" type="number" min="0"></label>
+<label>총인구<input required name="population" type="number" min="0"></label>
+<label>접촉 도시국가 수<input required name="contacts" type="number" min="0" max="12"></label>
+<label>두 번째 도시 턴<input required name="second_city" type="number" min="0" placeholder="미도달 시 0"></label>
+<label>결사 가입<select required name="joined"><option value="">선택</option><option value="1">가입</option><option value="0">미가입</option></select></label>
+<button>기록 추가</button>
+</form>
+<div class="line"><div role="status" id="feedback">실전 표본 없음</div><button type="button" id="export" disabled>CSV 저장</button></div>
+</article>
+<footer>자체 규칙으로 생성한 초반 모의실험입니다. 상대 보급 가산 <span id="bonus"></span>%. 결사와 전투는 간이 규칙입니다. 실제 게임의 승률이나 강화학습 처리량을 나타내지 않습니다.</footer>
 </main>
 <script>
 const {summary:s,frames}=/*DATA*/null;
 const $=id=>document.getElementById(id), a=s.on, b=s.off, orders=['미가입','교역','탐구','의례','수호'];
 const fmt=x=>x.toLocaleString('ko-KR');
 $('count').textContent=fmt(a.games)+(b?'쌍':'판')+' · '+a.rounds+'턴';
-$('end').textContent=a.rounds;
+$('end').textContent=a.rounds; $('bonus').textContent=s.profile.experiment.rival_supply_bonus_pct;
 $('seed').textContent='SEED '+frames[0].seed+'　·　'+({adaptive:'상황 대응',expansion:'확장 우선',watch:'방어 우선'})[s.profile.experiment.player_policy];
 $('speed').textContent='엔진 처리량　'+fmt(a.episodes_per_second)+'판/초　·　'+s.threads+'개 스레드';
 $('expTitle').textContent=b?'동일 지도에서 결사 효과 비교':'실험군 평균';
 $('method').textContent=b?'모든 진영의 결사를 함께 끄고 같은 시드로 재실행했습니다. 차이는 켰을 때의 평균에서 껐을 때의 평균을 뺀 값입니다.':'각 지도에서 첫 번째 진영의 관측을 집계했습니다.';
 $('head').innerHTML='<tr><th>관측 지표</th><th>켬</th>'+(b?'<th>끔</th><th>차이</th>':'')+'</tr>';
-for(const [field,label] of [['cities','도시 수'],['population','총인구'],['breaches','방어 실패'],['knowledge','누적 지식'],['settled_pct','두 번째 도시 건설률']]){
+for(const [field,label] of [['cities','도시 수'],['population','총인구'],['interceptions','순찰대 차단'],['raids','습격 횟수'],['breaches','방어 실패'],['knowledge','누적 지식'],['settled_pct','두 번째 도시 건설률']]){
  const pct=field==='settled_pct', val=x=>pct?x[field]:x.mean[field], show=x=>val(x).toFixed(2)+(pct?'%':'');
  const diff=b?(pct?val(a)-val(b):s.paired[field].mean_on_minus_off):0;
  $('rows').innerHTML+='<tr><td>'+label+'</td><td>'+show(a)+'</td>'+(b?'<td>'+show(b)+'</td><td>'+(diff>0?'+':'')+diff.toFixed(2)+(pct?'%p':'')+'</td>':'')+'</tr>';
@@ -106,6 +125,32 @@ for(const [idx,name] of orders.entries()){
 }
 const slider=$('turn'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 slider.max=a.rounds;slider.value=a.rounds;
+const form=$('capture'), observations=[];
+$('phase').textContent=a.rounds+'턴 종료 직전';
+form.elements.second_city.max=a.rounds;
+form.onsubmit=e=>{
+ e.preventDefault();
+ const d=Object.fromEntries(new FormData(form));
+ const feedback=$('feedback');
+ if(observations.some(row=>row[2]===d.run_id)){
+    feedback.textContent='이미 기록한 대국입니다.';return;
+ }
+ if(+d.population<+d.cities || (+d.cities===0 && +d.population>0) || (+d.cities>=2 && !+d.second_city)){
+    feedback.textContent='도시 수, 인구와 두 번째 도시 확보 턴을 확인하세요.';return;
+ }
+ observations.push([s.profile.id,d.game_build,d.run_id,a.rounds,d.cities,d.population,d.contacts,d.second_city,d.joined]);
+ feedback.textContent=observations.length+'건 기록 · 마지막 대국 '+d.run_id;
+ form.reset();form.elements.game_build.value=d.game_build;
+ form.elements.game_build.readOnly=true;
+ $('export').disabled=false;
+};
+$('export').onclick=()=>{
+ const csv='profile_id,game_build,run_id,turn,cities,population,contacts,second_city,joined\n'+observations.map(x=>x.join(',')).join('\n')+'\n';
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ link.download='observations.csv';link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
 function draw(){
  const n=+slider.value,f=frames[n], last=frames[n-1];
  $('prev').disabled=!n;$('next').disabled=n===a.rounds;
@@ -114,12 +159,14 @@ function draw(){
  $('stats').innerHTML=[['도시',f.cities],['인구',f.population],['경비대',f.guards],['누적 습격',f.raids]].map(([name,value])=>'<div class="stat">'+name+'<b>'+value+'</b></div>').join('');
  let log=[];
  if(last){
-   for(const [key,label] of [['cities','도시 건설'],['contacts','도시국가 접촉'],['cleared','야영지 해산'],['raids','습격 발생'],['breaches','방어 실패'],['population','인구 증가']])
+   for(const [key,label] of [['cities','도시 건설'],['contacts','도시국가 접촉'],['cleared','야영지 해산'],['interceptions','순찰대 차단'],['improvements','개량 완료'],['raids','습격 발생'],['breaches','방어 실패'],['population','인구 증가']])
      if(f[key]>last[key])log.push(label);
    if(f.society!==last.society)log.push(orders[f.society]+' 결사 가입');
+   if(f.settler>=0)log.push('개척자 이동 중');
+   if(f.builder>=0)log.push('토지 개량 중');
    if(!log.length)log.push('새로 관측한 타일 '+(f.seen-last.seen)+'개');
  }else log.push('첫 도시에서 탐사 시작');
- if(f.warnings)log.push('습격 경고 '+f.warnings+'건');
+ if(f.warnings)log.push('시야 내 순찰대 '+f.warnings+'건');
  $('events').textContent=log.join('　·　');
  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
  canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
@@ -157,6 +204,19 @@ function draw(){
    if(k===5||k===6)circle(u,v,r*.5,k===5?'#f4e0ff':'#a4e7fc');
  }
  ctx.globalAlpha=1;
+ for(const p of f.threats){
+    const [u,v]=point(p);
+    circle(u,v,7,'#bd3c34');ctx.strokeStyle='white';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(u-3,v-3);ctx.lineTo(u+3,v+3);ctx.moveTo(u-3,v+3);ctx.lineTo(u+3,v-3);ctx.stroke();
+ }
+ if(f.settler>=0){
+    const [u,v]=point(f.settler);
+    shape([[u,v-8],[u+7,v+6],[u-7,v+6]],'white','#204040');
+ }
+ if(f.builder>=0){
+    const [u,v]=point(f.builder);
+    shape([[u-5,v-5],[u+5,v-5],[u+5,v+5],[u-5,v+5]],'#70eafa','#204040');
+ }
  const [u,v]=point(f.scout);
  ctx.lineWidth=2;ctx.strokeStyle='white';ctx.beginPath();ctx.arc(u,v,Math.max(8,size*.5),0,7);ctx.stroke();
  circle(u,v,4,'#123e33');circle(u,v,2.5,'white');

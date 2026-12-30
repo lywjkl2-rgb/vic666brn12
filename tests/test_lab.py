@@ -36,6 +36,10 @@ class TestLab(unittest.TestCase):
         self.assertEqual(trace, lab.engine(self.exp, 1, 1, trace=True))
         memory = {}
         for frame in trace:
+            visible = {t[0] for t in frame["tiles"] if t[-1]}
+            self.assertTrue(set(frame["threats"]) <= visible)
+            self.assertEqual(len(frame["threats"]), frame["warnings"])
+            self.assertEqual(len(frame["city_tiles"]), frame["cities"])
             self.assertLess(frame["seen"], 84*54)
             for p, land, feature, owner, visible in frame["tiles"]:
                 current = (land, feature, owner)
@@ -43,6 +47,15 @@ class TestLab(unittest.TestCase):
                     self.assertEqual(memory[p], current)
                 memory[p] = current
         self.assertEqual(len(memory), trace[-1]["seen"])
+
+    def test_asymmetry(self):
+        boosted = lab.engine(self.exp, 100, 2)[0]
+        self.exp["rival_supply_bonus_pct"] = 0
+        equal = lab.engine(self.exp, 100, 2)[0]
+        self.assertNotEqual(boosted, equal)
+        self.exp["rival_supply_bonus_pct"] = -1
+        with self.assertRaises(ValueError):
+            lab.check_profile(self.profile)
 
     def test_horizon(self):
         self.exp.update(rounds=1, player_policy="watch")
