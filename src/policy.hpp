@@ -1,0 +1,87 @@
+#pragma once
+#include "world.hpp"
+#include <bitset>
+
+namespace lab {
+// Independent research rules. Names describe functional proxies, not game data.
+enum Order { Unaffiliated, Trade, Inquiry, Ritual, Vanguard };
+enum class Policy { Adaptive, Expansion, Watch };
+struct Player {
+    int id=0, scout=0, heading=0, round=0;
+    int population=1, food=0, supply=0, guards=1, knowledge=0;
+    int contacts=0, invitations=0, warnings=0;
+    int raids=0, losses=0, breaches=0, cleared=0, second_city=0;
+    Order order=Unaffiliated;
+    std::vector<int> cities;
+    std::bitset<cells> known, visible, blocked;
+    std::array<Tile,cells> memory{};
+    std::vector<int> discovered;
+    bool operator==(const Player&) const = default;
+};
+
+struct Action {
+    int heading=-1, site=-1;
+    bool recruit=false;
+    Order join=Unaffiliated;
+    bool operator==(const Action&) const = default;
+};
+
+constexpr int settlement_cost=38, guard_cost=13, max_cities=6;
+inline int nearest(const std::vector<int>& towns,int p) {
+    int best=width+height;
+    for(int t:towns) best=std::min(best,distance(t,p));
+    return best;
+}
+
+// Only the player's observations and remembered tiles cross this boundary.
+// Checking an unseen settlement conflict belongs to the engine after submission.
+inline Action decide(const Player& v, Policy style) {
+    Action a;
+    bool threatened=v.warnings>0;
+    auto choose=[&](Order o){
+        if(a.join==Unaffiliated && (v.invitations & (1<<o))) a.join=o;
+    };
+    if(v.order==Unaffiliated) {
+        if(threatened || style==Policy::Watch) choose(Vanguard);
+        if(style==Policy::Expansion) choose(Trade);
+        choose(Inquiry); choose(Ritual); choose(Trade); choose(Vanguard);
+    }
+
+    int best=-10000;
+    for(int d=0;d<6;d++) {
+        int q=geometry.adjacent[v.scout][d];
+        if(q<0 || !v.known[q] || v.memory[q].land==Sea) continue;
+        int value=(d==v.heading?3:0);
+        // Explore the frontier, then seek known points of interest.
+        for(int p:geometry.sight[q]) {
+            if(!v.known[p]) { value+=3; continue; }
+            int dist=distance(p,q);
+            Feature f=v.memory[p].feature;
+            if(f==Camp && v.guards>0) value+=(3-dist)*(threatened?18:9);
+            if(f==Shrine) value+=(3-dist)*8;
+        }
+        if(value>best) { best=value; a.heading=d; }
+    }
+    int reserve=style==Policy::Watch ? 3 : style==Policy::Expansion ? 0 : 1;
+    if(threatened && style!=Policy::Expansion) reserve+=v.warnings;
+    if(v.guards<reserve && v.supply>=guard_cost) {
+        a.recruit=true;
+    } else if(v.supply>=settlement_cost && v.cities.size()<max_cities) {
+        best=-1;
+        for(int p:v.discovered) {
+            auto t=v.memory[p];
+            if(t.land==Sea || t.feature!=Empty || v.blocked[p]) continue;
+            int d=nearest(v.cities,p);
+            if(d<4 || d>7) continue;
+            int value=10-d+(t.land==Grove?3:t.land==Plain?2:1);
+            for(int q:geometry.adjacent[p])
+                if(q>=0 && v.known[q] && v.memory[q].land!=Sea) value++;
+            if(value>best) { best=value; a.site=p; }
+        }
+        if(a.site<0 && v.guards<2) a.recruit=true;
+    } else if(v.cities.size()==max_cities && v.guards<4 && v.supply>=guard_cost) {
+        a.recruit=true;
+    }
+    return a;
+}
+} // namespace lab

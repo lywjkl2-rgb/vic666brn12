@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab · 초반 관측 보고서</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173832;--accent:#086456;--muted:#526c65;--line:#dce2dc;--paper:#fffefa}
+body{margin:0;background:#f3f3ed;color:var(--ink);font:15px/1.55 "Noto Sans CJK KR","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1190px;margin:auto;padding:26px 30px}
+header,.line,.scrub,.legend,.mark,button{display:flex;align-items:center}
+header,.line{justify-content:space-between;gap:12px}
+header{padding-bottom:16px;border-bottom:1px solid #c8d4ca}
+.mark{gap:10px;letter-spacing:2px;font:bold 16px Arial}
+small,.muted,footer{font-size:13px;color:var(--muted)}
+h1,h2,p{margin:0}
+h1{font-size:29px;letter-spacing:-1px}
+h2{font-size:18px}
+.intro{margin:20px 0;flex-wrap:wrap}
+.tag{color:#0d6251;background:#dcebe0;padding:5px 12px;border-radius:30px;font-size:13px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:20px}
+aside{display:grid;gap:16px}
+article,.map{border-radius:16px;overflow:hidden}
+article{padding:18px 22px;background:var(--paper);border:1px solid var(--line)}
+.map{display:flex;flex-direction:column;background:#122f2d;color:white}
+.map .line{padding:14px 20px;background:#193d39}
+.map small{color:#bed3cb}
+#chart{flex:1;position:relative;min-height:440px}
+canvas{position:absolute;width:100%;height:100%;inset:0}
+.legend{gap:12px;flex-wrap:wrap;justify-content:center;padding:10px 14px;color:#dbe9df;font-size:12px}
+.legend b{font-size:15px;margin-right:4px}
+.scrub{background:#193d39;gap:12px;padding:14px 18px}
+input{width:100%;min-width:50px;accent-color:#f4c56a;cursor:pointer}
+button{background:#2b534d;border:1px solid #54776c;color:white;cursor:pointer;font:18px Arial;justify-content:center;border-radius:8px;height:32px;min-width:32px}
+button:disabled{opacity:.4;cursor:default}
+button:hover:not(:disabled){background:#4a746b}
+output{font:16px monospace;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{font-size:13px;color:var(--muted)}
+.stat b{display:block;font:bold 28px/1.45 Arial;color:var(--ink)}
+#events{padding:10px 12px;font-size:13px;background:#edf3eb;border-radius:8px;min-height:42px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:7px 0}
+td:first-child,th:first-child{text-align:left}
+td:nth-child(2){color:var(--accent);font-weight:bold}
+th{font-weight:normal;color:var(--muted);font-size:12px}
+tr:last-child td{border:0}
+.bar{display:flex;height:13px;border-radius:4px;overflow:hidden;margin:16px 0}
+#orders{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px}
+i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px}
+.note{margin-top:12px;font-size:13px;color:var(--muted)}
+footer{margin-top:16px;line-height:1.8}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:16px}#chart{min-height:475px}h1{font-size:24px}.intro{margin:14px 0}.stat b{font-size:23px}header small{font-size:11px}article{padding:15px}.stats{gap:4px}.stat{font-size:12px}}
+</style>
+<main>
+<header><div class="mark"><svg width="32" height="36" viewBox="0 0 32 36"><path fill="#185f51" d="M16 0 32 9V27L16 36 0 27V9Z"/><path fill="#f4d080" d="M5 23 14 8 19 16 22 12 28 23Z"/></svg>FRONTIER LAB</div><small>4X 연구용 시뮬레이터　/　0.1</small></header>
+<div class="line intro"><div><h1>초반 <span id="end"></span>턴 관측 보고서</h1><p class="muted">비교 기준 · 몰려드는 폭풍　/　온라인　/　중형 대륙　/　문명 8 · 도시국가 12</p></div><span class="tag">자체 규칙 실험 · 비밀결사 켬</span></div>
+<div class="grid">
+<section class="map">
+<div class="line"><h2>플레이어 시야</h2><small id="seed"></small></div>
+<div id="chart"><canvas aria-label="발견 지형 및 정찰 경로"></canvas></div>
+<div class="legend"><span><b style="color:#ffdb86">◆</b>우리 도시</span><span><b style="color:#fc8e79">▲</b>야영지</span><span><b style="color:#c7acfd">■</b>도시국가</span><span><b>◎</b>정찰대</span><span>어두운 곳은 과거 관측</span></div>
+<div class="scrub"><button id="prev" aria-label="이전 턴">‹</button><input type="range" id="turn" min="0" aria-label="관측 턴"><button id="next" aria-label="다음 턴">›</button><output id="now"></output></div>
+</section>
+<aside>
+<article>
+<div class="line"><h2>이 턴의 기록</h2><small id="order"></small></div>
+<div class="stats" id="stats"></div>
+<div id="events"></div>
+</article>
+<article>
+<div class="line"><h2 id="expTitle"></h2><small id="count"></small></div>
+<table><thead id="head"></thead><tbody id="rows"></tbody></table>
+<div class="note" id="method"></div>
+</article>
+<article>
+<div class="line"><h2>결사 유형 분포</h2><small>실험군 · 마지막 턴</small></div>
+<div class="bar" id="bar"></div><div id="orders"></div>
+<div class="note" id="speed"></div>
+</article>
+</aside>
+</div>
+<footer>자체 규칙으로 생성한 초반 모의실험입니다. 결사 효과, 야만인 습격과 도시 성장은 단순화했습니다. 실제 게임의 승률이나 강화학습 처리량을 나타내지 않습니다.</footer>
+</main>
+<script>
+const {summary:s,frames}=/*DATA*/null;
+const $=id=>document.getElementById(id), a=s.on, b=s.off, orders=['미가입','교역','탐구','의례','수호'];
+const fmt=x=>x.toLocaleString('ko-KR');
+$('count').textContent=fmt(a.games)+(b?'쌍':'판')+' · '+a.rounds+'턴';
+$('end').textContent=a.rounds;
+$('seed').textContent='SEED '+frames[0].seed+'　·　'+({adaptive:'상황 대응',expansion:'확장 우선',watch:'방어 우선'})[s.profile.experiment.player_policy];
+$('speed').textContent='엔진 처리량　'+fmt(a.episodes_per_second)+'판/초　·　'+s.threads+'개 스레드';
+$('expTitle').textContent=b?'동일 지도에서 결사 효과 비교':'실험군 평균';
+$('method').textContent=b?'모든 진영의 결사를 함께 끄고 같은 시드로 재실행했습니다. 차이는 켰을 때의 평균에서 껐을 때의 평균을 뺀 값입니다.':'각 지도에서 첫 번째 진영의 관측을 집계했습니다.';
+$('head').innerHTML='<tr><th>관측 지표</th><th>켬</th>'+(b?'<th>끔</th><th>차이</th>':'')+'</tr>';
+for(const [field,label] of [['cities','도시 수'],['population','총인구'],['breaches','방어 실패'],['knowledge','누적 지식'],['settled_pct','두 번째 도시 건설률']]){
+ const pct=field==='settled_pct', val=x=>pct?x[field]:x.mean[field], show=x=>val(x).toFixed(2)+(pct?'%':'');
+ const diff=b?(pct?val(a)-val(b):s.paired[field].mean_on_minus_off):0;
+ $('rows').innerHTML+='<tr><td>'+label+'</td><td>'+show(a)+'</td>'+(b?'<td>'+show(b)+'</td><td>'+(diff>0?'+':'')+diff.toFixed(2)+(pct?'%p':'')+'</td>':'')+'</tr>';
+}
+for(const [idx,name] of orders.entries()){
+ const pct=100*(a.societies[name]||0)/a.games, color=['#8f9f9c','#ddb052','#709abc','#9d89b5','#198170'][idx];
+ if(!pct)continue;
+ $('bar').innerHTML+='<div style="width:'+pct+'%;background:'+color+'"></div>';
+ $('orders').innerHTML+='<span><i style="background:'+color+'"></i>'+name+' '+(pct<.1?'<0.1':pct.toFixed(1))+'%</span>';
+}
+const slider=$('turn'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+slider.max=a.rounds;slider.value=a.rounds;
+function draw(){
+ const n=+slider.value,f=frames[n], last=frames[n-1];
+ $('prev').disabled=!n;$('next').disabled=n===a.rounds;
+ $('now').textContent=n+' / '+a.rounds;
+ $('order').textContent='결사　'+orders[f.society]+'　·　발견 '+f.seen+'칸';
+ $('stats').innerHTML=[['도시',f.cities],['인구',f.population],['경비대',f.guards],['누적 습격',f.raids]].map(([name,value])=>'<div class="stat">'+name+'<b>'+value+'</b></div>').join('');
+ let log=[];
+ if(last){
+   for(const [key,label] of [['cities','도시 건설'],['contacts','도시국가 접촉'],['cleared','야영지 해산'],['raids','습격 발생'],['breaches','방어 실패'],['population','인구 증가']])
+     if(f[key]>last[key])log.push(label);
+   if(f.society!==last.society)log.push(orders[f.society]+' 결사 가입');
+   if(!log.length)log.push('새로 관측한 타일 '+(f.seen-last.seen)+'개');
+ }else log.push('첫 도시에서 탐사 시작');
+ if(f.warnings)log.push('습격 경고 '+f.warnings+'건');
+ $('events').textContent=log.join('　·　');
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+ const x=p=>p%84+.5*(Math.floor(p/84)%2),y=p=>Math.floor(p/84)*Math.sqrt(.75);
+ const xx=f.tiles.map(t=>x(t[0])),yy=f.tiles.map(t=>y(t[0]));
+ const x0=Math.min(...xx),x1=Math.max(...xx),y0=Math.min(...yy),y1=Math.max(...yy);
+ const size=Math.min(38,(w-30)/(x1-x0+2),(h-32)/(y1-y0+2));
+ const point=p=>[w/2+size*(x(p)-(x0+x1)/2),h/2+size*(y(p)-(y0+y1)/2)];
+ function shape(points,color,stroke){
+   ctx.beginPath(); for(const [x,y] of points)ctx.lineTo(x,y);ctx.closePath();
+   ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.2;ctx.stroke()}
+ }
+ function circle(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=c;ctx.fill()}
+ for(let i=8;i<w;i+=16)for(let j=8;j<h;j+=16)circle(i,j,.8,'#2c4945');
+ for(const [p,t,feat,owner,visible] of f.tiles){
+   const [u,v]=point(p),r=size*.55;
+   ctx.globalAlpha=visible?1:.58;
+   shape(Array.from({length:6},(_,i)=>[u+r*Math.sin(i*Math.PI/3),v+r*Math.cos(i*Math.PI/3)]),['#37778a','#b0c585','#69a780','#d9b47c'][t]);
+   if(t===2||t===3)shape([[u-r*.52,v+r*.35],[u,v-r*.55],[u+r*.52,v+r*.35]],t===2?'#377454':'#aa7954');
+   if(t===0){ctx.fillStyle='#70abb8';ctx.fillRect(u-r*.4,v,r*.8,1)}
+ }
+ ctx.globalAlpha=1;
+ ctx.lineWidth=1.7;ctx.strokeStyle='#f9e3a7';ctx.setLineDash([3,3]);ctx.beginPath();
+ for(let i=0;i<=n;i++)ctx.lineTo(...point(frames[i].scout));
+ ctx.stroke();ctx.setLineDash([]);
+ for(const [p,t,k,owner,visible] of f.tiles){
+   const [u,v]=point(p),r=Math.max(5,size*.36);
+   ctx.globalAlpha=visible?1:.8;
+   if(k===1||k===2){
+     shape([[u,v-r],[u+r,v],[u,v+r],[u-r,v]],owner===0?'#ffdb86':'#fb956e','#302c22');
+     if(k===1)circle(u,v,r*.3,'#654422');
+   }
+   if(k===3)shape([[u-r,v-r],[u+r,v-r],[u+r,v+r],[u-r,v+r]],'#c7acfd','#473054');
+   if(k===4)shape([[u,v-r],[u+r,v+r],[u-r,v+r]],'#fc8e79','#882f28');
+   if(k===5||k===6)circle(u,v,r*.5,k===5?'#f4e0ff':'#a4e7fc');
+ }
+ ctx.globalAlpha=1;
+ const [u,v]=point(f.scout);
+ ctx.lineWidth=2;ctx.strokeStyle='white';ctx.beginPath();ctx.arc(u,v,Math.max(8,size*.5),0,7);ctx.stroke();
+ circle(u,v,4,'#123e33');circle(u,v,2.5,'white');
+}
+slider.oninput=draw;
+$('prev').onclick=()=>{slider.stepDown();draw()};
+$('next').onclick=()=>{slider.stepUp();draw()};
+new ResizeObserver(draw).observe(canvas);draw();
+</script>
+</html>

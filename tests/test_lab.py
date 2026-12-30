@@ -1,0 +1,67 @@
+import io
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import lab
+from compare import compare
+
+
+class TestLab(unittest.TestCase):
+    def setUp(self):
+        self.profile = json.loads(lab.PROFILE.read_text())
+        self.exp = self.profile["experiment"]
+
+    def test_target(self):
+        lab.check_profile(self.profile)
+        self.profile["target"]["game_modes"] = []
+        with self.assertRaises(ValueError):
+            lab.check_profile(self.profile)
+
+    def test_threads_and_pairing(self):
+        serial, _, raw = lab.engine(self.exp, 100, 1)
+        parallel, _, raw2 = lab.engine(self.exp, 100, 4)
+        self.assertEqual(raw, raw2)
+        self.assertEqual(len(serial), 100)
+        off, _, _ = lab.engine(self.exp, 100, 2, enabled=False)
+        self.assertEqual({r["society"] for r in off}, {0})
+        self.assertNotEqual(lab.differences(serial, off)["cities"]["mean_on_minus_off"], 0)
+        with self.assertRaises(ValueError):
+            lab.differences(parallel, off[::-1])
+
+    def test_player_trace(self):
+        trace = lab.engine(self.exp, 1, 1, trace=True)
+        self.assertEqual(trace, lab.engine(self.exp, 1, 1, trace=True))
+        memory = {}
+        for frame in trace:
+            self.assertLess(frame["seen"], 84*54)
+            for p, land, feature, owner, visible in frame["tiles"]:
+                current = (land, feature, owner)
+                if not visible:
+                    self.assertEqual(memory[p], current)
+                memory[p] = current
+        self.assertEqual(len(memory), trace[-1]["seen"])
+
+    def test_horizon(self):
+        self.exp.update(rounds=1, player_policy="watch")
+        rows, seconds, _ = lab.engine(self.exp, 10, 1)
+        self.assertIsNone(lab.summarize(rows, seconds)["second_city_median_if_settled"])
+        with self.assertRaises(RuntimeError):
+            lab.engine(self.exp, 0, 1)
+
+    def test_observation_validation(self):
+        rows, seconds, _ = lab.engine(self.exp, 5, 1)
+        summary = {"profile": self.profile, "on": lab.summarize(rows, seconds)}
+        header = (lab.ROOT / "profiles/observations.csv").read_text()
+        sample = f'{self.profile["id"]},test-only,trial,50,2,5,3,26,1\n'
+        result = compare(summary, io.StringIO(header+sample))
+        self.assertEqual(result["means"]["cities"]["observed"], 2)
+        for text in ("", sample*2, sample.replace(",50,", ",30,"), sample.rstrip()+",hidden\n"):
+            with self.assertRaises(ValueError):
+                compare(summary, io.StringIO(header+text))
+
+
+if __name__ == "__main__":
+    unittest.main()

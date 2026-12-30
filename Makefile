@@ -1,0 +1,24 @@
+CXX ?= g++
+CXXFLAGS ?= -O3 -std=c++20 -Wall -Wextra -Wpedantic -pthread
+HEADERS := $(wildcard src/*.hpp)
+.PHONY: all test demo bench
+all: build/frontier
+
+build:
+	mkdir -p $@
+
+build/frontier: src/main.cpp $(HEADERS) | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+build/test: tests/engine.cpp $(HEADERS) | build
+	$(CXX) $(CXXFLAGS) -Isrc $< -o $@
+
+test: build/test build/frontier
+	./build/test
+	python3 -m unittest discover -s tests -v
+
+demo: build/frontier
+	python3 tools/lab.py --games 100 --report --out out/demo
+
+bench: build/frontier
+	python3 tools/lab.py --games 10000 --threads 4 --paired --report

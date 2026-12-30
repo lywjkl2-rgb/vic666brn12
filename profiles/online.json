@@ -1,0 +1,28 @@
+{
+  "id": "gs-online-standard-societies-v1",
+  "target": {
+    "ruleset": "Gathering Storm",
+    "content": "All official DLC including Leader Pass",
+    "community_mods": [],
+    "game_modes": ["Secret Societies"],
+    "game_speed": "Online",
+    "difficulty": "Deity",
+    "start_era": "Ancient",
+    "map": "Continents",
+    "map_size": "Standard",
+    "width": 84,
+    "height": 54,
+    "major_players": 8,
+    "city_states": 12,
+    "player_leader": "Seondeok",
+    "opponents": "Random",
+    "barbarians": true,
+    "victories": "Default",
+    "vision": "player_observable_history_only"
+  },
+  "experiment": {
+    "rounds": 50,
+    "first_seed": 42,
+    "player_policy": "adaptive"
+  }
+}
