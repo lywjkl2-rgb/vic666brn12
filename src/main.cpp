@@ -1,4 +1,5 @@
-#include "simulation.hpp"
+#include "campaign.hpp"
+#include <memory>
 #include <atomic>
 #include <charconv>
 #include <chrono>
@@ -59,15 +60,21 @@ static void snapshot(std::ostream& out, int seed, const Game& game) {
 }
 
 int main(int argc,char** argv) try {
-    if(argc!=9 && argc!=10) throw std::invalid_argument(
+    bool campaign=argc>1 && std::string_view(argv[1])=="campaign";
+    if(campaign) { argc--; argv++; }
+    if(campaign && argc!=8) throw std::invalid_argument(
+        "usage: frontier campaign FIRST_SEED GAMES ROUNDS THREADS FOCUS TRUCES RIVAL_BONUS");
+    if(!campaign && argc!=9 && argc!=10) throw std::invalid_argument(
         "usage: frontier FIRST_SEED GAMES ROUNDS THREADS SOCIETIES POLICY TRACE RIVAL_BONUS [WAR]");
     int seed=number(argv[1],0,2000000000), count=number(argv[2],1,1000000);
     int rounds=number(argv[3],1,250), threads=number(argv[4],1,64);
-    bool societies=number(argv[5],0,1);
-    Policy policy=Policy(number(argv[6],0,2));
-    bool trace=number(argv[7],0,1);
-    int bonus=number(argv[8],0,100);
-    bool combat=argc==9 || number(argv[9],0,1);
+    bool societies=campaign || number(argv[5],0,1);
+    Policy policy=campaign?Policy::Adaptive:Policy(number(argv[6],0,2));
+    bool trace=!campaign && number(argv[7],0,1);
+    int bonus=number(argv[campaign?7:8],0,100);
+    bool combat=campaign || argc==9 || number(argv[9],0,1);
+    Focus focus=campaign?Focus(number(argv[5],0,1)):Focus::Science;
+    bool diplomacy=campaign && number(argv[6],0,1);
     if(trace) {
         if(count!=1) throw std::invalid_argument("trace requires exactly one episode");
         Game game(seed,societies,bonus,combat);
@@ -87,10 +94,22 @@ int main(int argc,char** argv) try {
         int i=0;
         try {
             while((i=next.fetch_add(1))<count) {
-                Game game(seed+i,societies,bonus,combat);
-                for(int t=0;t<rounds;t++) game.step(policy);
                 std::ostringstream out;
-                metrics(out,seed+i,game);
+                if(campaign) {
+                    auto match=std::make_unique<Campaign>(seed+i,focus,diplomacy,bonus);
+                    Result result;
+                    do { result=match->step(rounds); } while(result.reason==Finish::Running);
+                    metrics(out,seed+i,match->game);
+                    const auto& v=match->game.players[0];
+                    constexpr const char* names[]={"running","science","culture","region","draw","timeout"};
+                    out<<','<<names[int(result.reason)]<<','<<result.winner<<','<<v.era<<','
+                       <<v.culture<<','<<v.gold<<','<<v.launches<<','<<v.festivals<<','
+                       <<v.treaties<<','<<v.seen_final_project.count()<<','<<result.player_finished;
+                } else {
+                    Game game(seed+i,societies,bonus,combat);
+                    for(int t=0;t<rounds;t++) game.step(policy);
+                    metrics(out,seed+i,game);
+                }
                 rows[i]=out.str();
             }
         } catch(const std::exception& e) {
@@ -107,7 +126,9 @@ int main(int argc,char** argv) try {
     if(error) std::rethrow_exception(error);
     double seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
     std::cout<<"seed,turn,cities,second_city,population,supply,knowledge,guards,"
-               "seen,contacts,warnings,raids,losses,breaches,cleared,improvements,interceptions,failed_sites,first_warning,first_raid,joined_turn,first_war,battles,fallen,taken,ceded,eliminated,survived,home_held,region_held,society\n";
+               "seen,contacts,warnings,raids,losses,breaches,cleared,improvements,interceptions,failed_sites,first_warning,first_raid,joined_turn,first_war,battles,fallen,taken,ceded,eliminated,survived,home_held,region_held,society";
+    if(campaign) std::cout<<",reason,winner,era,culture,gold,launches,festivals,treaties,threats_seen,player_finished";
+    std::cout<<'\n';
     for(auto& row:rows) std::cout<<row<<'\n';
     std::cerr<<seconds<<'\n';
 } catch(const std::exception& e) {

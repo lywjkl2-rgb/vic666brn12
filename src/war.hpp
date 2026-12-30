@@ -18,12 +18,14 @@ struct Orders {
 // can still draw a march even if a third party captured it under fog.
 inline Orders plan_war(const Player& v,Policy style) {
     Orders orders;
-    int objective=-1, best=width+height;
+    int objective=-1, best=width+height, priority=best;
     for(int p:v.discovered) {
         auto t=v.memory[p];
         if(t.owner<0 || t.owner==v.id) continue;
         int d=nearest(v.cities,p);
-        if(d<best) { best=d; objective=p; }
+        if(v.round+1<=v.truce_until[t.owner]) continue;
+        int score=d-(v.seen_final_project[t.owner]?6:0);
+        if(score<priority) { priority=score; best=d; objective=p; }
     }
     int army=0;
     for(auto& unit:v.troops) army+=unit.hp>0;
@@ -69,12 +71,23 @@ inline Orders plan_war(const Player& v,Policy style) {
 }
 
 // Engine-only adjudication. All orders are frozen before any player acts.
+enum class Project { Idle, Lab, Theatre, Market, Launch, Festival };
+struct City {
+    Project project=Project::Idle;
+    int work=0;
+    bool lab=false, theatre=false, market=false;
+    bool operator==(const City&) const = default;
+};
+
 struct Conflict {
+    std::vector<City> industry; // Allocated only for long campaigns.
     std::array<int,cells> damage{};
     std::array<int,cells> last_hit{};
 
     static void declare(Player& a,Player& b,int turn) {
         if(a.id==b.id || a.eliminated || b.eliminated) return;
+        if(a.wars[b.id] || turn<=a.truce_until[b.id] || turn<=b.truce_until[a.id]) return;
+        a.war_start[b.id]=b.war_start[a.id]=turn;
         a.wars.set(b.id);
         b.wars.set(a.id);
         if(!a.first_war) a.first_war=turn;
@@ -86,7 +99,9 @@ struct Conflict {
            std::find(v.cities.begin(),v.cities.end(),p)==v.cities.end()) return;
         for(auto& u:v.troops) if(!u.hp) {
             v.supply-=muster_cost;
-            u={p,5,0};
+            if(v.era>=2) u={p,6,0,Unit::Siege};
+            else if(v.era==1) u={p,7,0,Unit::Shield};
+            else u={p,5,0};
             return;
         }
     }
@@ -105,6 +120,10 @@ struct Conflict {
         if(to.cities.size()==2 && !to.second_city) to.second_city=turn;
         from.ceded++;
         to.taken++;
+        if(!industry.empty()) {
+            industry[p].work=0;
+            industry[p].project=Project::Idle;
+        }
         damage[p]=0;
         w.tiles[p].owner=to.id;
         // A transfer is public to both participants even if the defender
@@ -156,7 +175,7 @@ struct Conflict {
         for(auto& defender:b.troops) if(defender.pos==p) {
             a.battles++; b.battles++;
             hit(b,defender,ridge?2:3);
-            hit(a,u,2);
+            hit(a,u,u.kind==Unit::Shield?1:2);
             return;
         }
         if(owner!=id) return;
@@ -166,6 +185,7 @@ struct Conflict {
         const int resistance=4+int(ridge)+int(w.tiles[p].feature==Capital);
         if(b.guards>0) { b.guards--; damage[p]++; }
         else damage[p]+=2;
+        if(u.kind==Unit::Siege) damage[p]++;
         hit(a,u,1+int(b.order==Vanguard));
         if(damage[p]>=resistance && u.hp>0) {
             transfer(w,p,b,a,turn);

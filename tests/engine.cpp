@@ -1,4 +1,4 @@
-#include "simulation.hpp"
+#include "campaign.hpp"
 #include <iostream>
 #include <set>
 
@@ -306,7 +306,122 @@ void replay_and_population() {
     CHECK(orders.size()==5);
 }
 
+void industry_and_capture() {
+    Campaign sim(12,Focus::Science,true);
+    auto& g=sim.game;
+    auto& a=g.players[0];
+    auto& b=g.players[1];
+    auto& c=g.conflict.industry[b.home];
+    auto& capital=g.conflict.industry[a.home];
+    produce(a,capital,a.home,Focus::Science);
+    produce(b,c,b.home,Focus::Culture);
+    CHECK(capital.project==Project::Lab && c.project==Project::Theatre);
+    auto old=capital;
+    for(int i=0;i<20;i++) produce(b,c,b.home,Focus::Culture);
+    CHECK(c.theatre && c.work>0 && capital==old);
+    g.conflict.transfer(g.world,b.home,b,a,1);
+    CHECK(c.theatre && !c.work && c.project==Project::Idle);
+    CHECK(choose_project(a,c,Focus::Science)==Project::Lab);
+    c.lab=true;
+    a.era=3;
+    a.gold=24;
+    c.work=70;
+    produce(a,c,b.home,Focus::Science);
+    CHECK(a.launches==1 && c.project==Project::Idle && a.gold==25);
+    a.culture=2500;
+    CHECK(choose_project(a,c,Focus::Culture)==Project::Festival);
+}
+
+void campaign_visibility() {
+    Campaign sim(43,Focus::Science,true);
+    auto& g=sim.game;
+    auto& v=g.players[0];
+    auto& enemy=g.players[1];
+    int p=enemy.home;
+    v.scout=p;
+    g.observe(v);
+    v.scout=v.home;
+    g.observe(v);
+    CHECK(v.known[p] && !v.visible[p]);
+    auto before=v;
+    sim.game.conflict.industry[p].project=Project::Launch;
+    enemy.launches=7;
+    enemy.gold=200;
+    sim.observe_projects(v);
+    CHECK(before==v && plan_war(before,Policy::Adaptive)==plan_war(v,Policy::Adaptive));
+    v.scout=p;
+    g.observe(v);
+    sim.observe_projects(v);
+    CHECK(v.seen_final_project[1]);
+    v.scout=v.home;
+    g.observe(v);
+    sim.game.conflict.industry[p].project=Project::Idle;
+    sim.observe_projects(v);
+    CHECK(v.seen_final_project[1]);
+    v.gold=30;
+    v.era=3;
+    City lab;
+    lab.lab=true;
+    City other=lab;
+    before=v;
+    before.seen_final_project.reset();
+    produce(v,lab,v.home,Focus::Science);
+    produce(before,other,v.home,Focus::Science);
+    CHECK(lab.work==other.work+2);
+}
+
+void technology_and_diplomacy() {
+    Game g(12);
+    auto& a=g.players[0];
+    auto& b=g.players[1];
+    CHECK(technology(179)==0 && technology(180)==1 && technology(900)==2 && technology(3200)==3);
+    a.supply=3*muster_cost;
+    for(int i=0;i<3;i++) {
+        a.era=i;
+        Conflict::muster(a,a.home);
+        CHECK(a.troops[i].kind==Unit(i));
+    }
+    Conflict::declare(a,b,1);
+    b.supply=100;
+    negotiate(a,b,13);
+    CHECK(a.wars[b.id] && b.wars[a.id]);
+    b.supply=0;
+    negotiate(a,b,14);
+    CHECK(!a.wars[b.id] && !b.wars[a.id] && a.treaties==1 && b.treaties==1);
+    Conflict::declare(b,a,23);
+    CHECK(!a.wars[b.id] && !b.wars[a.id]);
+    Conflict::declare(b,a,24);
+    CHECK(a.wars[b.id] && b.wars[a.id] && a.war_start[b.id]==24);
+    a.supply=b.supply=100;
+    negotiate(a,b,48);
+    CHECK(a.treaties==2 && !a.wars[b.id]);
+}
+
+void campaign_endings() {
+    Game g(111);
+    g.round=200;
+    CHECK(adjudicate(g,200).reason==Finish::Timeout);
+    auto& a=g.players[0];
+    a.launches=final_projects;
+    CHECK((adjudicate(g,200)==Result{Finish::Science,0,true}));
+    g.players[2].festivals=final_projects;
+    CHECK((adjudicate(g,200)==Result{Finish::Draw,-1,true}));
+    a.eliminated=100;
+    CHECK((adjudicate(g,200)==Result{Finish::Culture,2,false}));
+    g.players[1].launches=final_projects;
+    CHECK((adjudicate(g,200)==Result{Finish::Draw,-1,false}));
+    Game h(55);
+    auto& v=h.players[0];
+    for(auto& rival:h.players) if(rival.id && (rival.home%width<width/2)==(v.home%width<width/2))
+        h.conflict.transfer(h.world,rival.home,rival,v,1);
+    CHECK((adjudicate(h,200)==Result{Finish::Region,0,true}));
+}
+
 int main() {
+    industry_and_capture();
+    campaign_visibility();
+    technology_and_diplomacy();
+    campaign_endings();
     geography();
     fog();
     hidden_conflict();
@@ -316,5 +431,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"9 suites passed: military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"13 suites passed: industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

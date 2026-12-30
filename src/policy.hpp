@@ -12,8 +12,10 @@ struct Expedition {
     bool operator==(const Expedition&) const = default;
 };
 constexpr int max_squads=3;
+enum class Unit { Infantry, Shield, Siege };
 struct Squad {
     int pos=-1, hp=0, wait=0;
+    Unit kind=Unit::Infantry;
     bool operator==(const Squad&) const = default;
 };
 struct Contact {
@@ -24,6 +26,9 @@ struct Player {
     std::array<Squad,max_squads> troops{};
     std::vector<Contact> rivals;
     std::bitset<majors> wars;
+    std::array<int,majors> war_start{}, truce_until{};
+    std::bitset<majors> seen_final_project;
+    int era=0, gold=0, culture=0, treaties=0, launches=0, festivals=0;
     int first_war=0, battles=0, fallen=0, taken=0, ceded=0, eliminated=0;
     int home=-1;
 

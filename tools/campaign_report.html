@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab · 장기전 실험</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f4f1;color:#172d32;font:16px/1.6 system-ui,sans-serif;margin:0;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1024px;margin:auto;padding:40px 28px}header{display:flex;justify-content:space-between;font:bold 13px monospace;letter-spacing:1.3px;color:#21695f}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.5px;margin:22px 0 2px}p{margin:0;color:#526469;font-size:15px}
+section{background:white;border:1px solid #dce4df;border-radius:16px;padding:22px 28px;margin:22px 0}
+h2{font-size:18px;margin:0}nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+button,select{cursor:pointer;border:1px solid #c7d3cf;border-radius:8px;padding:8px 12px;background:#fff;color:inherit;font:inherit;font-size:14px}
+button[aria-pressed=true]{background:#173f42;color:white;border-color:#173f42}
+.row{display:grid;grid-template-columns:146px 1fr 85px;align-items:center;gap:15px;padding:9px 0}
+.row b{text-align:right;font-size:19px}.track{background:#eef2f0;border-radius:5px;overflow:hidden}
+.bar{height:18px;background:#27877a}.culture{background:#775caa}
+small{color:#526469;font-size:13px;display:block;margin-top:14px}
+strong{font-size:28px;display:block;letter-spacing:-1px}
+#detail{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0}
+#detail div{padding:14px 18px;background:#f2f6f5;border-radius:10px;font-size:14px}
+@media(max-width:640px){main{padding:24px 14px}section{padding:17px 14px}.row{font-size:13px;grid-template-columns:106px 1fr 58px;gap:6px}.row b{font-size:15px}#detail{grid-template-columns:1fr;gap:6px}#detail div{display:flex;align-items:center;justify-content:space-between;padding:8px}strong{font-size:20px}button{padding:7px}select{max-width:100%}}
+</style>
+<main>
+<header><span>FRONTIER LAB</span><span>04 / CAMPAIGN</span></header>
+<h1>전략과 휴전이 승패에 미치는 영향</h1>
+<p id="setup"></p>
+<section>
+<nav><h2>첫 진영의 성적</h2><div id="metrics"></div></nav>
+<div id="chart"></div>
+<small id="note"></small>
+</section>
+<section>
+<nav><h2>같은 지도에서 비교</h2><select id="pair" aria-label="비교 조건"></select></nav>
+<div id="detail"></div>
+<p id="interval"></p>
+</section>
+<p>독립 연구용 시뮬레이터에서 규칙 기반 정책으로 측정했습니다. 실제 게임과의 차이는 아직 검증하지 않았습니다.</p>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const exp=data.profile.experiment, n=data.arms.science_truce.games;
+const fmt=n=>n.toLocaleString('ko-KR');
+el('setup').textContent='지도 '+fmt(n)+'개 × 4조건 · 최대 '+exp.rounds+'턴 · 8개 진영 · 상대 보급 +'+exp.rival_supply_bonus_pct+'% · 결사 켬';
+const names={science_truce:'과학 · 휴전 허용',science_war:'과학 · 휴전 없음',culture_truce:'문화 · 휴전 허용',culture_war:'문화 · 휴전 없음'};
+const metrics=[
+ ['단독 승률',a=>a.win_pct,'%','동시 달성과 미결을 포함해 전체 지도 수로 나눴습니다.'],
+ ['생존율',a=>a.mean.survived*100,'%','대국 종료 시점에 도시가 남아 있는 비율입니다.'],
+ ['평균 교전',a=>a.mean.battles,'회','대국 종료까지 첫 진영이 참여한 교전 횟수입니다.']
+];
+function plot(i){
+ const [,value,unit,caption]=metrics[i], entries=Object.entries(data.arms);
+ const max=Math.max(1,...entries.map(([,a])=>value(a)));
+ el('chart').innerHTML=entries.map(([id,a])=>'<div class="row"><span>'+names[id]+'</span><div class="track"><div class="bar '+id.split('_')[0]+'" style="width:'+100*value(a)/max+'%"></div></div><b>'+value(a).toFixed(2)+unit+'</b></div>').join('');
+ el('note').textContent=caption+' 막대는 0부터 네 조건 중 최댓값까지 표시합니다.';
+ Array.from(el('metrics').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+}
+metrics.forEach(([name],i)=>{const b=document.createElement('button'); b.textContent=name;b.onclick=()=>plot(i);el('metrics').append(b,' ')});
+plot(0);
+for(const k of Object.keys(data.comparisons)){
+ const [a,b]=k.split('_minus_');
+ el('pair').add(new Option(names[a]+'  −  '+names[b],k));
+}
+function update(){
+ const c=data.comparisons[el('pair').value],d=c.win_difference_pp,h=c.approx_95_half_width_pp;
+ const val=x=>(x>0?'+':'')+x.toFixed(2)+'%p';
+ el('detail').innerHTML=['앞 조건에서만 승리','뒤 조건에서만 승리','단독 승률 차이'].map((label,i)=>'<div>'+label+'<strong>'+[fmt(c.only_first)+'판',fmt(c.only_second)+'판',val(d)][i]+'</strong></div>').join('');
+ el('interval').textContent=h===null?'지도 1개로는 구간을 추정할 수 없습니다.':'지도별 승패 차이의 근사 95% 신뢰구간은 '+val(d-h)+' ~ '+val(d+h)+'입니다.';
+}
+el('pair').onchange=update;
+update();
+</script>
+</html>
