@@ -3,6 +3,14 @@
 #include "strategy.hpp"
 
 namespace lab {
+// The optional policy sees only its own observation and the supply remaining
+// after military recruitment. No world, opponent actions or seed are exposed.
+struct CivilianPolicy {
+    virtual void choose(const Player&, Policy, int, Action&)=0;
+    virtual void executed(const Player&, int)=0;
+    virtual ~CivilianPolicy()=default;
+};
+
 struct Game {
     World world;
     std::array<Player,majors> players{};
@@ -248,7 +256,8 @@ struct Game {
         v.knowledge+=v.population+(v.order==Inquiry?2*n:0);
     }
 
-    void step(Policy style,bool explore=false,bool capitals=false,FieldLog* log=nullptr) {
+    void step(Policy style,bool explore=false,bool capitals=false,FieldLog* log=nullptr,
+              CivilianPolicy* civilian=nullptr) {
         round++;
         std::array<Action,majors> actions;
         std::array<Orders,majors> orders;
@@ -290,7 +299,10 @@ struct Game {
                        players[i].supply<settlement_cost) log->displaced++;
                 }
             }
+            if(civilian && i==0)
+                civilian->choose(players[i],strategies[i]?strategies[i]->opening:style,round,actions[i]);
             execute(players[i],actions[i]);
+            if(civilian && i==0) civilian->executed(players[i],round);
         }
         if(warfare) for(int j=0;j<majors;j++) {
             auto& a=players[(j+round)%majors];

@@ -1,5 +1,5 @@
 #include "study.hpp"
-#include "expansion.hpp"
+#include "opportunity.hpp"
 #include <memory>
 #include <atomic>
 #include <charconv>
@@ -108,6 +108,7 @@ int main(int argc,char** argv) try {
     bool study=argc>1 && std::string_view(argv[1])=="study";
     bool field=argc>1 && std::string_view(argv[1])=="field";
     bool search=argc>1 && std::string_view(argv[1])=="search";
+    bool opportunity=argc>1 && std::string_view(argv[1])=="opportunity";
     bool expansion=argc>1 && std::string_view(argv[1])=="expand";
     bool audit50=argc>1 && std::string_view(argv[1])=="timing50";
     bool timing=audit50 || (argc>1 && std::string_view(argv[1])=="timing");
@@ -115,13 +116,22 @@ int main(int argc,char** argv) try {
     int features=timing?int(std::size(feature_names)):choice_features;
     int decision_turn=choice_turn;
     Intervention intervention=Intervention::Route;
-    bool arena=expansion || choice || (argc>1 && std::string_view(argv[1])=="arena");
+    bool arena=opportunity || expansion || choice || (argc>1 && std::string_view(argv[1])=="arena");
     bool campaign=arena || search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
     if(campaign) { argc--; argv++; }
     Rules rules;
     int view_turn=0;
     Window window;
+    bool intervene=false;
     if(arena) {
+        if(opportunity) {
+            if(argc!=9) throw std::invalid_argument(
+                "usage: frontier opportunity FIRST_SEED MAPS THREADS BONUS ROTATION CULTURE_PCT END INTERVENE");
+            window={OpportunityRun::start,number(argv[7],60,OpportunityRun::last),ExpansionMode::Fixed};
+            intervene=number(argv[8],0,1);
+            audit50=true;
+            argc-=2;
+        }
         if(expansion) {
             if(argc!=10) throw std::invalid_argument(
                 "usage: frontier expand FIRST_SEED MAPS THREADS BONUS ROTATION CULTURE_PCT START END MODE");
@@ -176,8 +186,10 @@ int main(int argc,char** argv) try {
     }
     std::vector<ChoicePolicy> policies;
     std::array<std::vector<ChoicePolicy>,2> expansion_rules;
-    if(window.mode==ExpansionMode::Learned)
-        for(auto& stage:expansion_rules) stage=read_choices(maps,int(std::size(expansion_names)));
+    if(intervene || window.mode==ExpansionMode::Learned) {
+        int inputs=intervene?int(OpportunityView{}.size()):int(std::size(expansion_names));
+        for(auto& stage:expansion_rules) stage=read_choices(maps,inputs);
+    }
     if(choice) policies=read_choices(maps,features);
     if(arena) {
         plans=read_strategies(1);
@@ -227,19 +239,21 @@ int main(int argc,char** argv) try {
                     Result result;
                     Decision decision;
                     ExpansionRun trial;
-                    std::array<ChoicePolicy,2> decisions{};
-                    if(window.mode==ExpansionMode::Learned) {
+                    OpportunityRun event;
+                    event.end=window.end;
+                    event.intervene=intervene;
+                    if(intervene || window.mode==ExpansionMode::Learned) {
                         for(int j=0;j<2;++j) {
                             const auto& stage=expansion_rules[j];
-                            decisions[j]=stage[stage.size()==1?0:i];
+                            event.rules[j]=stage[stage.size()==1?0:i];
                         }
                     }
                     std::array<int,4> progress{};
                     do {
-                        if(expansion) trial.before(match->game,window,decisions);
+                        if(expansion || opportunity) trial.before(match->game,window,event.rules);
                         if(choice && match->game.round==decision_turn)
                             decision.apply(*match,policies[policies.size()==1?0:i],decision_turn,intervention);
-                        result=match->step(rounds,(field || search)?&log:nullptr);
+                        result=match->step(rounds,(field || search)?&log:nullptr,opportunity?&event:nullptr);
                         if(audit50 && match->game.round==50) {
                             const auto& v=match->game.players[0];
                             if(expansion) trial.losses={v.ceded,v.fallen,v.losses,v.breaches};
@@ -271,6 +285,7 @@ int main(int argc,char** argv) try {
                             for(int value:trial.states[j]) out<<','<<value;
                         }
                     }
+                    if(opportunity) event.write(out);
                     if(study) audit.write(out,match->game);
                     if(field || search) log.write(out);
                     if(search) out<<','<<i/maps<<','<<log.first_declaration;
@@ -317,6 +332,7 @@ int main(int argc,char** argv) try {
             for(auto name:expansion_names) std::cout<<",s"<<j<<'_'<<name;
         }
     }
+    if(opportunity) OpportunityRun::header(std::cout);
     if(study) std::cout<<",capitals_seen,peak_held,seats_seen_all,seats_held_two,seats_held_three,seats_held_four,seats_ready";
     std::cout<<'\n';
     for(auto& row:rows) std::cout<<row<<'\n';

@@ -1,5 +1,5 @@
 #include "study.hpp"
-#include "expansion.hpp"
+#include "opportunity.hpp"
 #include <iostream>
 #include <set>
 
@@ -948,7 +948,74 @@ void expansion_windows() {
     }
 }
 
+Player construction_choice(int supply) {
+    auto v=front_line();
+    int town=v.home-1;
+    v.cities.push_back(town);
+    v.known.set(town);
+    v.visible.set(town);
+    v.memory[town]={Plain,Town,0};
+    v.discovered.push_back(town);
+    v.supply=supply;
+    return v;
+}
+
+void opportunity_visibility() {
+    auto v=construction_choice(48);
+    auto a=decide(v,Policy::Expansion,Intervention::Settle);
+    CHECK(a.site==v.home+4);
+    OpportunityRun event;
+    event.intervene=true;
+    for(auto& p:event.rules) p.voters.fill({0,-1,false});
+    auto copy=event;
+    auto other=v;
+    other.memory[v.home+6]={Ridge,Camp,-1};
+    auto b=decide(other,Policy::Expansion,Intervention::Settle);
+    event.choose(v,Policy::Expansion,16,a);
+    copy.choose(other,Policy::Expansion,16,b);
+    CHECK(a==b && a.work>=0 && a.site<0 && event.states==copy.states);
+    CHECK(event.deferred==1 && event.changed==1 && event.rich==1);
+    v.builder=a.work;
+    event.executed(v,16);
+    a=decide(v,Policy::Expansion,Intervention::Settle);
+    event.choose(v,Policy::Expansion,17,a);
+    CHECK(event.events==1 && a.site>=0);
+    v.settler=dispatch(v,a.site);
+    event.executed(v,17);
+    CHECK(event.next_turn==1);
+}
+
+void opportunity_limits() {
+    OpportunityRun trial;
+    trial.intervene=true;
+    for(auto& p:trial.rules) p.voters.fill({0,-1,false});
+    auto tick=[&](Player v,int t) {
+        auto order=decide(v,Policy::Expansion,t<=60?Intervention::Settle:Intervention::None);
+        trial.choose(v,Policy::Expansion,t,order);
+        return order;
+    };
+    tick(construction_choice(48),15);
+    tick(construction_choice(48),121);
+    auto cut=construction_choice(48);
+    cut.memory[cut.home+2].land=Sea;
+    tick(cut,30);
+    auto poor=construction_choice(69);
+    auto submitted=decide(poor,Policy::Expansion,Intervention::Settle);
+    Conflict::muster(poor,poor.home);
+    CHECK(poor.supply==37 && submitted.site>=0);
+    trial.choose(poor,Policy::Expansion,30,submitted);
+    CHECK(trial.events==0 && trial.shortfall==1 && trial.no_route==1);
+    CHECK(tick(construction_choice(38),31).work>=0);
+    CHECK(tick(construction_choice(47),40).work>=0);
+    CHECK(tick(construction_choice(48),60).site>=0); // No third intervention
+    CHECK(tick(construction_choice(48),61).work>=0);
+    CHECK(trial.events==4 && trial.rich==2 && trial.changed==2);
+    CHECK(trial.late==1 && trial.departures==1 && trial.deferred==1);
+}
+
 int main() {
+    opportunity_visibility();
+    opportunity_limits();
     expansion_visibility();
     expansion_windows();
     timing_windows();
@@ -981,5 +1048,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"32 suites passed: expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"34 suites passed: opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

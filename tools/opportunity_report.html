@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 12 · 개척자 출발과 시설 건설</title>
+<style>
+*{box-sizing:border-box}body{background:#eff3f5;margin:0;color:#183449;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}header,section{padding:25px 32px;background:white;border-radius:15px;margin:15px 0}
+header{background:#123248;color:#fff}.k{color:#057768;font-size:14px;font-weight:700;letter-spacing:1.1px}header .k{color:#8be3c9}
+h1,h2,h3,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.7px}h3{font-size:16px}
+small{color:#4c6478;font-size:14px;display:block;margin-top:12px}
+nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:space-between}
+select{border:1px solid #bdcdd5;padding:6px;background:white;color:inherit;font:inherit;border-radius:7px;max-width:100%}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:16px}
+#periods{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:15px 0}
+article{border-radius:10px;padding:12px 4px;background:#edf3f6;text-align:center}
+article b{display:block;font-size:21px}article.old{background:#193e60;color:white}article.long{background:#087769;color:white}
+.row{display:grid;grid-template-columns:127px 1fr 79px 85px;gap:10px;align-items:center;margin:14px 0}
+.row span,.row strong{text-align:right}
+.track{background:#edf2f4;border-radius:5px}.track i{display:block;height:20px;border-radius:4px}
+.stack{display:flex;overflow:hidden;border-radius:5px;height:21px;background:#edf2f4;margin:8px 0}
+.stack i{background:#087769}.stack em{background:#d18b32}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:12px 0}
+.box{border:1px solid #d6e1e7;border-radius:12px;padding:16px}
+.legend{display:flex;justify-content:space-between;gap:5px;font-size:14px}
+.legend b{color:#087265}.legend span{color:#885417}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:right;padding:7px 1px;border-bottom:1px solid #dae4e9}td:first-child,th:first-child{text-align:left}
+@media(max-width:740px){main{padding:7px}header,section{padding:17px 11px}h1{font-size:24px}h2{font-size:21px}#periods{grid-template-columns:repeat(4,1fr);gap:4px}.row{grid-template-columns:74px 1fr 47px 53px;gap:4px;font-size:12px}.track i{height:15px}td,th{font-size:12px}.split{grid-template-columns:1fr}article{font-size:13px}article b{font-size:16px}small,.legend{font-size:13px}.note{padding:10px}.box{padding:11px}}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　12　　확장 전략 실험</div>
+<h1>개척자를 보낼까, 건설자로 시설을 지을까?</h1>
+<p id="intro"></p>군사 유닛 훈련 비용을 낸 뒤 두 행동 중 어느 쪽이든 바로 시작할 수 있는 턴만 선택 기회로 셌습니다. 아래 수치는 자체 모의실험 결과입니다.</header>
+<section id="scan"><div class="k">01　/　기간 탐색</div>
+<h2>16턴부터 몇 턴까지 개척자를 우선할까?</h2><p id="guide"></p>
+<div id="periods"></div><div class="note" id="selection"></div>
+<small>남색은 지난 기준, 초록색은 별도 평가에 사용할 연장 후보입니다. 도시가 6개 미만이고 개척자가 이동 중이지 않을 때 건설자의 새 시설 건설을 미룹니다.</small></section>
+<section id="events"><div class="k">02　/　기본 상대의 선택 기회</div>
+<nav><h2>두 행동이 같은 턴에 가능했던 순간</h2><select id="strategy" aria-label="기회 분석 전략"></select></nav>
+<p id="opportunities"></p><div class="split" id="situations"></div><div id="delay" class="note"></div>
+<small>보급은 모의 자원입니다. 개척자 출발에 38, 시설 건설에 10이 듭니다. 합계 48 이상이어도 이번 실험의 정책은 둘 중 하나만 지시합니다. 같은 판에서 여러 번 선택할 수 있습니다.</small></section>
+<section id="wins"><div class="k">03　/　새 지도에서의 단독 승률</div>
+<nav><h2 id="title"></h2><select id="case" aria-label="평가 대진"><option value="base">기본 상대</option><option value="finalists">결선 상대</option><option value="rotate">시작 위치 이동</option></select></nav>
+<p id="condition"></p><div id="bars"></div><div class="note" id="decision"></div>
+<small>‘시설 먼저’는 첫 두 번의 기회에서 항상 시설 건설을 선택한 진단용 전략입니다. 학습 모델도 같은 두 시점에만 개입합니다. 나머지 턴에는 두 전략 모두 연장 후보의 규칙을 따릅니다.</small></section>
+<section id="pairs"><div class="k">04　/　같은 지도끼리 비교</div><h2 id="testTitle"></h2>
+<p>앞쪽 전략만 이긴 지도와 뒤쪽 전략만 이긴 지도 수를 비교합니다.</p>
+<table><thead><tr><th>앞쪽 / 뒤쪽</th><th>앞쪽만</th><th>뒤쪽만</th><th>승률 차이</th><th>p</th></tr></thead><tbody id="stats"></tbody></table>
+<small>기본 상대의 세 쌍에 양측 정확 이항검정을 적용했습니다. 기준은 p &lt; 0.05/3입니다. 결선과 시작 위치 변경은 보조 평가입니다. 승률 차이는 반올림 전 값으로 계산했습니다.</small></section>
+<section id="model"><div class="k">05　/　학습 모델의 두 번의 판단</div>
+<h2 id="choices"></h2><p id="training"></p><div class="split" id="actions"></div>
+<div class="note" id="changed"></div>
+<h3 style="margin-top:16px">학습 모델과 연장 전략의 선택이 처음 갈린 시점</h3>
+<table><thead><tr><th>첫 차이</th><th>지도 수</th><th>학습만 승리</th><th>연장만 승리</th></tr></thead><tbody id="diverged"></tbody></table>
+<small>한 번의 선택에 세 개의 규칙이 투표합니다. 각 선택 시점의 보급, 도시 건설 후보지, 관측한 지형 등을 사용합니다. 위 표는 사후 집계입니다. 처음 선택이 달라진 뒤에는 각자 다른 상황을 겪으므로 한 행동의 효과를 분리할 수 없습니다.</small></section>
+<section><h2>실험 조건</h2>Frontier Lab 0.12 · 8문명 · 상대 보급 수입 +30% · 비밀결사와 휴전 사용 · 최대 200턴. 02에서 전략을 고르고, 03에서 대진을 바꾸면 04와 05도 함께 바뀝니다. 실제 문명 VI 승률은 아직 측정하지 않았습니다.</section>
+</main>
+<script>
+const d=__DATA__;
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('ko-KR');
+const scan=d.screening, end=scan.selected;
+const labels={old:'16~60턴',long:'16~'+end+'턴',learned:'학습 모델',builder:'시설 먼저'};
+const colors={old:'#193e60',long:'#087769',learned:'#5678b0',builder:'#bd7b22'};
+const pct=x=>(Math.round((x+1e-9)*100)/100).toFixed(2);
+$('intro').textContent=(d.full?'본 실험':'소규모 동작 점검')+' · 총 '+fmt(d.games)+'판';
+$('guide').textContent='각 칸은 마지막 우선 턴과 단독 승수입니다. 같은 지도 '+fmt(scan.runs.scan_60.games)+'개에서 비교했습니다.';
+$('periods').innerHTML=Object.values(scan.runs).map(r=>{
+ const t=r.window[1];
+ return '<article class="'+(t===60?'old':t===end?'long':'')+'">'+t+'턴<b>'+fmt(r.win)+'승</b></article>';
+}).join('');
+const best=scan.runs['scan_'+end];
+const tied=Object.values(scan.runs).filter(r=>r.window[1]>60&&r.win===best.win).length;
+$('selection').textContent='연장 후보 중 '+end+'턴까지 우선한 전략을 선발했습니다. '+(tied>1?'최고 승수가 같은 '+tied+'개 중 기간이 가장 짧습니다.':'연장 후보 중 승수가 가장 많았습니다.');
+for(const [k,label] of Object.entries(labels)) $('strategy').add(new Option(label,k));
+function split(title,a,b,left,right){
+ const total=a+b, share=total?a*100/total:0;
+ return '<div class="box"><h3>'+title+'</h3><div class="stack"><i style="width:'+share+'%"></i><em style="width:'+(total?100-share:0)+'%"></em></div><div class="legend"><b>'+left+' '+fmt(a)+'회</b><span>'+right+' '+fmt(b)+'회</span></div></div>';
+}
+function events(){
+ const r=d.evaluation.base.runs[$('strategy').value], c=r.counts;
+ $('opportunities').textContent=fmt(r.games)+'판 중 '+fmt(r.maps.events)+'판에서 총 '+fmt(c.events)+'회 선택할 수 있었습니다. 이 중 60턴 이후는 '+pct(100*c.late/(c.events||1))+'%입니다.';
+ $('situations').innerHTML=split('기회가 생긴 시점',c.events-c.late,c.late,'16~60턴','61~120턴')+split('선택 당시의 보급',c.rich,c.events-c.rich,'48 이상','38~47');
+ $('delay').textContent='보급이 48 이상이면서 시설 건설을 먼저 시작한 '+fmt(c.deferred)+'회 중 '+fmt(c.next_turn)+'회는 바로 다음 턴에 개척자가 출발했습니다.';
+}
+function render(){
+ const key=$('case').value, label=$('case').selectedOptions[0].text, res=d.evaluation[key], r=res.runs;
+ const max=Math.max(1,...Object.values(r).map(x=>x.win_pct));
+ $('title').textContent=label+' · 전략별 '+fmt(r.old.games)+'판';
+ $('condition').textContent=(key==='base'?'주 평가':'보조 검증')+' · 같은 지도에서 단독으로 이긴 판만 셉니다.';
+ $('bars').innerHTML=Object.keys(labels).map(k=>'<div class="row"><b>'+labels[k]+'</b><div class="track"><i style="width:'+100*r[k].win_pct/max+'%;background:'+colors[k]+'"></i></div><span>'+fmt(r[k].win)+'승</span><strong>'+pct(r[k].win_pct)+'%</strong></div>').join('');
+ $('decision').textContent=(d.full&&key==='base'?'다음 실험 기준은 '+labels[d.selected]+'입니다. ':'')+'기존 16~60턴과 비교한 승수 차이　연장 전략 '+signed(r.long.win-r.old.win)+'승 · 학습 모델 '+signed(r.learned.win-r.old.win)+'승';
+ $('testTitle').textContent=label+' · 한쪽만 이긴 지도';
+ $('stats').innerHTML=Object.entries(res.pairs).map(([k,x])=>{
+  const [a,b]=k.split('_').map(id=>({learned:'학습',old:'60턴',long:end+'턴'})[id]);
+  return '<tr><td>'+a+' / '+b+'</td><td>'+x.only_first+'</td><td>'+x.only_second+'</td><td>'+signed(x.win_difference_pp)+'%p</td><td>'+x.p.toPrecision(3)+'</td></tr>';
+ }).join('');
+ $('choices').textContent=label+' · 기회가 생길 때마다 어떤 행동을 골랐을까?';
+ $('training').textContent='첫 선택은 '+fmt(d.samples[0])+'건, 두 번째 선택은 '+fmt(d.samples[1])+'건의 학습 자료를 썼습니다. 아래는 별도 평가 결과입니다.';
+ const m=r.learned;
+ $('actions').innerHTML=m.sent.map((s,j)=>split((j?'두 번째':'첫 번째')+' 기회 · '+fmt(m.decisions[j])+'판',s,m.decisions[j]-s,'개척자','시설')).join('');
+ $('diverged').innerHTML=res.first_difference.map((g,i)=>'<tr><td>'+['첫 기회','둘째 기회','같은 선택'][i]+'</td><td>'+fmt(g.games)+'</td><td>'+g.learned_only+'</td><td>'+g.fixed_only+'</td></tr>').join('');
+ $('changed').textContent='연장 전략이 같은 상황에서 내릴 지시를 '+fmt(m.maps.changed)+'판에서 총 '+fmt(m.counts.changed)+'회 바꿨습니다.';
+}
+function signed(n){return (n>0?'+':'')+n}
+$('strategy').onchange=events;$('case').onchange=render;events();render();
+</script>
+</html>

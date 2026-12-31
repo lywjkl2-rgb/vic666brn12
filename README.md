@@ -4,6 +4,18 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 12 · 개척자와 건설자가 모두 준비된 턴의 선택
+
+**16~60턴에 개척자를 우선하는 전략을 유지합니다.** 총 98,000판을 실행했습니다. 새 지도 8,000개에서 기존 전략은 1,176승, 80턴까지 연장한 전략은 1,168승, 실제 선택 기회에만 개입한 학습 모델은 1,134승이었습니다.
+
+![Frontier Lab 기본 상대에서 기존 전략 14.70%, 연장 전략 14.60%, 학습 모델 14.18%, 첫 두 번 시설 우선 12.51%](research/step-12-wins.png)
+
+기존 전략에서 두 행동이 모두 가능했던 29,671번 중 60턴 이후는 4.94%였습니다. 보급이 두 비용을 모두 감당할 수 있어도 현재 정책은 한 번에 하나만 지시합니다. 다음에는 이 제약이 전략 순위에 어떤 영향을 미치는지 확인합니다.
+
+![기본 상대와 16~60턴 전략의 선택 기회를 턴과 보급에 따라 나눈 결과](research/step-12-events.png)
+
+[연구일지와 검증 결과](research/step-12.md) · [전략과 대진을 바꿔 보는 보고서](research/step-12.html) · [학습 모델](research/step-12-model.json) · [집계](research/step-12.json) · [한국어 용어표](research/terminology.md)
+
 ## Step 11 · 개척자 우선 기간을 늘리면 더 자주 이길까?
 
 **기본 상대 5,000판에서 21~40턴은 686승(13.72%), 16~60턴은 762승(15.24%)을 기록했습니다.** 두 전략 모두 도시가 6개 미만이고 개척자가 이동 중이지 않을 때 건설자가 새 시설을 짓는 일을 미룹니다. 이번 수치는 독립 시뮬레이터에서 새 지도로 검증한 결과입니다.
@@ -98,14 +110,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make expansion
+make opportunity
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/expansion.py
+py -3 tools/opportunity.py
 ```
 
-기본 실행은 CPU 1스레드에서 소규모 탐색과 훈련·검증 863판을 진행합니다. 결과는 `out/expansion/report.html`에 저장됩니다. 전체 실험과 정책 재실행은 [Step 11 연구일지](research/step-11.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-11.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 10부터 순서대로 `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드에서 소규모 탐색과 훈련·검증 814판을 진행합니다. 결과는 `out/opportunity/report.html`에 저장됩니다. 전체 실험과 정책 재실행은 [Step 12 연구일지](research/step-12.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-12.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 11부터 순서대로 `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
