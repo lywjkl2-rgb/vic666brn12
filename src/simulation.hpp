@@ -10,7 +10,7 @@ struct Game {
     Conflict conflict;
     bool societies, warfare;
     int rival_bonus;
-    std::optional<Strategy> strategy;
+    std::array<std::optional<Strategy>,majors> strategies{};
     Doctrine doctrine=Doctrine::Baseline;
     int first_upkeep=2;
     int round=0;
@@ -251,14 +251,14 @@ struct Game {
         for(auto& v:players) {
             if(v.eliminated) continue;
             Policy role=v.id==0?style:Policy(v.id%3);
-            bool custom=v.id==0 && strategy.has_value();
-            actions[v.id]=decide(v,custom?strategy->opening:role);
+            const auto& strategy=strategies[v.id];
+            actions[v.id]=decide(v,strategy?strategy->opening:role);
             if((explore || (v.id==0 && advanced_scout(doctrine))) && !v.scout_wait) {
                 int d=explore_frontier(v);
                 if(d>=0) actions[v.id].heading=d;
             }
             if(warfare) {
-                if(custom) orders[v.id]=strategy->orders(v);
+                if(strategy) orders[v.id]=strategy->orders(v);
                 else if(v.id==0 && doctrine!=Doctrine::Baseline)
                     orders[v.id]=field_orders(v,role,doctrine);
                 else orders[v.id]=plan_war(v,role,capitals);

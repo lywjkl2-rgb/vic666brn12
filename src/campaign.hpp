@@ -9,20 +9,22 @@ struct Rules {
     int first_upkeep=2;
     int project_cost=72, unlock_pct=100, rotation=0;
     bool respond=true, explore=false, capitals=false, region_only=false;
+    int culture_pct=100;
+    int culture_required() const { return 25*unlock_pct*culture_pct/100; }
 };
 inline int technology(int knowledge) {
     return (knowledge>=180)+(knowledge>=900)+(knowledge>=3200);
 }
 
 // This policy sees only the player's own city and observations.
-inline Project choose_project(const Player& v,const City& city,Focus focus,int unlock_pct=100,bool allow_final=true) {
+inline Project choose_project(const Player& v,const City& city,Focus focus,const Rules& rules={},bool allow_final=true) {
     if(city.project!=Project::Idle) return city.project;
     if(focus==Focus::Science) {
         if(!city.lab) return Project::Lab;
-        if(allow_final && v.era>=3 && (unlock_pct==100 || v.knowledge>=32*unlock_pct)) return Project::Launch;
+        if(allow_final && v.era>=3 && (rules.unlock_pct==100 || v.knowledge>=32*rules.unlock_pct)) return Project::Launch;
     } else {
         if(!city.theatre) return Project::Theatre;
-        if(allow_final && v.culture>=25*unlock_pct) return Project::Festival;
+        if(allow_final && v.culture>=rules.culture_required()) return Project::Festival;
     }
     if(!city.market) return Project::Market;
     if(!city.lab) return Project::Lab;
@@ -54,7 +56,7 @@ inline void produce(Player& v,City& city,int p,Focus focus,const Rules& rules={}
     v.knowledge+=city.lab?3:0;
     v.culture+=1+4*city.theatre;
     v.gold+=1+2*city.market;
-    city.project=choose_project(v,city,focus,rules.unlock_pct,allow_final);
+    city.project=choose_project(v,city,focus,rules,allow_final);
     if(city.project==Project::Idle) return;
     bool final=city.project==Project::Launch || city.project==Project::Festival;
     int cost=final?rules.project_cost:32;
@@ -102,7 +104,7 @@ inline Result adjudicate(const Game& game,int limit,bool region_only=false) {
 
 struct Campaign {
     Game game;
-    std::optional<Focus> committed;
+    std::array<std::optional<Focus>,majors> commitments{};
     Focus focus;
     bool diplomacy;
     Rules rules;
@@ -139,13 +141,14 @@ struct Campaign {
             if(v.eliminated) continue;
             Focus plan=v.id==0?focus:(v.id%2?Focus::Science:Focus::Culture);
             v.culture+=v.population/2;
-            if(v.id==0 && game.strategy) {
-                auto& s=*game.strategy;
+            if(game.strategies[v.id]) {
+                const auto& s=*game.strategies[v.id];
+                auto& committed=commitments[v.id];
                 // Mixed economies finish along the first unlocked path. Decide
                 // once per turn before resolving any city's production.
                 if(!committed) {
                     bool science=v.era>=3 && v.knowledge>=32*rules.unlock_pct;
-                    bool culture=v.culture>=25*rules.unlock_pct;
+                    bool culture=v.culture>=rules.culture_required();
                     if(s.science_pct==100 || (s.science_pct>0 && science &&
                        (!culture || s.science_pct>=50))) committed=Focus::Science;
                     else if(s.science_pct==0 || culture) committed=Focus::Culture;

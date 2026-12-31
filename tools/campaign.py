@@ -47,6 +47,10 @@ def run(seed, games, limit, threads, focus, truces, bonus, *, study=(), field=()
     result = subprocess.run([binary, mode, *map(str, args + study + field)], capture_output=True, text=True)
     if result.returncode:
         raise ValueError(result.stderr.strip())
+    return parse_run(result, seed, games, limit, study=study, field=field)
+
+
+def parse_run(result, seed, games, limit, *, study=(), field=()):
     reader = csv.DictReader(io.StringIO(result.stdout))
     if tuple(reader.fieldnames) != COLUMNS + EXTRA + (FIELD if field else AUDIT if study else ()):
         raise ValueError("Unexpected campaign schema")

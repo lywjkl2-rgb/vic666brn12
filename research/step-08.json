@@ -1,0 +1,1794 @@
+{
+  "model": "Frontier Lab 0.8",
+  "profile_id": "gs-online-standard-societies-v1",
+  "seed": 900000,
+  "maps": 2000,
+  "threads": 4,
+  "games": 88000,
+  "limit": 200,
+  "societies": true,
+  "truces": true,
+  "policy_sha256": "99ca3c28cd3a0429a2820df3f87d07c65e1757112a0c049b663a2a265586f65b",
+  "plans": {
+    "53": {
+      "declare_at": 4,
+      "recruit_at": 4,
+      "reserve": 19,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 0,
+      "opening": 1
+    },
+    "91": {
+      "declare_at": 3,
+      "recruit_at": 3,
+      "reserve": 57,
+      "army_limit": 1,
+      "defense_range": 2,
+      "science_pct": 0,
+      "opening": 1
+    },
+    "190": {
+      "declare_at": 4,
+      "recruit_at": 1,
+      "reserve": 57,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 0,
+      "opening": 1
+    },
+    "s53": {
+      "declare_at": 4,
+      "recruit_at": 4,
+      "reserve": 19,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 100,
+      "opening": 1
+    },
+    "s91": {
+      "declare_at": 3,
+      "recruit_at": 3,
+      "reserve": 57,
+      "army_limit": 1,
+      "defense_range": 2,
+      "science_pct": 100,
+      "opening": 1
+    },
+    "s190": {
+      "declare_at": 4,
+      "recruit_at": 1,
+      "reserve": 57,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 100,
+      "opening": 1
+    },
+    "culture": {
+      "declare_at": 1,
+      "recruit_at": 1,
+      "reserve": 38,
+      "army_limit": 3,
+      "defense_range": 138,
+      "science_pct": 0,
+      "opening": 0
+    },
+    "science": {
+      "declare_at": 1,
+      "recruit_at": 1,
+      "reserve": 38,
+      "army_limit": 3,
+      "defense_range": 138,
+      "science_pct": 100,
+      "opening": 0
+    },
+    "hybrid": {
+      "declare_at": 3,
+      "recruit_at": 2,
+      "reserve": 19,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 50,
+      "opening": 1
+    },
+    "watch": {
+      "declare_at": 5,
+      "recruit_at": 3,
+      "reserve": 57,
+      "army_limit": 1,
+      "defense_range": 138,
+      "science_pct": 25,
+      "opening": 2
+    }
+  },
+  "cases": [
+    "equal",
+    "base",
+    "rich",
+    "rotate",
+    "labs",
+    "arts",
+    "finalists",
+    "mixed"
+  ],
+  "runs": {
+    "equal_53": {
+      "seats": [
+        "53"
+      ],
+      "bonus": 0,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 390,
+      "draw": 82,
+      "loss": 1528,
+      "timeout": 0,
+      "win_pct": 19.5,
+      "global_endings": {
+        "draw": 177,
+        "culture": 1100,
+        "science": 723
+      },
+      "mean": {
+        "turn": 130.3115,
+        "survived": 0.9995,
+        "cities": 6.4155,
+        "battles": 55.6145,
+        "treaties": 2.879,
+        "threats_seen": 1.2985
+      },
+      "engine_seconds": 3.22014,
+      "games_per_second": 621.1,
+      "csv_sha256": "9a2af62086c17debdc117f1fc69d21c19052443d12d1fcd714f36c78b175f020"
+    },
+    "equal_s53": {
+      "seats": [
+        "s53"
+      ],
+      "bonus": 0,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 299,
+      "draw": 42,
+      "loss": 1659,
+      "timeout": 0,
+      "win_pct": 14.95,
+      "global_endings": {
+        "draw": 158,
+        "science": 1058,
+        "culture": 784
+      },
+      "mean": {
+        "turn": 130.7765,
+        "survived": 0.9995,
+        "cities": 6.4415,
+        "battles": 55.5075,
+        "treaties": 2.8965,
+        "threats_seen": 1.292
+      },
+      "engine_seconds": 2.82407,
+      "games_per_second": 708.2,
+      "csv_sha256": "03cc8d2485e00fa8a14687649b2e026133ebab656956cf85a6f49fa7491e4685"
+    },
+    "equal_culture": {
+      "seats": [
+        "culture"
+      ],
+      "bonus": 0,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 331,
+      "draw": 69,
+      "loss": 1600,
+      "timeout": 0,
+      "win_pct": 16.55,
+      "global_endings": {
+        "draw": 175,
+        "culture": 1077,
+        "science": 748
+      },
+      "mean": {
+        "turn": 130.7825,
+        "survived": 0.998,
+        "cities": 6.284,
+        "battles": 54.0645,
+        "treaties": 3.0405,
+        "threats_seen": 1.301
+      },
+      "engine_seconds": 2.75279,
+      "games_per_second": 726.5,
+      "csv_sha256": "be7bd42852c98d150c739217da9291a8261f82959007d0f934a286bd34b7b221"
+    },
+    "equal_science": {
+      "seats": [
+        "science"
+      ],
+      "bonus": 0,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 215,
+      "draw": 47,
+      "loss": 1738,
+      "timeout": 0,
+      "win_pct": 10.75,
+      "global_endings": {
+        "draw": 168,
+        "science": 1019,
+        "culture": 813
+      },
+      "mean": {
+        "turn": 131.184,
+        "survived": 0.999,
+        "cities": 6.286,
+        "battles": 54.018,
+        "treaties": 3.057,
+        "threats_seen": 1.3
+      },
+      "engine_seconds": 2.69852,
+      "games_per_second": 741.1,
+      "csv_sha256": "e5451b2cb22b0afd22e00512a5e2e394801fd95c43cd676491c31e1badea90c5"
+    },
+    "base_53": {
+      "seats": [
+        "53"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 207,
+      "draw": 45,
+      "loss": 1748,
+      "timeout": 0,
+      "win_pct": 10.35,
+      "global_endings": {
+        "science": 809,
+        "culture": 1036,
+        "draw": 155
+      },
+      "mean": {
+        "turn": 127.7585,
+        "survived": 0.9955,
+        "cities": 6.336,
+        "battles": 56.571,
+        "treaties": 2.7495,
+        "threats_seen": 1.351
+      },
+      "engine_seconds": 2.60783,
+      "games_per_second": 766.9,
+      "csv_sha256": "57bf69ba195c582865bb02fb31dbafb0859a0709f5a129869f66a264793d4948"
+    },
+    "base_s53": {
+      "seats": [
+        "s53"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 151,
+      "draw": 34,
+      "loss": 1815,
+      "timeout": 0,
+      "win_pct": 7.55,
+      "global_endings": {
+        "science": 996,
+        "culture": 848,
+        "draw": 156
+      },
+      "mean": {
+        "turn": 127.9755,
+        "survived": 0.997,
+        "cities": 6.3535,
+        "battles": 56.2465,
+        "treaties": 2.7605,
+        "threats_seen": 1.35
+      },
+      "engine_seconds": 2.68471,
+      "games_per_second": 745.0,
+      "csv_sha256": "ee58135f8b872d4f93cf97908dcf0b70131858ded16b9ab8b15bdd1d59842044"
+    },
+    "base_culture": {
+      "seats": [
+        "culture"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 161,
+      "draw": 41,
+      "loss": 1798,
+      "timeout": 0,
+      "win_pct": 8.05,
+      "global_endings": {
+        "science": 814,
+        "culture": 1011,
+        "draw": 175
+      },
+      "mean": {
+        "turn": 127.913,
+        "survived": 0.993,
+        "cities": 6.1715,
+        "battles": 54.5405,
+        "treaties": 2.864,
+        "threats_seen": 1.3395
+      },
+      "engine_seconds": 2.95899,
+      "games_per_second": 675.9,
+      "csv_sha256": "0a5a664c1df8d7193f8bb7d9b6a571aa812b743127dc133bc6fc36a8d3b211b2"
+    },
+    "base_science": {
+      "seats": [
+        "science"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 106,
+      "draw": 36,
+      "loss": 1858,
+      "timeout": 0,
+      "win_pct": 5.3,
+      "global_endings": {
+        "science": 961,
+        "draw": 168,
+        "culture": 871
+      },
+      "mean": {
+        "turn": 128.1445,
+        "survived": 0.9945,
+        "cities": 6.1875,
+        "battles": 54.153,
+        "treaties": 2.8865,
+        "threats_seen": 1.3435
+      },
+      "engine_seconds": 3.01046,
+      "games_per_second": 664.4,
+      "csv_sha256": "af2112f85071b83e0f58070c686ada1609fd97fa4d5f28adfe293ce4820606b7"
+    },
+    "rich_53": {
+      "seats": [
+        "53"
+      ],
+      "bonus": 60,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 164,
+      "draw": 30,
+      "loss": 1806,
+      "timeout": 0,
+      "win_pct": 8.2,
+      "global_endings": {
+        "culture": 1030,
+        "science": 814,
+        "draw": 156
+      },
+      "mean": {
+        "turn": 126,
+        "survived": 0.9915,
+        "cities": 6.3075,
+        "battles": 55.0555,
+        "treaties": 2.651,
+        "threats_seen": 1.3635
+      },
+      "engine_seconds": 3.63862,
+      "games_per_second": 549.7,
+      "csv_sha256": "1ff72a3bee6513a0296f9c90ed34e6b49123aea410dee541865386efc34d3c03"
+    },
+    "rich_s53": {
+      "seats": [
+        "s53"
+      ],
+      "bonus": 60,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 122,
+      "draw": 19,
+      "loss": 1859,
+      "timeout": 0,
+      "win_pct": 6.1,
+      "global_endings": {
+        "culture": 875,
+        "science": 962,
+        "draw": 163
+      },
+      "mean": {
+        "turn": 126.1795,
+        "survived": 0.9925,
+        "cities": 6.333,
+        "battles": 54.5895,
+        "treaties": 2.6735,
+        "threats_seen": 1.362
+      },
+      "engine_seconds": 2.77729,
+      "games_per_second": 720.1,
+      "csv_sha256": "9afa1f556e2aed027a9bb7280bbd3929800bdc924a965135fe8b5cfe0b26e540"
+    },
+    "rich_culture": {
+      "seats": [
+        "culture"
+      ],
+      "bonus": 60,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 105,
+      "draw": 42,
+      "loss": 1853,
+      "timeout": 0,
+      "win_pct": 5.25,
+      "global_endings": {
+        "science": 839,
+        "draw": 186,
+        "culture": 975
+      },
+      "mean": {
+        "turn": 126.284,
+        "survived": 0.989,
+        "cities": 6.1475,
+        "battles": 53.1785,
+        "treaties": 2.797,
+        "threats_seen": 1.3655
+      },
+      "engine_seconds": 2.67981,
+      "games_per_second": 746.3,
+      "csv_sha256": "1e8a19bcc66f9c45408d417a3a057f3fc044597ff5a6f341166a1df7c5e49f34"
+    },
+    "rich_science": {
+      "seats": [
+        "science"
+      ],
+      "bonus": 60,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 86,
+      "draw": 14,
+      "loss": 1900,
+      "timeout": 0,
+      "win_pct": 4.3,
+      "global_endings": {
+        "draw": 173,
+        "culture": 873,
+        "science": 954
+      },
+      "mean": {
+        "turn": 126.3805,
+        "survived": 0.989,
+        "cities": 6.166,
+        "battles": 52.6625,
+        "treaties": 2.807,
+        "threats_seen": 1.3545
+      },
+      "engine_seconds": 2.64829,
+      "games_per_second": 755.2,
+      "csv_sha256": "29f24b11c53222612aa12da9d2dfe069e26794ad8f82b7548f4ae1ef4f549de8"
+    },
+    "rotate_53": {
+      "seats": [
+        "53"
+      ],
+      "bonus": 30,
+      "rotation": 4,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 234,
+      "draw": 62,
+      "loss": 1704,
+      "timeout": 0,
+      "win_pct": 11.7,
+      "global_endings": {
+        "science": 789,
+        "draw": 205,
+        "culture": 1006
+      },
+      "mean": {
+        "turn": 127.7305,
+        "survived": 0.9955,
+        "cities": 6.363,
+        "battles": 57.201,
+        "treaties": 2.776,
+        "threats_seen": 1.3625
+      },
+      "engine_seconds": 2.70592,
+      "games_per_second": 739.1,
+      "csv_sha256": "2e34a0061ae303cbc4d44ba9ad8776216eadee2f73f20ef9cc3034749a31de76"
+    },
+    "rotate_s53": {
+      "seats": [
+        "s53"
+      ],
+      "bonus": 30,
+      "rotation": 4,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 190,
+      "draw": 29,
+      "loss": 1781,
+      "timeout": 0,
+      "win_pct": 9.5,
+      "global_endings": {
+        "science": 1010,
+        "culture": 799,
+        "draw": 191
+      },
+      "mean": {
+        "turn": 127.907,
+        "survived": 0.9945,
+        "cities": 6.367,
+        "battles": 56.5445,
+        "treaties": 2.7785,
+        "threats_seen": 1.366
+      },
+      "engine_seconds": 2.75563,
+      "games_per_second": 725.8,
+      "csv_sha256": "729f2a029dea227e67eeced97d2a2187747104bab382ffcfa19b0fd6e0ffab38"
+    },
+    "rotate_culture": {
+      "seats": [
+        "culture"
+      ],
+      "bonus": 30,
+      "rotation": 4,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 172,
+      "draw": 47,
+      "loss": 1781,
+      "timeout": 0,
+      "win_pct": 8.6,
+      "global_endings": {
+        "science": 810,
+        "culture": 987,
+        "draw": 203
+      },
+      "mean": {
+        "turn": 127.997,
+        "survived": 0.995,
+        "cities": 6.181,
+        "battles": 55.192,
+        "treaties": 2.903,
+        "threats_seen": 1.3415
+      },
+      "engine_seconds": 2.75109,
+      "games_per_second": 727.0,
+      "csv_sha256": "dc5ba22e2245e0ac597f3e0b7315a9a2331c119e7d196273736806d6965338cd"
+    },
+    "rotate_science": {
+      "seats": [
+        "science"
+      ],
+      "bonus": 30,
+      "rotation": 4,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 145,
+      "draw": 29,
+      "loss": 1826,
+      "timeout": 0,
+      "win_pct": 7.25,
+      "global_endings": {
+        "science": 961,
+        "culture": 845,
+        "draw": 194
+      },
+      "mean": {
+        "turn": 128.192,
+        "survived": 0.995,
+        "cities": 6.194,
+        "battles": 55.102,
+        "treaties": 2.916,
+        "threats_seen": 1.342
+      },
+      "engine_seconds": 3.6771,
+      "games_per_second": 543.9,
+      "csv_sha256": "659d38be73bb4a50d229f170946b921a18830922614ac65f277bd421b2bf32fd"
+    },
+    "labs_53": {
+      "seats": [
+        "53",
+        "science",
+        "science",
+        "science",
+        "science",
+        "science",
+        "science",
+        "science"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 215,
+      "draw": 55,
+      "loss": 1730,
+      "timeout": 0,
+      "win_pct": 10.75,
+      "global_endings": {
+        "science": 1598,
+        "culture": 215,
+        "draw": 187
+      },
+      "mean": {
+        "turn": 128.1115,
+        "survived": 0.9955,
+        "cities": 6.325,
+        "battles": 56.5435,
+        "treaties": 2.9375,
+        "threats_seen": 1.365
+      },
+      "engine_seconds": 4.41806,
+      "games_per_second": 452.7,
+      "csv_sha256": "62cf0d45b52d0009c1e9c7d6d7220a33de3edb995fa164c79883ad4805b39ddb"
+    },
+    "labs_s53": {
+      "seats": [
+        "s53",
+        "science",
+        "science",
+        "science",
+        "science",
+        "science",
+        "science",
+        "science"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 179,
+      "draw": 37,
+      "loss": 1784,
+      "timeout": 0,
+      "win_pct": 8.95,
+      "global_endings": {
+        "science": 1831,
+        "draw": 169
+      },
+      "mean": {
+        "turn": 128.295,
+        "survived": 0.997,
+        "cities": 6.3365,
+        "battles": 56.08,
+        "treaties": 2.951,
+        "threats_seen": 1.369
+      },
+      "engine_seconds": 3.96738,
+      "games_per_second": 504.1,
+      "csv_sha256": "134c69fee434a2afddd96fea8dd75bd1c0228b78f726413461dfff3b55e51c44"
+    },
+    "labs_culture": {
+      "seats": [
+        "culture",
+        "science",
+        "science",
+        "science",
+        "science",
+        "science",
+        "science",
+        "science"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 164,
+      "draw": 45,
+      "loss": 1791,
+      "timeout": 0,
+      "win_pct": 8.2,
+      "global_endings": {
+        "science": 1646,
+        "culture": 164,
+        "draw": 190
+      },
+      "mean": {
+        "turn": 128.3795,
+        "survived": 0.994,
+        "cities": 6.168,
+        "battles": 54.0725,
+        "treaties": 3.0595,
+        "threats_seen": 1.365
+      },
+      "engine_seconds": 4.54226,
+      "games_per_second": 440.3,
+      "csv_sha256": "c3168a826a9d9078234d5cd96c659323bbc4b5464e3d4f358c241054aee3506d"
+    },
+    "labs_science": {
+      "seats": [
+        "science",
+        "science",
+        "science",
+        "science",
+        "science",
+        "science",
+        "science",
+        "science"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 136,
+      "draw": 29,
+      "loss": 1835,
+      "timeout": 0,
+      "win_pct": 6.8,
+      "global_endings": {
+        "science": 1802,
+        "draw": 198
+      },
+      "mean": {
+        "turn": 128.4935,
+        "survived": 0.995,
+        "cities": 6.182,
+        "battles": 53.8115,
+        "treaties": 3.07,
+        "threats_seen": 1.3625
+      },
+      "engine_seconds": 5.23673,
+      "games_per_second": 381.9,
+      "csv_sha256": "7355485cc4f923a3a07ee933e385782627bf94ab51f416698221531e07533e24"
+    },
+    "arts_53": {
+      "seats": [
+        "53",
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 145,
+      "draw": 37,
+      "loss": 1818,
+      "timeout": 0,
+      "win_pct": 7.25,
+      "global_endings": {
+        "culture": 1768,
+        "draw": 232
+      },
+      "mean": {
+        "turn": 126.2695,
+        "survived": 0.996,
+        "cities": 6.311,
+        "battles": 55.197,
+        "treaties": 2.8395,
+        "threats_seen": 1.432
+      },
+      "engine_seconds": 5.13761,
+      "games_per_second": 389.3,
+      "csv_sha256": "4c8702d8320c99d29c9c92b2593716fa6ff2aa7efc17872b3b6f5c53df71cf59"
+    },
+    "arts_s53": {
+      "seats": [
+        "s53",
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 107,
+      "draw": 23,
+      "loss": 1870,
+      "timeout": 0,
+      "win_pct": 5.35,
+      "global_endings": {
+        "culture": 1669,
+        "science": 107,
+        "draw": 224
+      },
+      "mean": {
+        "turn": 126.489,
+        "survived": 0.9965,
+        "cities": 6.315,
+        "battles": 54.796,
+        "treaties": 2.8565,
+        "threats_seen": 1.4395
+      },
+      "engine_seconds": 5.08142,
+      "games_per_second": 393.6,
+      "csv_sha256": "db43e2943705b7e235fcc2f1366cbadbe3827901359e720ef2f11f024e546031"
+    },
+    "arts_culture": {
+      "seats": [
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 104,
+      "draw": 33,
+      "loss": 1863,
+      "timeout": 0,
+      "win_pct": 5.2,
+      "global_endings": {
+        "culture": 1751,
+        "draw": 249
+      },
+      "mean": {
+        "turn": 126.505,
+        "survived": 0.996,
+        "cities": 6.1645,
+        "battles": 53.1915,
+        "treaties": 2.9735,
+        "threats_seen": 1.425
+      },
+      "engine_seconds": 7.88023,
+      "games_per_second": 253.8,
+      "csv_sha256": "c0dc195634199559d53bb1b2935cbc2ae05fa7dc6db20a8c2dc9ae3c83b6f382"
+    },
+    "arts_science": {
+      "seats": [
+        "science",
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture",
+        "culture"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 95,
+      "draw": 11,
+      "loss": 1894,
+      "timeout": 0,
+      "win_pct": 4.75,
+      "global_endings": {
+        "culture": 1678,
+        "draw": 227,
+        "science": 95
+      },
+      "mean": {
+        "turn": 126.5995,
+        "survived": 0.9955,
+        "cities": 6.16,
+        "battles": 52.6325,
+        "treaties": 2.9745,
+        "threats_seen": 1.4145
+      },
+      "engine_seconds": 5.36513,
+      "games_per_second": 372.8,
+      "csv_sha256": "32c65df1e40564ebcbd873e64be7131dc6bd1d6cb3f0c13c44222a93c5864f58"
+    },
+    "finalists_53": {
+      "seats": [
+        "53",
+        "53",
+        "91",
+        "190",
+        "53",
+        "91",
+        "190",
+        "53"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 114,
+      "draw": 35,
+      "loss": 1851,
+      "timeout": 0,
+      "win_pct": 5.7,
+      "global_endings": {
+        "culture": 1796,
+        "draw": 204
+      },
+      "mean": {
+        "turn": 124.311,
+        "survived": 0.9965,
+        "cities": 6.2815,
+        "battles": 54.3935,
+        "treaties": 2.6875,
+        "threats_seen": 1.4225
+      },
+      "engine_seconds": 6.02258,
+      "games_per_second": 332.1,
+      "csv_sha256": "4fc24f49c797b388d6c2c917b80a3790765fd120320daa6045fd22362e1a2660"
+    },
+    "finalists_s53": {
+      "seats": [
+        "s53",
+        "53",
+        "91",
+        "190",
+        "53",
+        "91",
+        "190",
+        "53"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 97,
+      "draw": 18,
+      "loss": 1885,
+      "timeout": 0,
+      "win_pct": 4.85,
+      "global_endings": {
+        "culture": 1724,
+        "draw": 179,
+        "science": 97
+      },
+      "mean": {
+        "turn": 124.454,
+        "survived": 0.9975,
+        "cities": 6.316,
+        "battles": 53.806,
+        "treaties": 2.6995,
+        "threats_seen": 1.425
+      },
+      "engine_seconds": 4.8487,
+      "games_per_second": 412.5,
+      "csv_sha256": "5e3e4b3412aa978c8557a044ca38d7f6fa5860e0721e13bb2c825cd20afb8b0b"
+    },
+    "finalists_culture": {
+      "seats": [
+        "culture",
+        "53",
+        "91",
+        "190",
+        "53",
+        "91",
+        "190",
+        "53"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 74,
+      "draw": 27,
+      "loss": 1899,
+      "timeout": 0,
+      "win_pct": 3.7,
+      "global_endings": {
+        "culture": 1788,
+        "draw": 212
+      },
+      "mean": {
+        "turn": 124.454,
+        "survived": 0.99,
+        "cities": 6.12,
+        "battles": 51.3985,
+        "treaties": 2.8165,
+        "threats_seen": 1.4265
+      },
+      "engine_seconds": 4.43452,
+      "games_per_second": 451.0,
+      "csv_sha256": "76ed72a6cbd19a3d015497fc66e02219b8a8f46cd8cc273845337e1820374a10"
+    },
+    "finalists_science": {
+      "seats": [
+        "science",
+        "53",
+        "91",
+        "190",
+        "53",
+        "91",
+        "190",
+        "53"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 58,
+      "draw": 10,
+      "loss": 1932,
+      "timeout": 0,
+      "win_pct": 2.9,
+      "global_endings": {
+        "culture": 1749,
+        "science": 58,
+        "draw": 193
+      },
+      "mean": {
+        "turn": 124.593,
+        "survived": 0.992,
+        "cities": 6.1425,
+        "battles": 51.2055,
+        "treaties": 2.8245,
+        "threats_seen": 1.4255
+      },
+      "engine_seconds": 3.65997,
+      "games_per_second": 546.5,
+      "csv_sha256": "46c51966ab34a9d146e287a689318b87479fff1b93e63ebeb84342a69e23aba3"
+    },
+    "mixed_53": {
+      "seats": [
+        "53",
+        "science",
+        "culture",
+        "53",
+        "s91",
+        "190",
+        "hybrid",
+        "watch"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 163,
+      "draw": 42,
+      "loss": 1795,
+      "timeout": 0,
+      "win_pct": 8.15,
+      "global_endings": {
+        "science": 460,
+        "culture": 1351,
+        "draw": 189
+      },
+      "mean": {
+        "turn": 126.469,
+        "survived": 0.994,
+        "cities": 6.275,
+        "battles": 55.7355,
+        "treaties": 2.762,
+        "threats_seen": 1.397
+      },
+      "engine_seconds": 3.84057,
+      "games_per_second": 520.8,
+      "csv_sha256": "0a3c8b9d0d7090e179b2b1e6db1330b46d449a86c80c2f355e43edc7c76fbaf0"
+    },
+    "mixed_s53": {
+      "seats": [
+        "s53",
+        "science",
+        "culture",
+        "53",
+        "s91",
+        "190",
+        "hybrid",
+        "watch"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 126,
+      "draw": 31,
+      "loss": 1843,
+      "timeout": 0,
+      "win_pct": 6.3,
+      "global_endings": {
+        "science": 605,
+        "draw": 185,
+        "culture": 1210
+      },
+      "mean": {
+        "turn": 126.691,
+        "survived": 0.9945,
+        "cities": 6.3035,
+        "battles": 55.04,
+        "treaties": 2.7755,
+        "threats_seen": 1.4105
+      },
+      "engine_seconds": 3.92617,
+      "games_per_second": 509.4,
+      "csv_sha256": "fe8604bd6b5dbf14eab88b83084e25aa2803ee4d128de760044fbc4f73c73521"
+    },
+    "mixed_culture": {
+      "seats": [
+        "culture",
+        "science",
+        "culture",
+        "53",
+        "s91",
+        "190",
+        "hybrid",
+        "watch"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 120,
+      "draw": 42,
+      "loss": 1838,
+      "timeout": 0,
+      "win_pct": 6.0,
+      "global_endings": {
+        "science": 467,
+        "culture": 1332,
+        "draw": 201
+      },
+      "mean": {
+        "turn": 126.7415,
+        "survived": 0.995,
+        "cities": 6.1575,
+        "battles": 53.5425,
+        "treaties": 2.92,
+        "threats_seen": 1.381
+      },
+      "engine_seconds": 4.33634,
+      "games_per_second": 461.2,
+      "csv_sha256": "d8709de0814be03493345f099323ede31bc8bcc11375721d378abba54bf0f1ea"
+    },
+    "mixed_science": {
+      "seats": [
+        "science",
+        "science",
+        "culture",
+        "53",
+        "s91",
+        "190",
+        "hybrid",
+        "watch"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 86,
+      "draw": 26,
+      "loss": 1888,
+      "timeout": 0,
+      "win_pct": 4.3,
+      "global_endings": {
+        "science": 573,
+        "culture": 1250,
+        "draw": 177
+      },
+      "mean": {
+        "turn": 126.9105,
+        "survived": 0.9945,
+        "cities": 6.181,
+        "battles": 53.1175,
+        "treaties": 2.9315,
+        "threats_seen": 1.3835
+      },
+      "engine_seconds": 3.71758,
+      "games_per_second": 538.0,
+      "csv_sha256": "de4a55e62e99f616536e44a7e4afb23a273c7aa09792dc24938150ddd1bee221"
+    },
+    "threshold90_53": {
+      "seats": [
+        "53"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 90,
+      "games": 2000,
+      "win": 266,
+      "draw": 67,
+      "loss": 1667,
+      "timeout": 0,
+      "win_pct": 13.3,
+      "global_endings": {
+        "science": 560,
+        "culture": 1258,
+        "draw": 182
+      },
+      "mean": {
+        "turn": 125.6015,
+        "survived": 0.9955,
+        "cities": 6.311,
+        "battles": 54.639,
+        "treaties": 2.6615,
+        "threats_seen": 1.332
+      },
+      "engine_seconds": 2.81386,
+      "games_per_second": 710.8,
+      "csv_sha256": "8f609a48ed143ef0e7e3a87c841d8777ce8fb4d4dc45e3493b5a46b4cb9201b3"
+    },
+    "threshold90_s53": {
+      "seats": [
+        "s53"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 90,
+      "games": 2000,
+      "win": 115,
+      "draw": 25,
+      "loss": 1860,
+      "timeout": 0,
+      "win_pct": 5.75,
+      "global_endings": {
+        "science": 737,
+        "draw": 168,
+        "culture": 1095
+      },
+      "mean": {
+        "turn": 126.199,
+        "survived": 0.997,
+        "cities": 6.3355,
+        "battles": 54.643,
+        "treaties": 2.69,
+        "threats_seen": 1.345
+      },
+      "engine_seconds": 2.95218,
+      "games_per_second": 677.5,
+      "csv_sha256": "d299e3566b27b6e7d7ff2e969afab7d421bc6c46cc94036a97ae8d43c38c42cb"
+    },
+    "threshold110_53": {
+      "seats": [
+        "53"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 110,
+      "games": 2000,
+      "win": 187,
+      "draw": 37,
+      "loss": 1776,
+      "timeout": 0,
+      "win_pct": 9.35,
+      "global_endings": {
+        "science": 997,
+        "draw": 174,
+        "culture": 829
+      },
+      "mean": {
+        "turn": 129.039,
+        "survived": 0.9955,
+        "cities": 6.345,
+        "battles": 57.565,
+        "treaties": 2.813,
+        "threats_seen": 1.341
+      },
+      "engine_seconds": 2.94167,
+      "games_per_second": 679.9,
+      "csv_sha256": "4b7b4439797803249b31f308c3376c5a91f335c7bdff4b79d3a4f2ab46f90e4d"
+    },
+    "threshold110_s53": {
+      "seats": [
+        "s53"
+      ],
+      "bonus": 30,
+      "rotation": 0,
+      "culture_pct": 110,
+      "games": 2000,
+      "win": 199,
+      "draw": 38,
+      "loss": 1763,
+      "timeout": 0,
+      "win_pct": 9.95,
+      "global_endings": {
+        "science": 1200,
+        "culture": 631,
+        "draw": 169
+      },
+      "mean": {
+        "turn": 129.0315,
+        "survived": 0.997,
+        "cities": 6.371,
+        "battles": 57.12,
+        "treaties": 2.8105,
+        "threats_seen": 1.3485
+      },
+      "engine_seconds": 2.87792,
+      "games_per_second": 694.9,
+      "csv_sha256": "4c1b8c00e1f572ac40cf5683162b66f7a20eb084117a36ec4a03396706b2a926"
+    },
+    "table0": {
+      "seats": [
+        "53",
+        "91",
+        "190",
+        "s53",
+        "s91",
+        "s190",
+        "culture",
+        "science"
+      ],
+      "bonus": 0,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 257,
+      "draw": 75,
+      "loss": 1668,
+      "timeout": 0,
+      "win_pct": 12.85,
+      "global_endings": {
+        "science": 750,
+        "culture": 1058,
+        "draw": 192
+      },
+      "mean": {
+        "turn": 128.521,
+        "survived": 0.9995,
+        "cities": 6.3605,
+        "battles": 55.7095,
+        "treaties": 2.9705,
+        "threats_seen": 1.369
+      },
+      "engine_seconds": 3.04309,
+      "games_per_second": 657.2,
+      "csv_sha256": "c45ed93f83f404ef321098e2d814061b37923564b22c1fbc45fbc520e47dee51"
+    },
+    "table1": {
+      "seats": [
+        "science",
+        "53",
+        "91",
+        "190",
+        "s53",
+        "s91",
+        "s190",
+        "culture"
+      ],
+      "bonus": 0,
+      "rotation": 2,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 129,
+      "draw": 27,
+      "loss": 1844,
+      "timeout": 0,
+      "win_pct": 6.45,
+      "global_endings": {
+        "culture": 1110,
+        "science": 725,
+        "draw": 165
+      },
+      "mean": {
+        "turn": 128.4325,
+        "survived": 0.997,
+        "cities": 6.251,
+        "battles": 52.6355,
+        "treaties": 3.091,
+        "threats_seen": 1.352
+      },
+      "engine_seconds": 2.92844,
+      "games_per_second": 683.0,
+      "csv_sha256": "2778d7154b09689e30b58d1a870b8d1d48710aa9b583591bf75d33a7cb263ae5"
+    },
+    "table2": {
+      "seats": [
+        "culture",
+        "science",
+        "53",
+        "91",
+        "190",
+        "s53",
+        "s91",
+        "s190"
+      ],
+      "bonus": 0,
+      "rotation": 4,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 210,
+      "draw": 44,
+      "loss": 1746,
+      "timeout": 0,
+      "win_pct": 10.5,
+      "global_endings": {
+        "culture": 1048,
+        "science": 766,
+        "draw": 186
+      },
+      "mean": {
+        "turn": 128.4585,
+        "survived": 0.9945,
+        "cities": 6.241,
+        "battles": 54.3445,
+        "treaties": 3.1185,
+        "threats_seen": 1.3505
+      },
+      "engine_seconds": 2.84311,
+      "games_per_second": 703.5,
+      "csv_sha256": "8358c8d9d407071c7177f09a71b0bdc06186f0a286f09dfb002d337ba082bc3e"
+    },
+    "table3": {
+      "seats": [
+        "s190",
+        "culture",
+        "science",
+        "53",
+        "91",
+        "190",
+        "s53",
+        "s91"
+      ],
+      "bonus": 0,
+      "rotation": 6,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 146,
+      "draw": 41,
+      "loss": 1813,
+      "timeout": 0,
+      "win_pct": 7.3,
+      "global_endings": {
+        "culture": 1093,
+        "draw": 193,
+        "science": 714
+      },
+      "mean": {
+        "turn": 128.478,
+        "survived": 0.999,
+        "cities": 6.3305,
+        "battles": 56.6465,
+        "treaties": 3.054,
+        "threats_seen": 1.4125
+      },
+      "engine_seconds": 2.84128,
+      "games_per_second": 703.9,
+      "csv_sha256": "ab0bd73922bc6dcf78c7fd8eb6bae69c9bddf7fe115a29514d770484ddd33429"
+    },
+    "table4": {
+      "seats": [
+        "s91",
+        "s190",
+        "culture",
+        "science",
+        "53",
+        "91",
+        "190",
+        "s53"
+      ],
+      "bonus": 0,
+      "rotation": 0,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 170,
+      "draw": 31,
+      "loss": 1799,
+      "timeout": 0,
+      "win_pct": 8.5,
+      "global_endings": {
+        "science": 735,
+        "culture": 1115,
+        "draw": 150
+      },
+      "mean": {
+        "turn": 128.4675,
+        "survived": 0.999,
+        "cities": 6.3675,
+        "battles": 54.5445,
+        "treaties": 3.0405,
+        "threats_seen": 1.401
+      },
+      "engine_seconds": 2.75651,
+      "games_per_second": 725.6,
+      "csv_sha256": "09cced6e358d22f2f9f76a6020c749c82cf62fa943b7d95ac2944b27a9a13d10"
+    },
+    "table5": {
+      "seats": [
+        "s53",
+        "s91",
+        "s190",
+        "culture",
+        "science",
+        "53",
+        "91",
+        "190"
+      ],
+      "bonus": 0,
+      "rotation": 2,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 175,
+      "draw": 37,
+      "loss": 1788,
+      "timeout": 0,
+      "win_pct": 8.75,
+      "global_endings": {
+        "science": 674,
+        "culture": 1154,
+        "draw": 172
+      },
+      "mean": {
+        "turn": 128.4415,
+        "survived": 0.9985,
+        "cities": 6.3885,
+        "battles": 55.4585,
+        "treaties": 2.9555,
+        "threats_seen": 1.389
+      },
+      "engine_seconds": 3.00516,
+      "games_per_second": 665.5,
+      "csv_sha256": "d77a6b465b326727705c32ceb181d38624e1ccfc3dcfa83b1342042373c26051"
+    },
+    "table6": {
+      "seats": [
+        "190",
+        "s53",
+        "s91",
+        "s190",
+        "culture",
+        "science",
+        "53",
+        "91"
+      ],
+      "bonus": 0,
+      "rotation": 4,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 262,
+      "draw": 55,
+      "loss": 1683,
+      "timeout": 0,
+      "win_pct": 13.1,
+      "global_endings": {
+        "culture": 1074,
+        "science": 726,
+        "draw": 200
+      },
+      "mean": {
+        "turn": 128.66,
+        "survived": 0.998,
+        "cities": 6.3585,
+        "battles": 56.107,
+        "treaties": 3.0015,
+        "threats_seen": 1.363
+      },
+      "engine_seconds": 2.76673,
+      "games_per_second": 722.9,
+      "csv_sha256": "16f4754fcaba47366fc9baa5ae89b0f2352d0dd5c42887b72b18fe15dae40801"
+    },
+    "table7": {
+      "seats": [
+        "91",
+        "190",
+        "s53",
+        "s91",
+        "s190",
+        "culture",
+        "science",
+        "53"
+      ],
+      "bonus": 0,
+      "rotation": 6,
+      "culture_pct": 100,
+      "games": 2000,
+      "win": 233,
+      "draw": 65,
+      "loss": 1702,
+      "timeout": 0,
+      "win_pct": 11.65,
+      "global_endings": {
+        "culture": 1046,
+        "science": 780,
+        "draw": 174
+      },
+      "mean": {
+        "turn": 128.439,
+        "survived": 0.999,
+        "cities": 6.316,
+        "battles": 56.716,
+        "treaties": 3.137,
+        "threats_seen": 1.365
+      },
+      "engine_seconds": 2.72584,
+      "games_per_second": 733.7,
+      "csv_sha256": "a62090b1c71fc449891e2cf6412fbc9ece58c313bc42251cb69622e09b633ee6"
+    }
+  },
+  "pairs": {
+    "equal": {
+      "s53": {
+        "win_difference_pp": 4.55,
+        "approx_95_half_width_pp": 1.5086,
+        "only_first": 166,
+        "only_second": 75
+      },
+      "culture": {
+        "win_difference_pp": 2.95,
+        "approx_95_half_width_pp": 1.7183,
+        "only_first": 184,
+        "only_second": 125
+      },
+      "science": {
+        "win_difference_pp": 8.75,
+        "approx_95_half_width_pp": 1.8278,
+        "only_first": 269,
+        "only_second": 94
+      }
+    },
+    "base": {
+      "s53": {
+        "win_difference_pp": 2.8,
+        "approx_95_half_width_pp": 1.1862,
+        "only_first": 102,
+        "only_second": 46
+      },
+      "culture": {
+        "win_difference_pp": 2.3,
+        "approx_95_half_width_pp": 1.4237,
+        "only_first": 129,
+        "only_second": 83
+      },
+      "science": {
+        "win_difference_pp": 5.05,
+        "approx_95_half_width_pp": 1.3997,
+        "only_first": 155,
+        "only_second": 54
+      }
+    },
+    "rich": {
+      "s53": {
+        "win_difference_pp": 2.1,
+        "approx_95_half_width_pp": 1.0333,
+        "only_first": 77,
+        "only_second": 35
+      },
+      "culture": {
+        "win_difference_pp": 2.95,
+        "approx_95_half_width_pp": 1.2903,
+        "only_first": 117,
+        "only_second": 58
+      },
+      "science": {
+        "win_difference_pp": 3.9,
+        "approx_95_half_width_pp": 1.2742,
+        "only_first": 125,
+        "only_second": 47
+      }
+    },
+    "rotate": {
+      "s53": {
+        "win_difference_pp": 2.2,
+        "approx_95_half_width_pp": 1.2362,
+        "only_first": 102,
+        "only_second": 58
+      },
+      "culture": {
+        "win_difference_pp": 3.1,
+        "approx_95_half_width_pp": 1.4608,
+        "only_first": 143,
+        "only_second": 81
+      },
+      "science": {
+        "win_difference_pp": 4.45,
+        "approx_95_half_width_pp": 1.5219,
+        "only_first": 167,
+        "only_second": 78
+      }
+    },
+    "labs": {
+      "s53": {
+        "win_difference_pp": 1.8,
+        "approx_95_half_width_pp": 1.2218,
+        "only_first": 96,
+        "only_second": 60
+      },
+      "culture": {
+        "win_difference_pp": 2.55,
+        "approx_95_half_width_pp": 1.4727,
+        "only_first": 139,
+        "only_second": 88
+      },
+      "science": {
+        "win_difference_pp": 3.95,
+        "approx_95_half_width_pp": 1.4403,
+        "only_first": 149,
+        "only_second": 70
+      }
+    },
+    "arts": {
+      "s53": {
+        "win_difference_pp": 1.9,
+        "approx_95_half_width_pp": 1.0058,
+        "only_first": 72,
+        "only_second": 34
+      },
+      "culture": {
+        "win_difference_pp": 2.05,
+        "approx_95_half_width_pp": 1.2636,
+        "only_first": 104,
+        "only_second": 63
+      },
+      "science": {
+        "win_difference_pp": 2.5,
+        "approx_95_half_width_pp": 1.2273,
+        "only_first": 104,
+        "only_second": 54
+      }
+    },
+    "finalists": {
+      "s53": {
+        "win_difference_pp": 0.85,
+        "approx_95_half_width_pp": 0.8594,
+        "only_first": 47,
+        "only_second": 30
+      },
+      "culture": {
+        "win_difference_pp": 2,
+        "approx_95_half_width_pp": 1.0612,
+        "only_first": 79,
+        "only_second": 39
+      },
+      "science": {
+        "win_difference_pp": 2.8,
+        "approx_95_half_width_pp": 1.0757,
+        "only_first": 89,
+        "only_second": 33
+      }
+    },
+    "mixed": {
+      "s53": {
+        "win_difference_pp": 1.85,
+        "approx_95_half_width_pp": 1.0107,
+        "only_first": 72,
+        "only_second": 35
+      },
+      "culture": {
+        "win_difference_pp": 2.15,
+        "approx_95_half_width_pp": 1.3154,
+        "only_first": 112,
+        "only_second": 69
+      },
+      "science": {
+        "win_difference_pp": 3.85,
+        "approx_95_half_width_pp": 1.2555,
+        "only_first": 122,
+        "only_second": 45
+      }
+    },
+    "threshold90": {
+      "s53": {
+        "win_difference_pp": 7.55,
+        "approx_95_half_width_pp": 1.2766,
+        "only_first": 166,
+        "only_second": 15
+      }
+    },
+    "threshold110": {
+      "s53": {
+        "win_difference_pp": -0.6,
+        "approx_95_half_width_pp": 1.1344,
+        "only_first": 61,
+        "only_second": 73
+      }
+    }
+  },
+  "tournament": {
+    "games": 16000,
+    "wins": {
+      "53": 2337,
+      "91": 2280,
+      "190": 2360,
+      "s53": 1590,
+      "s91": 1541,
+      "s190": 1555,
+      "culture": 1721,
+      "science": 1184
+    },
+    "draws": 1432,
+    "timeouts": 0,
+    "vs_culture_pp": 3.85,
+    "approx_95_half_width_pp": 0.6585120622039007
+  },
+  "engine_seconds": 157.3023
+}

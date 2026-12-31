@@ -4,6 +4,18 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 8 · 상대가 달라져도 53번은 강할까?
+
+**새 지도 2,000개로 88,000판**을 돌렸습니다. 지난 단계 1위인 53번은 상대와 출발지를 바꾼 여덟 조건 모두에서 기존 문화형을 2.00~3.10%p 앞섰습니다. 기본 상대에게 보급을 30% 더 주면 10.35%, 같은 가산을 받은 결선 전략들만 상대하면 5.70%를 기록했습니다.
+
+![자체 시뮬레이터의 조건별 단독 승률. 초록은 53번, 파랑은 기존 문화형입니다.](research/step-08-opponents.png)
+
+문화 해금 기준을 10% 올리면 53번 문화형과 과학형의 차이가 +2.80%p에서 −0.60%p로 줄었습니다. 모의 규칙에 따라 결과가 달라집니다. 실제 문명 VI 승률은 미측정입니다.
+
+![문화 과제의 필요 점수를 높일수록 문화형과 과학형의 승률 차이가 줄어듭니다.](research/step-08-sensitivity.png)
+
+[관측 지도와 8자 대전 결과](research/step-08.md) · [비교 전략을 바꿀 수 있는 HTML 보고서](research/step-08.html) · [실험 집계](research/step-08.json)
+
 ## Step 7 · CPU로 전략 2,400개 자동 선발
 
 선발 전에 정한 기준으로 후보를 세 단계에 걸쳐 줄였습니다. **선발 1위는 새 지도 3,000개에서 339승(11.30%)**을 기록했습니다. 같은 지도에서 기존 과학·정착비 유보 정책은 197승(6.57%), 문화·정착비 유보 정책은 249승(8.30%)이었습니다.
@@ -50,14 +62,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make search
+make arena
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/search.py
+py -3 tools/arena.py
 ```
 
-기본 실행은 CPU 1스레드에서 후보 60개로 동작을 점검합니다. 결과는 `out/search/report.html`에 저장합니다. 전체 탐색과 저장된 1위 전략 재실행은 [Step 7 연구일지](research/step-07.md)의 명령을 사용합니다. Step 6은 `make field`, Step 5는 `make study`, Step 4는 `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드에서 지도 20개로 880판을 돌립니다. 결과는 `out/arena/report.html`에 저장합니다. 전체 실험은 [Step 8 연구일지](research/step-08.md)의 명령으로 재현할 수 있습니다. 빌드 없이 보려면 [완성된 HTML](research/step-08.html)을 다운로드해 브라우저로 여세요. 이전 실험은 Step 7부터 순서대로 `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.

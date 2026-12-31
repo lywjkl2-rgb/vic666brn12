@@ -3,7 +3,7 @@
 #include <optional>
 
 namespace lab {
-// Public decision parameters for the first faction. No scenario seed,
+// Public decision parameters for one faction. No scenario seed,
 // evaluation results or engine-owned state crosses the policy boundary.
 struct Strategy {
     int declare_at=1, recruit_at=1, reserve=0, army_limit=max_squads;

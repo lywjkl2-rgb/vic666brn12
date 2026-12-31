@@ -79,10 +79,18 @@ int main(int argc,char** argv) try {
     bool study=argc>1 && std::string_view(argv[1])=="study";
     bool field=argc>1 && std::string_view(argv[1])=="field";
     bool search=argc>1 && std::string_view(argv[1])=="search";
-    bool campaign=search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
+    bool arena=argc>1 && std::string_view(argv[1])=="arena";
+    bool campaign=arena || search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
     if(campaign) { argc--; argv++; }
     Rules rules;
-    if(search) {
+    int view_turn=0;
+    if(arena) {
+        if(argc!=7 && argc!=8) throw std::invalid_argument(
+            "usage: frontier arena FIRST_SEED MAPS THREADS BONUS ROTATION CULTURE_PCT [VIEW_TURN] < lineup.txt");
+        rules.rotation=number(argv[5],0,majors-1);
+        rules.culture_pct=number(argv[6],50,200);
+        if(argc==8) view_turn=number(argv[7],1,200);
+    } else if(search) {
         if(argc!=4) throw std::invalid_argument("usage: frontier search FIRST_SEED MAPS THREADS < plans.txt");
     } else if(field) {
         if(argc!=10) throw std::invalid_argument(
@@ -111,14 +119,21 @@ int main(int argc,char** argv) try {
         plans=read_strategies(maps);
         count=maps*int(plans.size());
     }
-    int rounds=search?200:number(argv[3],1,250), threads=number(argv[search?3:4],1,64);
+    if(arena) {
+        plans=read_strategies(1);
+        if(plans.size()!=1 && plans.size()!=majors)
+            throw std::invalid_argument("expected 1 or 8 strategies");
+        if(view_turn && maps!=1) throw std::invalid_argument("view requires one map");
+    }
+    int rounds=(search || arena)?200:number(argv[3],1,250);
+    int threads=number(argv[(search || arena)?3:4],1,64);
     bool societies=campaign || number(argv[5],0,1);
     Policy policy=campaign?Policy::Adaptive:Policy(number(argv[6],0,2));
     bool trace=!campaign && number(argv[7],0,1);
-    int bonus=search?30:number(argv[campaign?7:8],0,100);
+    int bonus=arena?number(argv[4],0,100):search?30:number(argv[campaign?7:8],0,100);
     bool combat=campaign || argc==9 || number(argv[9],0,1);
-    Focus focus=campaign && !search?Focus(number(argv[5],0,1)):Focus::Science;
-    bool diplomacy=search || (campaign && number(argv[6],0,1));
+    Focus focus=campaign && !search && !arena?Focus(number(argv[5],0,1)):Focus::Science;
+    bool diplomacy=arena || search || (campaign && number(argv[6],0,1));
     if(trace) {
         if(count!=1) throw std::invalid_argument("trace requires exactly one episode");
         Game game(seed,societies,bonus,combat);
@@ -142,14 +157,23 @@ int main(int argc,char** argv) try {
                 if(campaign) {
                     int map_seed=seed+i%maps;
                     auto match=std::make_unique<Campaign>(map_seed,focus,diplomacy,bonus,rules);
-                    if(search) match->game.strategy=plans[i/maps];
+                    if(search) match->game.strategies[0]=plans[i/maps];
+                    if(arena) {
+                        for(size_t seat=0;seat<plans.size();++seat)
+                            match->game.strategies[seat]=plans[seat];
+                    }
                     CapitalAudit audit;
                     FieldLog log;
                     Result result;
                     do {
                         result=match->step(rounds,(field || search)?&log:nullptr);
                         if(study) audit.sample(match->game);
-                    } while(result.reason==Finish::Running);
+                    } while(result.reason==Finish::Running && match->game.round!=view_turn);
+                    if(view_turn) {
+                        snapshot(out,map_seed,match->game);
+                        rows[i]=out.str();
+                        continue;
+                    }
                     metrics(out,map_seed,match->game);
                     const auto& v=match->game.players[0];
                     constexpr const char* names[]={"running","science","culture","region","draw","timeout"};
@@ -178,6 +202,10 @@ int main(int argc,char** argv) try {
         for(int j=0;j<std::min(threads,count);j++) pool.emplace_back(worker);
     }
     if(error) std::rethrow_exception(error);
+    if(view_turn) {
+        std::cout<<rows.front();
+        return 0;
+    }
     double seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
     std::cout<<"seed,turn,cities,second_city,population,supply,knowledge,guards,"
                "seen,contacts,warnings,raids,losses,breaches,cleared,improvements,interceptions,failed_sites,first_warning,first_raid,joined_turn,first_war,battles,fallen,taken,ceded,eliminated,survived,home_held,region_held,society";

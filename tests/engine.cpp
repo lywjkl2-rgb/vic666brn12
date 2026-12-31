@@ -481,11 +481,11 @@ void study_controls() {
     a.culture=3124;
     City city;
     city.lab=city.theatre=city.market=true;
-    CHECK(choose_project(a,city,Focus::Science,125)==Project::Idle);
-    CHECK(choose_project(a,city,Focus::Culture,125)==Project::Idle);
+    CHECK(choose_project(a,city,Focus::Science,Rules{.unlock_pct=125})==Project::Idle);
+    CHECK(choose_project(a,city,Focus::Culture,Rules{.unlock_pct=125})==Project::Idle);
     a.knowledge++; a.culture++;
-    CHECK(choose_project(a,city,Focus::Science,125)==Project::Launch);
-    CHECK(choose_project(a,city,Focus::Culture,125)==Project::Festival);
+    CHECK(choose_project(a,city,Focus::Science,Rules{.unlock_pct=125})==Project::Launch);
+    CHECK(choose_project(a,city,Focus::Culture,Rules{.unlock_pct=125})==Project::Festival);
     a.seen_final_project.set(1);
     a.respond=false;
     a.gold=24;
@@ -685,7 +685,7 @@ void strategy_controls() {
 void strategy_observation() {
     Campaign a(42,Focus::Science,true), b(42,Focus::Science,true);
     Strategy s{4,4,38,2,2,50,Policy::Expansion};
-    a.game.strategy=b.game.strategy=s;
+    a.game.strategies[0]=b.game.strategies[0]=s;
     auto& x=a.game.players[0];
     auto& y=b.game.players[0];
     int remote=b.game.players[1].home;
@@ -701,14 +701,14 @@ void strategy_observation() {
     b.step(200);
     CHECK(a.game.conflict.industry[x.home]==b.game.conflict.industry[y.home]);
     CHECK(s.science_city(0) && !s.science_city(1));
-    CHECK(!a.committed);
+    CHECK(!a.commitments[0]);
     x.culture=2500;
     a.step(200);
-    CHECK(a.committed==Focus::Culture);
+    CHECK(a.commitments[0]==Focus::Culture);
     x.knowledge=4000;
     x.era=3;
     a.step(200);
-    CHECK(a.committed==Focus::Culture);
+    CHECK(a.commitments[0]==Focus::Culture);
 }
 
 void strategy_baselines() {
@@ -717,7 +717,7 @@ void strategy_baselines() {
         rules.doctrine=Doctrine::Budget;
         Campaign old(1234,pct?Focus::Science:Focus::Culture,true,30,rules);
         Campaign current(1234,Focus::Science,true);
-        current.game.strategy=Strategy{1,1,38,3,138,pct};
+        current.game.strategies[0]=Strategy{1,1,38,3,138,pct};
         Result result;
         do {
             result=old.step(200);
@@ -728,7 +728,62 @@ void strategy_baselines() {
     }
 }
 
+void arena_policies() {
+    Rules rules{.culture_pct=110};
+    Campaign match(237,Focus::Science,true,0,rules);
+    auto& game=match.game;
+    for(int i=0;i<majors;++i) {
+        // Opposite of the built-in alternating roles, plus two undecided seats.
+        Strategy s;
+        s.science_pct=i>=6?50:(i%2?0:100);
+        game.strategies[i]=s;
+    }
+    game.players[6].culture=2500;
+    game.players[7].culture=2750;
+    match.step(200);
+    for(int i=0;i<6;++i) {
+        CHECK(match.commitments[i]==(i%2?Focus::Culture:Focus::Science));
+        CHECK(game.conflict.industry[game.players[i].home].project==(i%2?Project::Theatre:Project::Lab));
+    }
+    CHECK(!match.commitments[6] && match.commitments[7]==Focus::Culture);
+    auto& v=game.players[6];
+    v.knowledge=3200;
+    v.era=3;
+    match.step(200);
+    CHECK(match.commitments[6]==Focus::Science && match.commitments[7]==Focus::Culture);
+    City city;
+    city.theatre=true;
+    for(int pct:{90,100,110}) {
+        rules.culture_pct=pct;
+        v.culture=25*pct-1;
+        CHECK(choose_project(v,city,Focus::Culture,rules)!=Project::Festival);
+        ++v.culture;
+        CHECK(choose_project(v,city,Focus::Culture,rules)==Project::Festival);
+    }
+}
+
+void arena_visibility() {
+    Campaign a(31,Focus::Science,true), b(31,Focus::Science,true);
+    Strategy s{4,4,19,2,2,0,Policy::Expansion};
+    for(int i=0;i<majors;++i) a.game.strategies[i]=b.game.strategies[i]=s;
+    int remote=b.game.players[0].home;
+    b.game.world.tiles[remote].land=Ridge;
+    b.game.players[0].troops[0]={remote,7,0,Unit::Shield};
+    b.game.conflict.industry[remote].project=Project::Festival;
+    for(int i=1;i<majors;++i) {
+        auto& x=a.game.players[i];
+        auto& y=b.game.players[i];
+        CHECK(!y.known[remote]);
+        b.game.observe(y);
+        b.observe_projects(y);
+        CHECK(x==y && s.orders(x)==s.orders(y));
+        CHECK(decide(x,s.opening)==decide(y,s.opening));
+    }
+}
+
 int main() {
+    arena_policies();
+    arena_visibility();
     strategy_controls();
     strategy_observation();
     strategy_baselines();
@@ -753,5 +808,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"24 suites passed: strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"26 suites passed: arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

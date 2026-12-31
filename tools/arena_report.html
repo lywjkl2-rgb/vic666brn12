@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 08 · 상대가 달라져도 강할까?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f4;font:16px/1.6 system-ui,sans-serif;color:#152d40;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:24px}header,section{margin:16px auto;padding:28px 36px;background:white;border-radius:18px}header{background:#122d40;color:white}h1,h2,p{margin:4px 0 12px}h2{font-size:25px;letter-spacing:-.7px}h1{line-height:1.35}small{font-size:14px;color:#526777}
+.k{color:#057664;font-size:14px;letter-spacing:1.4px;font-weight:bold}header .k{color:#7edecd}header p{color:#d0e3ee}
+.flex,.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.legend{font-size:15px;font-weight:600;margin:12px 0}
+.flex{justify-content:space-between}.legend b:before{display:inline-block;content:"";width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0;background:#132f42;border-radius:12px;overflow:hidden;color:#fff}
+figcaption{padding:14px 17px;font-size:15px}figure svg{width:100%;display:block}figure strong{color:#ffda86;font-size:18px}
+.note{background:#e9f6f3;border-radius:9px;padding:12px 16px;color:#114d49;margin-top:18px}
+select{font:inherit;border:1px solid #adbdc7;background:#fff;padding:6px;border-radius:6px;color:#152d40}
+.row{display:grid;grid-template-columns:145px 1fr 120px;align-items:center;gap:12px;border-top:1px solid #e5ebef;padding:9px 0}.row>div:last-child{text-align:right;font-weight:700}
+.bar{display:flex;align-items:center;font-size:14px;gap:7px;white-space:nowrap;line-height:1.42}
+.bar i{background:var(--c);width:var(--w);height:12px;border-radius:2px;flex-shrink:0}
+sub{display:block;line-height:1.35;font-size:13px;color:#526777}#league .row{grid-template-columns:154px 1fr 78px;padding:6px 0}
+#sensitivity svg{width:100%;display:block}details{margin-top:14px}summary{cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:5px;border-bottom:1px solid #dce4ea}th:first-child,td:first-child{text-align:left}
+@media(max-width:690px){main{padding:8px}section,header{padding:18px 14px}h1{font-size:26px}h2{font-size:21px}.maps{grid-template-columns:1fr}
+.row,#league .row{grid-template-columns:1fr auto;gap:3px}.row>div:nth-child(2){grid-row:2;grid-column:1/-1}.row>div:last-child{grid-column:2;grid-row:1}sub{display:inline;margin-left:5px}.legend{gap:8px}table{font-size:12px}td,th{padding:3px} }
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　08　　전략 검증</div>
+<h1>상대가 달라져도 53번은 강할까?</h1>
+<p>지난 실험에서 선발한 확장·문화 전략을 고정했습니다. 상대 보급, 출발지, 전략 조합과 문화 과제의 해금 조건을 바꿔 단독 승률을 비교합니다.</p>
+<b id="meta"></b></header>
+<section id="map">
+<div class="k">01　/　관측 지도</div>
+<h2>같은 지도에서 출발지를 바꾸면</h2>
+<p id="mapintro"></p><div class="maps"></div>
+<div class="legend"><span>★ 수도　● 내 도시</span><b style="--c:#8cca98">평지</b><b style="--c:#26968d">숲</b><b style="--c:#c6aa7b">고지</b><b style="--c:#5297d0">바다</b></div>
+<small>밝은 칸은 현재 시야, 흐린 칸은 이전 관측입니다. 빈 곳은 미탐색입니다. 각 그림은 탐색한 범위에 맞춰 확대했습니다.</small>
+</section>
+<section id="opponents">
+<div class="k">02　/　상대와 출발지</div>
+<h2>같은 지도에서 두 전략의 단독 승률 비교</h2>
+<div class="flex"><label>비교할 전략　<select id="pick"><option value="culture">기존 문화형</option><option value="s53">53번 과학형</option><option value="science">기존 과학형</option></select></label><div class="legend" id="legend"></div></div>
+<p><small id="denom"></small></p>
+<div id="cases"></div>
+<div class="note" id="pair"></div>
+<small>오차는 지도별 승패 차이의 약 95% 구간 반폭입니다. 여러 조건을 동시에 검정하는 보정은 하지 않았습니다.</small>
+</section>
+<section id="sensitivity">
+<div class="k">03　/　규칙 민감도</div>
+<h2>문화 과제에 필요한 점수를 바꾸면</h2>
+<p>기본 상대의 보급은 +30%입니다. 여덟 진영 모두에 같은 기준을 적용하고 53번의 문화형과 과학형을 비교했습니다.</p>
+<div class="legend"><b style="--c:#087c70">53번 문화형</b><b style="--c:#ae4f28">53번 과학형</b></div>
+<div id="curve"></div>
+<table><thead><tr><th>필요 점수</th><th>문화 승수</th><th>과학 승수</th><th>승률 차이 ± 오차</th></tr></thead><tbody id="changes"></tbody></table>
+<div class="note" id="swing"></div>
+</section>
+<section id="league">
+<div class="k">04　/　8자 대전</div>
+<h2>보급이 같을 때 여덟 전략의 성적</h2>
+<p id="format"></p><div id="ranking"></div>
+<div class="note" id="cluster"></div>
+<small>좌석과 출발지를 순환했습니다. 같은 지도의 여덟 경기를 한 묶음으로 계산했습니다. 순위는 이번 대진의 관측 순서입니다.</small>
+</section>
+<section><h2>해석할 때 주의할 점</h2>
+<p>자체 시뮬레이터의 고정 정책을 비교했습니다. 실전 승률과 학습 성능은 아직 측정하지 않았습니다. 같은 턴에 여러 진영이 목표에 도달하거나 200턴 제한에 걸리면 단독 승자가 없습니다.</p>
+<details><summary>전략과 대진 구성 보기</summary>
+<p>53·91·190번은 지난 선발의 결선 진출자입니다. 과학형은 시설 우선 비중만 과학 100%로 바꿨습니다. 기존 두 전략은 정착 비용 38을 유보합니다. 기본 상대는 과학 4, 문화 3이며 결선 반복은 53, 91, 190을 차례로 배치합니다. 혼합은 기존 과학, 기존 문화, 53, 과학 91, 190, 과학 비중 50%와 25%인 전략입니다.</p>
+<p>출처는 Frontier Lab 0.8의 summary.json과 views.json입니다. 시드와 승자 좌석은 실험 재현과 사후 집계에만 씁니다.</p></details></section>
+</main>
+<script>
+const {summary:d,views}=__DATA__;
+const $=id=>document.getElementById(id), n=d.maps, runs=d.runs, pct=x=>x.toFixed(2)+'%', num=x=>x.toLocaleString('ko-KR');
+const signed=x=>(x>0?'+':'')+x.toFixed(2), error=h=>h==null?' (오차 미산출)':' ± '+h.toFixed(2);
+const gap=p=>signed(p.win_difference_pp)+error(p.approx_95_half_width_pp)+'%p';
+const teal='#087c70',orange='#ae4f28',blue='#4669ae';
+$('meta').textContent='자체 모의실험　·　지도 '+num(n)+'개　·　총 '+num(d.games)+'판　·　최대 200턴';
+$('mapintro').textContent='지도 '+d.seed+'번에서 53번이 '+views[0].metrics[1]+'턴까지 본 지형입니다. 기본 상대에게 보급을 30% 더 줬습니다.';
+function map(v,i){
+ const xy=p=>[Math.sqrt(3)*(p%84+((p/84|0)%2)/2),1.5*Math.floor(p/84)];
+ const pts=v.tiles.map(t=>xy(t[0])),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+ const w=Math.max(...xs)-Math.min(...xs)+3,h=Math.max(...ys)-Math.min(...ys)+3;
+ const label=i?'출발지 4자리 이동':'기본 출발지';
+ const cap=v.tiles.find(t=>t[2]===1&&t[3]===0)?.[0];
+ const path='M0 -1L.866 -.5V.5L0 1L-.866 .5V-.5Z';
+ const hex=v.tiles.map(([p,l,f,o,seen],j)=>'<path transform="translate('+pts[j]+')" d="'+path+'" stroke="#132f42" stroke-width=".07" fill="'+['#5297d0','#8cca98','#26968d','#c6aa7b'][l]+'" opacity="'+(seen?1:.45)+'"/>').join('');
+ const pins=v.city_tiles.map(p=>'<g transform="translate('+xy(p)+')"><circle r=".98" fill="#122d40" stroke="#fff" stroke-width=".13"/>'+(p===cap?'<path fill="#ffda86" d="M0 -.89L.21 -.29L.85 -.28L.35 .1L.52 .76L0 .37L-.52 .76L-.35 .1L-.85 -.28L-.21 -.29Z"/>':'<circle r=".51" fill="#ffda86"/>')+'</g>').join('');
+ return '<figure><figcaption><strong>'+label+'</strong><br>도시 '+v.city_tiles.length+'개　·　발견 '+pts.length+'칸　·　도시국가 접촉 '+v.metrics[9]+'곳</figcaption><svg role="img" aria-label="'+label+'에서 관측한 지형과 도시" style="aspect-ratio:1.45" viewBox="'+[Math.min(...xs)-1.5,Math.min(...ys)-1.5,w,h].join(' ')+'">'+hex+pins+'</svg></figure>';
+}
+document.querySelector('.maps').innerHTML=views.map(map).join('');
+const labels={equal:'상대 보급 +0%',base:'기본 상대 +30%',rich:'상대 보급 +60%',rotate:'출발지 4자리 이동',labs:'전원 기존 과학형',arts:'전원 기존 문화형',finalists:'결선 3전략 반복',mixed:'일곱 전략 혼합'};
+function bar(x,c,max){return '<div class="bar"><i style="--w:'+73*x/max+'%;--c:'+c+'"></i>'+pct(x)+'</div>'}
+function draw(){
+ const pick=$('pick'),key=pick.value,name=pick.selectedOptions[0].text;
+ $('legend').innerHTML='<b style="--c:'+teal+'">53번 문화형</b><b style="--c:'+blue+'">'+name+'</b>';
+ $('denom').textContent='각 전략당 '+num(n)+'판씩 비교했습니다. 별도 표시가 없으면 상대 보급 +30%입니다. 오른쪽은 승률 차이입니다.';
+ const max=Math.max(1,...d.cases.flatMap(k=>['53',key].map(a=>runs[k+'_'+a].win_pct)));
+ $('cases').innerHTML=d.cases.map(k=>{
+ const a=runs[k+'_53'],b=runs[k+'_'+key],p=d.pairs[k][key];
+ return '<div class="row"><div>'+labels[k]+'</div><div>'+bar(a.win_pct,teal,max)+bar(b.win_pct,blue,max)+'</div><div>'+signed(p.win_difference_pp)+'%p<sub>'+(p.approx_95_half_width_pp==null?'오차 미산출':'± '+p.approx_95_half_width_pp.toFixed(2)+'%p')+'</sub></div></div>';
+ }).join('');
+ const p=d.pairs.base[key];
+ $('pair').textContent='기본 상대 +30%에서 53번 문화형만 이긴 지도는 '+p.only_first+'개, '+name+'만 이긴 지도는 '+p.only_second+'개입니다. 승률 차이는 '+gap(p)+'입니다.';
+}
+$('pick').onchange=draw;draw();
+const experiments=['threshold90','base','threshold110'], series=['53','s53'].map(k=>experiments.map(e=>runs[e+'_'+k]));
+const ceiling=Math.max(1,...series.flat().map(a=>a.win_pct))*1.12;
+function chart(){
+ const w=Math.max(285,$('curve').clientWidth),h=240,x=i=>46+(w-92)*i/2,y=v=>196-165*v/ceiling;
+ let svg='<svg role="img" aria-label="해금 점수별 단독 승률, 아래 표에 수치 제공" viewBox="0 0 '+w+' '+h+'">';
+ for(let i=0;i<3;i++){
+  svg+='<path d="M'+x(i)+' 20V196" stroke="#c7d6df" stroke-dasharray="4 4"/><text x="'+x(i)+'" y="224" text-anchor="middle">'+['2,250','2,500','2,750'][i]+'</text>';
+ }
+ svg+='<path d="M10 196H'+(w-10)+'" stroke="#9ab1bc"/><text x="4" y="188" font-size="12">0%</text>';
+ series.forEach((arr,j)=>{
+ const color=[teal,orange][j];
+ svg+='<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+arr.map((a,i)=>x(i)+','+y(a.win_pct)).join(' ')+'"/>';
+ arr.forEach((a,i)=>{
+ const b=series[1-j][i],upper=a.win_pct>b.win_pct||(a.win_pct===b.win_pct&&!j);
+ svg+='<circle cx="'+x(i)+'" cy="'+y(a.win_pct)+'" r="5" fill="'+color+'"/><text x="'+x(i)+'" y="'+(y(a.win_pct)+(upper?-12:21))+'" text-anchor="middle" fill="'+color+'" font-weight="bold" font-size="14">'+pct(a.win_pct)+'</text>';
+ });
+ });
+ $('curve').innerHTML=svg+'</svg>';
+}
+window.addEventListener('resize',chart);chart();
+$('changes').innerHTML=experiments.map((e,i)=>'<tr><td>'+num(2250+i*250)+'</td><td>'+series[0][i].win+'</td><td>'+series[1][i].win+'</td><td>'+gap(d.pairs[e].s53)+'</td></tr>').join('');
+$('swing').textContent='문화형에서 과학형 승률을 뺀 값이 '+signed(d.pairs.threshold90.s53.win_difference_pp)+'%p에서 '+signed(d.pairs.threshold110.s53.win_difference_pp)+'%p로 바뀝니다. 과학형도 상대의 문화 완주 시점에 영향을 받습니다.';
+const t=d.tournament;
+$('format').textContent=num(n)+'개 지도마다 8판씩 같은 여덟 전략이 맞붙었습니다. 총 '+num(t.games)+'판 중 동시 달성은 '+num(t.draws)+'판, 시간 초과는 '+num(t.timeouts)+'판입니다.';
+const entries=Object.entries(t.wins).sort((a,b)=>b[1]-a[1]);
+$('ranking').innerHTML=entries.map(([key,v])=>{
+ const sci=key.startsWith('s'),label=(['science','culture'].includes(key)?'기존':key.replace('s','')+'번')+(sci?' 과학형':' 문화형');
+ return '<div class="row"><div>'+label+'</div><div>'+bar(100*v/t.games,sci?orange:teal,100*Math.max(entries[0][1],1)/t.games)+'</div><div>'+num(v)+'승</div></div>';
+}).join('');
+$('cluster').textContent='53번 문화형과 기존 문화형의 단독 승률 차이는 '+signed(t.vs_culture_pp)+error(t.approx_95_half_width_pp)+'%p입니다.';
+</script>
+</html>
