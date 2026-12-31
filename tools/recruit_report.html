@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 17 · 평시 군사 유닛 훈련</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#18374a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}header,section{background:white;margin:15px 0;padding:24px 32px;border-radius:15px}
+header{background:#123248;color:white}h1,h2,h3,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.6px}h3{font-size:16px}
+.k{color:#057768;letter-spacing:1.1px;font-weight:700;font-size:14px}header .k{color:#91e7cf}
+small{display:block;color:#4b6374;margin-top:12px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+select,input,button{color:#18374a;font:inherit;background:white;border:1px solid #aec3cc;border-radius:7px;padding:6px 8px;max-width:100%}
+button,select{cursor:pointer}button{background:#154663;color:white;border-color:transparent}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 4px;border-bottom:1px solid #d9e3e8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f6f8;color:#3f5868}tbody th{background:none}td b,.win{color:#007564}.win{font-weight:bold}.picked{background:#eaf6f3}
+.track{background:#e5edf1;border-radius:4px;overflow:hidden}.track i{display:block;background:var(--c);height:19px;border-radius:4px}
+.bar{display:grid;grid-template-columns:120px 1fr 85px 80px;align-items:center;gap:10px;margin:9px 0}
+.bar strong,.bar span{text-align:right}.bar strong{color:var(--c);font-size:18px}
+input{width:125px}
+h3{margin:0}.meta{font-size:14px;color:#436277}
+.flow{display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px;margin:16px 0}
+.phase{background:#edf2f7;padding:16px;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between}
+.phase b{font-size:22px}.phase em{font-style:normal;font-weight:bold;color:#4a667b;font-size:14px}
+.phase div{margin:8px 0}.phase strong{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.dual{background:#d6f2eb;color:#07564f}.dual em{color:#006755}.dual strong+strong{border-top:1px solid #abd7cd;padding-top:6px;margin-top:6px}
+.end{background:#163d54;color:white}.end em{color:#a0e3da}.end b{font-size:28px}
+#pairText{font-size:18px}.rule{margin:10px 0;padding:12px 16px;border:1px solid #c9dce6;border-radius:8px}
+#turn{width:130px;vertical-align:middle;accent-color:#00776a}
+.focus{background:#eff8f7}
+@media(max-width:730px){
+main{padding:6px}header,section{padding:16px 10px}h1{font-size:23px}h2{font-size:20px}small,.meta{font-size:13px}
+td,th{font-size:12px;padding:7px 2px}h3{font-size:15px}button,input,select{font-size:14px}
+.note{padding:10px}.bar{grid-template-columns:82px 1fr 53px 50px;gap:4px;font-size:12px}
+.bar strong{font-size:13px}.flow{grid-template-columns:1fr;gap:6px}.phase{padding:10px 14px}
+.phase div{margin:4px 0}.phase b,.end b{font-size:18px}.phase:not(.dual){display:grid;grid-template-columns:1fr auto;align-items:center}.phase:not(.dual) em{grid-column:1/-1}
+#pairText{font-size:15px}.rule{padding:8px}#turn{width:100px}}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　17　　확장과 군사 유닛 훈련</div>
+<h1>평시에 몇 도시부터 군사 유닛 훈련을 허용할까?</h1>
+<p id="intro"></p>
+<p>내 문명의 최소 도시 수만 바꿨습니다. 전쟁 중에는 이 제한을 적용하지 않습니다. 보급은 군사 유닛 훈련과 개척자 출발, 시설 건설 등에 쓰는 모의 자원입니다.</p>
+<div class="line"><label for="batch">표와 그림에 쓸 지도 묶음</label><select id="batch"><option value="fresh">독립 검증</option><option value="dev">개발</option><option value="anchor">고정 비교</option></select></div>
+</header>
+<section id="example"><div class="k">01　/　한 턴에 일어난 세 가지 일</div>
+<h2>‘동시 행동’으로 세는 건 가운데 두 가지입니다</h2>
+<p id="exampleTitle"></p>
+<div id="flow" class="flow"></div>
+<small id="expense"></small>
+<div class="rule"><div class="line"><b>두 민간 행동 중 하나만 시작한다면?</b><label><span id="turnLabel"></span> <input type="range" min="16" max="120" value="40" id="turn" aria-label="예시 턴"></label></div><div id="pairText"></div></div>
+<small>슬라이더는 두 행동 모두 가능한 상황을 가정한 설명용 예시입니다. 16~60턴에는 개척자 출발, 61~120턴에는 시설 건설 시작이 우선입니다. 이번 실험은 세 조건 모두 두 행동을 함께 허용했습니다. 이동 중인 개척자, 진행 중인 작업, 정찰·전투는 이 집계에서 제외합니다.</small></section>
+<section id="rates"><div class="k">02　/　평시 훈련 허용 기준별 단독 승률</div>
+<h2 id="title"></h2><p id="caption"></p><div id="bars"></div>
+<div id="verdict" class="note"></div>
+<small>막대는 0에서 최대 승률까지입니다. 같은 지도에서 조건마다 한 판씩 실행했습니다. 승률은 전체 판수 중 내 문명이 단독 승리한 비율입니다.</small></section>
+<section id="effect"><div class="k">03　/　4도시 기준과 같은 지도에서 비교</div>
+<h2>어느 쪽에서만 단독 승리를 거뒀을까?</h2><p class="meta"></p>
+<table><thead><tr><th>비교</th><th>얻음</th><th>잃음</th><th>순증감</th><th>승률 차이</th><th>p값</th></tr></thead><tbody id="pairs"></tbody></table>
+<div class="note" id="interval"></div>
+<small>후보만 이기면 얻음, 4도시만 이기면 잃음입니다. 구간은 각 비교의 근사 95% 신뢰구간입니다. 독립 검증에서는 두 후보를 검정하므로 양측 정확 이항검정 p &lt; 0.025이고 더 많이 이긴 경우에만 교체 후보가 됩니다.</small></section>
+<section id="pace"><div class="k">04　/　실제 군사 유닛 훈련과 초반 확장</div>
+<h2>도시 수 기준을 충족해도 바로 훈련하진 않습니다</h2><p class="meta"></p>
+<table><thead><tr><th>지표</th><th>3도시</th><th>4도시</th><th>5도시</th></tr></thead><tbody id="paceRows"></tbody></table>
+<small>평시 첫 훈련 턴의 중앙값은 평시에 실제로 훈련한 판에서만 구했습니다. 50턴까지의 경험 비율은 모든 판을 포함합니다. 4도시 도달은 점령을 포함해 턴이 끝났을 때 도시가 4개 이상이었던 적이 있는 경우입니다.</small></section>
+<section id="war"><div class="k">05　/　내정과 전쟁</div><h2>50턴 기록과 최종 손실</h2><p class="meta"></p>
+<table><thead><tr><th>판당 평균</th><th>3도시</th><th>4도시</th><th>5도시</th></tr></thead><tbody id="warRows"></tbody></table>
+<small>군사 유닛 손실과 도시 상실·점령은 누적 횟수입니다. 50턴에 이미 탈락한 문명의 도시 수는 0입니다. 중간 지표만으로 승패의 원인을 확정할 수 없습니다.</small></section>
+<section id="learning"><div class="k">06　/　상황별 학습 후보 선별</div>
+<h2>어떤 기준에서 승패가 더 자주 바뀌었을까?</h2><p id="screenInfo"></p>
+<table><thead><tr><th>개발 비교</th><th>얻음</th><th>잃음</th><th>바뀐 지도</th><th>비율</th></tr></thead><tbody id="signals"></tbody></table>
+<div class="note" id="candidate"></div><small>승패 전환 비율 5% 이상, 각 방향 40개 이상을 탐색 기준으로 삼았습니다. 전환은 얻음과 잃음을 더해 계산합니다. 새 전략의 채택은 독립 검증의 승률로 따로 판단합니다.</small></section>
+<section id="seeds"><div class="k">07　/　시드별 대조</div>
+<h2>같은 지도에서 기준을 바꾸면</h2><p class="meta"></p>
+<div class="line"><label>시드 <input type="number" step="1" id="seed"></label>
+<select id="arm" aria-label="비교할 조건"><option value="5">5도시와 4도시</option><option value="3">3도시와 4도시</option></select>
+<button id="next">다음 승패 차이</button></div>
+<table><thead><tr><th>기준</th><th>첫 평시 훈련</th><th>50턴 도시</th><th>50턴 손실</th><th>단독 승리</th></tr></thead><tbody id="rows"></tbody></table>
+<small id="coverage"></small></section>
+<section><h2>실험 설정</h2>Frontier Lab 0.17 자체 모의실험 · 53번 전략 · 8문명 · 상대 보급 가산 0% · 비밀결사와 휴전 사용 · 최대 200턴. 선전포고 최소 4도시와 평시 군사 유닛 상한 2기를 유지했습니다. 실제 문명 VI 승률과 노트북 성능은 미측정입니다.</section>
+</main>
+<script>
+const d=__DATA__;
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('ko-KR');
+const signed=x=>(x>0?'+':'')+x, pp=x=>signed(x.toFixed(3))+'%p',pct=(n,m)=>(100*n/m).toFixed(2)+'%';
+const arms=['3','4','5'],alts=['3','5'],colors=['#9c581c','#24567a','#00766a'];
+const table=fields=>Object.entries(fields).map(([label,fn])=>'<tr><th>'+label+'</th>'+arms.map(k=>'<td>'+fn(r[k])+'</td>').join('')+'</tr>').join('');
+const dev=d.batches.dev,devN=dev.runs['4'].games;
+let r,n,start,edges;
+$('intro').textContent=(d.full?'본 실험':'소규모 동작 점검')+' · 지도 '+fmt(d.maps)+'개 × 세 조건 · 총 '+fmt(d.games)+'판';
+if(!d.full)Array.from($('batch').options).forEach((o,i)=>o.textContent='동작 점검 '+(3-i));
+$('screenInfo').textContent=(d.full?'개발 지도 ':'점검 지도 ')+fmt(devN)+'개 · 위의 묶음 선택과 관계없이 이 표는 고정됩니다.';
+$('signals').innerHTML=alts.map(k=>{const v=dev.pairs[k];return '<tr><th>'+k+'−4</th><td>'+v.only_first+'</td><td>'+v.only_second+'</td><td>'+v.changed+'</td><td>'+v.changed_pct.toFixed(3)+'%</td></tr>'}).join('');
+$('candidate').textContent=d.learning_candidate?'다음 학습 후보는 4도시와 '+d.learning_candidate+'도시 사이의 선택입니다.':d.full?'선별 기준을 충족한 후보가 없습니다.':'동작 점검에서는 학습 후보를 선발하지 않습니다.';
+function explain(){
+ const turn=Number($('turn').value);
+ $('turnLabel').textContent=turn+'턴';
+ $('pairText').textContent=turn<=60?'개척자가 출발합니다. 새 시설 건설은 미룹니다.':'건설자가 시설 건설을 시작합니다. 개척자 출발은 미룹니다.';
+}
+function example(){
+ const rows=r['4'].records;
+ let idx=rows.findIndex(a=>a[5]&&a[6]<60);
+ if(idx<0)idx=rows.findIndex(a=>a[5]);
+ $('flow').hidden=idx<0;
+ if(idx<0){$('flow').innerHTML='';$('exampleTitle').textContent='이 묶음의 4도시 기준에 세 행동을 모두 시작한 사례가 없습니다.';$('expense').textContent='';return;}
+ const [t,s]=rows[idx].slice(5);
+ $('exampleTitle').textContent='4도시 기준 · 시드 '+(start+idx)+' · '+t+'턴 · 군사 유닛 훈련 직전 보급 '+(s+32);
+ $('flow').innerHTML='<div class="phase"><em>별도 군사 명령</em><div>군사 유닛 훈련</div><b>−32</b></div><div class="phase dual"><em>동시 행동 1회 · 보급 '+s+'에서 시작</em><div><strong>시설 건설 시작 <b>−10</b></strong><strong>개척자 출발 <b>−38</b></strong></div></div><div class="phase end"><em>세 명령 직후</em><div>남은 보급</div><b>'+(s-48)+'</b></div>';
+ $('expense').textContent='해당 판에서 세 명령을 처음 함께 실행한 턴입니다. 건설자와 개척자의 작업은 이후 턴에도 이어집니다. 잔액은 턴 수입과 유지비 정산 전입니다.';
+}
+function showSeed(){
+ const i=Math.max(0,Math.min(n-1,Math.trunc(Number($('seed').value))-start));
+ $('seed').value=start+i;
+ $('rows').innerHTML=arms.map(k=>{
+  const [win,t,towns,cities,loss]=r[k].records[i];
+  return '<tr class="'+(win?'focus':'')+'"><th>'+k+'도시</th><td>'+(t?t+'턴 ('+towns+'도시)':'없음')+'</td><td>'+cities+'</td><td>'+loss+'</td><td>'+(win?'승리':'—')+'</td></tr>';
+ }).join('');
+}
+function filter(){
+ const k=$('arm').value;
+ edges=[];
+ for(let i=0;i<n;i++)if(r[k].records[i][0]!==r['4'].records[i][0])edges.push(i);
+ $('next').disabled=!edges.length;
+ $('coverage').textContent=fmt(n)+'개 중 '+fmt(edges.length)+'개에서 선택한 두 조건의 단독 승리 여부가 다릅니다. 첫 훈련 괄호 안은 당시 보유 도시 수, 손실은 군사 유닛 수입니다. —는 단독 승리를 거두지 못한 판입니다.';
+ showSeed();
+}
+function render(){
+ const name=$('batch').value,group=d.batches[name],p=group.pairs;
+ r=group.runs;n=r['4'].games;start=r['4'].seed;
+ const title=$('batch').selectedOptions[0].textContent+' · 기준별 '+fmt(n)+'판';
+ $('title').textContent=title;
+ $('caption').textContent='시드 '+start+'~'+(start+n-1)+' · 다른 조건은 모두 고정했습니다.';
+ for(const el of document.querySelectorAll('.meta'))el.textContent=title;
+ example();
+ const max=Math.max(1,...arms.map(k=>r[k].win));
+ $('bars').innerHTML=arms.map((k,i)=>'<div class="bar" style="--c:'+colors[i]+'"><b>'+k+'도시'+(k==='4'?' · 기존':'')+'</b><div class="track"><i style="width:'+100*r[k].win/max+'%"></i></div><span>'+fmt(r[k].win)+'승</span><strong>'+pct(r[k].win,n)+'</strong></div>').join('');
+ $('verdict').textContent=alts.map(k=>k+'도시 − 4도시　'+pp(p[k].win_difference_pp)).join('　/　')+'　·　'+(name==='fresh'&&d.full?(d.selected==='4'?'4도시 유지':d.selected+'도시 채택'):'참고용');
+ $('pairs').innerHTML=alts.map(k=>{const v=p[k];return '<tr><th>'+k+'−4</th><td>'+fmt(v.only_first)+'</td><td>'+fmt(v.only_second)+'</td><td>'+signed(v.only_first-v.only_second)+'</td><td>'+pp(v.win_difference_pp)+'</td><td>'+(v.p<.001?'&lt;0.001':v.p.toFixed(4))+'</td></tr>'}).join('');
+ $('interval').innerHTML=alts.map(k=>{const a=p[k].win_difference_pp,h=p[k].approx_95_half_width_pp;return k+'도시 − 4도시　'+pp(a-h)+' ~ '+pp(a+h)}).join('<br>');
+ $('paceRows').innerHTML=table({'평시 훈련 경험 (전체)':x=>pct(x.peace_games,n),'평시 첫 훈련 중앙값':x=>x.peace_median?x.peace_median+'턴':'—','평시 훈련 (50턴까지)':x=>pct(x.by50.first_peace_muster,n),'전쟁 경험 (50턴까지)':x=>pct(x.by50.first_war,n),'4도시 도달 (50턴까지)':x=>pct(x.by50.first_four,n)});
+ const fields={cities50:'50턴 도시 수',improvements50:'50턴 건설자 시설 수',fallen50:'50턴 군사 유닛 손실',fallen:'최종 군사 유닛 손실',taken:'최종 도시 점령',ceded:'최종 도시 상실',joint0:'두 민간 행동 동시 시작'};
+ $('warRows').innerHTML=table(Object.fromEntries(Object.entries(fields).map(([k,t])=>[t,x=>x.averages[k].toFixed(3)])));
+ $('seed').min=start;$('seed').max=start+n-1;$('seed').value=start;filter();
+ if(edges.length){$('seed').value=start+edges[0];showSeed()}
+}
+$('turn').oninput=explain;$('batch').onchange=render;$('arm').onchange=filter;$('seed').onchange=showSeed;
+$('next').onclick=()=>{const i=Number($('seed').value)-start;$('seed').value=start+(edges.find(j=>j>i)??edges[0]);showSeed()};
+explain();render();
+</script>
+</html>

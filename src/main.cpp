@@ -109,7 +109,8 @@ int main(int argc,char** argv) try {
     bool field=argc>1 && std::string_view(argv[1])=="field";
     bool search=argc>1 && std::string_view(argv[1])=="search";
     bool first=argc>1 && std::string_view(argv[1])=="first";
-    bool joint=first || (argc>1 && std::string_view(argv[1])=="joint");
+    bool recruit=argc>1 && std::string_view(argv[1])=="recruit";
+    bool joint=first || recruit || (argc>1 && std::string_view(argv[1])=="joint");
     bool opportunity=argc>1 && std::string_view(argv[1])=="opportunity";
     bool expansion=argc>1 && std::string_view(argv[1])=="expand";
     bool audit50=argc>1 && std::string_view(argv[1])=="timing50";
@@ -280,7 +281,7 @@ int main(int argc,char** argv) try {
                         if(expansion || opportunity || joint) trial.before(match->game,window,event.rules);
                         if(choice && match->game.round==decision_turn)
                             decision.apply(*match,policies[policies.size()==1?0:i],decision_turn,intervention);
-                        result=match->step(rounds,(field || search)?&log:nullptr,policy_hook);
+                        result=match->step(rounds,(field || search || recruit)?&log:nullptr,policy_hook);
                         if(audit50 && match->game.round==50) {
                             const auto& v=match->game.players[0];
                             if(expansion || joint) trial.losses={v.ceded,v.fallen,v.losses,v.breaches};
@@ -307,6 +308,7 @@ int main(int argc,char** argv) try {
                     if(audit50) for(int value:progress) out<<','<<value;
                     if(expansion || joint) for(int value:trial.losses) out<<','<<value;
                     if(joint) simultaneous->write(out);
+                    if(recruit) log.write_recruit(out);
                     if(first) {
                         out<<','<<selection.action;
                         for(int v:selection.view) out<<','<<v;
@@ -365,6 +367,8 @@ int main(int argc,char** argv) try {
             for(auto name:expansion_names) std::cout<<",s"<<j<<'_'<<name;
         }
     }
+    if(recruit) std::cout<<",first_muster,muster_count,first_peace_muster,peace_towns,peace_count,"
+                         "first_four,combined_turn,combined_supply";
     if(first) {
         std::cout<<",first_action";
         for(auto k:expansion_names) std::cout<<",first_obs_"<<k;

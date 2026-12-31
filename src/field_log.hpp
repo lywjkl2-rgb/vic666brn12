@@ -11,6 +11,23 @@ struct FieldLog {
     int group_turns=0, retreat_turns=0, hold_turns=0, reserve_turns=0;
     int attempts=0, blocked=0, displaced=0, no_bypass=0, diversions=0;
     int first_declaration=0;
+    int first_muster=0, first_peace_muster=0, peace_towns=0, peace_count=0;
+    int first_four=0, combined_turn=0, combined_supply=0;
+
+    void record_muster(int turn,bool peaceful,int towns) {
+        ++muster_turns;
+        if(!first_muster) first_muster=turn;
+        if(!peaceful) return;
+        ++peace_count;
+        if(!first_peace_muster) {
+            first_peace_muster=turn;
+            peace_towns=towns;
+        }
+    }
+    void write_recruit(std::ostream& out) const {
+        for(int value:{first_muster,muster_turns,first_peace_muster,peace_towns,peace_count,
+                       first_four,combined_turn,combined_supply}) out<<','<<value;
+    }
     int paid=0, towns50=-1, pop50=-1;
     std::bitset<cells> occupied, previously_lost;
     int reversals=0, recoveries=0;

@@ -1,6 +1,7 @@
 #include "study.hpp"
 #include "joint.hpp"
 #include <iostream>
+#include <memory>
 #include <set>
 
 using namespace lab;
@@ -657,6 +658,53 @@ void field_finance() {
     CHECK(a.supply==3 && log.paid==4);
 }
 
+void peacetime_training() {
+    Strategy plan{4,4,19,2,2,0,Policy::Expansion};
+    for(int towns=2;towns<=5;towns++) {
+        auto v=front_line();
+        v.supply=51;
+        for(int i=1;i<towns;i++) v.cities.push_back(v.home+i);
+        for(int minimum=3;minimum<=5;minimum++) {
+            plan.recruit_at=minimum;
+            auto o=plan.orders(v);
+            CHECK((o.muster_at>=0)==(towns>=minimum));
+            CHECK((o.declare_on>=0)==(towns>=4));
+            v.wars.set(1);
+            CHECK(plan.orders(v).muster_at>=0);
+            v.wars.reset(1);
+        }
+        v.supply=50;
+        CHECK(plan.orders(v).muster_at<0);
+    }
+    FieldLog log;
+    log.record_muster(10,false,2);
+    log.record_muster(30,true,4);
+    log.record_muster(45,true,5);
+    CHECK(log.first_muster==10 && log.first_peace_muster==30 && log.peace_towns==4);
+    CHECK(log.muster_turns==3 && log.peace_count==2);
+}
+
+void combined_orders() {
+    // A real example in the report. Recording the orders must not affect play.
+    auto a=std::make_unique<Campaign>(2900015,Focus::Science,true,0);
+    auto b=std::make_unique<Campaign>(2900015,Focus::Science,true,0);
+    a->game.strategies[0]=b->game.strategies[0]=Strategy{4,4,19,2,2,0,Policy::Expansion};
+    FieldLog log;
+    JointRun x(3,60,false), y(3,60,false);
+    ExpansionRun priority;
+    for(int t=1;t<=41;t++) {
+        for(auto* game:{&a->game,&b->game})
+            priority.before(*game,{16,60,ExpansionMode::Fixed},{});
+        if(t==41) CHECK(a->game.players[0].supply==82);
+        a->step(200,&log,&x);
+        b->step(200,nullptr,&y);
+        CHECK(a->game.players==b->game.players);
+    }
+    CHECK(log.first_four==40 && log.first_peace_muster==41 && log.peace_towns==4);
+    CHECK(log.combined_turn==41 && log.combined_supply==50);
+    CHECK(a->game.players[0].builder>=0 && a->game.players[0].settler.pos>=0);
+}
+
 void strategy_controls() {
     auto v=front_line();
     Strategy p;
@@ -1130,6 +1178,8 @@ void supply_control() {
 }
 
 int main() {
+    peacetime_training();
+    combined_orders();
     first_choice();
     supply_control();
     joint_execution();
@@ -1168,5 +1218,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"38 suites passed: first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"40 suites passed: peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

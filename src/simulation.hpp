@@ -262,6 +262,9 @@ struct Game {
         round++;
         std::array<Action,majors> actions;
         std::array<Orders,majors> orders;
+        // Classify successful recruitment by the state when the order was made,
+        // before this turn's declarations can change it.
+        const bool peaceful=players[0].wars.none();
         // All players submit from the previous end-of-round observation.
         for(auto& v:players) {
             if(v.eliminated) continue;
@@ -291,11 +294,13 @@ struct Game {
         for(int j=0;j<majors;j++) {
             int i=(round+j)%majors;
             if(players[i].eliminated) continue;
+            bool trained=false;
             if(orders[i].muster_at>=0) {
                 int before=players[i].supply;
                 Conflict::muster(players[i],orders[i].muster_at);
                 if(log && i==0 && before>players[i].supply) {
-                    log->muster_turns++;
+                    trained=true;
+                    log->record_muster(round,peaceful,int(players[i].cities.size()));
                     if(actions[i].site>=0 && before>=settlement_cost &&
                        players[i].supply<settlement_cost) log->displaced++;
                 }
@@ -305,8 +310,14 @@ struct Game {
                 Policy role=strategies[i]?strategies[i]->opening:(i==0?style:Policy(i%3));
                 civilian->choose(players[i],role,round,actions[i]);
             }
+            const int supply_before=players[i].supply;
             execute(players[i],actions[i]);
             if(consult) civilian->executed(players[i],round);
+            if(trained && !log->combined_turn && actions[i].work>=0 && actions[i].site>=0 &&
+               supply_before-players[i].supply==builder_cost+settlement_cost) {
+                log->combined_turn=round;
+                log->combined_supply=supply_before;
+            }
         }
         if(warfare) for(int j=0;j<majors;j++) {
             auto& a=players[(j+round)%majors];
@@ -325,6 +336,7 @@ struct Game {
         advance_patrols();
         for(auto& v:players) {
             if(!v.eliminated) grow(v,log);
+            if(log && v.id==0 && !log->first_four && v.cities.size()>=4) log->first_four=round;
             if(log && v.id==0 && round==50) {
                 log->towns50=int(v.cities.size());
                 log->pop50=v.population;

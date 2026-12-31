@@ -1,0 +1,615 @@
+{
+  "version": "Frontier Lab 0.17",
+  "full": true,
+  "threads": 4,
+  "games": 54000,
+  "maps": 18000,
+  "engine_seconds": 72.2721,
+  "primary": "fresh",
+  "bonus": 0,
+  "societies": true,
+  "truces": true,
+  "rotation": 0,
+  "limit": 200,
+  "priority": [
+    16,
+    60
+  ],
+  "civilian_window": [
+    16,
+    120
+  ],
+  "joint": "all",
+  "culture_pct": 100,
+  "pair_cutoff": 0.025,
+  "learning_candidate": "5",
+  "selected": "4",
+  "batches": {
+    "anchor": {
+      "runs": {
+        "4": {
+          "games": 2000,
+          "win": 424,
+          "draw": 82,
+          "loss": 1494,
+          "timeout": 0,
+          "win_pct": 21.2,
+          "global_endings": {
+            "culture": 1103,
+            "draw": 174,
+            "science": 723
+          },
+          "mean": {
+            "turn": 128.7855,
+            "survived": 0.9995,
+            "cities": 6.409,
+            "battles": 54.9115,
+            "treaties": 2.9065,
+            "threats_seen": 1.2765
+          },
+          "engine_seconds": 2.6896,
+          "games_per_second": 743.6,
+          "csv_sha256": "95ae3c8c6e1c86889d57045390b5b6d5ffd67617122db439d392c2d4543f2ecb",
+          "common_sha256": "5b3d364a60dfa647265b019b682877c3437b6b08218f3f212c75f31cc104d9bc",
+          "seed": 2100000,
+          "plan": {
+            "declare_at": 4,
+            "recruit_at": 4,
+            "reserve": 19,
+            "army_limit": 2,
+            "defense_range": 2,
+            "science_pct": 0,
+            "opening": 1
+          },
+          "peace_games": 1197,
+          "peace_median": 48,
+          "combined_games": 490,
+          "by50": {
+            "first_muster": 1199,
+            "first_peace_muster": 648,
+            "first_four": 1911,
+            "first_war": 1184
+          },
+          "averages": {
+            "cities50": 4.7615,
+            "population50": 17.4835,
+            "improvements50": 4.294,
+            "fallen50": 0.5155,
+            "ceded50": 0.034,
+            "muster_count": 18.5165,
+            "peace_count": 1.0795,
+            "fallen": 16.0665,
+            "taken": 0.724,
+            "ceded": 0.727,
+            "battles": 54.9115,
+            "joint0": 2.0815
+          }
+        },
+        "3": {
+          "games": 2000,
+          "win": 420,
+          "draw": 83,
+          "loss": 1497,
+          "timeout": 0,
+          "win_pct": 21.0,
+          "global_endings": {
+            "culture": 1095,
+            "science": 724,
+            "draw": 181
+          },
+          "mean": {
+            "turn": 128.867,
+            "survived": 0.9995,
+            "cities": 6.408,
+            "battles": 54.4865,
+            "treaties": 2.924,
+            "threats_seen": 1.2815
+          },
+          "engine_seconds": 2.51974,
+          "games_per_second": 793.7,
+          "csv_sha256": "8358697a40c91bcc9eb5dc6ed724a7c6db097f61764b5f64bee2cb381fd9ec7b",
+          "seed": 2100000,
+          "plan": {
+            "declare_at": 4,
+            "recruit_at": 3,
+            "reserve": 19,
+            "army_limit": 2,
+            "defense_range": 2,
+            "science_pct": 0,
+            "opening": 1
+          },
+          "peace_games": 1260,
+          "peace_median": 45.0,
+          "combined_games": 233,
+          "by50": {
+            "first_muster": 1236,
+            "first_peace_muster": 751,
+            "first_four": 1908,
+            "first_war": 1188
+          },
+          "averages": {
+            "cities50": 4.7265,
+            "population50": 17.4125,
+            "improvements50": 4.267,
+            "fallen50": 0.516,
+            "ceded50": 0.034,
+            "muster_count": 18.45,
+            "peace_count": 1.2015,
+            "fallen": 15.991,
+            "taken": 0.7285,
+            "ceded": 0.7325,
+            "battles": 54.4865,
+            "joint0": 1.954
+          }
+        },
+        "5": {
+          "games": 2000,
+          "win": 422,
+          "draw": 90,
+          "loss": 1488,
+          "timeout": 0,
+          "win_pct": 21.1,
+          "global_endings": {
+            "culture": 1109,
+            "science": 707,
+            "draw": 184
+          },
+          "mean": {
+            "turn": 128.784,
+            "survived": 0.9995,
+            "cities": 6.437,
+            "battles": 54.4975,
+            "treaties": 2.8005,
+            "threats_seen": 1.266
+          },
+          "engine_seconds": 2.42625,
+          "games_per_second": 824.3,
+          "csv_sha256": "fe86a4db396e80f01dbee5c0910a1be9425f2dc9b4d062c7a30f84dd82f6583b",
+          "seed": 2100000,
+          "plan": {
+            "declare_at": 4,
+            "recruit_at": 5,
+            "reserve": 19,
+            "army_limit": 2,
+            "defense_range": 2,
+            "science_pct": 0,
+            "opening": 1
+          },
+          "peace_games": 1074,
+          "peace_median": 54.0,
+          "combined_games": 656,
+          "by50": {
+            "first_muster": 1043,
+            "first_peace_muster": 389,
+            "first_four": 1911,
+            "first_war": 1014
+          },
+          "averages": {
+            "cities50": 4.74,
+            "population50": 17.414,
+            "improvements50": 4.3295,
+            "fallen50": 0.3685,
+            "ceded50": 0.035,
+            "muster_count": 18.349,
+            "peace_count": 1.0525,
+            "fallen": 15.9065,
+            "taken": 0.714,
+            "ceded": 0.71,
+            "battles": 54.4975,
+            "joint0": 2.289
+          }
+        }
+      },
+      "pairs": {
+        "3": {
+          "win_difference_pp": -0.2,
+          "approx_95_half_width_pp": 0.8657,
+          "only_first": 37,
+          "only_second": 41,
+          "p": 0.7343420330298468,
+          "changed": 78,
+          "changed_pct": 3.9
+        },
+        "5": {
+          "win_difference_pp": -0.1,
+          "approx_95_half_width_pp": 1.0648,
+          "only_first": 58,
+          "only_second": 60,
+          "p": 0.9267042229477814,
+          "changed": 118,
+          "changed_pct": 5.9
+        }
+      }
+    },
+    "dev": {
+      "runs": {
+        "4": {
+          "games": 4000,
+          "win": 849,
+          "draw": 150,
+          "loss": 3001,
+          "timeout": 0,
+          "win_pct": 21.225,
+          "global_endings": {
+            "culture": 2262,
+            "science": 1393,
+            "draw": 345
+          },
+          "mean": {
+            "turn": 128.597,
+            "survived": 0.9992,
+            "cities": 6.3812,
+            "battles": 54.7882,
+            "treaties": 2.864,
+            "threats_seen": 1.265
+          },
+          "engine_seconds": 5.33179,
+          "games_per_second": 750.2,
+          "csv_sha256": "8d03dc1b3a7d83dd2ffa0f3f6aceb3a0279a2a1cd980e8cea1c17d63be5ed522",
+          "seed": 2800000,
+          "plan": {
+            "declare_at": 4,
+            "recruit_at": 4,
+            "reserve": 19,
+            "army_limit": 2,
+            "defense_range": 2,
+            "science_pct": 0,
+            "opening": 1
+          },
+          "peace_games": 2415,
+          "peace_median": 49,
+          "combined_games": 1003,
+          "by50": {
+            "first_muster": 2381,
+            "first_peace_muster": 1301,
+            "first_four": 3797,
+            "first_war": 2358
+          },
+          "averages": {
+            "cities50": 4.74725,
+            "population50": 17.4085,
+            "improvements50": 4.2915,
+            "fallen50": 0.50875,
+            "ceded50": 0.04125,
+            "muster_count": 18.517,
+            "peace_count": 1.08775,
+            "fallen": 16.04275,
+            "taken": 0.7205,
+            "ceded": 0.7425,
+            "battles": 54.78825,
+            "joint0": 2.12525
+          }
+        },
+        "3": {
+          "games": 4000,
+          "win": 852,
+          "draw": 156,
+          "loss": 2992,
+          "timeout": 0,
+          "win_pct": 21.3,
+          "global_endings": {
+            "culture": 2246,
+            "science": 1397,
+            "draw": 357
+          },
+          "mean": {
+            "turn": 128.6305,
+            "survived": 0.9992,
+            "cities": 6.3805,
+            "battles": 54.2358,
+            "treaties": 2.882,
+            "threats_seen": 1.2675
+          },
+          "engine_seconds": 5.48583,
+          "games_per_second": 729.2,
+          "csv_sha256": "1093b35634ff591eeaa37d697da43da54f87a6905de33174fd9451e3c1fa0cba",
+          "seed": 2800000,
+          "plan": {
+            "declare_at": 4,
+            "recruit_at": 3,
+            "reserve": 19,
+            "army_limit": 2,
+            "defense_range": 2,
+            "science_pct": 0,
+            "opening": 1
+          },
+          "peace_games": 2543,
+          "peace_median": 45,
+          "combined_games": 458,
+          "by50": {
+            "first_muster": 2451,
+            "first_peace_muster": 1528,
+            "first_four": 3794,
+            "first_war": 2368
+          },
+          "averages": {
+            "cities50": 4.72475,
+            "population50": 17.3655,
+            "improvements50": 4.26075,
+            "fallen50": 0.523,
+            "ceded50": 0.0405,
+            "muster_count": 18.43675,
+            "peace_count": 1.2215,
+            "fallen": 15.96525,
+            "taken": 0.72275,
+            "ceded": 0.7335,
+            "battles": 54.23575,
+            "joint0": 1.99
+          }
+        },
+        "5": {
+          "games": 4000,
+          "win": 875,
+          "draw": 150,
+          "loss": 2975,
+          "timeout": 0,
+          "win_pct": 21.875,
+          "global_endings": {
+            "culture": 2290,
+            "science": 1369,
+            "draw": 341
+          },
+          "mean": {
+            "turn": 128.5538,
+            "survived": 0.9992,
+            "cities": 6.3925,
+            "battles": 54.0865,
+            "treaties": 2.7517,
+            "threats_seen": 1.264
+          },
+          "engine_seconds": 5.53769,
+          "games_per_second": 722.3,
+          "csv_sha256": "3c86db04e1c6a07327c7112e2f2f49bc7981e9ecba1e8dc02be633986104b52f",
+          "seed": 2800000,
+          "plan": {
+            "declare_at": 4,
+            "recruit_at": 5,
+            "reserve": 19,
+            "army_limit": 2,
+            "defense_range": 2,
+            "science_pct": 0,
+            "opening": 1
+          },
+          "peace_games": 2126,
+          "peace_median": 55.0,
+          "combined_games": 1270,
+          "by50": {
+            "first_muster": 2090,
+            "first_peace_muster": 776,
+            "first_four": 3797,
+            "first_war": 2026
+          },
+          "averages": {
+            "cities50": 4.73925,
+            "population50": 17.371,
+            "improvements50": 4.32325,
+            "fallen50": 0.35925,
+            "ceded50": 0.04075,
+            "muster_count": 18.24025,
+            "peace_count": 1.03775,
+            "fallen": 15.7725,
+            "taken": 0.71075,
+            "ceded": 0.74,
+            "battles": 54.0865,
+            "joint0": 2.31
+          }
+        }
+      },
+      "pairs": {
+        "3": {
+          "win_difference_pp": 0.075,
+          "approx_95_half_width_pp": 0.6371,
+          "only_first": 86,
+          "only_second": 83,
+          "p": 0.8777899471847899,
+          "changed": 169,
+          "changed_pct": 4.225
+        },
+        "5": {
+          "win_difference_pp": 0.65,
+          "approx_95_half_width_pp": 0.7589,
+          "only_first": 133,
+          "only_second": 107,
+          "p": 0.10638806299847331,
+          "changed": 240,
+          "changed_pct": 6.0
+        }
+      }
+    },
+    "fresh": {
+      "runs": {
+        "4": {
+          "games": 12000,
+          "win": 2504,
+          "draw": 489,
+          "loss": 9007,
+          "timeout": 0,
+          "win_pct": 20.8667,
+          "global_endings": {
+            "culture": 6863,
+            "science": 4053,
+            "draw": 1084
+          },
+          "mean": {
+            "turn": 128.6718,
+            "survived": 0.9991,
+            "cities": 6.3964,
+            "battles": 56.0838,
+            "treaties": 2.9234,
+            "threats_seen": 1.2703
+          },
+          "engine_seconds": 16.2107,
+          "games_per_second": 740.3,
+          "csv_sha256": "b59d83b1e80d95b66e1503d8c104b9a0c240a500a303ec36d7135a05f4ca1984",
+          "seed": 2900000,
+          "plan": {
+            "declare_at": 4,
+            "recruit_at": 4,
+            "reserve": 19,
+            "army_limit": 2,
+            "defense_range": 2,
+            "science_pct": 0,
+            "opening": 1
+          },
+          "peace_games": 7175,
+          "peace_median": 48,
+          "combined_games": 2961,
+          "by50": {
+            "first_muster": 7388,
+            "first_peace_muster": 3947,
+            "first_four": 11424,
+            "first_war": 7276
+          },
+          "averages": {
+            "cities50": 4.74625,
+            "population50": 17.463083333333334,
+            "improvements50": 4.295083333333333,
+            "fallen50": 0.5029166666666667,
+            "ceded50": 0.036833333333333336,
+            "muster_count": 18.881416666666667,
+            "peace_count": 1.075,
+            "fallen": 16.417333333333332,
+            "taken": 0.72725,
+            "ceded": 0.7396666666666667,
+            "battles": 56.08383333333333,
+            "joint0": 2.0880833333333335
+          }
+        },
+        "3": {
+          "games": 12000,
+          "win": 2456,
+          "draw": 481,
+          "loss": 9063,
+          "timeout": 0,
+          "win_pct": 20.4667,
+          "global_endings": {
+            "culture": 6838,
+            "science": 4088,
+            "draw": 1074
+          },
+          "mean": {
+            "turn": 128.703,
+            "survived": 0.9992,
+            "cities": 6.3988,
+            "battles": 55.7165,
+            "treaties": 2.9335,
+            "threats_seen": 1.2725
+          },
+          "engine_seconds": 16.1161,
+          "games_per_second": 744.6,
+          "csv_sha256": "fccca226267f75edec5fc93a8d68f5c149f06ee1fb094c6ebdaf5e1d00b96f7f",
+          "seed": 2900000,
+          "plan": {
+            "declare_at": 4,
+            "recruit_at": 3,
+            "reserve": 19,
+            "army_limit": 2,
+            "defense_range": 2,
+            "science_pct": 0,
+            "opening": 1
+          },
+          "peace_games": 7562,
+          "peace_median": 45.0,
+          "combined_games": 1435,
+          "by50": {
+            "first_muster": 7559,
+            "first_peace_muster": 4554,
+            "first_four": 11400,
+            "first_war": 7287
+          },
+          "averages": {
+            "cities50": 4.717333333333333,
+            "population50": 17.40625,
+            "improvements50": 4.26475,
+            "fallen50": 0.5215833333333333,
+            "ceded50": 0.03758333333333334,
+            "muster_count": 18.848416666666665,
+            "peace_count": 1.2031666666666667,
+            "fallen": 16.380583333333334,
+            "taken": 0.7304166666666667,
+            "ceded": 0.7336666666666667,
+            "battles": 55.7165,
+            "joint0": 1.9630833333333333
+          }
+        },
+        "5": {
+          "games": 12000,
+          "win": 2562,
+          "draw": 481,
+          "loss": 8957,
+          "timeout": 0,
+          "win_pct": 21.35,
+          "global_endings": {
+            "culture": 6909,
+            "science": 4003,
+            "draw": 1088
+          },
+          "mean": {
+            "turn": 128.6123,
+            "survived": 0.9991,
+            "cities": 6.3992,
+            "battles": 55.5127,
+            "treaties": 2.81,
+            "threats_seen": 1.2702
+          },
+          "engine_seconds": 15.9544,
+          "games_per_second": 752.1,
+          "csv_sha256": "9079860d4c4c618a900d23fb80ec9f810b3e35bbd5ff876c2ebe5b7c418a61da",
+          "seed": 2900000,
+          "plan": {
+            "declare_at": 4,
+            "recruit_at": 5,
+            "reserve": 19,
+            "army_limit": 2,
+            "defense_range": 2,
+            "science_pct": 0,
+            "opening": 1
+          },
+          "peace_games": 6336,
+          "peace_median": 54.0,
+          "combined_games": 3928,
+          "by50": {
+            "first_muster": 6415,
+            "first_peace_muster": 2308,
+            "first_four": 11424,
+            "first_war": 6184
+          },
+          "averages": {
+            "cities50": 4.73725,
+            "population50": 17.42075,
+            "improvements50": 4.323333333333333,
+            "fallen50": 0.35525,
+            "ceded50": 0.035833333333333335,
+            "muster_count": 18.663666666666668,
+            "peace_count": 1.0284166666666668,
+            "fallen": 16.20425,
+            "taken": 0.7046666666666667,
+            "ceded": 0.73425,
+            "battles": 55.51275,
+            "joint0": 2.2763333333333335
+          }
+        }
+      },
+      "pairs": {
+        "3": {
+          "win_difference_pp": -0.4,
+          "approx_95_half_width_pp": 0.3457,
+          "only_first": 200,
+          "only_second": 248,
+          "p": 0.026271780616069187,
+          "changed": 448,
+          "changed_pct": 3.7333333333333334
+        },
+        "5": {
+          "win_difference_pp": 0.4833,
+          "approx_95_half_width_pp": 0.4388,
+          "only_first": 390,
+          "only_second": 332,
+          "p": 0.03382271608917528,
+          "changed": 722,
+          "changed_pct": 6.016666666666667
+        }
+      }
+    }
+  }
+}
