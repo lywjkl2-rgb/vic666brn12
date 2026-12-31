@@ -27,14 +27,19 @@ def outcome(row):
     return "win" if row["winner"] == 0 else "loss"
 
 
-def run(seed, games, limit, threads, focus, truces, bonus):
+AUDIT = ("capitals_seen", "peak_held", "seats_seen_all", "seats_held_two",
+         "seats_held_three", "seats_held_four", "seats_ready")
+
+
+def run(seed, games, limit, threads, focus, truces, bonus, *, study=()):
     binary = ROOT / "build" / ("frontier.exe" if os.name == "nt" else "frontier")
     args = seed, games, limit, threads, focus, truces, bonus
-    result = subprocess.run([binary, "campaign", *map(str, args)], capture_output=True, text=True)
+    mode = "study" if study else "campaign"
+    result = subprocess.run([binary, mode, *map(str, args + study)], capture_output=True, text=True)
     if result.returncode:
         raise ValueError(result.stderr.strip())
     reader = csv.DictReader(io.StringIO(result.stdout))
-    if tuple(reader.fieldnames) != COLUMNS + EXTRA:
+    if tuple(reader.fieldnames) != COLUMNS + EXTRA + (AUDIT if study else ()):
         raise ValueError("Unexpected campaign schema")
     rows = []
     for i, raw in enumerate(reader):

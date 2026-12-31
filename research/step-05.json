@@ -1,0 +1,825 @@
+{
+  "model": "Frontier Lab 0.5",
+  "profile_id": "gs-online-standard-societies-v1",
+  "seed": 300000,
+  "games": 3000,
+  "threads": 4,
+  "societies": true,
+  "truces": true,
+  "arms": {
+    "base": {
+      "games": 3000,
+      "win": 188,
+      "draw": 35,
+      "loss": 2777,
+      "timeout": 0,
+      "win_pct": 6.2667,
+      "global_endings": {
+        "culture": 1326,
+        "science": 1425,
+        "draw": 249
+      },
+      "mean": {
+        "turn": 128.0217,
+        "survived": 0.989,
+        "cities": 6.0647,
+        "battles": 53.2403,
+        "treaties": 2.861,
+        "threats_seen": 1.313
+      },
+      "engine_seconds": 4.17417,
+      "games_per_second": 718.7,
+      "csv_sha256": "f3533809dce1135bbf49c60a0d3706532474fb8d7c212ea1b70997ef880dc5c5",
+      "settings": {
+        "focus": 0,
+        "bonus": 30,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 0,
+        "respond": true,
+        "explore": false,
+        "capitals": false,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 240,
+        "seats_held_two": 1915,
+        "seats_held_three": 8,
+        "seats_held_four": 0,
+        "seats_ready": 1,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "equal": {
+      "games": 3000,
+      "win": 302,
+      "draw": 45,
+      "loss": 2653,
+      "timeout": 0,
+      "win_pct": 10.0667,
+      "global_endings": {
+        "culture": 1284,
+        "science": 1478,
+        "draw": 238
+      },
+      "mean": {
+        "turn": 130.8453,
+        "survived": 0.9947,
+        "cities": 6.212,
+        "battles": 53.658,
+        "treaties": 3.0247,
+        "threats_seen": 1.2653
+      },
+      "engine_seconds": 3.8245,
+      "games_per_second": 784.4,
+      "csv_sha256": "551f4ecb5c59ead056f4e55e6a8d6728aefdce063a2966d0bea3e2b7a950bb5b",
+      "settings": {
+        "focus": 0,
+        "bonus": 0,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 0,
+        "respond": true,
+        "explore": false,
+        "capitals": false,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 257,
+        "seats_held_two": 2106,
+        "seats_held_three": 9,
+        "seats_held_four": 0,
+        "seats_ready": 2,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "boost": {
+      "games": 3000,
+      "win": 124,
+      "draw": 26,
+      "loss": 2850,
+      "timeout": 0,
+      "win_pct": 4.1333,
+      "global_endings": {
+        "draw": 259,
+        "culture": 1311,
+        "science": 1430
+      },
+      "mean": {
+        "turn": 126.2967,
+        "survived": 0.9817,
+        "cities": 5.9687,
+        "battles": 52.5687,
+        "treaties": 2.7713,
+        "threats_seen": 1.3043
+      },
+      "engine_seconds": 3.74912,
+      "games_per_second": 800.2,
+      "csv_sha256": "bad1c0b1cbd081c7f52f4f555a0bac738334e2415dd5931bff11e23e9c715cb6",
+      "settings": {
+        "focus": 0,
+        "bonus": 60,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 0,
+        "respond": true,
+        "explore": false,
+        "capitals": false,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 217,
+        "seats_held_two": 1810,
+        "seats_held_three": 5,
+        "seats_held_four": 0,
+        "seats_ready": 0,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "culture": {
+      "games": 3000,
+      "win": 233,
+      "draw": 65,
+      "loss": 2702,
+      "timeout": 0,
+      "win_pct": 7.7667,
+      "global_endings": {
+        "culture": 1517,
+        "science": 1212,
+        "draw": 271
+      },
+      "mean": {
+        "turn": 127.9053,
+        "survived": 0.9893,
+        "cities": 6.07,
+        "battles": 53.6837,
+        "treaties": 2.86,
+        "threats_seen": 1.317
+      },
+      "engine_seconds": 3.68798,
+      "games_per_second": 813.5,
+      "csv_sha256": "97843765a389d741a179c1e8804d8d9cfad7498538a7a1b608045ccf34cc14bb",
+      "settings": {
+        "focus": 1,
+        "bonus": 30,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 0,
+        "respond": true,
+        "explore": false,
+        "capitals": false,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 239,
+        "seats_held_two": 1901,
+        "seats_held_three": 7,
+        "seats_held_four": 0,
+        "seats_ready": 1,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "culture_equal": {
+      "games": 3000,
+      "win": 428,
+      "draw": 122,
+      "loss": 2450,
+      "timeout": 0,
+      "win_pct": 14.2667,
+      "global_endings": {
+        "culture": 1606,
+        "science": 1103,
+        "draw": 291
+      },
+      "mean": {
+        "turn": 130.575,
+        "survived": 0.995,
+        "cities": 6.2127,
+        "battles": 53.7993,
+        "treaties": 3.0277,
+        "threats_seen": 1.258
+      },
+      "engine_seconds": 3.75835,
+      "games_per_second": 798.2,
+      "csv_sha256": "1045a89641394863ccfad69e4e7593748a12d5668f06e9c7b3bc282e19ac0795",
+      "settings": {
+        "focus": 1,
+        "bonus": 0,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 0,
+        "respond": true,
+        "explore": false,
+        "capitals": false,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 260,
+        "seats_held_two": 2070,
+        "seats_held_three": 7,
+        "seats_held_four": 0,
+        "seats_ready": 1,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "rotate": {
+      "games": 3000,
+      "win": 168,
+      "draw": 26,
+      "loss": 2806,
+      "timeout": 0,
+      "win_pct": 5.6,
+      "global_endings": {
+        "science": 1439,
+        "culture": 1289,
+        "draw": 272
+      },
+      "mean": {
+        "turn": 128.0933,
+        "survived": 0.9877,
+        "cities": 6.0403,
+        "battles": 52.8553,
+        "treaties": 2.881,
+        "threats_seen": 1.327
+      },
+      "engine_seconds": 3.87092,
+      "games_per_second": 775.0,
+      "csv_sha256": "175adc025f222584a8524eb6fc5075386bde5ddcc881332b26e80907746d35fb",
+      "settings": {
+        "focus": 0,
+        "bonus": 30,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 4,
+        "respond": true,
+        "explore": false,
+        "capitals": false,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 232,
+        "seats_held_two": 1945,
+        "seats_held_three": 6,
+        "seats_held_four": 0,
+        "seats_ready": 0,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "rotate_culture": {
+      "games": 3000,
+      "win": 228,
+      "draw": 76,
+      "loss": 2696,
+      "timeout": 0,
+      "win_pct": 7.6,
+      "global_endings": {
+        "culture": 1465,
+        "draw": 316,
+        "science": 1219
+      },
+      "mean": {
+        "turn": 127.9283,
+        "survived": 0.9857,
+        "cities": 6.0413,
+        "battles": 53.257,
+        "treaties": 2.868,
+        "threats_seen": 1.3183
+      },
+      "engine_seconds": 3.89784,
+      "games_per_second": 769.7,
+      "csv_sha256": "ff4000414ff790f125c8a0a92190c8dd7d85ee73df26de63da7776a8f23b4d6f",
+      "settings": {
+        "focus": 1,
+        "bonus": 30,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 4,
+        "respond": true,
+        "explore": false,
+        "capitals": false,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 235,
+        "seats_held_two": 1929,
+        "seats_held_three": 7,
+        "seats_held_four": 0,
+        "seats_ready": 0,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "expensive": {
+      "games": 3000,
+      "win": 227,
+      "draw": 24,
+      "loss": 2749,
+      "timeout": 0,
+      "win_pct": 7.5667,
+      "global_endings": {
+        "culture": 1306,
+        "science": 1531,
+        "draw": 163
+      },
+      "mean": {
+        "turn": 145.2287,
+        "survived": 0.988,
+        "cities": 6.2233,
+        "battles": 66.176,
+        "treaties": 3.6753,
+        "threats_seen": 1.6113
+      },
+      "engine_seconds": 4.59662,
+      "games_per_second": 652.7,
+      "csv_sha256": "32c16f499face52f1d7897ab769145264e94bf24ef8671644e5b8a5dac74e34e",
+      "settings": {
+        "focus": 0,
+        "bonus": 30,
+        "cost": 108,
+        "unlock": 100,
+        "rotation": 0,
+        "respond": true,
+        "explore": false,
+        "capitals": false,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 413,
+        "seats_held_two": 2260,
+        "seats_held_three": 11,
+        "seats_held_four": 0,
+        "seats_ready": 2,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "later": {
+      "games": 3000,
+      "win": 211,
+      "draw": 27,
+      "loss": 2762,
+      "timeout": 0,
+      "win_pct": 7.0333,
+      "global_endings": {
+        "culture": 1310,
+        "science": 1504,
+        "draw": 186
+      },
+      "mean": {
+        "turn": 134.7247,
+        "survived": 0.989,
+        "cities": 6.121,
+        "battles": 58.3913,
+        "treaties": 3.1797,
+        "threats_seen": 1.2237
+      },
+      "engine_seconds": 4.14433,
+      "games_per_second": 723.9,
+      "csv_sha256": "64af424f648f24ad447347fb068e2733cb2094ff8b14e864a15f511db61f14bb",
+      "settings": {
+        "focus": 0,
+        "bonus": 30,
+        "cost": 72,
+        "unlock": 125,
+        "rotation": 0,
+        "respond": true,
+        "explore": false,
+        "capitals": false,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 304,
+        "seats_held_two": 2052,
+        "seats_held_three": 9,
+        "seats_held_four": 0,
+        "seats_ready": 2,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "ignore": {
+      "games": 3000,
+      "win": 178,
+      "draw": 30,
+      "loss": 2792,
+      "timeout": 0,
+      "win_pct": 5.9333,
+      "global_endings": {
+        "culture": 1358,
+        "draw": 215,
+        "science": 1427
+      },
+      "mean": {
+        "turn": 130.475,
+        "survived": 0.9893,
+        "cities": 6.085,
+        "battles": 55.2297,
+        "treaties": 2.9833,
+        "threats_seen": 1.379
+      },
+      "engine_seconds": 4.00472,
+      "games_per_second": 749.1,
+      "csv_sha256": "86c1a393ede4d8869a839aae27f3eb821f75748ff23afc2a11e43b4cddf9f812",
+      "settings": {
+        "focus": 0,
+        "bonus": 30,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 0,
+        "respond": false,
+        "explore": false,
+        "capitals": false,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 266,
+        "seats_held_two": 1943,
+        "seats_held_three": 8,
+        "seats_held_four": 0,
+        "seats_ready": 2,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "scout": {
+      "games": 3000,
+      "win": 136,
+      "draw": 33,
+      "loss": 2831,
+      "timeout": 0,
+      "win_pct": 4.5333,
+      "global_endings": {
+        "science": 1570,
+        "culture": 1166,
+        "draw": 264
+      },
+      "mean": {
+        "turn": 127.9747,
+        "survived": 0.973,
+        "cities": 5.7637,
+        "battles": 49.8273,
+        "treaties": 3.169,
+        "threats_seen": 1.375
+      },
+      "engine_seconds": 6.316,
+      "games_per_second": 475.0,
+      "csv_sha256": "2cfb9bf8302710007f3d52c5062e6a1b09d997a1304b7fbf5578a256233ef68d",
+      "settings": {
+        "focus": 0,
+        "bonus": 30,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 0,
+        "respond": true,
+        "explore": true,
+        "capitals": false,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 343,
+        "seats_held_two": 2595,
+        "seats_held_three": 15,
+        "seats_held_four": 0,
+        "seats_ready": 2,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "target": {
+      "games": 3000,
+      "win": 177,
+      "draw": 36,
+      "loss": 2787,
+      "timeout": 0,
+      "win_pct": 5.9,
+      "global_endings": {
+        "culture": 1313,
+        "science": 1437,
+        "draw": 250
+      },
+      "mean": {
+        "turn": 128.0127,
+        "survived": 0.99,
+        "cities": 6.1313,
+        "battles": 48.0737,
+        "treaties": 3.0797,
+        "threats_seen": 1.3023
+      },
+      "engine_seconds": 5.4783,
+      "games_per_second": 547.6,
+      "csv_sha256": "344430de189ca804e1c6acf7f678cb1b73cd4c11fac729879e2af2ce32c423ba",
+      "settings": {
+        "focus": 0,
+        "bonus": 30,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 0,
+        "respond": true,
+        "explore": false,
+        "capitals": true,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 248,
+        "seats_held_two": 3640,
+        "seats_held_three": 21,
+        "seats_held_four": 0,
+        "seats_ready": 2,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "both": {
+      "games": 3000,
+      "win": 150,
+      "draw": 39,
+      "loss": 2811,
+      "timeout": 0,
+      "win_pct": 5.0,
+      "global_endings": {
+        "draw": 277,
+        "culture": 1193,
+        "science": 1530
+      },
+      "mean": {
+        "turn": 127.8807,
+        "survived": 0.974,
+        "cities": 5.7697,
+        "battles": 44.31,
+        "treaties": 3.4447,
+        "threats_seen": 1.3797
+      },
+      "engine_seconds": 6.08161,
+      "games_per_second": 493.3,
+      "csv_sha256": "910157e8e9b5d022da490f2a4428b2ae189f2e155b5492add2dd7ecef3cdc983",
+      "settings": {
+        "focus": 0,
+        "bonus": 30,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 0,
+        "respond": true,
+        "explore": true,
+        "capitals": true,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 352,
+        "seats_held_two": 4795,
+        "seats_held_three": 47,
+        "seats_held_four": 0,
+        "seats_ready": 8,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "both_later": {
+      "games": 3000,
+      "win": 177,
+      "draw": 25,
+      "loss": 2798,
+      "timeout": 0,
+      "win_pct": 5.9,
+      "global_endings": {
+        "science": 1655,
+        "culture": 1172,
+        "draw": 173
+      },
+      "mean": {
+        "turn": 134.4537,
+        "survived": 0.973,
+        "cities": 5.8287,
+        "battles": 48.2717,
+        "treaties": 3.8053,
+        "threats_seen": 1.2543
+      },
+      "engine_seconds": 6.34785,
+      "games_per_second": 472.6,
+      "csv_sha256": "2c9d3acaea27ee0645abe40134a88be77d43f0238147244f8aa7acb17f9f4a76",
+      "settings": {
+        "focus": 0,
+        "bonus": 30,
+        "cost": 72,
+        "unlock": 125,
+        "rotation": 0,
+        "respond": true,
+        "explore": true,
+        "capitals": true,
+        "region_only": false
+      },
+      "limit": 200,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 426,
+        "seats_held_two": 5170,
+        "seats_held_three": 57,
+        "seats_held_four": 0,
+        "seats_ready": 11,
+        "region_maps": 0,
+        "first_region_seed": null
+      }
+    },
+    "region": {
+      "games": 3000,
+      "win": 0,
+      "draw": 0,
+      "loss": 1,
+      "timeout": 2999,
+      "win_pct": 0.0,
+      "global_endings": {
+        "timeout": 2999,
+        "region": 1
+      },
+      "mean": {
+        "turn": 249.9783,
+        "survived": 0.9853,
+        "cities": 6.8227,
+        "battles": 150.6123,
+        "treaties": 9.4307,
+        "threats_seen": 2.319
+      },
+      "engine_seconds": 11.5314,
+      "games_per_second": 260.2,
+      "csv_sha256": "3d4b3f983ac245ec54252d5dc6a25c43e7e17ec3196b381848d7a557d6811780",
+      "settings": {
+        "focus": 0,
+        "bonus": 30,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 0,
+        "respond": true,
+        "explore": false,
+        "capitals": false,
+        "region_only": true
+      },
+      "limit": 250,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 2241,
+        "seats_held_two": 3643,
+        "seats_held_three": 56,
+        "seats_held_four": 1,
+        "seats_ready": 21,
+        "region_maps": 1,
+        "first_region_seed": 301406
+      }
+    },
+    "region_both": {
+      "games": 3000,
+      "win": 0,
+      "draw": 0,
+      "loss": 3,
+      "timeout": 2997,
+      "win_pct": 0.0,
+      "global_endings": {
+        "timeout": 2997,
+        "region": 3
+      },
+      "mean": {
+        "turn": 249.9537,
+        "survived": 0.9633,
+        "cities": 6.7117,
+        "battles": 118.8073,
+        "treaties": 11.5757,
+        "threats_seen": 2.6453
+      },
+      "engine_seconds": 14.0109,
+      "games_per_second": 214.1,
+      "csv_sha256": "bfcc364b8ffea85f69bd88383622dca5116c1469ddf3b66803b17f4ed7923ec7",
+      "settings": {
+        "focus": 0,
+        "bonus": 30,
+        "cost": 72,
+        "unlock": 100,
+        "rotation": 0,
+        "respond": true,
+        "explore": true,
+        "capitals": true,
+        "region_only": true
+      },
+      "limit": 250,
+      "audit": {
+        "seats": 24000,
+        "seats_seen_all": 4305,
+        "seats_held_two": 10305,
+        "seats_held_three": 442,
+        "seats_held_four": 3,
+        "seats_ready": 209,
+        "region_maps": 3,
+        "first_region_seed": 301568
+      }
+    }
+  },
+  "pairs": {
+    "equal_minus_base": {
+      "win_difference_pp": 3.8,
+      "approx_95_half_width_pp": 1.0849,
+      "only_first": 197,
+      "only_second": 83
+    },
+    "boost_minus_base": {
+      "win_difference_pp": -2.1333,
+      "approx_95_half_width_pp": 0.8435,
+      "only_first": 52,
+      "only_second": 116
+    },
+    "culture_minus_base": {
+      "win_difference_pp": 1.5,
+      "approx_95_half_width_pp": 0.9062,
+      "only_first": 119,
+      "only_second": 74
+    },
+    "culture_equal_minus_equal": {
+      "win_difference_pp": 4.2,
+      "approx_95_half_width_pp": 1.1141,
+      "only_first": 211,
+      "only_second": 85
+    },
+    "rotate_culture_minus_rotate": {
+      "win_difference_pp": 2,
+      "approx_95_half_width_pp": 0.8439,
+      "only_first": 114,
+      "only_second": 54
+    },
+    "rotate_minus_base": {
+      "win_difference_pp": -0.6667,
+      "approx_95_half_width_pp": 1.2257,
+      "only_first": 166,
+      "only_second": 186
+    },
+    "expensive_minus_base": {
+      "win_difference_pp": 1.3,
+      "approx_95_half_width_pp": 0.7349,
+      "only_first": 83,
+      "only_second": 44
+    },
+    "later_minus_base": {
+      "win_difference_pp": 0.7667,
+      "approx_95_half_width_pp": 0.8235,
+      "only_first": 91,
+      "only_second": 68
+    },
+    "ignore_minus_base": {
+      "win_difference_pp": -0.3333,
+      "approx_95_half_width_pp": 0.6663,
+      "only_first": 47,
+      "only_second": 57
+    },
+    "scout_minus_base": {
+      "win_difference_pp": -1.7333,
+      "approx_95_half_width_pp": 1.1033,
+      "only_first": 117,
+      "only_second": 169
+    },
+    "target_minus_base": {
+      "win_difference_pp": -0.3667,
+      "approx_95_half_width_pp": 0.8443,
+      "only_first": 78,
+      "only_second": 89
+    },
+    "both_minus_base": {
+      "win_difference_pp": -1.2667,
+      "approx_95_half_width_pp": 1.1118,
+      "only_first": 126,
+      "only_second": 164
+    },
+    "both_later_minus_both": {
+      "win_difference_pp": 0.9,
+      "approx_95_half_width_pp": 0.7697,
+      "only_first": 83,
+      "only_second": 56
+    }
+  }
+}

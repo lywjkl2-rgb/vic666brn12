@@ -11,8 +11,8 @@ struct Game {
     int rival_bonus;
     int round=0;
 
-    explicit Game(uint64_t seed,bool enabled=true,int bonus=30,bool combat=true):
-        world(seed),societies(enabled),warfare(combat),rival_bonus(bonus) {
+    explicit Game(uint64_t seed,bool enabled=true,int bonus=30,bool combat=true,int rotation=0):
+        world(seed,rotation),societies(enabled),warfare(combat),rival_bonus(bonus) {
         for(int i=0;i<camps;i++) patrols[i].due=1+i%5;
         for(int i=0;i<majors;i++) {
             auto& v=players[i];
@@ -238,7 +238,7 @@ struct Game {
         v.knowledge+=v.population+(v.order==Inquiry?2*n:0);
     }
 
-    void step(Policy style) {
+    void step(Policy style,bool explore=false,bool capitals=false) {
         round++;
         std::array<Action,majors> actions;
         std::array<Orders,majors> orders;
@@ -247,7 +247,11 @@ struct Game {
             if(v.eliminated) continue;
             Policy role=v.id==0?style:Policy(v.id%3);
             actions[v.id]=decide(v,role);
-            if(warfare) orders[v.id]=plan_war(v,role);
+            if(explore && !v.scout_wait) {
+                int d=explore_frontier(v);
+                if(d>=0) actions[v.id].heading=d;
+            }
+            if(warfare) orders[v.id]=plan_war(v,role,capitals);
         }
         for(auto& v:players) {
             auto& o=orders[v.id];

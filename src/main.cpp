@@ -1,4 +1,4 @@
-#include "campaign.hpp"
+#include "study.hpp"
 #include <memory>
 #include <atomic>
 #include <charconv>
@@ -60,9 +60,22 @@ static void snapshot(std::ostream& out, int seed, const Game& game) {
 }
 
 int main(int argc,char** argv) try {
-    bool campaign=argc>1 && std::string_view(argv[1])=="campaign";
+    bool study=argc>1 && std::string_view(argv[1])=="study";
+    bool campaign=study || (argc>1 && std::string_view(argv[1])=="campaign");
     if(campaign) { argc--; argv++; }
-    if(campaign && argc!=8) throw std::invalid_argument(
+    Rules rules;
+    if(study) {
+        if(argc!=15) throw std::invalid_argument(
+            "usage: frontier study FIRST_SEED GAMES ROUNDS THREADS FOCUS TRUCES RIVAL_BONUS "
+            "PROJECT_COST UNLOCK_PCT ROTATION RESPOND EXPLORE CAPITALS REGION_ONLY");
+        rules.project_cost=number(argv[8],1,1000);
+        rules.unlock_pct=number(argv[9],100,300);
+        rules.rotation=number(argv[10],0,majors-1);
+        rules.respond=number(argv[11],0,1);
+        rules.explore=number(argv[12],0,1);
+        rules.capitals=number(argv[13],0,1);
+        rules.region_only=number(argv[14],0,1);
+    } else if(campaign && argc!=8) throw std::invalid_argument(
         "usage: frontier campaign FIRST_SEED GAMES ROUNDS THREADS FOCUS TRUCES RIVAL_BONUS");
     if(!campaign && argc!=9 && argc!=10) throw std::invalid_argument(
         "usage: frontier FIRST_SEED GAMES ROUNDS THREADS SOCIETIES POLICY TRACE RIVAL_BONUS [WAR]");
@@ -96,15 +109,20 @@ int main(int argc,char** argv) try {
             while((i=next.fetch_add(1))<count) {
                 std::ostringstream out;
                 if(campaign) {
-                    auto match=std::make_unique<Campaign>(seed+i,focus,diplomacy,bonus);
+                    auto match=std::make_unique<Campaign>(seed+i,focus,diplomacy,bonus,rules);
+                    CapitalAudit audit;
                     Result result;
-                    do { result=match->step(rounds); } while(result.reason==Finish::Running);
+                    do {
+                        result=match->step(rounds);
+                        if(study) audit.sample(match->game);
+                    } while(result.reason==Finish::Running);
                     metrics(out,seed+i,match->game);
                     const auto& v=match->game.players[0];
                     constexpr const char* names[]={"running","science","culture","region","draw","timeout"};
                     out<<','<<names[int(result.reason)]<<','<<result.winner<<','<<v.era<<','
                        <<v.culture<<','<<v.gold<<','<<v.launches<<','<<v.festivals<<','
                        <<v.treaties<<','<<v.seen_final_project.count()<<','<<result.player_finished;
+                    if(study) audit.write(out,match->game);
                 } else {
                     Game game(seed+i,societies,bonus,combat);
                     for(int t=0;t<rounds;t++) game.step(policy);
@@ -128,6 +146,7 @@ int main(int argc,char** argv) try {
     std::cout<<"seed,turn,cities,second_city,population,supply,knowledge,guards,"
                "seen,contacts,warnings,raids,losses,breaches,cleared,improvements,interceptions,failed_sites,first_warning,first_raid,joined_turn,first_war,battles,fallen,taken,ceded,eliminated,survived,home_held,region_held,society";
     if(campaign) std::cout<<",reason,winner,era,culture,gold,launches,festivals,treaties,threats_seen,player_finished";
+    if(study) std::cout<<",capitals_seen,peak_held,seats_seen_all,seats_held_two,seats_held_three,seats_held_four,seats_ready";
     std::cout<<'\n';
     for(auto& row:rows) std::cout<<row<<'\n';
     std::cerr<<seconds<<'\n';

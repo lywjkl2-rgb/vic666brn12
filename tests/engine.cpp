@@ -1,4 +1,4 @@
-#include "campaign.hpp"
+#include "study.hpp"
 #include <iostream>
 #include <set>
 
@@ -417,7 +417,136 @@ void campaign_endings() {
     CHECK((adjudicate(h,200)==Result{Finish::Region,0,true}));
 }
 
+void rotation_and_audit() {
+    Game original(390), rotated(390,true,30,true,4);
+    for(int p=0;p<cells;p++) {
+        auto a=original.world.tiles[p], b=rotated.world.tiles[p];
+        CHECK(a.feature==b.feature && a.land==b.land);
+        if(a.feature==Capital) CHECK(b.owner==(a.owner+4)%majors);
+    }
+    for(auto& v:rotated.players) {
+        CHECK(v.home==original.world.starts[(v.id+4)%majors]);
+        CHECK(v.memory[v.home].owner==v.id);
+    }
+    auto& a=original.players[0];
+    CapitalAudit audit;
+    for(auto& v:original.players) {
+        a.scout=v.home;
+        original.observe(a);
+    }
+    CHECK(CapitalAudit::known_capitals(a)==4);
+    for(auto& v:original.players) {
+        if(v.id && v.home%width/(width/2)==a.home%width/(width/2)) {
+            original.conflict.transfer(original.world,v.home,v,a,2);
+            audit.sample(original);
+            CHECK(audit.ready[0]==(a.cities.size()>=3));
+        }
+    }
+    CHECK(audit.peak[0]==4 && adjudicate(original,250,true).reason==Finish::Region);
+}
+
+void study_fog() {
+    Game g(43);
+    auto& a=g.players[0];
+    int direction=explore_frontier(a);
+    CHECK(direction>=0 && direction<6);
+    int next=geometry.adjacent[a.scout][direction];
+    CHECK(next>=0 && a.known[next] && a.memory[next].land!=Sea);
+    Player old=a;
+    int hidden=g.players[1].home;
+    CHECK(!a.known[hidden]);
+    g.world.tiles[hidden]={Plain,Empty,-1};
+    g.players[1].troops[0]={hidden,7,0,Unit::Shield};
+    g.observe(a);
+    CHECK(old==a && direction==explore_frontier(a));
+    CHECK(plan_war(old,Policy::Adaptive,true)==plan_war(a,Policy::Adaptive,true));
+    int town=tile(a.home%width+4,a.home/width);
+    int city=tile(a.home%width+20,a.home/width);
+    a.memory[town]={Plain,Town,1};
+    a.memory[city]={Plain,Capital,2};
+    a.known.set(town); a.known.set(city);
+    a.discovered.push_back(town); a.discovered.push_back(city);
+    a.troops[0]={a.home,5,0};
+    CHECK(plan_war(a,Policy::Adaptive).declare_on==1);
+    CHECK(plan_war(a,Policy::Adaptive,true).declare_on==2);
+    a.truce_until[2]=10;
+    CHECK(plan_war(a,Policy::Adaptive,true).declare_on==1);
+}
+
+void study_controls() {
+    Game g(11);
+    auto& a=g.players[0];
+    a.knowledge=3999;
+    a.era=3;
+    a.culture=3124;
+    City city;
+    city.lab=city.theatre=city.market=true;
+    CHECK(choose_project(a,city,Focus::Science,125)==Project::Idle);
+    CHECK(choose_project(a,city,Focus::Culture,125)==Project::Idle);
+    a.knowledge++; a.culture++;
+    CHECK(choose_project(a,city,Focus::Science,125)==Project::Launch);
+    CHECK(choose_project(a,city,Focus::Culture,125)==Project::Festival);
+    a.seen_final_project.set(1);
+    a.respond=false;
+    a.gold=24;
+    city.work=70;
+    Rules rules;
+    rules.project_cost=108;
+    produce(a,city,a.home,Focus::Science,rules);
+    CHECK(!a.launches && city.work==77+(a.memory[a.home].land==Ridge));
+    CHECK(!a.alerted(1) && a.seen_final_project[1]);
+    a.launches=final_projects;
+    CHECK(adjudicate(g,250,true).reason==Finish::Running);
+    CHECK(adjudicate(g,250).reason==Finish::Science);
+    g.round=250;
+    CHECK(adjudicate(g,250,true).reason==Finish::Timeout);
+}
+
+// In these matched games only the terminal condition changes. Keep the
+// late regional victories reproducible without feeding their seeds to a policy.
+void late_regional_wins() {
+    struct Case {
+        int seed, normal_end, normal_winner, regional_winner, discover, third, finish;
+    };
+    constexpr Case cases[]={
+        {301406,129,6,6,150,155,185},
+        {301568,122,1,1,127,140,158},
+        {302225,124,7,4,166,209,233},
+        {302923,123,3,7,196,206,220},
+    };
+    for(auto sample:cases) {
+        Rules rules;
+        rules.explore=rules.capitals=sample.seed!=301406;
+        Campaign normal(sample.seed,Focus::Science,true,30,rules);
+        rules.region_only=true;
+        Campaign extended(sample.seed,Focus::Science,true,30,rules);
+        int discover=0,third=0;
+        for(int turn=1;turn<=sample.finish;turn++) {
+            auto r=extended.step(250);
+            const auto& v=extended.game.players[sample.regional_winner];
+            if(!discover && CapitalAudit::known_capitals(v)==4) discover=turn;
+            if(!third && held_capitals(v)>=3) third=turn;
+            if(turn<=sample.normal_end) {
+                auto base=normal.step(200);
+                CHECK(normal.game.players==extended.game.players);
+                CHECK(normal.game.world.tiles==extended.game.world.tiles);
+                CHECK(normal.game.conflict.industry==extended.game.conflict.industry);
+                if(turn==sample.normal_end) CHECK(base.winner==sample.normal_winner);
+                else CHECK(base.reason==Finish::Running);
+            }
+            if(turn==sample.finish)
+                CHECK(r.reason==Finish::Region && r.winner==sample.regional_winner);
+            else CHECK(r.reason==Finish::Running);
+        }
+        CHECK(discover==sample.discover && third==sample.third);
+    }
+}
+
 int main() {
+    late_regional_wins();
+    rotation_and_audit();
+    study_fog();
+    study_controls();
     industry_and_capture();
     campaign_visibility();
     technology_and_diplomacy();
@@ -431,5 +560,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"13 suites passed: industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"17 suites passed: late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

@@ -16,26 +16,28 @@ struct Orders {
 
 // Only player memory is available to strategy. In particular a remembered city
 // can still draw a march even if a third party captured it under fog.
-inline Orders plan_war(const Player& v,Policy style) {
+inline Orders plan_war(const Player& v,Policy style,bool capitals=false) {
     Orders orders;
     int objective=-1, best=width+height, priority=best;
+    bool marching=false;
     for(int p:v.discovered) {
         auto t=v.memory[p];
         if(t.owner<0 || t.owner==v.id) continue;
         int d=nearest(v.cities,p);
         if(v.round+1<=v.truce_until[t.owner]) continue;
-        int score=d-(v.seen_final_project[t.owner]?6:0);
-        if(score<priority) { priority=score; best=d; objective=p; }
+        bool capital=capitals && t.feature==Capital;
+        int score=d-(v.alerted(t.owner)?6:0)-(capital?width+height:0);
+        if(score<priority) { priority=score; best=d; objective=p; marching=capital; }
     }
     int army=0;
     for(auto& unit:v.troops) army+=unit.hp>0;
     if(objective>=0 && !v.wars[v.memory[objective].owner] &&
-       army>=(style==Policy::Watch?3:1) && best<=(style==Policy::Watch?7:18))
+       army>=(style==Policy::Watch?3:1) && (marching || best<=(style==Policy::Watch?7:18)))
         orders.declare_on=v.memory[objective].owner;
 
     int danger=-1;
     for(auto r:v.rivals)
-        if(v.wars[r.owner] && (danger<0 || nearest(v.cities,r.pos)<nearest(v.cities,danger)))
+        if(v.wars[r.owner] && (!marching || nearest(v.cities,r.pos)<=2) && (danger<0 || nearest(v.cities,r.pos)<nearest(v.cities,danger)))
             danger=r.pos;
     if(army<max_squads && (objective>=0 || v.wars.any()) &&
        v.supply>=muster_cost+(style==Policy::Expansion && !v.wars.any()?settlement_cost:0)) {
@@ -194,13 +196,17 @@ struct Conflict {
     }
 };
 
-inline bool controls_region(const Player& v) {
+inline int held_capitals(const Player& v) {
     // The fixed map has four founding capitals per land belt. Only count
     // owned, observed capitals, never inspect unexplored enemy starts.
     int held=0;
     for(int p:v.cities)
         if((p%width<width/2)==(v.home%width<width/2) && v.memory[p].feature==Capital)
             held++;
-    return held==majors/2;
+    return held;
+}
+
+inline bool controls_region(const Player& v) {
+    return held_capitals(v)==majors/2;
 }
 } // namespace lab

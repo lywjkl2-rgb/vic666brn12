@@ -62,7 +62,7 @@ struct World {
     std::array<Tile,cells> tiles{};
     std::array<int,majors> starts{};
     std::array<int,camps> bases{};
-    explicit World(uint64_t seed) {
+    explicit World(uint64_t seed,int rotation=0) {
         Random rng{seed};
         // Two independent belts of land. Each coastline wanders with latitude.
         for(int k=0;k<2;k++) {
@@ -101,6 +101,10 @@ struct World {
             throw std::runtime_error("placement exhausted");
         };
         for(int i=0;i<majors;i++) starts[i]=place(Capital,9,i);
+        // Rotate identities only after all capitals have been placed.
+        if(rotation<0 || rotation>=majors) throw std::invalid_argument("invalid rotation");
+        std::rotate(starts.begin(),starts.begin()+rotation,starts.end());
+        for(int i=0;i<majors;i++) tiles[starts[i]].owner=i;
         for(int i=0;i<minors;i++) place(League,5);
         for(int& p:bases) p=place(Camp,4);
         for(int i=0;i<shrines;i++) place(Shrine,3);

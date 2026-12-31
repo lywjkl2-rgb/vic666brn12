@@ -4,19 +4,23 @@
 namespace lab {
 enum class Focus { Science, Culture };
 constexpr int final_projects=8;
+struct Rules {
+    int project_cost=72, unlock_pct=100, rotation=0;
+    bool respond=true, explore=false, capitals=false, region_only=false;
+};
 inline int technology(int knowledge) {
     return (knowledge>=180)+(knowledge>=900)+(knowledge>=3200);
 }
 
 // This policy sees only the player's own city and observations.
-inline Project choose_project(const Player& v,const City& city,Focus focus) {
+inline Project choose_project(const Player& v,const City& city,Focus focus,int unlock_pct=100) {
     if(city.project!=Project::Idle) return city.project;
     if(focus==Focus::Science) {
         if(!city.lab) return Project::Lab;
-        if(v.era>=3) return Project::Launch;
+        if(v.era>=3 && (unlock_pct==100 || v.knowledge>=32*unlock_pct)) return Project::Launch;
     } else {
         if(!city.theatre) return Project::Theatre;
-        if(v.culture>=2500) return Project::Festival;
+        if(v.culture>=25*unlock_pct) return Project::Festival;
     }
     if(!city.market) return Project::Market;
     if(!city.lab) return Project::Lab;
@@ -27,7 +31,7 @@ inline Project choose_project(const Player& v,const City& city,Focus focus) {
 inline bool wants_peace(const Player& v,int other,int turn) {
     int age=turn-v.war_start[other];
     return v.wars[other] && (age>=24 ||
-        (age>=12 && !v.seen_final_project[other] && v.supply<muster_cost));
+        (age>=12 && !v.alerted(other) && v.supply<muster_cost));
 }
 
 inline void negotiate(Player& a,Player& b,int turn) {
@@ -44,18 +48,18 @@ inline void negotiate(Player& a,Player& b,int turn) {
     b.treaties++;
 }
 
-inline void produce(Player& v,City& city,int p,Focus focus) {
+inline void produce(Player& v,City& city,int p,Focus focus,const Rules& rules={}) {
     v.knowledge+=city.lab?3:0;
     v.culture+=1+4*city.theatre;
     v.gold+=1+2*city.market;
-    city.project=choose_project(v,city,focus);
+    city.project=choose_project(v,city,focus,rules.unlock_pct);
     if(city.project==Project::Idle) return;
     bool final=city.project==Project::Launch || city.project==Project::Festival;
-    int cost=final?72:32;
+    int cost=final?rules.project_cost:32;
     city.work+=2+(v.memory[p].land==Ridge)+(p==v.home);
     if(final && v.gold>=24 && city.work<cost) {
         v.gold-=24;
-        city.work+=v.seen_final_project.any()?6:4;
+        city.work+=(v.respond && v.seen_final_project.any())?6:4;
     }
     if(city.work<cost) return;
     switch(city.project) {
@@ -78,13 +82,13 @@ struct Result {
     bool operator==(const Result&) const = default;
 };
 
-inline Result adjudicate(const Game& game,int limit) {
+inline Result adjudicate(const Game& game,int limit,bool region_only=false) {
     Result result;
     for(const auto& v:game.players) {
         if(v.eliminated) continue;
         Finish reason=Finish::Running;
-        if(v.launches>=final_projects) reason=Finish::Science;
-        else if(v.festivals>=final_projects) reason=Finish::Culture;
+        if(!region_only && v.launches>=final_projects) reason=Finish::Science;
+        else if(!region_only && v.festivals>=final_projects) reason=Finish::Culture;
         else if(controls_region(v)) reason=Finish::Region;
         if(reason==Finish::Running) continue;
         if(result.winner>=0) return {Finish::Draw,-1,result.player_finished};
@@ -98,8 +102,10 @@ struct Campaign {
     Game game;
     Focus focus;
     bool diplomacy;
-    explicit Campaign(uint64_t seed,Focus choice,bool peace,int bonus=30):
-        game(seed,true,bonus),focus(choice),diplomacy(peace) {
+    Rules rules;
+    explicit Campaign(uint64_t seed,Focus choice,bool peace,int bonus=30,Rules options={}):
+        game(seed,true,bonus,true,options.rotation),focus(choice),diplomacy(peace),rules(options) {
+        for(auto& v:game.players) v.respond=rules.respond;
         game.conflict.industry.resize(cells);
     }
 
@@ -122,16 +128,16 @@ struct Campaign {
             for(int j=a.id+1;j<majors;j++)
                 if(diplomacy || a.eliminated || players[j].eliminated)
                     negotiate(a,players[j],game.round+1);
-        game.step(Policy::Adaptive);
+        game.step(Policy::Adaptive,rules.explore,rules.capitals);
         for(auto& v:players) {
             if(v.eliminated) continue;
             Focus plan=v.id==0?focus:(v.id%2?Focus::Science:Focus::Culture);
             v.culture+=v.population/2;
-            for(int p:v.cities) produce(v,game.conflict.industry[p],p,plan);
+            for(int p:v.cities) produce(v,game.conflict.industry[p],p,plan,rules);
             v.era=technology(v.knowledge);
         }
         for(auto& v:players) observe_projects(v);
-        return adjudicate(game,limit);
+        return adjudicate(game,limit,rules.region_only);
     }
 };
 } // namespace lab

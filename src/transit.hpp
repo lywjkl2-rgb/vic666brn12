@@ -52,6 +52,39 @@ inline Expedition dispatch(const Player& v,int goal,int source=-1) {
     return {};
 }
 
+// Estimate discovery gain from the known mask, never from hidden terrain.
+// Search a few steps beyond the nearest frontier, and prefer a broad view.
+inline int explore_frontier(const Player& v) {
+    std::bitset<cells> seen;
+    std::array<int,cells> queue, heading, depth;
+    int count=1, best=-1, direction=-1, stop=cells;
+    queue[0]=v.scout;
+    depth[0]=0;
+    seen.set(v.scout);
+    for(int i=0;i<count;i++) {
+        int p=queue[i];
+        if(depth[i]>stop) break;
+        bool frontier=false;
+        for(int j=0;j<6;j++) {
+            int d=(v.heading+j)%6, q=geometry.adjacent[p][d];
+            if(q<0 || seen[q]) continue;
+            if(!v.known[q]) { frontier=true; continue; }
+            if(v.memory[q].land==Sea) continue;
+            seen.set(q);
+            queue[count]=q;
+            depth[count]=depth[i]+1;
+            heading[count++]=i?heading[i]:d;
+        }
+        if(!i || !frontier) continue;
+        stop=std::min(stop,depth[i]+2);
+        int gain=0;
+        for(int q:geometry.sight[p]) gain+=!v.known[q];
+        int score=(gain*6+(heading[i]==v.heading?4:0))/(depth[i]+1);
+        if(score>best) { best=score; direction=heading[i]; }
+    }
+    return direction;
+}
+
 enum class Phase { Search, Return, Muster, Assault, Rest };
 struct Patrol {
     Phase phase=Phase::Rest;

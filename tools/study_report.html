@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab · 지역 장악 실험</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f1;color:#172d32;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+main{max-width:1000px;margin:auto;padding:32px 24px}header,nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header{color:#21695f;font:bold 13px monospace;letter-spacing:1px}h1{font-size:clamp(24px,4vw,34px);margin:18px 0 4px;letter-spacing:-1px}h2{font-size:18px;margin:0}
+p{margin:0;color:#506465;font-size:14px}section{margin:18px 0;background:#fff;padding:20px 24px;border:1px solid #dae3df;border-radius:16px}
+select{background:white;color:inherit;font:inherit;font-size:14px;border:1px solid #c8d2d1;padding:8px;border-radius:8px;max-width:100%}
+table{width:100%;border-collapse:collapse;margin:12px 0;text-align:right;font-size:15px}td,th{padding:9px 6px;border-bottom:1px solid #e4e9e7}
+th{font-size:13px;color:#506465}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:bold;color:#17675e}
+#scores{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+#scores div{border-radius:10px;background:#f3f6f5;padding:14px;font-size:14px}strong{display:block;font-size:26px}
+@media(max-width:650px){main{padding:24px 12px}section{padding:14px 10px}td,th{padding:8px 3px;font-size:12px}#scores{grid-template-columns:1fr;gap:6px}#scores div{display:flex;justify-content:space-between;align-items:center;padding:8px}strong{font-size:20px}nav{display:grid;grid-template-columns:100%}}
+</style>
+<main>
+<header><span>FRONTIER LAB</span><span>05 / STRATEGY</span></header>
+<h1>지역 장악은 어디에서 막힐까?</h1>
+<p id="setup"></p>
+<section>
+<nav><h2>자기 대륙의 수도를 확보한 진영 수</h2>
+<select id="mode" aria-label="승리 조건">
+<option>전체 승리 조건 · 최대 200턴</option>
+<option>지역 장악만 판정 · 최대 250턴</option>
+</select></nav>
+<table>
+<thead><tr><th>군사 정책</th><th>4곳 발견</th><th>2곳 이상 보유</th><th>3곳 이상 보유</th><th>4곳 보유</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p id="note"></p>
+</section>
+<section>
+<nav><h2>같은 지도에서 첫 진영의 단독 승률 비교</h2>
+<select id="pair" aria-label="승률 비교 조건"></select></nav>
+<div id="scores"></div>
+<p id="interval"></p>
+</section>
+<p>모든 진영이 휴전할 수 있고 결사에 가입할 수 있습니다. 승률 비교는 전체 승리 조건에서만 진행했습니다. 실제 게임과의 차이는 미검증입니다.</p>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ko-KR');
+const names={base:'기준',equal:'상대 보급 +0%',boost:'상대 보급 +60%',culture:'문화 우선',culture_equal:'문화 · 동등 보급',rotate:'배치 교환',rotate_culture:'문화 · 배치 교환',expensive:'최종 비용 +50%',later:'해금 기준 +25%',ignore:'위협 무대응',scout:'정찰 변경',target:'수도 우선',both:'두 정책 결합',both_later:'결합 · 해금 기준 +25%'};
+el('setup').textContent='지도 '+fmt(data.games)+'개 × 16조건 · 기준은 과학 우선, 상대 보급 +30% · 독립 4X 시뮬레이션';
+function table(){
+ const only=el('mode').selectedIndex, ids=only?['region','region_both']:['base','scout','target','both'];
+ el('rows').innerHTML=ids.map(id=>{
+  const a=data.arms[id].audit;
+  const name=names[id] || (id==='region'?'기준':'두 정책 결합');
+  return '<tr><td>'+name+'</td>'+[a.seats_seen_all,a.seats_held_two,a.seats_held_three,a.seats_held_four].map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>';
+ }).join('');
+ el('note').textContent='조건별 '+fmt(data.games*8)+'개 진영을 집계했습니다. 발견은 누적, 보유는 한 턴이 끝났을 때 동시에 보유한 최대치입니다.'+(only?' 과학·문화 프로젝트는 계속 생산합니다.':'');
+}
+el('mode').onchange=table;table();
+for(const k in data.pairs) el('pair').add(new Option(k.split('_minus_').map(x=>names[x]).join('  −  '),k));
+function compare(){
+ const key=el('pair').value,c=data.pairs[key],h=c.approx_95_half_width_pp,d=c.win_difference_pp;
+ const pp=x=>(x>0?'+':'')+x.toFixed(2)+'%p';
+ el('scores').innerHTML=key.split('_minus_').map(x=>'<div>'+names[x]+'<strong>'+data.arms[x].win_pct.toFixed(2)+'%</strong></div>').join('')+'<div>승률 차이<strong>'+pp(d)+'</strong></div>';
+ el('interval').textContent='앞 조건에서만 '+fmt(c.only_first)+'승, 뒤 조건에서만 '+fmt(c.only_second)+'승을 거뒀습니다.'+(h===null?'':' 지도별 차이의 근사 95% 구간은 '+pp(d-h)+' ~ '+pp(d+h)+'입니다.');
+}
+el('pair').onchange=compare;compare();
+</script>
+</html>

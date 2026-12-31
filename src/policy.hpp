@@ -28,6 +28,8 @@ struct Player {
     std::bitset<majors> wars;
     std::array<int,majors> war_start{}, truce_until{};
     std::bitset<majors> seen_final_project;
+    bool respond=true;
+    bool alerted(int owner) const { return respond && seen_final_project[owner]; }
     int era=0, gold=0, culture=0, treaties=0, launches=0, festivals=0;
     int first_war=0, battles=0, fallen=0, taken=0, ceded=0, eliminated=0;
     int home=-1;
