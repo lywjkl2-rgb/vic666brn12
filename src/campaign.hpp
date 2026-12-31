@@ -5,6 +5,8 @@ namespace lab {
 enum class Focus { Science, Culture };
 constexpr int final_projects=8;
 struct Rules {
+    Doctrine doctrine=Doctrine::Baseline;
+    int first_upkeep=2;
     int project_cost=72, unlock_pct=100, rotation=0;
     bool respond=true, explore=false, capitals=false, region_only=false;
 };
@@ -106,6 +108,9 @@ struct Campaign {
     explicit Campaign(uint64_t seed,Focus choice,bool peace,int bonus=30,Rules options={}):
         game(seed,true,bonus,true,options.rotation),focus(choice),diplomacy(peace),rules(options) {
         for(auto& v:game.players) v.respond=rules.respond;
+        game.doctrine=rules.doctrine;
+        game.first_upkeep=rules.first_upkeep;
+        if(garrison(game.doctrine)) game.players[0].occupied_until.resize(cells);
         game.conflict.industry.resize(cells);
     }
 
@@ -122,13 +127,13 @@ struct Campaign {
         }
     }
 
-    Result step(int limit) {
+    Result step(int limit,FieldLog* log=nullptr) {
         auto& players=game.players;
         for(auto& a:players)
             for(int j=a.id+1;j<majors;j++)
                 if(diplomacy || a.eliminated || players[j].eliminated)
                     negotiate(a,players[j],game.round+1);
-        game.step(Policy::Adaptive,rules.explore,rules.capitals);
+        game.step(Policy::Adaptive,rules.explore,rules.capitals,log);
         for(auto& v:players) {
             if(v.eliminated) continue;
             Focus plan=v.id==0?focus:(v.id%2?Focus::Science:Focus::Culture);

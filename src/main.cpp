@@ -61,10 +61,16 @@ static void snapshot(std::ostream& out, int seed, const Game& game) {
 
 int main(int argc,char** argv) try {
     bool study=argc>1 && std::string_view(argv[1])=="study";
-    bool campaign=study || (argc>1 && std::string_view(argv[1])=="campaign");
+    bool field=argc>1 && std::string_view(argv[1])=="field";
+    bool campaign=field || study || (argc>1 && std::string_view(argv[1])=="campaign");
     if(campaign) { argc--; argv++; }
     Rules rules;
-    if(study) {
+    if(field) {
+        if(argc!=10) throw std::invalid_argument(
+            "usage: frontier field FIRST_SEED GAMES ROUNDS THREADS FOCUS TRUCES RIVAL_BONUS DOCTRINE UPKEEP");
+        rules.doctrine=Doctrine(number(argv[8],0,6));
+        rules.first_upkeep=number(argv[9],0,20);
+    } else if(study) {
         if(argc!=15) throw std::invalid_argument(
             "usage: frontier study FIRST_SEED GAMES ROUNDS THREADS FOCUS TRUCES RIVAL_BONUS "
             "PROJECT_COST UNLOCK_PCT ROTATION RESPOND EXPLORE CAPITALS REGION_ONLY");
@@ -111,9 +117,10 @@ int main(int argc,char** argv) try {
                 if(campaign) {
                     auto match=std::make_unique<Campaign>(seed+i,focus,diplomacy,bonus,rules);
                     CapitalAudit audit;
+                    FieldLog log;
                     Result result;
                     do {
-                        result=match->step(rounds);
+                        result=match->step(rounds,field?&log:nullptr);
                         if(study) audit.sample(match->game);
                     } while(result.reason==Finish::Running);
                     metrics(out,seed+i,match->game);
@@ -123,6 +130,7 @@ int main(int argc,char** argv) try {
                        <<v.culture<<','<<v.gold<<','<<v.launches<<','<<v.festivals<<','
                        <<v.treaties<<','<<v.seen_final_project.count()<<','<<result.player_finished;
                     if(study) audit.write(out,match->game);
+                    if(field) log.write(out);
                 } else {
                     Game game(seed+i,societies,bonus,combat);
                     for(int t=0;t<rounds;t++) game.step(policy);
@@ -146,6 +154,9 @@ int main(int argc,char** argv) try {
     std::cout<<"seed,turn,cities,second_city,population,supply,knowledge,guards,"
                "seen,contacts,warnings,raids,losses,breaches,cleared,improvements,interceptions,failed_sites,first_warning,first_raid,joined_turn,first_war,battles,fallen,taken,ceded,eliminated,survived,home_held,region_held,society";
     if(campaign) std::cout<<",reason,winner,era,culture,gold,launches,festivals,treaties,threats_seen,player_finished";
+    if(field) std::cout<<",selected,route,adjacent,siege,first_capture,first_loss,retaken,target_turns,disconnected,"
+                         "attack_turns,defense_turns,muster_turns,group_turns,retreat_turns,hold_turns,reserve_turns,"
+                         "paid,towns50,pop50,reversals,recoveries,attempts,blocked,displaced,no_bypass,diversions";
     if(study) std::cout<<",capitals_seen,peak_held,seats_seen_all,seats_held_two,seats_held_three,seats_held_four,seats_ready";
     std::cout<<'\n';
     for(auto& row:rows) std::cout<<row<<'\n';

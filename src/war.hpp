@@ -1,5 +1,5 @@
 #pragma once
-#include "transit.hpp"
+#include "field_log.hpp"
 
 namespace lab {
 constexpr int muster_cost=32;
@@ -9,6 +9,8 @@ struct Move {
     bool operator==(const Move&) const = default;
 };
 struct Orders {
+    int objective=-1, danger=-1;
+    bool grouping=false, retreating=false, holding=false, reserving=false;
     int declare_on=-1, muster_at=-1;
     std::array<Move,max_squads> moves{};
     bool operator==(const Orders&) const = default;
@@ -29,6 +31,7 @@ inline Orders plan_war(const Player& v,Policy style,bool capitals=false) {
         int score=d-(v.alerted(t.owner)?6:0)-(capital?width+height:0);
         if(score<priority) { priority=score; best=d; objective=p; marching=capital; }
     }
+    orders.objective=objective;
     int army=0;
     for(auto& unit:v.troops) army+=unit.hp>0;
     if(objective>=0 && !v.wars[v.memory[objective].owner] &&
@@ -39,6 +42,7 @@ inline Orders plan_war(const Player& v,Policy style,bool capitals=false) {
     for(auto r:v.rivals)
         if(v.wars[r.owner] && (!marching || nearest(v.cities,r.pos)<=2) && (danger<0 || nearest(v.cities,r.pos)<nearest(v.cities,danger)))
             danger=r.pos;
+    orders.danger=danger;
     if(army<max_squads && (objective>=0 || v.wars.any()) &&
        v.supply>=muster_cost+(style==Policy::Expansion && !v.wars.any()?settlement_cost:0)) {
         int target=danger>=0?danger:objective;
@@ -113,7 +117,10 @@ struct Conflict {
         if(u.hp<=0) { u={}; v.fallen++; }
     }
 
-    void transfer(World& w,int p,Player& from,Player& to,int turn) {
+    void transfer(World& w,int p,Player& from,Player& to,int turn,FieldLog* log=nullptr) {
+        if(log) log->transfer(p,from.id,to.id,turn);
+        if(!to.occupied_until.empty()) to.occupied_until[p]=turn+5;
+        if(!from.occupied_until.empty()) from.occupied_until[p]=0;
         const int share=from.population/int(from.cities.size());
         from.population-=share;
         to.population+=share;
@@ -156,7 +163,7 @@ struct Conflict {
     }
 
     void resolve(World& w,std::array<Player,majors>& seats,Player& a,
-                 Squad& u,Move order,int turn) {
+                 Squad& u,Move order,int turn,FieldLog* log=nullptr) {
         if(!u.hp) return;
         if(u.wait) { u.wait--; return; }
         int p=order.destination;
@@ -181,6 +188,7 @@ struct Conflict {
             return;
         }
         if(owner!=id) return;
+        if(log && a.id==0) log->assault(p,turn);
         a.battles++; b.battles++;
         if(turn-last_hit[p]>3) damage[p]=0;
         last_hit[p]=turn;
@@ -190,7 +198,7 @@ struct Conflict {
         if(u.kind==Unit::Siege) damage[p]++;
         hit(a,u,1+int(b.order==Vanguard));
         if(damage[p]>=resistance && u.hp>0) {
-            transfer(w,p,b,a,turn);
+            transfer(w,p,b,a,turn,log);
             u.pos=p;
         }
     }

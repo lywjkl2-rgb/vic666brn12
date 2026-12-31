@@ -31,15 +31,24 @@ AUDIT = ("capitals_seen", "peak_held", "seats_seen_all", "seats_held_two",
          "seats_held_three", "seats_held_four", "seats_ready")
 
 
-def run(seed, games, limit, threads, focus, truces, bonus, *, study=()):
+FIELD = ("selected", "route", "adjacent", "siege", "first_capture", "first_loss", "retaken",
+         "target_turns", "disconnected", "attack_turns", "defense_turns", "muster_turns",
+         "group_turns", "retreat_turns", "hold_turns", "reserve_turns", "paid", "towns50",
+         "pop50", "reversals", "recoveries", "attempts", "blocked", "displaced", "no_bypass",
+         "diversions")
+
+
+def run(seed, games, limit, threads, focus, truces, bonus, *, study=(), field=()):
     binary = ROOT / "build" / ("frontier.exe" if os.name == "nt" else "frontier")
     args = seed, games, limit, threads, focus, truces, bonus
-    mode = "study" if study else "campaign"
-    result = subprocess.run([binary, mode, *map(str, args + study)], capture_output=True, text=True)
+    if study and field:
+        raise ValueError("Choose one experiment")
+    mode = "field" if field else "study" if study else "campaign"
+    result = subprocess.run([binary, mode, *map(str, args + study + field)], capture_output=True, text=True)
     if result.returncode:
         raise ValueError(result.stderr.strip())
     reader = csv.DictReader(io.StringIO(result.stdout))
-    if tuple(reader.fieldnames) != COLUMNS + EXTRA + (AUDIT if study else ()):
+    if tuple(reader.fieldnames) != COLUMNS + EXTRA + (FIELD if field else AUDIT if study else ()):
         raise ValueError("Unexpected campaign schema")
     rows = []
     for i, raw in enumerate(reader):

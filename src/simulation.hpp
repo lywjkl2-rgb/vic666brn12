@@ -1,5 +1,5 @@
 #pragma once
-#include "war.hpp"
+#include "tactics.hpp"
 
 namespace lab {
 struct Game {
@@ -9,6 +9,8 @@ struct Game {
     Conflict conflict;
     bool societies, warfare;
     int rival_bonus;
+    Doctrine doctrine=Doctrine::Baseline;
+    int first_upkeep=2;
     int round=0;
 
     explicit Game(uint64_t seed,bool enabled=true,int bonus=30,bool combat=true,int rotation=0):
@@ -213,7 +215,7 @@ struct Game {
         }
     }
 
-    void grow(Player& v) const {
+    void grow(Player& v,FieldLog* log=nullptr) const {
         int n=int(v.cities.size()), fields=0, hills=0;
         for(int c:v.cities) {
             fields+=world.tiles[c].land==Plain;
@@ -233,12 +235,13 @@ struct Game {
         }
         // Deployed units consume income before it can fund replacements.
         int upkeep=0;
-        for(auto& u:v.troops) if(u.hp) upkeep+=2;
+        for(auto& u:v.troops) if(u.hp) upkeep+=(v.id==0?first_upkeep:2);
+        if(log && v.id==0) log->paid+=std::min(upkeep,v.supply+income);
         v.supply=std::max(0,v.supply+income-upkeep);
         v.knowledge+=v.population+(v.order==Inquiry?2*n:0);
     }
 
-    void step(Policy style,bool explore=false,bool capitals=false) {
+    void step(Policy style,bool explore=false,bool capitals=false,FieldLog* log=nullptr) {
         round++;
         std::array<Action,majors> actions;
         std::array<Orders,majors> orders;
@@ -247,11 +250,15 @@ struct Game {
             if(v.eliminated) continue;
             Policy role=v.id==0?style:Policy(v.id%3);
             actions[v.id]=decide(v,role);
-            if(explore && !v.scout_wait) {
+            if((explore || (v.id==0 && advanced_scout(doctrine))) && !v.scout_wait) {
                 int d=explore_frontier(v);
                 if(d>=0) actions[v.id].heading=d;
             }
-            if(warfare) orders[v.id]=plan_war(v,role,capitals);
+            if(warfare) {
+                orders[v.id]=v.id==0 && doctrine!=Doctrine::Baseline
+                    ?field_orders(v,role,doctrine):plan_war(v,role,capitals);
+                if(log && v.id==0) log_orders(*log,v,orders[v.id],round);
+            }
         }
         for(auto& v:players) {
             auto& o=orders[v.id];
@@ -260,17 +267,38 @@ struct Game {
         for(int j=0;j<majors;j++) {
             int i=(round+j)%majors;
             if(players[i].eliminated) continue;
-            if(orders[i].muster_at>=0) Conflict::muster(players[i],orders[i].muster_at);
+            if(orders[i].muster_at>=0) {
+                int before=players[i].supply;
+                Conflict::muster(players[i],orders[i].muster_at);
+                if(log && i==0 && before>players[i].supply) {
+                    log->muster_turns++;
+                    if(actions[i].site>=0 && before>=settlement_cost &&
+                       players[i].supply<settlement_cost) log->displaced++;
+                }
+            }
             execute(players[i],actions[i]);
         }
         if(warfare) for(int j=0;j<majors;j++) {
             auto& a=players[(j+round)%majors];
-            for(int k=0;k<max_squads;k++)
-                conflict.resolve(world,players,a,a.troops[k],orders[a.id].moves[k],round);
+            for(int k=0;k<max_squads;k++) {
+                auto& u=a.troops[k];
+                auto move=orders[a.id].moves[k];
+                bool walking=log && a.id==0 && u.hp && !u.wait &&
+                             move.destination>=0 && move.attack_owner<0;
+                conflict.resolve(world,players,a,u,move,round,log);
+                if(walking) {
+                    log->attempts++;
+                    log->blocked+=u.pos!=move.destination;
+                }
+            }
         }
         advance_patrols();
         for(auto& v:players) {
-            if(!v.eliminated) grow(v);
+            if(!v.eliminated) grow(v,log);
+            if(log && v.id==0 && round==50) {
+                log->towns50=int(v.cities.size());
+                log->pop50=v.population;
+            }
             v.round=round;
             observe(v);
         }

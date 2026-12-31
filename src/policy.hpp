@@ -46,6 +46,8 @@ struct Player {
     int raids=0, losses=0, breaches=0, cleared=0, second_city=0;
     Order order=Unaffiliated;
     std::vector<int> cities;
+    // Own recent conquests only. Empty when the garrison policy is disabled.
+    std::vector<int> occupied_until;
     std::bitset<cells> known, visible, blocked;
     std::array<Tile,cells> memory{};
     std::vector<int> discovered;

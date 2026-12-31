@@ -542,7 +542,125 @@ void late_regional_wins() {
     }
 }
 
+Player front_line() {
+    Player v;
+    v.home=v.scout=tile(10,10);
+    v.cities={v.home};
+    v.supply=50;
+    for(int p=v.home;p<=v.home+5;p++) {
+        v.known.set(p);
+        v.visible.set(p);
+        v.discovered.push_back(p);
+        v.memory[p]={Plain,Empty,-1};
+    }
+    v.memory[v.home]={Plain,Capital,0};
+    v.memory[v.home+5]={Plain,Capital,1};
+    v.troops[0]={v.home,5,0};
+    return v;
+}
+
+void field_actions() {
+    auto v=front_line();
+    auto order=[&](Doctrine d){return field_orders(v,Policy::Adaptive,d);};
+    CHECK(order(Doctrine::Baseline).muster_at==v.home);
+    CHECK(order(Doctrine::Budget).reserving && order(Doctrine::Budget).muster_at==-1);
+    CHECK(order(Doctrine::Develop).declare_on==-1);
+    CHECK(order(Doctrine::Group).grouping && order(Doctrine::Group).declare_on==-1);
+    v.supply=70;
+    CHECK(order(Doctrine::Budget).muster_at==v.home);
+    v.troops[1]={v.home+1,6,0};
+    auto push=order(Doctrine::Group);
+    CHECK(push.declare_on==1 && push.moves[1].destination==v.home+2);
+    v.troops[1].pos=v.home+4;
+    v.troops[0].pos=v.home+3;
+    CHECK(order(Doctrine::Group).moves[1].attack_owner==1);
+    v.troops[1].hp=2;
+    auto retreat=order(Doctrine::Group);
+    CHECK(retreat.retreating && retreat.moves[1].destination==v.home+3);
+    v.wars.set(1);
+    v.rivals.push_back({v.home+1,1,6});
+    v.supply=50;
+    CHECK(order(Doctrine::Reserve).muster_at==v.home);
+    CHECK(order(Doctrine::Hold).danger==v.home+1);
+    CHECK(!order(Doctrine::Budget).reserving);
+}
+
+void field_occupation() {
+    Rules rules;
+    rules.doctrine=Doctrine::Hold;
+    Campaign c(1,Focus::Science,true,30,rules);
+    auto& g=c.game;
+    auto& a=g.players[0];
+    auto& b=g.players[1];
+    int p=b.home;
+    b.cities.push_back(p+1);
+    b.population=2;
+    FieldLog log;
+    log.target=p;
+    log.selected=1;
+    log.assault(p,2);
+    g.conflict.transfer(g.world,p,b,a,2,&log);
+    a.troops[0]={p,5,0};
+    a.round=6;
+    CHECK(field_orders(a,Policy::Adaptive,Doctrine::Hold).holding);
+    a.round=7;
+    CHECK(!field_orders(a,Policy::Adaptive,Doctrine::Hold).holding);
+    g.conflict.transfer(g.world,p,a,b,8,&log);
+    CHECK(!a.occupied_until[p]);
+    g.conflict.transfer(g.world,p,b,a,8,&log);
+    CHECK(log.taken==2 && log.lost==8 && log.retaken==8);
+    CHECK(log.recoveries==1 && log.reversals==1 && log.siege==2);
+    CHECK(b.occupied_until.empty());
+}
+
+void field_visibility() {
+    auto a=front_line();
+    int goal=a.home+5;
+    a.memory[goal-1]={Plain,Town,2};
+    CHECK(dispatch(a,goal).pos==a.home && dispatch(a,goal,-1,true).pos<0);
+    FieldLog log;
+    log.decision(a,goal,1,false);
+    CHECK(log.no_bypass==1 && log.route==1);
+    a.known.reset(goal-1);
+    std::erase(a.discovered,goal-1);
+    a.visible.reset(goal-1);
+    log.decision(a,goal,2,true);
+    CHECK(log.disconnected==1 && log.diversions==1);
+    auto b=a;
+    b.memory[goal-1]={Sea,Empty,-1};
+    for(auto doctrine:{Doctrine::Capitals,Doctrine::Group,Doctrine::Hold,
+                       Doctrine::Reserve,Doctrine::Budget,Doctrine::Develop})
+        CHECK(field_orders(a,Policy::Adaptive,doctrine)==field_orders(b,Policy::Adaptive,doctrine));
+    CHECK(explore_frontier(a)==explore_frontier(b));
+    a.troops[0].pos=goal-1;
+    log.decision(a,-1,3,false);
+    CHECK(log.adjacent==3 && log.target_turns==2);
+}
+
+void field_finance() {
+    Game g(7);
+    auto a=front_line();
+    a.supply=1;
+    Player b=a;
+    b.id=1;
+    Player rival=b;
+    FieldLog log;
+    g.first_upkeep=20;
+    g.grow(a,&log);
+    CHECK(a.supply==0 && log.paid==4);
+    g.grow(b,&log);
+    g.first_upkeep=0;
+    g.grow(rival);
+    CHECK(b==rival && log.paid==4);
+    g.grow(a,&log);
+    CHECK(a.supply==3 && log.paid==4);
+}
+
 int main() {
+    field_actions();
+    field_occupation();
+    field_visibility();
+    field_finance();
     late_regional_wins();
     rotation_and_audit();
     study_fog();
@@ -560,5 +678,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"17 suites passed: late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"21 suites passed: tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }
