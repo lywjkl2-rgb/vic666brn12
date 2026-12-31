@@ -50,9 +50,9 @@ def run(seed, games, limit, threads, focus, truces, bonus, *, study=(), field=()
     return parse_run(result, seed, games, limit, study=study, field=field)
 
 
-def parse_run(result, seed, games, limit, *, study=(), field=()):
+def parse_run(result, seed, games, limit, *, study=(), field=(), extra=()):
     reader = csv.DictReader(io.StringIO(result.stdout))
-    if tuple(reader.fieldnames) != COLUMNS + EXTRA + (FIELD if field else AUDIT if study else ()):
+    if tuple(reader.fieldnames) != COLUMNS + EXTRA + (FIELD if field else AUDIT if study else extra):
         raise ValueError("Unexpected campaign schema")
     rows = []
     for i, raw in enumerate(reader):

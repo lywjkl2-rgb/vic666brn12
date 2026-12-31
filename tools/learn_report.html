@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 09 · 70턴의 선택</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f4;color:#172f41;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+main{max-width:1000px;margin:auto;padding:20px}section,header{background:white;margin:16px 0;border-radius:16px;padding:28px 34px}
+header{background:#122d40;color:white}h1,h2,h3,p{margin:5px 0 12px}h1{font-size:32px}h2{font-size:26px;letter-spacing:-.7px}
+small{color:#536b7a;font-size:14px}.tag{font-weight:bold;letter-spacing:1.1px;font-size:14px;color:#08796d}header .tag{color:#8fe5cf}
+.grid,.flow,.ruler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.flow{grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;background:#153447;color:#fff;padding:15px;text-align:center;margin-bottom:20px;border-radius:10px}.flow b{color:#ffda86;display:block}.card{background:#f1f6f9;border-radius:12px;padding:17px}
+.ruler{grid-template-columns:1fr auto 1fr;align-items:center;font-size:14px;color:#526c7d;margin-bottom:14px}.ruler span:last-child{text-align:right}
+input{width:100%;accent-color:#087c70;margin:14px 0}output{font-size:17px;color:#152d40;font-weight:700}
+.badge{display:inline-block;padding:3px 12px;border-radius:6px;background:#087c70;color:white;font-weight:bold}.sci{background:#ad4c25}
+.split{border-top:1px solid #d3e0e7;padding:7px 0;display:flex;justify-content:space-between;gap:8px;font-size:15px;align-items:center}
+select{font:inherit;padding:5px;background:white;border:1px solid #acc3cf;border-radius:6px;color:#1a3648}
+.flex{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.row{margin:9px 0}.bar{height:12px;background:#dbe6eb;border-radius:3px;overflow:hidden}.fill{height:100%;background:#5680ac}
+.note{margin:14px 0 4px;padding:13px 16px;background:#e6f5f1;border-radius:10px;color:#144b46}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:right;border-bottom:1px solid #d9e3eb;padding:9px 4px}td:first-child,th:first-child{text-align:left}
+.axis,.ci{display:grid;grid-template-columns:150px 1fr 172px;gap:10px;align-items:center}.ci{border-top:1px solid #e0e9ed;font-size:15px}.ci b{text-align:right}.axis{color:#526c7d;font-size:14px}.axis div{display:flex;justify-content:space-between}
+.axis span:last-child{text-align:right}.plot{height:47px;position:relative;background:linear-gradient(to right,transparent 49.8%,#91a8b6 49.8%,#91a8b6 50.2%,transparent 50.2%)}
+.line,.dot{position:absolute;background:#087c70;top:50%;height:4px;border-radius:2px;transform:translateY(-50%)}.dot{height:13px;width:13px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid white}
+@media(max-width:735px){main{padding:8px}section,header{padding:18px 14px}.grid{grid-template-columns:1fr}.flow{font-size:13px;gap:5px;padding:11px 7px}h1{font-size:25px}h2{font-size:21px}.ruler{font-size:12px;gap:4px}output{font-size:14px}.card{padding:12px}.axis{display:block}.axis span{display:none}.ci{grid-template-columns:1fr auto;gap:2px;padding-top:8px;font-size:13px}.plot{grid-row:2;grid-column:1/-1;height:30px}td,th{font-size:12px;padding:7px 1px}.split{font-size:13px}}
+</style>
+<main>
+<header><div class="tag">FRONTIER LAB　/　09　　첫 번째 학습 정책</div>
+<h1>70턴, 문화를 이어갈까 과학으로 바꿀까?</h1>
+<p>도시와 정찰 정보를 보고 경로를 한 번 고릅니다. 그 뒤에는 정해진 운영 규칙으로 승부를 끝냅니다. 훈련 중에는 선택한 경로의 최종 승점만 사용했습니다.</p>
+<b id="meta"></b></header>
+<section id="decision"><div class="tag">01　/　학습한 선택 기준</div>
+<h2>같은 상황에서 두 모델은 어떻게 판단할까?</h2>
+<div class="flow"><div><b>1~70턴</b>도시 운영</div>→<div><b>70턴 종료</b>세 표 중 두 표</div>→<div><b>71턴 이후</b>선택한 진로 유지</div></div>
+<div id="demo">
+<label for="gap">현재 산출량이 계속될 때, 과학 과제가 문화보다 얼마나 빨리 열릴까요?</label>
+<input type="range" min="-15" max="15" id="gap" step="1" value="-2">
+<div class="ruler"><span>과학 15턴 늦음</span><output id="label" for="gap"></output><span>과학 15턴 빠름</span></div>
+</div>
+<div class="grid" id="votes"></div>
+<div class="note" id="explain"></div><small>출처는 두 모델의 저장된 투표 기준입니다. 슬라이더는 판단 원리를 보여 주는 가상 예시입니다.</small>
+</section>
+<section id="wins"><div class="tag">02　/　같은 지도의 단독 승률</div>
+<div class="flex"><h2>학습으로 더 이겼을까?</h2><select aria-label="평가 조건 선택" id="scenario">
+<option value="main">기본 상대</option><option value="finalists">결선 상대</option><option value="low">문화 기준 −10%</option><option value="high">문화 기준 +10%</option><option value="dev">개발 지도</option></select></div>
+<p id="caption"></p>
+<div id="bars" class="grid"></div>
+<div class="note" id="gain"></div>
+<small>초록은 학습 정책입니다. 53번 초반의 문화 선택은 기존 53번과 같습니다. 빠른 해금 규칙은 예상 시점이 같을 때 문화를 선택합니다.</small>
+</section>
+<section id="effect"><div class="tag">03　/　승률 차이와 불확실성</div>
+<div class="flex"><h2>상대와 규칙을 바꿔 다시 비교하기</h2><select id="baseline" aria-label="비교 기준 선택"><option value="culture">같은 초반의 문화 선택 대비</option><option value="eta">빠른 해금 규칙 대비</option><option value="science">같은 초반의 과학 선택 대비</option></select></div>
+<p>점은 학습 정책의 승률에서 비교 전략의 승률을 뺀 값입니다. 가로선이 중앙의 0을 지나면 어느 쪽이 강한지 단정하기 어렵습니다.</p>
+<div id="intervals"></div>
+<small>각 지도에서 승패를 짝지어 구한 약 95% 구간입니다. 한쪽만 이긴 지도가 적으면 구간이 부정확합니다. ‘관측 차이 없음’은 두 전략의 단독 승리 지도가 같다는 뜻입니다. 여러 비교를 동시에 보정하지 않았습니다.</small>
+</section>
+<section id="paths"><div class="tag">04　/　선택에 따라 승패가 달라진 지도</div>
+<h2>과학 선택으로만 이길 수 있던 지도는 몇 개일까?</h2>
+<p id="pathinfo"></p>
+<table><thead><tr><th>초반</th><th>둘 다 승</th><th>문화만 승</th><th>과학만 승</th><th>둘 다 승리 못함</th></tr></thead><tbody id="routes"></tbody></table>
+<div id="ceiling" class="note"></div>
+<small>무승부와 시간 초과는 단독 승리에 포함하지 않습니다. 두 경로의 승패 대조는 평가 후에만 수행했습니다.</small>
+</section>
+<section><h2>이 실험이 측정한 범위</h2>
+<p>Frontier Lab 0.9의 모의 대전입니다. 초반은 53번의 문화 시설 우선과 과학·문화 시설을 번갈아 짓는 혼합형을 비교했습니다. 매번 상대 7곳의 보급에 30%를 더했습니다. 200턴이 제한입니다.</p>
+<p>세 개의 독립된 훈련 묶음마다 관측 하나와 기준값 하나를 학습했습니다. 지식과 문화, 자기 도시·인구·보급과 관측한 위협 등 15가지 값이 후보였습니다. 승점은 승리 1, 본인 공동 달성·시간 초과 0.5, 패배 0입니다.</p>
+<p id="method"></p>
+<small>출처는 실험 집계 summary.json과 저장된 모델입니다. 실제 문명 VI에서의 승률은 아직 측정하지 않았습니다.</small></section>
+</main>
+<script>
+const d=__DATA__, e=d.evaluation, $=id=>document.getElementById(id);
+const keys=['53','balanced'],title=k=>k==='53'?'53번 초반':'혼합 초반';
+const num=x=>x.toLocaleString('ko-KR'), pct=x=>x.toFixed(2)+'%', signed=x=>(x>0?'+':'')+x.toFixed(2);
+const arms={culture:'문화 선택',science:'과학 선택',eta:'빠른 해금 규칙',learned:'학습 정책'};
+const fields=['도시 수','인구','보급','전쟁 수','관측한 적 부대','현재 위협','탐색 타일','도시국가 접촉','지식','문화','연구실','극장','과학 남은 턴','문화 남은 턴','해금 차이'];
+const cases={main:'기본 상대',finalists:'결선 상대',low:'문화 기준 −10%',high:'문화 기준 +10%'};
+$('meta').textContent=(d.full?'본 실험':'소규모 실행 점검')+'　·　훈련 '+num(d.training_games)+'판　·　개발 및 평가 '+num(d.games-d.training_games)+'판';
+const interactive=keys.every(k=>d.models[k].voters.every(([f])=>f===14));
+$('demo').hidden=!interactive;
+function votes(){
+ const t=+$('gap').value;
+ $('label').textContent=t?'과학 '+Math.abs(t)+'턴 '+(t<0?'늦음':'빠름'):'동시에 해금';
+ $('votes').innerHTML=keys.map(k=>{
+ const model=d.models[k],rules=model.voters;
+ const chosen=rules.map(([f,c,a])=>(t>c)===!!a),sci=chosen.filter(Boolean).length>=2;
+ return '<div class="card"><div class="flex"><h3>'+title(k)+'</h3>'+(interactive?'<span class="badge '+(sci?'sci':'')+'">'+(sci?'과학':'문화')+'</span>':'')+'</div>'+
+ rules.map(([f,c,a],i)=>'<div class="split"><span>모델 '+(i+1)+'</span><span>'+fields[f]+(a?' &gt; ':' ≤ ')+c+'일 때 과학</span><b>'+(interactive?(chosen[i]?'과학':'문화'):'')+'</b></div>').join('')+'</div>';
+ }).join('');
+ $('explain').textContent='해금 차이 = 문화까지 남은 턴 − 과학까지 남은 턴. '+(interactive?'양수면 과학이 빠릅니다. 슬라이더를 움직여 투표 결과를 확인하세요.':'각 모델에서 기준을 만족하지 않으면 문화를 고릅니다.');
+}
+$('gap').oninput=votes;votes();
+function wins(){
+ const test=e[$('scenario').value],n=test['53'].runs.learned.games;
+ const max=Math.max(1,...keys.flatMap(k=>Object.values(test[k].runs).map(r=>r.win_pct)));
+ $('caption').textContent='각 전략에 같은 지도 '+num(n)+'개를 사용했습니다. 70턴 전후로 탈락한 경기도 전체 승률에 포함합니다.';
+ $('bars').innerHTML=keys.map(k=>{
+ const runs=test[k].runs,r=runs.learned;
+ return '<div class="card"><h3>'+title(k)+'</h3>'+Object.entries(arms).map(([a,label])=>{
+ const x=runs[a];
+ return '<div class="row"><div class="flex"><span>'+label+'</span><b>'+num(x.win)+'승　'+pct(x.win_pct)+'</b></div><div class="bar"><div class="fill" style="width:'+100*x.win_pct/max+'%;background:'+(a==='learned'?'#087c70':'#6583a5')+'"></div></div></div>';
+ }).join('')+'<small>학습 정책이 과학을 선택한 판<br>'+num(r.switches)+' / '+num(r.decisions)+'회 ('+pct(100*r.switches/Math.max(1,r.decisions))+')</small></div>';
+ }).join('');
+ const pair=test['53'].vs.culture;
+ $('gain').textContent='53번 초반에서 학습 정책만 이긴 지도는 '+pair.only_first+'개, 문화 선택만 이긴 지도는 '+pair.only_second+'개입니다. 승률 차이는 '+signed(pair.win_difference_pp)+'%p입니다.';
+}
+$('scenario').onchange=wins;wins();
+function intervals(){
+ const base=$('baseline').value;
+ const groups=keys.map(k=>Object.entries(cases).map(([id,name])=>[name,e[id][k].vs[base]]));
+ const span=Math.max(1,Math.ceil(Math.max(...groups.flat().map(([,p])=>Math.abs(p.win_difference_pp)+p.approx_95_half_width_pp))+.1));
+ $('intervals').innerHTML=groups.map((rows,i)=>'<h3>'+title(keys[i])+'</h3><div class="axis"><span>평가 조건</span><div>−'+span+'<b>0</b>+'+span+'</div><span>차이 ± 반폭 (%p)</span></div>'+rows.map(([name,p])=>{
+ const m=p.win_difference_pp,h=p.approx_95_half_width_pp;
+ return '<div class="ci"><span>'+name+'</span><div class="plot"><i class="line" style="left:'+(50+50*(m-h)/span)+'%;width:'+100*h/span+'%"></i><i class="dot" style="left:'+(50+50*m/span)+'%"></i></div><b>'+(h===0?'관측 차이 없음':signed(m)+' ± '+h.toFixed(2)+'%p')+'</b></div>';
+ }).join('')).join('');
+}
+$('baseline').onchange=intervals;intervals();
+const count=e.main['53'].runs.learned.games;
+$('pathinfo').textContent='기본 상대의 지도 '+num(count)+'개에서 두 고정 경로를 비교했습니다. 초반이 같으면 70턴까지 두 경로에서 본 정보도 같습니다.';
+$('routes').innerHTML=keys.map(k=>{
+ const t=e.main[k],p=t.science_vs_culture,both=t.runs.science.win-p.only_first;
+ return '<tr><td>'+title(k)+'</td>'+[both,p.only_second,p.only_first,count-both-p.only_first-p.only_second].map(x=>'<td>'+num(x)+'</td>').join('')+'</tr>';
+}).join('');
+$('ceiling').textContent='53번 초반에서 학습 정책이 문화 선택보다 더 이길 수 있는 기회는 과학만 이긴 '+e.main['53'].science_vs_culture.only_first+'개 지도에 한정됐습니다. 이 판들을 미리 알아낼 수 있다는 뜻은 아닙니다.';
+$('method').textContent='두 모델은 같은 훈련 지도를 따로 사용했습니다. 총 '+num(d.training_decisions)+'번의 훈련 결정이 있었습니다. 엔진 실행 시간 합계는 '+d.engine_seconds.toFixed(1)+'초입니다. 비교용 53번 원본 재실행은 합계에서 제외했습니다.';
+</script></html>

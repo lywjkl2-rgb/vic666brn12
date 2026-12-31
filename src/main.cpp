@@ -1,4 +1,5 @@
 #include "study.hpp"
+#include "choice.hpp"
 #include <memory>
 #include <atomic>
 #include <charconv>
@@ -34,6 +35,34 @@ static std::vector<Strategy> read_strategies(int maps) {
     }
     if(plans.empty()) throw std::invalid_argument("no strategies");
     return plans;
+}
+
+// Exploration coins are supplied independently of map generation. A frozen
+// policy receives the same three splits on every episode, never a seed.
+static std::vector<ChoicePolicy> read_choices(int maps) {
+    std::string line,mode,token,extra;
+    if(!std::getline(std::cin,line)) throw std::invalid_argument("missing choice policy");
+    std::istringstream in(line);
+    in>>mode;
+    if(mode=="coins") {
+        if(!(in>>token) || in>>extra || token.size()!=size_t(maps) ||
+           token.find_first_not_of("01")!=std::string::npos)
+            throw std::invalid_argument("expected one exploration coin per map");
+        std::vector<ChoicePolicy> policies(maps);
+        for(int i=0;i<maps;++i)
+            policies[i].voters.fill({0,-1,token[i]=='1'});
+        return policies;
+    }
+    if(mode!="vote") throw std::invalid_argument("expected coins or vote");
+    ChoicePolicy policy;
+    for(auto& voter:policy.voters) {
+        std::string f,c,a;
+        if(!(in>>f>>c>>a)) throw std::invalid_argument("expected three policy splits");
+        voter={number(f,0,int(std::size(feature_names))-1),number(c,-1000000,1000000),
+               bool(number(a,0,1))};
+    }
+    if(in>>extra) throw std::invalid_argument("unexpected choice data");
+    return {policy};
 }
 
 static void metrics(std::ostream& out, int seed, const Game& game) {
@@ -79,12 +108,15 @@ int main(int argc,char** argv) try {
     bool study=argc>1 && std::string_view(argv[1])=="study";
     bool field=argc>1 && std::string_view(argv[1])=="field";
     bool search=argc>1 && std::string_view(argv[1])=="search";
-    bool arena=argc>1 && std::string_view(argv[1])=="arena";
+    bool choice=argc>1 && std::string_view(argv[1])=="choice";
+    bool arena=choice || (argc>1 && std::string_view(argv[1])=="arena");
     bool campaign=arena || search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
     if(campaign) { argc--; argv++; }
     Rules rules;
     int view_turn=0;
     if(arena) {
+        if(choice && argc!=7) throw std::invalid_argument(
+            "usage: frontier choice FIRST_SEED MAPS THREADS BONUS ROTATION CULTURE_PCT < policy_and_lineup.txt");
         if(argc!=7 && argc!=8) throw std::invalid_argument(
             "usage: frontier arena FIRST_SEED MAPS THREADS BONUS ROTATION CULTURE_PCT [VIEW_TURN] < lineup.txt");
         rules.rotation=number(argv[5],0,majors-1);
@@ -119,6 +151,8 @@ int main(int argc,char** argv) try {
         plans=read_strategies(maps);
         count=maps*int(plans.size());
     }
+    std::vector<ChoicePolicy> policies;
+    if(choice) policies=read_choices(maps);
     if(arena) {
         plans=read_strategies(1);
         if(plans.size()!=1 && plans.size()!=majors)
@@ -165,8 +199,11 @@ int main(int argc,char** argv) try {
                     CapitalAudit audit;
                     FieldLog log;
                     Result result;
+                    Decision decision;
                     do {
                         result=match->step(rounds,(field || search)?&log:nullptr);
+                        if(choice && result.reason==Finish::Running && match->game.round==choice_turn)
+                            decision.apply(*match,policies[policies.size()==1?0:i]);
                         if(study) audit.sample(match->game);
                     } while(result.reason==Finish::Running && match->game.round!=view_turn);
                     if(view_turn) {
@@ -180,6 +217,10 @@ int main(int argc,char** argv) try {
                     out<<','<<names[int(result.reason)]<<','<<result.winner<<','<<v.era<<','
                        <<v.culture<<','<<v.gold<<','<<v.launches<<','<<v.festivals<<','
                        <<v.treaties<<','<<v.seen_final_project.count()<<','<<result.player_finished;
+                    if(choice) {
+                        out<<','<<decision.action;
+                        for(int value:decision.x) out<<','<<value;
+                    }
                     if(study) audit.write(out,match->game);
                     if(field || search) log.write(out);
                     if(search) out<<','<<i/maps<<','<<log.first_declaration;
@@ -214,6 +255,10 @@ int main(int argc,char** argv) try {
                          "attack_turns,defense_turns,muster_turns,group_turns,retreat_turns,hold_turns,reserve_turns,"
                          "paid,towns50,pop50,reversals,recoveries,attempts,blocked,displaced,no_bypass,diversions";
     if(search) std::cout<<",candidate,first_declaration";
+    if(choice) {
+        std::cout<<",action";
+        for(auto name:feature_names) std::cout<<",obs_"<<name;
+    }
     if(study) std::cout<<",capitals_seen,peak_held,seats_seen_all,seats_held_two,seats_held_three,seats_held_four,seats_ready";
     std::cout<<'\n';
     for(auto& row:rows) std::cout<<row<<'\n';

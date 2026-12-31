@@ -4,6 +4,18 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 9 · 70턴에 진로를 고르는 첫 학습 정책
+
+**기존 53번을 유지합니다.** 주 평가 5,000판에서 기존 53번이 574승(11.48%), 학습 정책이 570승(11.40%)을 기록했습니다. 이 결과는 자체 시뮬레이터의 단독 승률입니다.
+
+![과학 해금이 문화보다 두 턴 늦는 예시에서 53번 초반 모델은 과학, 혼합 초반 모델은 문화를 선택합니다.](research/step-09-decision.png)
+
+훈련 72,000판에서 한 번의 선택과 최종 승점을 연결해 세 개의 투표 기준을 학습했습니다. 초반에 문화 시설을 지은 경우 70턴에 과학으로 바꿔야만 이길 수 있던 지도는 5,000개 중 24개였습니다. 다음에는 첫 시설을 정하기 전으로 선택 시점을 앞당겨 볼 계획입니다.
+
+![같은 지도에서 문화 고정, 과학 고정, 빠른 해금 규칙과 학습 정책을 비교한 단독 승률](research/step-09-wins.png)
+
+[연구일지와 분석](research/step-09.md) · [슬라이더가 있는 HTML 보고서](research/step-09.html) · [저장 모델](research/step-09-model.json) · [집계](research/step-09.json)
+
 ## Step 8 · 상대가 달라져도 53번은 강할까?
 
 **새 지도 2,000개로 88,000판**을 돌렸습니다. 지난 단계 1위인 53번은 상대와 출발지를 바꾼 여덟 조건 모두에서 기존 문화형을 2.00~3.10%p 앞섰습니다. 기본 상대에게 보급을 30% 더 주면 10.35%, 같은 가산을 받은 결선 전략들만 상대하면 5.70%를 기록했습니다.
@@ -62,14 +74,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make arena
+make learn
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/arena.py
+py -3 tools/learn.py
 ```
 
-기본 실행은 CPU 1스레드에서 지도 20개로 880판을 돌립니다. 결과는 `out/arena/report.html`에 저장합니다. 전체 실험은 [Step 8 연구일지](research/step-08.md)의 명령으로 재현할 수 있습니다. 빌드 없이 보려면 [완성된 HTML](research/step-08.html)을 다운로드해 브라우저로 여세요. 이전 실험은 Step 7부터 순서대로 `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드에서 소규모 훈련과 검증 1,432판을 진행합니다. 결과는 `out/learn/report.html`에 저장됩니다. 전체 실험과 모델 재실행은 [Step 9 연구일지](research/step-09.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-09.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 8부터 순서대로 `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.

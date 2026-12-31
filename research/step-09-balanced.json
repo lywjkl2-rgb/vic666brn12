@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "turn": 70,
+  "opening": "balanced",
+  "features": [
+    "towns",
+    "population",
+    "supply",
+    "wars",
+    "rivals",
+    "warnings",
+    "explored",
+    "contacts",
+    "knowledge",
+    "culture",
+    "labs",
+    "theatres",
+    "science_eta",
+    "culture_eta",
+    "eta_gap"
+  ],
+  "voters": [
+    [
+      14,
+      9,
+      1
+    ],
+    [
+      14,
+      2,
+      1
+    ],
+    [
+      14,
+      2,
+      1
+    ]
+  ],
+  "exploration_seeds": [
+    17,
+    43,
+    89
+  ],
+  "full": true,
+  "profile_id": "gs-online-standard-societies-v1",
+  "policy_hash": "99ca3c28cd3a0429a2820df3f87d07c65e1757112a0c049b663a2a265586f65b"
+}

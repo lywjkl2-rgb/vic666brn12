@@ -1,4 +1,5 @@
 #include "study.hpp"
+#include "choice.hpp"
 #include <iostream>
 #include <set>
 
@@ -781,7 +782,73 @@ void arena_visibility() {
     }
 }
 
+void choice_boundary() {
+    Player v;
+    v.population=10;
+    v.cities={0,1};
+    v.knowledge=3182;
+    v.culture=2480;
+    v.order=Inquiry;
+    auto x=observe_choice(v,1,2,2500);
+    CHECK(x[12]==2 && x[13]==2 && x[14]==0);
+    ChoicePolicy policy;
+    policy.voters.fill({14,0,true});
+    CHECK(!policy.science(x));
+    x[14]=1;
+    CHECK(policy.science(x));
+    policy.voters[0].above=false;
+    CHECK(policy.science(x));
+    policy.voters[1].above=false;
+    CHECK(!policy.science(x));
+    Campaign c(29,Focus::Culture,true);
+    Decision d;
+    d.apply(c,policy);
+    CHECK(d.action==-1);
+    for(int i=0;i<70;++i) CHECK(c.step(200).reason==Finish::Running);
+    policy.voters.fill({0,-1,true});
+    d.apply(c,policy);
+    CHECK(d.action==1 && c.commitments[0]==Focus::Science);
+    policy.voters.fill({0,-1,false});
+    d.apply(c,policy);
+    CHECK(d.action==1 && c.commitments[0]==Focus::Science);
+    c.game.players[0].eliminated=70;
+    Decision dead;
+    dead.apply(c,policy);
+    CHECK(dead.action==-1);
+}
+
+void choice_visibility() {
+    Campaign c(463,Focus::Science,true);
+    c.game.strategies[0]=Strategy{4,4,19,2,2,0,Policy::Expansion};
+    for(int i=0;i<70;++i) CHECK(c.step(200).reason==Finish::Running);
+    Campaign b=c;
+    auto& y=b.game.players[0];
+    int remote=-1;
+    for(auto& p:b.game.players) {
+        if(p.id && !p.eliminated && !y.known[p.home]) {remote=p.home; break;}
+    }
+    CHECK(remote>=0);
+    b.game.world.tiles[remote].land=Ridge;
+    b.game.conflict.industry[remote].lab=true;
+    b.game.conflict.industry[remote].project=Project::Launch;
+    b.game.players[1].knowledge+=4000;
+    b.game.players[1].troops[0]={remote,10,0,Unit::Siege};
+    // Preserve visible units, perturb only an unobserved position.
+    if(c.game.players[1].troops[0].hp && y.visible[c.game.players[1].troops[0].pos])
+        b.game.players[1].troops[0]=c.game.players[1].troops[0];
+    b.game.observe(y);
+    b.observe_projects(y);
+    ChoicePolicy policy;
+    policy.voters.fill({14,-5,true});
+    Decision x,z;
+    x.apply(c,policy);
+    z.apply(b,policy);
+    CHECK(x.action>=0 && x.x==z.x && x.action==z.action);
+}
+
 int main() {
+    choice_boundary();
+    choice_visibility();
     arena_policies();
     arena_visibility();
     strategy_controls();
@@ -808,5 +875,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"26 suites passed: arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"28 suites passed: choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }
