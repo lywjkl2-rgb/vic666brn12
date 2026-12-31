@@ -1,5 +1,5 @@
 #include "study.hpp"
-#include "opportunity.hpp"
+#include "joint.hpp"
 #include <iostream>
 #include <set>
 
@@ -1013,7 +1013,63 @@ void opportunity_limits() {
     CHECK(trial.late==1 && trial.departures==1 && trial.deferred==1);
 }
 
+void joint_execution() {
+    Game g(135);
+    for(int mask=0;mask<4;mask++) {
+        JointRun run(mask,60,false);
+        for(int id=0;id<majors;++id) {
+            auto v=construction_choice(48);
+            v.id=id;
+            v.scout_wait=1;
+            g.world.tiles[v.scout].feature=Empty;
+            auto order=decide(v,Policy::Expansion,id==0?Intervention::Settle:Intervention::None);
+            auto original=order;
+            bool enabled=mask & (id==0?1:2);
+            run.choose(v,Policy::Expansion,16,order);
+            if(!enabled) CHECK(order==original);
+            g.execute(v,order);
+            run.executed(v,16);
+            CHECK(v.supply==(enabled?0:id==0?10:38));
+            CHECK((v.settler.pos>=0)==(enabled || id==0));
+            CHECK((v.builder>=0)==(enabled || id!=0));
+            CHECK(run.seats[id].completed==int(enabled));
+            CHECK(run.seats[id].rich==1);
+        }
+    }
+}
+
+void joint_constraints() {
+    auto decide_both=[](Player v,int turn) {
+        JointRun run(3,60,false);
+        auto order=decide(v,Policy::Expansion,turn<=60?Intervention::Settle:Intervention::None);
+        run.choose(v,Policy::Expansion,turn,order);
+        return order;
+    };
+    auto v=construction_choice(48);
+    auto action=decide_both(v,16);
+    CHECK(action.site>=0 && action.work>=0);
+    v.memory[v.home+6]={Ridge,Camp,-1};
+    CHECK(decide_both(v,16)==action);
+    CHECK(decide_both(v,15).work<0);
+    CHECK(decide_both(v,120).site>=0);
+    CHECK(decide_both(v,121).site<0);
+    v.memory[v.home+2].land=Sea;
+    CHECK(decide_both(v,16).work<0);
+    v=construction_choice(79);
+    Conflict::muster(v,v.home);
+    CHECK(v.supply==47 && decide_both(v,16).work<0);
+    CHECK(decide_both(v,61).site<0);
+    v=construction_choice(48);
+    v.builder=v.home+1;
+    CHECK(decide_both(v,16).work<0);
+    v.builder=-1;
+    v.settler.pos=v.home;
+    CHECK(decide_both(v,16).site<0);
+}
+
 int main() {
+    joint_execution();
+    joint_constraints();
     opportunity_visibility();
     opportunity_limits();
     expansion_visibility();
@@ -1048,5 +1104,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"34 suites passed: opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"36 suites passed: joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

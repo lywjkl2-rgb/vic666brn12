@@ -1,5 +1,5 @@
 #include "study.hpp"
-#include "opportunity.hpp"
+#include "joint.hpp"
 #include <memory>
 #include <atomic>
 #include <charconv>
@@ -108,6 +108,7 @@ int main(int argc,char** argv) try {
     bool study=argc>1 && std::string_view(argv[1])=="study";
     bool field=argc>1 && std::string_view(argv[1])=="field";
     bool search=argc>1 && std::string_view(argv[1])=="search";
+    bool joint=argc>1 && std::string_view(argv[1])=="joint";
     bool opportunity=argc>1 && std::string_view(argv[1])=="opportunity";
     bool expansion=argc>1 && std::string_view(argv[1])=="expand";
     bool audit50=argc>1 && std::string_view(argv[1])=="timing50";
@@ -116,14 +117,25 @@ int main(int argc,char** argv) try {
     int features=timing?int(std::size(feature_names)):choice_features;
     int decision_turn=choice_turn;
     Intervention intervention=Intervention::Route;
-    bool arena=opportunity || expansion || choice || (argc>1 && std::string_view(argv[1])=="arena");
+    bool arena=joint || opportunity || expansion || choice || (argc>1 && std::string_view(argv[1])=="arena");
     bool campaign=arena || search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
     if(campaign) { argc--; argv++; }
     Rules rules;
     int view_turn=0;
     Window window;
     bool intervene=false;
+    int joint_mode=0;
+    bool facilities=false;
     if(arena) {
+        if(joint) {
+            if(argc!=10) throw std::invalid_argument(
+                "usage: frontier joint FIRST_SEED MAPS THREADS BONUS ROTATION CULTURE_PCT END FACILITIES SCOPE");
+            window={OpportunityRun::start,number(argv[7],60,OpportunityRun::last),ExpansionMode::Fixed};
+            facilities=number(argv[8],0,1);
+            joint_mode=number(argv[9],0,3);
+            audit50=true;
+            argc-=3;
+        }
         if(opportunity) {
             if(argc!=9) throw std::invalid_argument(
                 "usage: frontier opportunity FIRST_SEED MAPS THREADS BONUS ROTATION CULTURE_PCT END INTERVENE");
@@ -239,6 +251,8 @@ int main(int argc,char** argv) try {
                     Result result;
                     Decision decision;
                     ExpansionRun trial;
+                    std::optional<JointRun> simultaneous;
+                    if(joint) simultaneous.emplace(joint_mode,window.end,facilities);
                     OpportunityRun event;
                     event.end=window.end;
                     event.intervene=intervene;
@@ -248,15 +262,17 @@ int main(int argc,char** argv) try {
                             event.rules[j]=stage[stage.size()==1?0:i];
                         }
                     }
+                    CivilianPolicy* policy_hook=opportunity?&event:nullptr;
+                    if(joint) policy_hook=&*simultaneous;
                     std::array<int,4> progress{};
                     do {
-                        if(expansion || opportunity) trial.before(match->game,window,event.rules);
+                        if(expansion || opportunity || joint) trial.before(match->game,window,event.rules);
                         if(choice && match->game.round==decision_turn)
                             decision.apply(*match,policies[policies.size()==1?0:i],decision_turn,intervention);
-                        result=match->step(rounds,(field || search)?&log:nullptr,opportunity?&event:nullptr);
+                        result=match->step(rounds,(field || search)?&log:nullptr,policy_hook);
                         if(audit50 && match->game.round==50) {
                             const auto& v=match->game.players[0];
-                            if(expansion) trial.losses={v.ceded,v.fallen,v.losses,v.breaches};
+                            if(expansion || joint) trial.losses={v.ceded,v.fallen,v.losses,v.breaches};
                             if(!v.eliminated)
                                 progress={int(v.cities.size()),v.population,v.improvements,v.supply};
                         }
@@ -278,8 +294,9 @@ int main(int argc,char** argv) try {
                         for(int j=0;j<features;++j) out<<','<<decision.x[j];
                     }
                     if(audit50) for(int value:progress) out<<','<<value;
+                    if(expansion || joint) for(int value:trial.losses) out<<','<<value;
+                    if(joint) simultaneous->write(out);
                     if(expansion) {
-                        for(int value:trial.losses) out<<','<<value;
                         for(int j=0;j<2;++j) {
                             out<<','<<trial.actions[j];
                             for(int value:trial.states[j]) out<<','<<value;
@@ -325,8 +342,9 @@ int main(int argc,char** argv) try {
         for(int j=0;j<features;++j) std::cout<<",obs_"<<feature_names[j];
     }
     if(audit50) std::cout<<",cities50,population50,improvements50,supply50";
+    if(expansion || joint) std::cout<<",ceded50,fallen50,losses50,breaches50";
+    if(joint) for(int i=0;i<majors;++i) std::cout<<",eligible"<<i<<",joint"<<i;
     if(expansion) {
-        std::cout<<",ceded50,fallen50,losses50,breaches50";
         for(int j=0;j<2;++j) {
             std::cout<<",keep"<<j;
             for(auto name:expansion_names) std::cout<<",s"<<j<<'_'<<name;

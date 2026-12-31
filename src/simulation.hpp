@@ -6,6 +6,7 @@ namespace lab {
 // The optional policy sees only its own observation and the supply remaining
 // after military recruitment. No world, opponent actions or seed are exposed.
 struct CivilianPolicy {
+    virtual bool handles(int seat) const { return seat==0; }
     virtual void choose(const Player&, Policy, int, Action&)=0;
     virtual void executed(const Player&, int)=0;
     virtual ~CivilianPolicy()=default;
@@ -299,10 +300,13 @@ struct Game {
                        players[i].supply<settlement_cost) log->displaced++;
                 }
             }
-            if(civilian && i==0)
-                civilian->choose(players[i],strategies[i]?strategies[i]->opening:style,round,actions[i]);
+            bool consult=civilian && civilian->handles(i);
+            if(consult) {
+                Policy role=strategies[i]?strategies[i]->opening:(i==0?style:Policy(i%3));
+                civilian->choose(players[i],role,round,actions[i]);
+            }
             execute(players[i],actions[i]);
-            if(civilian && i==0) civilian->executed(players[i],round);
+            if(consult) civilian->executed(players[i],round);
         }
         if(warfare) for(int j=0;j<majors;j++) {
             auto& a=players[(j+round)%majors];

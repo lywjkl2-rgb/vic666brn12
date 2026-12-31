@@ -16,6 +16,8 @@ struct OpportunityRun final : CivilianPolicy {
     int shortfall=0, no_route=0, events=0, rich=0, late=0, departures=0;
     int deferred=0, next_turn=0, changed=0;
     int pending=0, expected=-1;
+    bool allow_joint=false;
+    int completed=0;
 
     void choose(const Player& v, Policy style, int turn, Action& order) override {
         expected=-1;
@@ -50,6 +52,12 @@ struct OpportunityRun final : CivilianPolicy {
         changed+=send!=priority;
         bool enough=v.supply>=settlement_cost+builder_cost;
         rich+=enough;
+        if(allow_joint && enough) {
+            order.work=build.work;
+            order.site=settle.site;
+            expected=2;
+            return;
+        }
         if(!send && enough) { ++deferred; pending=turn+1; }
         departures+=send;
         expected=send;
@@ -58,8 +66,12 @@ struct OpportunityRun final : CivilianPolicy {
     }
 
     void executed(const Player& v,int turn) override {
-        if(expected>=0 && (bool(expected)!=(v.settler.pos>=0) || bool(expected)==(v.builder>=0)))
-            throw std::logic_error("Civilian action was not executed");
+        if(expected>=0) {
+            bool sent=v.settler.pos>=0, started=v.builder>=0;
+            if(sent!=(expected!=0) || started!=(expected!=1))
+                throw std::logic_error("Civilian action was not executed");
+            completed+=sent && started;
+        }
         if(pending==turn) {
             next_turn+=v.settler.pos>=0;
             pending=0;

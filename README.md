@@ -4,6 +4,18 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 13 · 같은 시드에서 비교하기
+
+**같은 지도에서는 Step 11과 Step 12의 기준 전략이 같은 결과를 냈습니다.** 두 코드로 첫 묶음을 각각 돌리면 모두 762/5,000승(15.24%), 둘째 묶음에서는 모두 1,176/8,000승(14.70%)이었습니다. 전략마다 지도당 한 판을 실행해 단독 승수를 전체 판수로 나눕니다.
+
+![과거 두 버전과 시드 묶음을 교차해 비교한 표. 13,000개 지도에서 45개 공통 항목이 일치했습니다.](research/step-13-history.png)
+
+이번에는 고정 지도 2,000개와 새 지도 6,000개를 나눠 총 96,000판을 실행했습니다. 새 지도에서 개척자 출발과 시설 건설을 같은 턴에 허용했을 때, 내 문명만 허용한 경우의 승률 차이는 불확실했습니다. 상대 일곱 문명만 허용하면 내 승률이 2.38%p 낮아졌습니다.
+
+![새 지도 6,000개에서 16~60턴 전략의 단독 승률. 기존 15.28%, 나만 15.10%, 상대만 12.90%, 모두 12.90%](research/step-13-matrix.png)
+
+[연구일지](research/step-13.md) · [시드별 승패를 확인할 수 있는 보고서](research/step-13.html) · [교차 재현](research/step-13-seeds.json) · [본 실험 집계](research/step-13.json)
+
 ## Step 12 · 개척자와 건설자가 모두 준비된 턴의 선택
 
 **16~60턴에 개척자를 우선하는 전략을 유지합니다.** 총 98,000판을 실행했습니다. 새 지도 8,000개에서 기존 전략은 1,176승, 80턴까지 연장한 전략은 1,168승, 실제 선택 기회에만 개입한 학습 모델은 1,134승이었습니다.
@@ -110,14 +122,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make opportunity
+make joint
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/opportunity.py
+py -3 tools/joint.py
 ```
 
-기본 실행은 CPU 1스레드에서 소규모 탐색과 훈련·검증 814판을 진행합니다. 결과는 `out/opportunity/report.html`에 저장됩니다. 전체 실험과 정책 재실행은 [Step 12 연구일지](research/step-12.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-12.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 11부터 순서대로 `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드에서 소규모 비교 실험 480판을 진행합니다. 결과는 `out/joint/report.html`에 저장됩니다. 전체 실험과 정책 재실행은 [Step 13 연구일지](research/step-13.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-13.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 12부터 순서대로 `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
