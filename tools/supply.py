@@ -29,30 +29,34 @@ def collect(folder, threads, full):
     for i, (name, (seed, n)) in enumerate(BATCHES.items()):
         if not full:
             seed, n = 2250000+100*i, 25
-        runs = {}
-        for key in "CDAB":
-            bonus, scope = ARMS[key]
-            tag = name+"_"+key
-            rows, r = joint.run(folder, tag, seed, n, threads, "old", scope, bonus=bonus)
-            if full and name == "anchor" and bonus == 30:
-                ref = anchor["runs"]["old"][scope]
-                if ref["csv_sha256"] != r["csv_sha256"]:
-                    raise ValueError("Step 13 reference CSV changed")
-            path = folder/f"{name}_{key}.csv"
-            (folder/f"{tag}_old_{scope}.csv").replace(path)
-            r["bonus"] = bonus
-            runs[key] = r
-            print(name, key, n, r["win"], r["joint"][0], sum(r["joint"][1:]), flush=True)
-            del rows
-        timing.save(folder/f"{name}.json", dict(seed=seed, games_per_arm=n, runs=runs))
+        refs = {}
+        if full and name == "anchor":
+            refs = {k: anchor["runs"]["old"][ARMS[k][1]] for k in "CD"}
+        run_batch(folder, threads, name, seed, n, ARMS, "CDAB", refs)
 
 
-def read_wins(folder, name, batch):
+def run_batch(folder, threads, name, seed, n, arms, order, refs):
+    runs = {}
+    for key in order:
+        bonus, scope = arms[key]
+        tag = f"{name}_{key}"
+        rows, r = joint.run(folder, tag, seed, n, threads, "old", scope, bonus=bonus)
+        if key in refs and refs[key]["csv_sha256"] != r["csv_sha256"]:
+            raise ValueError(f"Reference CSV changed for {name} {key}")
+        (folder/f"{tag}_old_{scope}.csv").replace(folder/f"{tag}.csv")
+        r["bonus"] = bonus
+        runs[key] = r
+        print(name, key, n, r["win"], r["joint"][0], sum(r["joint"][1:]), flush=True)
+        del rows
+    timing.save(folder/f"{name}.json", dict(seed=seed, games_per_arm=n, runs=runs))
+
+
+def read_wins(folder, name, batch, arms=ARMS):
     """Verify the exact same ordered maps in each arm before pairing."""
     results = {}
     n = batch["games_per_arm"]
     seed = batch["seed"]
-    for key, (bonus, scope) in ARMS.items():
+    for key, (bonus, scope) in arms.items():
         r = batch["runs"][key]
         if (r["bonus"], r["scope"], r["seed"], r["games"], r["strategy"]) != (
                 bonus, scope, seed, n, "old"):
@@ -73,7 +77,7 @@ def read_wins(folder, name, batch):
 def interaction(outcomes):
     # Keep all four outcomes on a map together. The contrasts are correlated.
     counts = Counter()
-    for rows in zip(*(outcomes[k] for k in ARMS), strict=True):
+    for rows in zip(*(outcomes[k] for k in "ABCD"), strict=True):
         if len({r["seed"] for r in rows}) != 1:
             raise ValueError("Unpaired maps")
         a, b, c, d = (int(r["winner"] == 0) for r in rows)
@@ -98,18 +102,20 @@ def per_civ(r):
     return {k: means(k) for k in ("eligible", "joint")}
 
 
-def summarize(folder, threads, full):
+def summarize(folder, threads, full, *, arms=ARMS, version="Frontier Lab 0.14", audit=None):
     batches = {}
     for name in BATCHES:
         b = json.loads((folder/f"{name}.json").read_text(encoding="utf-8"))
-        outcomes = read_wins(folder, name, b)
+        outcomes = read_wins(folder, name, b, arms)
         b["interaction"] = interaction(outcomes)
         b["pairs"] = {k: timing.contrast(outcomes[k[0]], outcomes[k[1]]) for k in PAIRS}
         for r in b["runs"].values():
             r["per_civ"] = per_civ(r)
+        if audit:
+            audit(folder, name, b, outcomes, full)
         batches[name] = b
     runs = [r for b in batches.values() for r in b["runs"].values()]
-    report = dict(version="Frontier Lab 0.14", full=full, threads=threads, primary="fresh",
+    report = dict(version=version, full=full, threads=threads, primary="fresh",
                   opening=vars(arena.load_plans()["53"]), priority=[16,60], civilian_window=[16,120],
                   limit=200, societies=True, truces=True, rotation=0, culture_pct=100,
                   games=sum(r["games"] for r in runs), maps=sum(b["games_per_arm"] for b in batches.values()),
@@ -127,19 +133,19 @@ def verify(report, frozen):
                 raise ValueError(f"Replay mismatch for {name} {key}")
 
 
-def write_report(folder):
-    template = (ROOT/"tools/supply_report.html").read_text(encoding="utf-8")
+def write_report(folder, arms=ARMS, template_name="supply_report.html"):
+    template = (ROOT/"tools"/template_name).read_text(encoding="utf-8")
     report = json.loads((folder/"summary.json").read_text(encoding="utf-8"))
     for name, batch in report["batches"].items():
-        outcomes = read_wins(folder, name, batch)
+        outcomes = read_wins(folder, name, batch, arms)
         batch["flags"] = {key: "".join("1" if r["winner"] == 0 else "0" for r in rows)
                           for key, rows in outcomes.items()}
     payload = json.dumps(report, ensure_ascii=False).replace("<", r"\u003c")
     (folder/"report.html").write_text(template.replace("__DATA__", payload), encoding="utf-8")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def run_cli(description, name, step, collect, summarize, write_report):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--out", type=Path)
     mode = parser.add_mutually_exclusive_group()
@@ -148,17 +154,21 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.threads <= 64:
         parser.error("Choose 1..64 threads")
-    tag = "supply-replay" if args.replay else "supply-main" if args.full else "supply"
+    tag = name + ("-replay" if args.replay else "-main" if args.full else "")
     folder = args.out or ROOT/"out"/tag
     full = args.full or args.replay
     collect(folder, args.threads, full)
     report = summarize(folder, args.threads, full)
     if args.replay:
-        verify(report, json.loads((ROOT/"research/step-14.json").read_text(encoding="utf-8")))
+        verify(report, json.loads((ROOT/f"research/step-{step}.json").read_text(encoding="utf-8")))
         print("All eight CSVs match")
     else:
         write_report(folder)
         print(folder/"report.html")
+
+
+def main():
+    run_cli(__doc__, "supply", 14, collect, summarize, write_report)
 
 
 if __name__ == "__main__":

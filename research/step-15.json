@@ -1,0 +1,728 @@
+{
+  "version": "Frontier Lab 0.15",
+  "full": true,
+  "threads": 4,
+  "primary": "fresh",
+  "opening": {
+    "declare_at": 4,
+    "recruit_at": 4,
+    "reserve": 19,
+    "army_limit": 2,
+    "defense_range": 2,
+    "science_pct": 0,
+    "opening": 1
+  },
+  "priority": [
+    16,
+    60
+  ],
+  "civilian_window": [
+    16,
+    120
+  ],
+  "limit": 200,
+  "societies": true,
+  "truces": true,
+  "rotation": 0,
+  "culture_pct": 100,
+  "games": 56000,
+  "maps": 14000,
+  "engine_seconds": 81.3309,
+  "pair_cutoff": 0.0125,
+  "batches": {
+    "anchor": {
+      "seed": 2100000,
+      "games_per_arm": 2000,
+      "runs": {
+        "A": {
+          "games": 2000,
+          "win": 523,
+          "draw": 89,
+          "loss": 1388,
+          "timeout": 0,
+          "win_pct": 26.15,
+          "global_endings": {
+            "culture": 1141,
+            "science": 672,
+            "draw": 187
+          },
+          "mean": {
+            "turn": 129.694,
+            "survived": 1,
+            "cities": 6.4135,
+            "battles": 55.799,
+            "treaties": 2.95,
+            "threats_seen": 1.2615
+          },
+          "engine_seconds": 2.94371,
+          "games_per_second": 679.4,
+          "csv_sha256": "0d9c4ebc0f001223b60d0affef378049c61363c6ce1b745f49af0a5ad1e4a7ae",
+          "seed": 2100000,
+          "strategy": "old",
+          "scope": "off",
+          "end": 60,
+          "facilities": 0,
+          "progress": {
+            "cities50": 4.7665,
+            "population50": 17.427,
+            "improvements50": 4.225,
+            "supply50": 118.2735,
+            "ceded50": 0.0355,
+            "fallen50": 0.495,
+            "losses50": 0.6055,
+            "breaches50": 0.972
+          },
+          "eligible": [
+            4139,
+            5128,
+            5295,
+            5546,
+            5058,
+            5307,
+            5478,
+            5106
+          ],
+          "joint": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maps_joint": 0,
+          "bonus": 0,
+          "per_civ": {
+            "eligible": {
+              "own": 2.0695,
+              "rivals": 2.637
+            },
+            "joint": {
+              "own": 0.0,
+              "rivals": 0.0
+            }
+          }
+        },
+        "D": {
+          "games": 2000,
+          "win": 424,
+          "draw": 82,
+          "loss": 1494,
+          "timeout": 0,
+          "win_pct": 21.2,
+          "global_endings": {
+            "culture": 1103,
+            "draw": 174,
+            "science": 723
+          },
+          "mean": {
+            "turn": 128.7855,
+            "survived": 0.9995,
+            "cities": 6.409,
+            "battles": 54.9115,
+            "treaties": 2.9065,
+            "threats_seen": 1.2765
+          },
+          "engine_seconds": 2.89036,
+          "games_per_second": 692.0,
+          "csv_sha256": "5b3d364a60dfa647265b019b682877c3437b6b08218f3f212c75f31cc104d9bc",
+          "seed": 2100000,
+          "strategy": "old",
+          "scope": "all",
+          "end": 60,
+          "facilities": 0,
+          "progress": {
+            "cities50": 4.7615,
+            "population50": 17.4835,
+            "improvements50": 4.294,
+            "supply50": 118.2565,
+            "ceded50": 0.034,
+            "fallen50": 0.5155,
+            "losses50": 0.6065,
+            "breaches50": 0.9715
+          },
+          "eligible": [
+            4163,
+            5038,
+            5246,
+            5538,
+            4997,
+            5217,
+            5412,
+            5011
+          ],
+          "joint": [
+            4163,
+            5038,
+            5246,
+            5538,
+            4997,
+            5217,
+            5412,
+            5011
+          ],
+          "maps_joint": 1844,
+          "bonus": 0,
+          "per_civ": {
+            "eligible": {
+              "own": 2.0815,
+              "rivals": 2.604214285714286
+            },
+            "joint": {
+              "own": 2.0815,
+              "rivals": 2.604214285714286
+            }
+          }
+        },
+        "B": {
+          "games": 2000,
+          "win": 520,
+          "draw": 87,
+          "loss": 1393,
+          "timeout": 0,
+          "win_pct": 26.0,
+          "global_endings": {
+            "culture": 1153,
+            "science": 666,
+            "draw": 181
+          },
+          "mean": {
+            "turn": 129.671,
+            "survived": 1,
+            "cities": 6.415,
+            "battles": 55.6575,
+            "treaties": 2.9455,
+            "threats_seen": 1.2595
+          },
+          "engine_seconds": 2.85554,
+          "games_per_second": 700.4,
+          "csv_sha256": "da2351fb02a36b98386f1fd5dc727bb7a5141370c356bf676fc6a17231f5fa5f",
+          "seed": 2100000,
+          "strategy": "old",
+          "scope": "self",
+          "end": 60,
+          "facilities": 0,
+          "progress": {
+            "cities50": 4.769,
+            "population50": 17.4995,
+            "improvements50": 4.3015,
+            "supply50": 119.4855,
+            "ceded50": 0.035,
+            "fallen50": 0.493,
+            "losses50": 0.607,
+            "breaches50": 0.972
+          },
+          "eligible": [
+            4190,
+            5132,
+            5301,
+            5552,
+            5064,
+            5310,
+            5475,
+            5107
+          ],
+          "joint": [
+            4190,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maps_joint": 1854,
+          "bonus": 0,
+          "per_civ": {
+            "eligible": {
+              "own": 2.095,
+              "rivals": 2.638642857142857
+            },
+            "joint": {
+              "own": 2.095,
+              "rivals": 0.0
+            }
+          }
+        },
+        "C": {
+          "games": 2000,
+          "win": 423,
+          "draw": 76,
+          "loss": 1501,
+          "timeout": 0,
+          "win_pct": 21.15,
+          "global_endings": {
+            "culture": 1109,
+            "draw": 164,
+            "science": 727
+          },
+          "mean": {
+            "turn": 128.811,
+            "survived": 0.9995,
+            "cities": 6.4075,
+            "battles": 54.8655,
+            "treaties": 2.909,
+            "threats_seen": 1.284
+          },
+          "engine_seconds": 2.87249,
+          "games_per_second": 696.3,
+          "csv_sha256": "bece63c7a8d94393806186688f93dbecf47ddd83bebf407bde985323e42cde86",
+          "seed": 2100000,
+          "strategy": "old",
+          "scope": "others",
+          "end": 60,
+          "facilities": 0,
+          "progress": {
+            "cities50": 4.76,
+            "population50": 17.413,
+            "improvements50": 4.219,
+            "supply50": 116.956,
+            "ceded50": 0.0345,
+            "fallen50": 0.5195,
+            "losses50": 0.606,
+            "breaches50": 0.9715
+          },
+          "eligible": [
+            4112,
+            5041,
+            5247,
+            5536,
+            4994,
+            5215,
+            5411,
+            5013
+          ],
+          "joint": [
+            0,
+            5041,
+            5247,
+            5536,
+            4994,
+            5215,
+            5411,
+            5013
+          ],
+          "maps_joint": 0,
+          "bonus": 0,
+          "per_civ": {
+            "eligible": {
+              "own": 2.056,
+              "rivals": 2.6040714285714284
+            },
+            "joint": {
+              "own": 0.0,
+              "rivals": 2.6040714285714284
+            }
+          }
+        }
+      },
+      "interaction": {
+        "differences": {
+          "-2": 2,
+          "-1": 27,
+          "0": 1937,
+          "1": 33,
+          "2": 1
+        },
+        "maps": 2000,
+        "effect_pp": 0.2,
+        "standard_error_pp": 0.4243465977447077,
+        "ci95_pp": [
+          -0.631719331579627,
+          1.0317193315796271
+        ],
+        "excludes_zero": false
+      },
+      "pairs": {
+        "BA": {
+          "win_difference_pp": -0.15,
+          "approx_95_half_width_pp": 0.5457,
+          "only_first": 14,
+          "only_second": 17,
+          "p": 0.720100131817162,
+          "no_opportunity": 146
+        },
+        "DC": {
+          "win_difference_pp": 0.05,
+          "approx_95_half_width_pp": 0.727,
+          "only_first": 28,
+          "only_second": 27,
+          "p": 1.0,
+          "no_opportunity": 156
+        },
+        "CA": {
+          "win_difference_pp": -5,
+          "approx_95_half_width_pp": 1.7995,
+          "only_first": 121,
+          "only_second": 221,
+          "p": 7.025208969663153e-08,
+          "no_opportunity": 0
+        },
+        "DB": {
+          "win_difference_pp": -4.8,
+          "approx_95_half_width_pp": 1.7845,
+          "only_first": 120,
+          "only_second": 216,
+          "p": 1.8192668514327902e-07,
+          "no_opportunity": 0
+        }
+      },
+      "overall": {
+        "win_difference_pp": -4.95,
+        "approx_95_half_width_pp": 1.8289,
+        "only_first": 127,
+        "only_second": 226
+      }
+    },
+    "fresh": {
+      "seed": 2400000,
+      "games_per_arm": 12000,
+      "runs": {
+        "A": {
+          "games": 12000,
+          "win": 3005,
+          "draw": 496,
+          "loss": 8499,
+          "timeout": 0,
+          "win_pct": 25.0417,
+          "global_endings": {
+            "science": 3870,
+            "draw": 1061,
+            "culture": 7069
+          },
+          "mean": {
+            "turn": 129.7608,
+            "survived": 0.9992,
+            "cities": 6.3982,
+            "battles": 55.5594,
+            "treaties": 2.941,
+            "threats_seen": 1.2714
+          },
+          "engine_seconds": 17.5139,
+          "games_per_second": 685.2,
+          "csv_sha256": "03d5dac90c91a48a7228570431f5b9947889897d26615a64d3095904def52949",
+          "seed": 2400000,
+          "strategy": "old",
+          "scope": "off",
+          "end": 60,
+          "facilities": 0,
+          "progress": {
+            "cities50": 4.755833333333333,
+            "population50": 17.35675,
+            "improvements50": 4.2058333333333335,
+            "supply50": 117.90116666666667,
+            "ceded50": 0.034916666666666665,
+            "fallen50": 0.49475,
+            "losses50": 0.5938333333333333,
+            "breaches50": 0.9363333333333334
+          },
+          "eligible": [
+            24820,
+            30902,
+            31518,
+            33691,
+            30655,
+            31331,
+            33555,
+            30255
+          ],
+          "joint": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maps_joint": 0,
+          "bonus": 0,
+          "per_civ": {
+            "eligible": {
+              "own": 2.0683333333333334,
+              "rivals": 2.64175
+            },
+            "joint": {
+              "own": 0.0,
+              "rivals": 0.0
+            }
+          }
+        },
+        "D": {
+          "games": 12000,
+          "win": 2536,
+          "draw": 490,
+          "loss": 8974,
+          "timeout": 0,
+          "win_pct": 21.1333,
+          "global_endings": {
+            "science": 4065,
+            "culture": 6885,
+            "draw": 1050
+          },
+          "mean": {
+            "turn": 128.6859,
+            "survived": 0.9992,
+            "cities": 6.4028,
+            "battles": 55.2505,
+            "treaties": 2.9025,
+            "threats_seen": 1.2622
+          },
+          "engine_seconds": 17.3062,
+          "games_per_second": 693.4,
+          "csv_sha256": "5767d66c537f677bdccd0c86d0b81129833139f1aede96bebdf1d3061fc11406",
+          "seed": 2400000,
+          "strategy": "old",
+          "scope": "all",
+          "end": 60,
+          "facilities": 0,
+          "progress": {
+            "cities50": 4.748,
+            "population50": 17.415666666666667,
+            "improvements50": 4.2835,
+            "supply50": 118.15858333333334,
+            "ceded50": 0.03425,
+            "fallen50": 0.5075833333333334,
+            "losses50": 0.5944166666666667,
+            "breaches50": 0.9355833333333333
+          },
+          "eligible": [
+            25102,
+            30309,
+            31191,
+            33315,
+            30025,
+            30884,
+            33144,
+            29784
+          ],
+          "joint": [
+            25102,
+            30309,
+            31191,
+            33315,
+            30025,
+            30884,
+            33144,
+            29784
+          ],
+          "maps_joint": 11116,
+          "bonus": 0,
+          "per_civ": {
+            "eligible": {
+              "own": 2.091833333333333,
+              "rivals": 2.603
+            },
+            "joint": {
+              "own": 2.091833333333333,
+              "rivals": 2.603
+            }
+          }
+        },
+        "B": {
+          "games": 12000,
+          "win": 3023,
+          "draw": 518,
+          "loss": 8459,
+          "timeout": 0,
+          "win_pct": 25.1917,
+          "global_endings": {
+            "science": 3865,
+            "draw": 1091,
+            "culture": 7044
+          },
+          "mean": {
+            "turn": 129.7483,
+            "survived": 0.9991,
+            "cities": 6.4015,
+            "battles": 55.5372,
+            "treaties": 2.9407,
+            "threats_seen": 1.2696
+          },
+          "engine_seconds": 17.9644,
+          "games_per_second": 668.0,
+          "csv_sha256": "618f28e446677dc291dfe811b8912a5ea8a91f8abd3429400eeb280178093e5e",
+          "seed": 2400000,
+          "strategy": "old",
+          "scope": "self",
+          "end": 60,
+          "facilities": 0,
+          "progress": {
+            "cities50": 4.756333333333333,
+            "population50": 17.428416666666667,
+            "improvements50": 4.286833333333333,
+            "supply50": 119.15791666666667,
+            "ceded50": 0.035,
+            "fallen50": 0.496,
+            "losses50": 0.5944166666666667,
+            "breaches50": 0.9361666666666667
+          },
+          "eligible": [
+            25189,
+            30911,
+            31533,
+            33707,
+            30657,
+            31325,
+            33550,
+            30262
+          ],
+          "joint": [
+            25189,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maps_joint": 11116,
+          "bonus": 0,
+          "per_civ": {
+            "eligible": {
+              "own": 2.099083333333333,
+              "rivals": 2.642202380952381
+            },
+            "joint": {
+              "own": 2.099083333333333,
+              "rivals": 0.0
+            }
+          }
+        },
+        "C": {
+          "games": 12000,
+          "win": 2542,
+          "draw": 458,
+          "loss": 9000,
+          "timeout": 0,
+          "win_pct": 21.1833,
+          "global_endings": {
+            "science": 4088,
+            "culture": 6893,
+            "draw": 1019
+          },
+          "mean": {
+            "turn": 128.6839,
+            "survived": 0.9991,
+            "cities": 6.3983,
+            "battles": 55.2693,
+            "treaties": 2.9026,
+            "threats_seen": 1.2632
+          },
+          "engine_seconds": 16.9843,
+          "games_per_second": 706.5,
+          "csv_sha256": "3a84ccdfa0469cb427802b3dc6b9ad3269886bc83edad211b5a13ebaa1a0cc81",
+          "seed": 2400000,
+          "strategy": "old",
+          "scope": "others",
+          "end": 60,
+          "facilities": 0,
+          "progress": {
+            "cities50": 4.747416666666667,
+            "population50": 17.3455,
+            "improvements50": 4.201666666666667,
+            "supply50": 116.90733333333333,
+            "ceded50": 0.03358333333333333,
+            "fallen50": 0.5079166666666667,
+            "losses50": 0.594,
+            "breaches50": 0.9356666666666666
+          },
+          "eligible": [
+            24760,
+            30315,
+            31184,
+            33309,
+            30009,
+            30883,
+            33143,
+            29783
+          ],
+          "joint": [
+            0,
+            30315,
+            31184,
+            33309,
+            30009,
+            30883,
+            33143,
+            29783
+          ],
+          "maps_joint": 0,
+          "bonus": 0,
+          "per_civ": {
+            "eligible": {
+              "own": 2.0633333333333335,
+              "rivals": 2.6026904761904763
+            },
+            "joint": {
+              "own": 0.0,
+              "rivals": 2.6026904761904763
+            }
+          }
+        }
+      },
+      "interaction": {
+        "differences": {
+          "-2": 6,
+          "-1": 209,
+          "0": 11592,
+          "1": 189,
+          "2": 4
+        },
+        "maps": 12000,
+        "effect_pp": -0.2,
+        "standard_error_pp": 0.17440145638439802,
+        "ci95_pp": [
+          -0.5418268545134202,
+          0.1418268545134201
+        ],
+        "excludes_zero": false
+      },
+      "pairs": {
+        "BA": {
+          "win_difference_pp": 0.15,
+          "approx_95_half_width_pp": 0.2654,
+          "only_first": 141,
+          "only_second": 123,
+          "p": 0.2954191397606367,
+          "no_opportunity": 884
+        },
+        "DC": {
+          "win_difference_pp": -0.05,
+          "approx_95_half_width_pp": 0.252,
+          "only_first": 116,
+          "only_second": 122,
+          "p": 0.7459383273676196,
+          "no_opportunity": 884
+        },
+        "CA": {
+          "win_difference_pp": -3.8583,
+          "approx_95_half_width_pp": 0.7167,
+          "only_first": 740,
+          "only_second": 1203,
+          "p": 6.215407556946766e-26,
+          "no_opportunity": 0
+        },
+        "DB": {
+          "win_difference_pp": -4.0583,
+          "approx_95_half_width_pp": 0.7226,
+          "only_first": 745,
+          "only_second": 1232,
+          "p": 4.456352159483484e-28,
+          "no_opportunity": 0
+        }
+      },
+      "overall": {
+        "win_difference_pp": -3.9083,
+        "approx_95_half_width_pp": 0.7244,
+        "only_first": 758,
+        "only_second": 1227
+      }
+    }
+  }
+}

@@ -4,6 +4,16 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 15 · 누구에게 동시 행동을 허용하면 승률이 바뀔까?
+
+**상대 일곱 문명에 동시 행동을 허용하자 내 단독 승률이 약 4%p 낮아졌습니다.** 내 문명에 허용할 때의 변화는 +0.150%p와 −0.050%p로 방향을 판정하기 어려웠습니다. 동시 행동은 개척자가 출발하는 턴에 건설자가 시설 건설도 시작하는 규칙입니다.
+
+![신규 지도 12,000개에서 내 단독 승률은 기존 25.04%, 나만 허용 25.19%, 상대만 허용 21.18%, 모두 허용 21.13%](research/step-15-rates.png)
+
+상대 보급 수입 가산을 0%로 고정했습니다. 독립 검증용 지도 12,000개와 고정 비교용 지도 2,000개에 네 조건을 각각 한 번씩 적용해 56,000판을 진행했습니다. 기존 정책으로 측정한 모의실험 결과입니다.
+
+[Step 15 연구일지](research/step-15.md) · [시드별 보고서](research/step-15.html) · [집계](research/step-15.json) · [직접 실행](#직접-실행)
+
 ## Step 14 · 상대 보급과 동시 행동
 
 **상대에게 보급을 더 주지 않아도 모든 문명이 개척자 출발과 건설자의 시설 건설을 같은 턴에 할 수 있게 되면 내 단독 승률은 3.725%p 낮아졌습니다.** 보급은 시뮬레이터의 모의 자원입니다. 상대 일곱 문명의 보급 수입을 30% 늘린 조건에서는 3.250%p 낮아졌습니다.
@@ -132,14 +142,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make supply
+make roles
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/supply.py
+py -3 tools/roles.py
 ```
 
-기본 실행은 CPU 1스레드에서 소규모 비교 실험 200판을 진행합니다. 결과는 `out/supply/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 14 연구일지](research/step-14.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-14.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 13부터 순서대로 `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드에서 소규모 비교 실험 200판을 진행합니다. 결과는 `out/roles/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 15 연구일지](research/step-15.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-15.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 14부터 순서대로 `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
