@@ -1067,7 +1067,29 @@ void joint_constraints() {
     CHECK(decide_both(v,16).site<0);
 }
 
+void supply_control() {
+    Game equal(2250011,true,0), bonus(2250011,true,30);
+    CHECK(equal.players==bonus.players);
+    for(int i=0;i<majors;++i) {
+        auto& a=equal.players[i];
+        auto& b=bonus.players[i];
+        a.supply=b.supply=0;
+        a.troops[0]=b.troops[0]={a.home,5,0};
+        // Recover gross income by adding back one unit's upkeep per turn.
+        for(int t=1;t<=30;++t) {
+            equal.grow(a);
+            bonus.grow(b);
+            int gross=a.supply+2*t;
+            CHECK(100*(b.supply+2*t)+b.bonus_credit==gross*(i==0?100:130));
+            CHECK(b.bonus_credit>=0 && b.bonus_credit<100);
+            CHECK(a.population==b.population && a.knowledge==b.knowledge);
+            if(i==0) CHECK(a==b);
+        }
+    }
+}
+
 int main() {
+    supply_control();
     joint_execution();
     joint_constraints();
     opportunity_visibility();
@@ -1104,5 +1126,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"36 suites passed: joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"37 suites passed: supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

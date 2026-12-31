@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 14 · 보급 가산과 동시 행동</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#18374a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}header,section{background:white;margin:15px 0;padding:24px 32px;border-radius:15px}
+header{background:#123248;color:white}h1,h2,h3,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.6px}h3{font-size:16px}
+.k{color:#057768;letter-spacing:1.1px;font-weight:700;font-size:14px}header .k{color:#91e7cf}
+small{display:block;color:#4b6374;margin-top:12px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+select,input,button{color:#18374a;font:inherit;background:white;border:1px solid #aec3cc;border-radius:7px;padding:6px 8px;max-width:100%}
+button,select{cursor:pointer}button{background:#154663;color:white;border-color:transparent}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 4px;border-bottom:1px solid #d9e3e8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f6f8;color:#3f5868}tbody th{background:none}td b,.win{color:#007564}.win{font-weight:bold}.picked{background:#eaf6f3}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.card{border:1px solid #d5e0e5;border-radius:12px;padding:14px 17px}
+.card b{font-size:25px}.card h3{margin:0}.card small{margin-top:4px}
+.legend{font-size:14px;color:#426074;margin:8px 0}.legend span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;background:var(--c)}
+.legend span{margin-right:14px}.track{background:#e5edf1;border-radius:4px;overflow:hidden}.track i{display:block;background:var(--c);height:19px;border-radius:4px}
+.bar{display:grid;grid-template-columns:96px 1fr 86px 80px;align-items:center;gap:10px;margin:9px 0}
+.bar strong,.bar span{text-align:right}.bar strong{color:var(--c);font-size:18px}
+.group{border-top:1px solid #dae4e9;padding:12px 0 3px}.group h3{margin:0}.group em{font-style:normal;color:#80501e;font-weight:bold}
+#activity .bar{grid-template-columns:95px 1fr 70px}
+.signed{color:#0a6e64}.ci{position:relative;margin:26px 6% 0;height:14px;background:linear-gradient(90deg,#f6e8d5 50%,#dbf2ed 50%);border-radius:4px}
+.ci:before{position:absolute;left:50%;top:-11px;height:36px;border-left:2px solid #647987;content:""}
+.ci i,.ci b{display:block;background:#15394e;position:absolute;top:5px;height:4px}.ci b{top:-2px;width:18px;height:18px;transform:translateX(-50%);border-radius:50%}
+.axis{display:flex;justify-content:space-between;margin:12px 4% 0;font-size:13px;color:#496576}
+input{width:125px}
+@media(max-width:710px){main{padding:7px}header,section{padding:17px 11px}h1{font-size:24px}h2{font-size:21px}.card{padding:10px}.card b{font-size:18px}.card small,small{font-size:13px}.cards{gap:6px}td,th{font-size:12px;padding:7px 2px}h3{font-size:14px}button,input,select{font-size:14px}.note{padding:10px}.bar{grid-template-columns:59px 1fr 53px 55px;gap:4px;font-size:12px}.bar strong{font-size:13px}.group em{font-size:14px}.legend{font-size:12px}#activity .bar{grid-template-columns:74px 1fr 40px}.track i{height:15px}.axis{font-size:11px}.axis span{max-width:43%}}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　14　　보급과 확장</div>
+<h1>상대의 보급이 늘면 동시 행동이 더 불리할까?</h1>
+<p id="intro"></p><p>보급은 이 시뮬레이터에서 유닛 훈련과 시설 건설 등에 쓰는 모의 자원입니다. 가산은 상대 일곱 문명의 보급 수입에만 적용합니다.</p><div class="line"><span>아래 모든 그림의 지도 묶음</span><select id="batch" aria-label="시드 묶음"><option value="fresh">독립 검증용</option><option value="anchor">고정 비교용</option></select></div></header>
+<section id="rates"><div class="k">01　/　같은 지도에서 비교한 단독 승률</div>
+<h2 id="title"></h2><p id="caption"></p>
+<div class="legend"><span style="--c:#235677">기존 규칙</span><span style="--c:#087769">모두 동시 행동 허용</span></div>
+<div id="bars"></div>
+<small>각 조건에서 같은 시드에 한 판씩 실행했습니다. 개척자 출발과 건설자의 시설 건설을 같은 턴에 허용하면 내 승률이 얼마나 바뀌는지 비교합니다.</small></section>
+<section id="effect"><div class="k">02　/　두 효과의 차이</div>
+<h2 id="effectTitle"></h2><div class="cards" id="deltas"></div>
+<div class="note" id="result"></div>
+<div class="ci"><i id="interval"></i><b id="dot"></b></div>
+<div class="axis"><span>가산 시 하락 폭 증가</span><span>0</span><span>가산 시 하락 폭 감소</span></div>
+<small id="detail"></small></section>
+<section id="counts"><div class="k">03　/　실제로 두 행동을 함께 시작한 횟수</div>
+<h2 id="countTitle"></h2><p>모든 문명에 동시 행동을 허용한 B와 D를 비교합니다. 상대 횟수는 일곱 문명의 합계를 7과 판수로 나눴습니다.</p>
+<div id="activity"></div><div class="note" id="frequency"></div>
+<small>16~120턴에 군사 유닛 훈련비를 낸 뒤 보급 48 이상이 남아야 합니다. 개척자 출발에 38, 시설 건설에 10이 듭니다. 탈락한 판도 분모에 포함합니다.</small></section>
+<section id="paired"><div class="k">04　/　한 조건만 바꾼 네 비교</div>
+<h2 id="pairTitle"></h2><p>앞 조건에서만 단독 승리한 지도와 뒤 조건에서만 단독 승리한 지도를 셉니다.</p>
+<table><thead><tr><th>바꾼 조건</th><th>앞만 승리</th><th>뒤만 승리</th><th>승률 차이</th><th>p</th></tr></thead><tbody id="pairs"></tbody></table>
+<small id="signal"></small></section>
+<section id="progress"><div class="k">05　/　내 문명의 50턴 기록</div><h2 id="stateTitle"></h2>
+<table><thead><tr><th>판당 평균</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody id="stats"></tbody></table>
+<small>A·B는 가산 0%, C·D는 +30%입니다. B·D에서 동시 행동을 허용했습니다. 탈락한 판의 보유량은 0으로, 손실은 누적으로 기록했습니다.</small></section>
+<section id="seeds"><div class="k">06　/　시드별 승리 기록</div><h2 id="seedTitle"></h2>
+<p>같은 행은 같은 지도입니다. 단독 승리는 1, 공동 달성·시간 초과·패배는 0입니다. 마지막 열은 그 지도의 (D−C)−(B−A)입니다.</p>
+<div class="line"><label>시드 <input id="seed" type="number" step="1"></label><button id="next">다음 차이 보기</button></div>
+<table><thead><tr><th>시드</th><th>A</th><th>B</th><th>C</th><th>D</th><th>효과 차이</th></tr></thead><tbody id="rows"></tbody></table>
+<small id="coverage"></small></section>
+<section><h2>실험 조건</h2>Frontier Lab 0.14 자체 모의실험 · 문화 중심 53번 · 16~60턴 개척자 우선 · 8문명 · 비밀결사와 휴전 사용 · 최대 200턴. 상대 보급 가산은 다른 일곱 문명의 보급 수입에만 적용합니다. 실제 문명 VI 승률과 노트북 성능은 아직 측정하지 않았습니다.</section>
+</main>
+<script>
+const d=__DATA__;
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('ko-KR');
+const signed=x=>(x>0?'+':'')+x.toFixed(3)+'%p',keys=['A','B','C','D'];
+const colors=['#235677','#087769'];
+const tags={BA:'B−A · 동시 행동',DC:'D−C · 동시 행동',CA:'C−A · 보급 가산',DB:'D−B · 보급 가산'};
+$('intro').textContent=(d.full?'본 실험':'소규모 동작 점검')+' · '+fmt(d.maps)+'개 지도 × 4조건 · 총 '+fmt(d.games)+'판';
+let batch, deltas, edges;
+function showSeed(){
+ const i=Math.max(0,Math.min(batch.games_per_arm-1,Math.trunc(Number($('seed').value))-batch.seed));
+ $('seed').value=i+batch.seed;
+ const start=Math.max(0,Math.min(i-2,batch.games_per_arm-5));
+ let html='';
+ for(let j=start;j<Math.min(start+5,batch.games_per_arm);j++) {
+  html+='<tr class="'+(i===j?'picked':'')+'"><th>'+(batch.seed+j)+'</th>'+keys.map(k=>batch.flags[k][j]==='1'?'<td class="win">1</td>':'<td>0</td>').join('')+'<td>'+deltas[j]+'</td></tr>';
+ }
+ $('rows').innerHTML=html;
+}
+function bar(label,value,max,text,info,i){
+ return '<div class="bar" style="--c:'+colors[i]+'"><b>'+label+'</b><div class="track"><i style="width:'+100*value/max+'%"></i></div>'+info+'<strong>'+text+'</strong></div>';
+}
+function render(){
+ const name=$('batch').value, primary=d.full&&name==='fresh';
+ batch=d.batches[name];
+ const title=d.full?(primary?'독립 검증':'고정 비교'):'동작 점검 '+(name==='fresh'?'2':'1');
+ const r=batch.runs, n=batch.games_per_arm, p=batch.pairs, x=batch.interaction;
+ $('title').textContent=title+' · 조건별 '+fmt(n)+'판';
+ $('caption').textContent='시드 '+batch.seed+'~'+(batch.seed+n-1)+' · 16~60턴 개척자 우선 전략 고정';
+ const max=Math.max(1,...keys.map(k=>r[k].win));
+ $('bars').innerHTML=[['A','B'],['C','D']].map(([a,b])=>'<div class="group"><div class="line"><h3>상대 보급 가산 '+r[a].bonus+'%</h3><em>동시 행동 효과 '+signed(p[b+a].win_difference_pp)+'</em></div>'+[a,b].map((k,i)=>bar(k+(i?' · 허용':' · 기존'),r[k].win,max,r[k].win_pct.toFixed(2)+'%','<span>'+fmt(r[k].win)+'승</span>',i)).join('')+'</div>').join('');
+ $('effectTitle').textContent=title+' · 보급 가산에 따라 동시 행동 효과가 달라졌을까?';
+ $('deltas').innerHTML=['BA','DC'].map(k=>'<div class="card"><h3>가산 '+r[k[0]].bonus+'% · '+k[0]+'−'+k[1]+'</h3><b>'+signed(p[k].win_difference_pp)+'</b><small>허용 시 단독 승수 변화 '+(r[k[0]].win-r[k[1]].win)+'승</small></div>').join('');
+ const [lo,hi]=x.ci95_pp, extent=Math.max(1,Math.abs(lo),Math.abs(hi))*1.16;
+ $('result').textContent='(D−C) − (B−A) = '+signed(x.effect_pp)+'　·　근사 95% 신뢰구간 '+signed(lo)+' ~ '+signed(hi);
+ $('interval').style.left=(50+50*lo/extent)+'%';$('interval').style.width=50*(hi-lo)/extent+'%';$('dot').style.left=(50+50*x.effect_pp/extent)+'%';
+ $('detail').textContent=(primary?(x.excludes_zero?'신뢰구간이 0을 벗어났습니다.':'신뢰구간에 0이 포함되어 효과가 다르다고 판단하기 어렵습니다.'):'참고용 결과입니다.')+' 점은 추정값, 선은 같은 시드의 네 결과를 묶어 계산한 구간입니다. 비교 기준은 내 단독 승률의 변화 폭입니다.';
+ $('countTitle').textContent=title+' · 문명당 한 판 평균';
+ const freq=k=>r[k].per_civ.joint, limit=Math.max(1,...['B','D'].flatMap(k=>Object.values(freq(k))));
+ $('activity').innerHTML=['B','D'].map(k=>'<div class="group"><h3>'+k+' · 상대 보급 가산 '+r[k].bonus+'%</h3>'+['own','rivals'].map((t,i)=>bar(i?'상대 평균':'내 문명',freq(k)[t],limit,freq(k)[t].toFixed(2)+'회','',i)).join('')+'</div>').join('');
+ $('frequency').textContent='보급 가산을 0%에서 30%로 바꾸면 상대의 평균 동시 행동 횟수는 '+freq('B').rivals.toFixed(2)+'회에서 '+freq('D').rivals.toFixed(2)+'회로 바뀝니다.';
+ $('pairTitle').textContent=title+' · 한쪽에서만 이긴 지도';
+ $('pairs').innerHTML=Object.keys(tags).map(k=>'<tr><th>'+tags[k]+'</th><td>'+fmt(p[k].only_first)+'</td><td>'+fmt(p[k].only_second)+'</td><td>'+signed(p[k].win_difference_pp)+'</td><td>'+(p[k].p<.001?'&lt;0.001':p[k].p.toFixed(4))+'</td></tr>').join('');
+ $('signal').textContent=(primary?'네 보조 비교에서 각각 p < 0.0125를 적용했습니다.':'설명용 비교입니다.')+' 양측 정확 이항검정을 사용했습니다. 승률 차이는 반올림 전 값으로 계산했습니다.';
+ $('stateTitle').textContent=title+' · 내정과 전쟁';
+ const fields={cities50:'도시 수',population50:'인구',improvements50:'건설자 시설 수',supply50:'보급',ceded50:'도시 상실',fallen50:'군사 유닛 손실'};
+ $('stats').innerHTML=Object.entries(fields).map(([k,t])=>'<tr><th>'+t+'</th>'+keys.map(a=>'<td>'+r[a].progress[k].toFixed(3)+'</td>').join('')+'</tr>').join('');
+ $('seedTitle').textContent=title+' · 같은 지도에서 조건별 한 판';
+ edges=[];deltas=[];
+ for(let j=0;j<n;j++){
+  const [a,b,c,e]=keys.map(k=>Number(batch.flags[k][j]));
+  deltas.push((e-c)-(b-a));
+  if(deltas[j])edges.push(j);
+ }
+ $('coverage').textContent=fmt(n)+'개 중 두 효과의 차이가 0이 아닌 지도는 '+fmt(edges.length)+'개입니다. 전체 지도의 마지막 열을 평균하고 100을 곱하면 02의 효과 차이가 됩니다.';
+ $('seed').min=batch.seed;$('seed').max=batch.seed+n-1;$('seed').value=batch.seed+(edges[0]||0);$('next').disabled=!edges.length;showSeed();
+}
+$('batch').onchange=render;$('seed').onchange=showSeed;
+$('next').onclick=()=>{const i=Number($('seed').value)-batch.seed;$('seed').value=batch.seed+(edges.find(j=>j>i)??edges[0]);showSeed()};
+render();
+</script>
+</html>

@@ -4,6 +4,16 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 14 · 상대 보급과 동시 행동
+
+**상대에게 보급을 더 주지 않아도 모든 문명이 개척자 출발과 건설자의 시설 건설을 같은 턴에 할 수 있게 되면 내 단독 승률은 3.725%p 낮아졌습니다.** 보급은 시뮬레이터의 모의 자원입니다. 상대 일곱 문명의 보급 수입을 30% 늘린 조건에서는 3.250%p 낮아졌습니다.
+
+![새 지도 12,000개에서 같은 조건끼리 비교한 네 가지 단독 승률](research/step-14-rates.png)
+
+독립 검증용 새 지도 12,000개에서 조건별 한 판씩 진행했습니다. 상대 한 문명당 동시 행동은 판당 2.61회에서 3.23회로 늘었지만 내 승률 하락 폭이 더 커진다는 증거는 없었습니다. 고정 지도 2,000개까지 포함한 본 실험은 총 56,000판입니다. 실제 문명 VI의 승률은 아직 측정하지 않았습니다.
+
+[Step 14 연구일지](research/step-14.md) · [시드별 오프라인 보고서](research/step-14.html) · [집계](research/step-14.json) · [직접 실행](#직접-실행)
+
 ## Step 13 · 같은 시드에서 비교하기
 
 **같은 지도에서는 Step 11과 Step 12의 기준 전략이 같은 결과를 냈습니다.** 두 코드로 첫 묶음을 각각 돌리면 모두 762/5,000승(15.24%), 둘째 묶음에서는 모두 1,176/8,000승(14.70%)이었습니다. 전략마다 지도당 한 판을 실행해 단독 승수를 전체 판수로 나눕니다.
@@ -122,14 +132,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make joint
+make supply
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/joint.py
+py -3 tools/supply.py
 ```
 
-기본 실행은 CPU 1스레드에서 소규모 비교 실험 480판을 진행합니다. 결과는 `out/joint/report.html`에 저장됩니다. 전체 실험과 정책 재실행은 [Step 13 연구일지](research/step-13.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-13.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 12부터 순서대로 `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드에서 소규모 비교 실험 200판을 진행합니다. 결과는 `out/supply/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 14 연구일지](research/step-14.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-14.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 13부터 순서대로 `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.

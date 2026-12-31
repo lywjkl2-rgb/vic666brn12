@@ -34,11 +34,11 @@ def check(rows, scope):
                 raise ValueError("Joint execution or scope mismatch")
 
 
-def run(folder, batch, seed, n, threads, strategy, scope):
+def run(folder, batch, seed, n, threads, strategy, scope, *, bonus=30):
     end, facilities = STRATEGIES[strategy]
     plan = arena.load_plans()["53"]
     binary = ROOT/"build"/("frontier.exe" if os.name == "nt" else "frontier")
-    args = (seed, n, threads, 30, 0, 100, end, facilities, SCOPES.index(scope))
+    args = (seed, n, threads, bonus, 0, 100, end, facilities, SCOPES.index(scope))
     result = subprocess.run([binary, "joint", *map(str, args)],
                             input=" ".join(map(str, astuple(plan)))+"\n",
                             text=True, capture_output=True)
