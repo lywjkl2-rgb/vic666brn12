@@ -130,13 +130,14 @@ struct Campaign {
         }
     }
 
-    Result step(int limit,FieldLog* log=nullptr,CivilianPolicy* civilian=nullptr) {
+    Result step(int limit,FieldLog* log=nullptr,CivilianPolicy* civilian=nullptr,
+                TrainingPolicy* training=nullptr) {
         auto& players=game.players;
         for(auto& a:players)
             for(int j=a.id+1;j<majors;j++)
                 if(diplomacy || a.eliminated || players[j].eliminated)
                     negotiate(a,players[j],game.round+1);
-        game.step(Policy::Adaptive,rules.explore,rules.capitals,log,civilian);
+        game.step(Policy::Adaptive,rules.explore,rules.capitals,log,civilian,training);
         for(auto& v:players) {
             if(v.eliminated) continue;
             Focus plan=v.id==0?focus:(v.id%2?Focus::Science:Focus::Culture);

@@ -4,6 +4,16 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 18 · 군사 유닛 훈련 시점 학습
+
+**독립 검증에서 학습 모델은 3,460승, 고정 4도시는 3,425승, 고정 5도시는 3,445승이었습니다.** 같은 새 지도 16,000개에서 두 차이 모두 교체 기준에 미치지 못해 평시 훈련은 기존대로 4도시부터 허용합니다.
+
+![자체 모의실험에서 고정 4도시 21.41%, 고정 5도시 21.53%, 학습 모델 21.63%](research/step-18-rates.png)
+
+모델은 평시에 두 기준의 훈련 명령이 처음 달라질 때 지금까지 발견한 타일이 145개 이하면 바로 훈련하고, 더 많으면 5도시까지 기다렸습니다. 선택 기회가 없었던 10,868개 지도도 승률에 포함했습니다. 본 실험은 총 114,000판이며 실제 문명 VI 승률은 아직 측정하지 않았습니다.
+
+[Step 18 연구일지](research/step-18.md) · [시드별 보고서](research/step-18.html) · [학습 모델](research/step-18-model.json) · [집계](research/step-18.json) · [직접 실행](#직접-실행)
+
 ## Step 17 · 평시 군사 유닛 훈련을 몇 도시부터 허용할까?
 
 **4도시 기준을 유지합니다.** 같은 새 지도 12,000개에서 3도시부터 훈련을 허용하면 2,456승, 4도시는 2,504승, 5도시는 2,562승이었습니다. 5도시의 58승 차이는 사전 교체 기준에 미치지 못했습니다. 다음 학습 후보는 상황에 따라 4도시와 5도시 중 하나를 선택하는 전략입니다.
@@ -162,14 +172,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make recruit
+make mobilize
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/recruit.py
+py -3 tools/mobilize.py
 ```
 
-기본 실행은 CPU 1스레드에서 소규모 비교 실험 225판을 진행합니다. 결과는 `out/recruit/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 17 연구일지](research/step-17.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-17.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 16부터 순서대로 `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드에서 소규모 비교 실험 350판을 진행합니다. 결과는 `out/mobilize/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 18 연구일지](research/step-18.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-18.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 17부터 순서대로 `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 18 · 군사 유닛 훈련 시점 학습</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#18374a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}header,section{background:white;margin:15px 0;padding:24px 32px;border-radius:15px}
+header{background:#123248;color:white}h1,h2,h3,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.6px}h3{font-size:16px}
+.k{color:#057768;letter-spacing:1.1px;font-weight:700;font-size:14px}header .k{color:#91e7cf}
+small{display:block;color:#4b6374;margin-top:12px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+select,input,button{color:#18374a;font:inherit;background:white;border:1px solid #aec3cc;border-radius:7px;padding:6px 8px;max-width:100%}
+button,select{cursor:pointer}button{background:#154663;color:white;border-color:transparent}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 4px;border-bottom:1px solid #d9e3e8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f6f8;color:#3f5868}tbody th{background:none}td b,.win{color:#007564}.win{font-weight:bold}.picked{background:#eaf6f3}
+.track{background:#e5edf1;border-radius:4px;overflow:hidden}.track i{display:block;background:var(--c);height:19px;border-radius:4px}
+.bar{display:grid;grid-template-columns:120px 1fr 85px 80px;align-items:center;gap:10px;margin:9px 0}
+.bar strong,.bar span{text-align:right}.bar strong{color:var(--c);font-size:18px}
+input{width:128px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:#eff4f8;border-radius:10px;padding:14px 16px}
+.card b{display:block;font-size:24px;margin:3px 0}
+.card i{font-size:14px;color:#496376;font-style:normal}
+.on{background:#d9f4eb;color:#07584e}
+.split{display:flex;height:18px;gap:3px;margin:15px 0}
+.split div{border-radius:4px}
+.box{padding:15px;background:#f1f6f9;border-radius:9px;margin-top:12px}
+#rule .cards{grid-template-columns:1fr 1fr}
+#feature{width:220px;accent-color:#007669}
+#value{font-weight:700;color:#00665f}
+@media(max-width:720px){
+main{padding:6px}header,section{padding:16px 10px}h1{font-size:23px}h2{font-size:20px}small,.meta{font-size:13px}
+td,th{font-size:12px;padding:7px 2px}button,input,select{font-size:14px}
+.note,.box{padding:10px}.bar{grid-template-columns:66px 1fr 47px 55px;gap:4px;font-size:12px}
+.bar strong{font-size:13px}.cards,#rule .cards{grid-template-columns:1fr;gap:6px}
+.card{padding:10px}.card b{font-size:19px}.k{font-size:12px}
+}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　18　　평시 군사 유닛 훈련</div>
+<h1>도시가 4개일 때 지금 훈련할까, 기다릴까?</h1>
+<p id="intro"></p>
+<p>훈련 목표와 보급이 충분해 두 기준의 명령이 처음 달라질 때만 고릅니다. 선택한 기준은 남은 대국에 적용합니다. 전쟁 중에는 최소 도시 수 제한이 풀립니다.</p>
+</header>
+<section id="training"><div class="k">01　/　훈련 지도에서 선택 기회 찾기</div>
+<h2>어떤 판이 학습에 쓰였을까?</h2>
+<div id="funnel" class="cards"></div>
+<div id="trainInfo" class="note"></div>
+<small>한 지도에서 두 기준을 각각 한 번씩 실행했습니다. 선택이 없는 판도 전체 승률에는 포함합니다. 두 기준의 단독 승리 여부가 같으면 보상 차이는 0입니다.</small>
+</section>
+<section id="rule"><div class="k">02　/　결정 규칙</div>
+<h2 id="ruleTitle"></h2><p id="ruleText"></p>
+<div id="decide"></div>
+<p class="meta" id="dev"></p>
+<small>훈련 지도에서 규칙을 찾고 별도 개발 지도에서 모델을 골랐습니다. 이 규칙은 시뮬레이터에서 관측한 연관성을 이용합니다.</small>
+</section>
+<section id="rates"><div class="k">03　/　검증 결과</div>
+<div class="line"><h2>전략별 단독 승률</h2><select aria-label="아래 결과에 사용할 지도" id="batch"><option value="fresh">독립 검증</option><option value="anchor">고정 비교</option></select></div>
+<p class="meta"></p><div id="bars"></div><div id="verdict" class="note"></div>
+<small>같은 지도에서 각 전략을 한 번씩 실행했습니다. 막대는 0에서 최대 승률까지입니다. 채택하려면 두 고정 전략을 모두 앞서고 각각 p &lt; 0.025여야 합니다.</small>
+</section>
+<section id="effect"><div class="k">04　/　같은 지도에서 승패 대조</div>
+<h2>학습 모델로 바꿨을 때 얻거나 잃은 승리</h2>
+<p class="meta"></p>
+<table><thead><tr><th>비교 대상</th><th>얻음</th><th>잃음</th><th>순증감</th><th>승률 차이</th><th>p값</th></tr></thead><tbody id="pairs"></tbody></table>
+<div class="note" id="interval"></div>
+<small>학습 모델만 단독 승리하면 얻음, 고정 전략만 단독 승리하면 잃음입니다. 구간은 개별 비교의 근사 95% 신뢰구간입니다. 두 비교의 채택 기준은 양측 정확 이항검정에 적용합니다.</small>
+</section>
+<section id="coverage"><div class="k">05　/　모델이 개입한 범위</div>
+<h2>실제로 어느 쪽을 골랐을까?</h2><p class="meta"></p>
+<div class="split" id="split"></div><div class="cards" id="counts"></div>
+<p id="possible" class="note"></p>
+<small>승패가 달라진 판은 한 전략에서만 내 문명이 단독 승리한 경우입니다. 어느 쪽이 이길지는 선택 시점에 알 수 없습니다.</small>
+</section>
+<section id="signal"><div class="k">06　/　선택별 비교</div>
+<h2>학습한 규칙이 새 지도에서도 통했을까?</h2>
+<p id="signalInfo" class="meta"></p>
+<table><thead><tr><th>지도</th><th>모델 선택</th><th>해당 판수</th><th>4도시만 승리</th><th>5도시만 승리</th><th>선택 이득</th></tr></thead><tbody id="sides"></tbody></table>
+<small>같은 행에서 선택한 쪽만 이긴 횟수에서 다른 쪽만 이긴 횟수를 뺀 값이 선택 이득입니다. 훈련·개발은 두 고정 전략의 결과에 완성된 규칙을 적용한 값입니다. 선택 기회가 없는 판은 이 표에서 제외합니다.</small>
+</section>
+<section id="seeds"><div class="k">07　/　시드별 기록</div>
+<h2>모델이 본 정보와 두 전략의 결과</h2><p class="meta"></p>
+<div class="line"><label>시드 <input id="seed" type="number" step="1"></label>
+<select id="kind" aria-label="살펴볼 유형"><option value="correct">선택한 쪽만 승리</option><option value="miss">다른 쪽만 승리</option><option value="none">선택 기회 없음</option></select>
+<button id="next">다음 사례</button></div>
+<div id="detail" class="box"></div>
+<table><thead><tr><th>기준</th><th>첫 평시 훈련</th><th>내 단독 승리</th></tr></thead><tbody id="record"></tbody></table>
+<small id="hint"></small>
+</section>
+<section><h2>실험 설정</h2>Frontier Lab 0.18 자체 모의실험 · 8문명 · 53번 전략 · 상대 보급 가산 0% · 비밀결사와 휴전 사용 · 최대 200턴. 모든 문명은 개척자 출발과 건설자의 시설 건설을 한 턴에 함께 시작할 수 있습니다. 보급은 모의 자원입니다. 실제 문명 VI 승률은 측정하지 않았습니다.</section>
+</main>
+<script>
+const d=__DATA__;
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('ko-KR');
+const signed=x=>(x>0?'+':'')+x, pp=x=>signed(x.toFixed(3))+'%p',pct=(n,m)=>m?(Math.round(10000*n/m)/100).toFixed(2)+'%':'—';
+const b=d.batches,m=d.model,pol=m.policy,arms=['4','5','L'],labels=['4도시','5도시','학습 모델'],colors=['#265c85','#97570c','#007563'];
+const names=['현재 턴','인구','보급','건설자 시설 수','개척자 이동 중','시설 건설 중','방어 병력','야만인 경고','습격 횟수','정착 후보지','정착 후보 최고 점수','언덕 후보지','발견한 타일 수','군사 유닛 수','보이는 상대 군사 유닛 수','4칸 이내 상대 군사 유닛 수','목표와 가장 가까운 도시의 거리','접촉한 도시 국가 수','군사 유닛 손실','누적 문화'];
+const card=(a,x,c,on=false)=>'<div class="card'+(on?' on':'')+'">'+a+'<b>'+x+'</b><i>'+c+'</i></div>';
+const train=['train1','train2','train3'],sum=fn=>train.reduce((n,k)=>n+fn(b[k]),0);
+const maps=sum(x=>x.runs[4].games),dec=sum(x=>x.decisions),changes=sum(x=>x.only4+x.only5);
+$('intro').textContent=(d.full?'본 실험':'소규모 동작 점검')+' · 지도 '+fmt(d.maps)+'개 · 총 '+fmt(d.games)+'판';
+if(!d.full)Array.from($('batch').options).forEach((o,i)=>o.textContent='동작 점검 '+(2-i));
+$('funnel').innerHTML=card('훈련 지도',fmt(maps)+'개','고정 전략별 한 판씩')+card('선택 기회가 있던 지도',fmt(dec)+'개','전체의 '+pct(dec,maps))+card('단독 승리 여부가 바뀐 지도',fmt(changes)+'개','전체의 '+pct(changes,maps),true);
+$('trainInfo').textContent='4도시에서만 승리 '+fmt(sum(x=>x.only4))+'개　·　5도시에서만 승리 '+fmt(sum(x=>x.only5))+'개';
+const rule=([i,t,v])=>names[i]+' '+t+(v?' 초과':' 이하')+'이면 5도시까지 기다립니다.';
+if(m.selected==='pooled'){
+ const [i,t,v]=pol[0],left=v?4:5,right=9-left;
+ $('ruleTitle').textContent=names[i]+'에 따라 선택합니다';
+ $('ruleText').textContent='두 기준에서 명령이 처음 달라지는 턴에 공개 정보 20개 중 한 가지를 사용합니다.';
+ const act=k=>k===4?'지금 훈련 허용':'5도시까지 기다림';
+ if(t<0){$('decide').innerText='선택에 쓸 표본이 부족해 4도시를 유지합니다.'}
+ else{
+ $('decide').innerHTML='<div class="line"><label for="feature">가상 입력　'+names[i]+' <span id="value"></span></label><input type="range" id="feature" min="'+Math.max(0,t-20)+'" max="'+(t+20)+'" value="'+t+'"></div><div class="cards" id="paths"></div><small>슬라이더로 선택 경계를 확인하세요. 아래 실제 결과는 바뀌지 않습니다.</small>';
+ $('feature').oninput=()=>{
+  const n=+$('feature').value;
+  $('value').textContent=n;
+  $('paths').innerHTML=card(t+' 이하',act(left),left+'도시 기준',n<=t)+card(t+' 초과',act(right),right+'도시 기준',n>t);
+ };
+ $('feature').oninput();
+ }
+}else{
+ $('ruleTitle').textContent='세 규칙 중 두 개 이상이 지지하는 쪽을 고릅니다';
+ $('ruleText').textContent=pol.map(rule).join(' ');
+}
+$('dev').textContent='개발 지도 '+fmt(b.dev.runs[4].games)+'개　·　전체 훈련 규칙 '+fmt(m.dev_wins.pooled)+'승　·　세 규칙 다수결 '+fmt(m.dev_wins.vote)+'승';
+let group,n,start,edges;
+function pick(){
+ const i=Math.min(n-1,Math.max(0,Math.trunc(+$('seed').value)-start));
+ $('seed').value=start+i;
+ const [k,a,w,t,u,...x]=group.records[i];
+ $('detail').textContent=k?x[0]+'턴 · 도시 4개 · 보급 '+x[2]+' · '+[...new Set(pol.map(p=>p[0]))].map(j=>names[j]+' '+x[j]).join(' · ')+' → '+k+'도시 기준 선택':'선택할 기회가 없었습니다. 두 고정 전략의 전체 기록이 같습니다.';
+ $('record').innerHTML=k?[4,5].map((arm,j)=>'<tr class="'+(arm===k?'picked':'')+'"><th>'+arm+'도시'+(arm===k?' · 선택':'')+'</th><td>'+([t,u][j]?[t,u][j]+'턴':'없음')+'</td><td>'+([a,w][j]?'승리':'—')+'</td></tr>').join(''):'<tr><th>세 전략 공통</th><td>상세 생략</td><td>'+(a?'승리':'—')+'</td></tr>';
+}
+function filter(){
+ edges=[];
+ group.records.forEach(([k,a,w],i)=>{
+  if($('kind').value==='none'?!k:k && a!==w && ((k===4?a:w)===1)===($('kind').value==='correct')) edges.push(i);
+ });
+ $('hint').textContent='선택한 유형 '+fmt(edges.length)+'개 · —는 단독 승리하지 못한 경우입니다. 시드를 직접 입력하면 모든 지도를 조회할 수 있습니다.';
+ $('next').disabled=!edges.length;
+ $('seed').value=start+(edges[0]??0);
+ pick();
+}
+function render(){
+ const name=$('batch').value;
+ group=b[name];
+ const r=group.runs,p=group.pairs;
+ n=r.L.games;start=r.L.seed;
+ document.querySelectorAll('p.meta:not(#dev):not(#signalInfo)').forEach(el=>el.textContent=$('batch').selectedOptions[0].textContent+' · 전략별 '+fmt(n)+'판 · 시드 '+start+'~'+(start+n-1));
+ const max=Math.max(1,...arms.map(k=>r[k].win));
+ $('bars').innerHTML=arms.map((k,i)=>'<div class="bar" style="--c:'+colors[i]+'"><b>'+labels[i]+'</b><div class="track"><i style="width:'+100*r[k].win/max+'%"></i></div><span>'+fmt(r[k].win)+'승</span><strong>'+pct(r[k].win,n)+'</strong></div>').join('');
+ $('verdict').textContent='학습 모델　·　4도시 대비 '+signed(r.L.win-r[4].win)+'승　·　5도시 대비 '+signed(r.L.win-r[5].win)+'승　/　'+(name==='fresh'&&d.full?(d.adopted?'모델 채택':'4도시 유지'):'참고용');
+ $('pairs').innerHTML=[4,5].map(k=>{const v=p[k];return '<tr><th>'+k+'도시</th><td>'+v.only_first+'</td><td>'+v.only_second+'</td><td>'+signed(v.only_first-v.only_second)+'</td><td>'+pp(v.win_difference_pp)+'</td><td>'+v.p.toFixed(4)+'</td></tr>'}).join('');
+ $('interval').innerHTML=[4,5].map(k=>{const a=p[k].win_difference_pp,h=p[k].approx_95_half_width_pp;return '학습 모델 − '+k+'도시　'+pp(a-h)+' ~ '+pp(a+h)}).join('<br>');
+ const sizes=[r.L.now,r.L.wait,r.L.no_choice];
+ $('split').innerHTML=sizes.map((v,i)=>'<div style="background:'+['#265c85','#b67834','#c5d3de'][i]+';flex:'+v+'"></div>').join('');
+ $('counts').innerHTML=sizes.map((v,i)=>card(['4도시부터 허용','5도시까지 기다림','선택 기회 없음'][i],fmt(v)+'판',pct(v,n))).join('');
+ $('possible').textContent='선택 '+fmt(group.decisions)+'판 중 단독 승리 여부가 달라진 '+fmt(group.only4+group.only5)+'판에서 모델은 이기는 쪽을 '+fmt(p[4].only_first+p[5].only_first)+'번 골랐습니다.';
+ $('signalInfo').textContent='훈련 · 개발 · '+$('batch').selectedOptions[0].textContent+' 지도에서 같은 선택 규칙을 적용한 결과';
+ $('sides').innerHTML=['train','dev',name].map((k,i)=>d.signals[k].map(([count,a,w],j)=>'<tr class="'+(i===2?'picked':'')+'"><th>'+['훈련','개발',$('batch').selectedOptions[0].textContent][i]+'</th><td>'+(4+j)+'도시</td><td>'+fmt(count)+'</td><td>'+a+'</td><td>'+w+'</td><td>'+signed(j?w-a:a-w)+'</td></tr>').join('')).join('');
+ $('seed').min=start;$('seed').max=start+n-1;filter();
+}
+$('batch').onchange=render;$('kind').onchange=filter;$('seed').onchange=pick;
+$('next').onclick=()=>{const i=+$('seed').value-start;$('seed').value=start+(edges.find(j=>j>i)??edges[0]);pick()};
+render();
+</script>
+</html>

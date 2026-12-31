@@ -12,6 +12,11 @@ struct CivilianPolicy {
     virtual ~CivilianPolicy()=default;
 };
 
+struct TrainingPolicy {
+    virtual void decide(const Player&, Strategy&, Intervention, int)=0;
+    virtual ~TrainingPolicy()=default;
+};
+
 struct Game {
     World world;
     std::array<Player,majors> players{};
@@ -258,13 +263,15 @@ struct Game {
     }
 
     void step(Policy style,bool explore=false,bool capitals=false,FieldLog* log=nullptr,
-              CivilianPolicy* civilian=nullptr) {
+              CivilianPolicy* civilian=nullptr, TrainingPolicy* training=nullptr) {
         round++;
         std::array<Action,majors> actions;
         std::array<Orders,majors> orders;
         // Classify successful recruitment by the state when the order was made,
         // before this turn's declarations can change it.
         const bool peaceful=players[0].wars.none();
+        if(training && warfare && strategies[0])
+            training->decide(players[0],*strategies[0],active_change(0),round);
         // All players submit from the previous end-of-round observation.
         for(auto& v:players) {
             if(v.eliminated) continue;

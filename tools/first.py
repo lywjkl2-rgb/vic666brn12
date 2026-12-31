@@ -112,14 +112,14 @@ def prepare(folder, threads, full):
     timing.save(folder/"preparation.json", batches)
 
 
-def fit(samples):
+def fit(samples, features=FEATURES, fallback=ALWAYS[0]):
     """Find the split with highest paired return, relative to always taking F."""
     if not any(y for _, y in samples):
-        return ALWAYS[0]
+        return fallback
     total = sum(y for _, y in samples)
     best = None
-    answer = ALWAYS[0]
-    for index in range(len(FEATURES)):
+    answer = fallback
+    for index in range(len(features)):
         counts, rewards = Counter(), Counter()
         for x, y in samples:
             counts[x[index]] += 1

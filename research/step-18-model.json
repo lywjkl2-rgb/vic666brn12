@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "full": true,
+  "features": [
+    "turn",
+    "population",
+    "supply",
+    "facilities",
+    "settler",
+    "builder",
+    "guards",
+    "barbarians",
+    "raids",
+    "sites",
+    "quality",
+    "hills",
+    "explored",
+    "army",
+    "rivals",
+    "nearby",
+    "target_distance",
+    "contacts",
+    "fallen",
+    "culture"
+  ],
+  "opening": {
+    "declare_at": 4,
+    "recruit_at": 4,
+    "reserve": 19,
+    "army_limit": 2,
+    "defense_range": 2,
+    "science_pct": 0,
+    "opening": 1
+  },
+  "candidates": {
+    "pooled": [
+      [
+        12,
+        145,
+        1
+      ],
+      [
+        12,
+        145,
+        1
+      ],
+      [
+        12,
+        145,
+        1
+      ]
+    ],
+    "vote": [
+      [
+        19,
+        269,
+        1
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        2,
+        91,
+        0
+      ]
+    ]
+  },
+  "dev_wins": {
+    "pooled": 1283,
+    "vote": 1278
+  },
+  "selected": "pooled",
+  "policy": [
+    [
+      12,
+      145,
+      1
+    ],
+    [
+      12,
+      145,
+      1
+    ],
+    [
+      12,
+      145,
+      1
+    ]
+  ]
+}

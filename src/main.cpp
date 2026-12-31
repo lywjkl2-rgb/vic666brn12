@@ -1,5 +1,6 @@
 #include "study.hpp"
 #include "joint.hpp"
+#include "mobilize.hpp"
 #include <memory>
 #include <atomic>
 #include <charconv>
@@ -109,7 +110,8 @@ int main(int argc,char** argv) try {
     bool field=argc>1 && std::string_view(argv[1])=="field";
     bool search=argc>1 && std::string_view(argv[1])=="search";
     bool first=argc>1 && std::string_view(argv[1])=="first";
-    bool recruit=argc>1 && std::string_view(argv[1])=="recruit";
+    bool mobilize=argc>1 && std::string_view(argv[1])=="mobilize";
+    bool recruit=mobilize || (argc>1 && std::string_view(argv[1])=="recruit");
     bool joint=first || recruit || (argc>1 && std::string_view(argv[1])=="joint");
     bool opportunity=argc>1 && std::string_view(argv[1])=="opportunity";
     bool expansion=argc>1 && std::string_view(argv[1])=="expand";
@@ -209,11 +211,18 @@ int main(int argc,char** argv) try {
         policies=read_choices(maps,int(OpportunityView{}.size()));
         if(policies.size()!=1) throw std::invalid_argument("first requires a single shared policy");
     }
+    if(mobilize) {
+        policies=read_choices(maps,int(std::size(mobilize_names)));
+        if(policies.size()!=1 || joint_mode!=3 || facilities)
+            throw std::invalid_argument("mobilize requires one shared rule and joint starts for all");
+    }
     if(choice) policies=read_choices(maps,features);
     if(arena) {
         plans=read_strategies(1);
         if(plans.size()!=1 && plans.size()!=majors)
             throw std::invalid_argument("expected 1 or 8 strategies");
+        if(mobilize && plans[0].recruit_at!=4)
+            throw std::invalid_argument("mobilize starts with a four-city strategy");
         if(view_turn && maps!=1) throw std::invalid_argument("view requires one map");
     }
     int rounds=(search || arena)?200:number(argv[3],1,250);
@@ -257,6 +266,8 @@ int main(int argc,char** argv) try {
                     FieldLog log;
                     Result result;
                     Decision decision;
+                    Mobilize training;
+                    if(mobilize) training.policy=policies[0];
                     ExpansionRun trial;
                     std::optional<JointRun> simultaneous;
                     if(joint) simultaneous.emplace(joint_mode,window.end,facilities);
@@ -281,7 +292,8 @@ int main(int argc,char** argv) try {
                         if(expansion || opportunity || joint) trial.before(match->game,window,event.rules);
                         if(choice && match->game.round==decision_turn)
                             decision.apply(*match,policies[policies.size()==1?0:i],decision_turn,intervention);
-                        result=match->step(rounds,(field || search || recruit)?&log:nullptr,policy_hook);
+                        result=match->step(rounds,(field || search || recruit)?&log:nullptr,policy_hook,
+                                           mobilize?&training:nullptr);
                         if(audit50 && match->game.round==50) {
                             const auto& v=match->game.players[0];
                             if(expansion || joint) trial.losses={v.ceded,v.fallen,v.losses,v.breaches};
@@ -309,6 +321,10 @@ int main(int argc,char** argv) try {
                     if(expansion || joint) for(int value:trial.losses) out<<','<<value;
                     if(joint) simultaneous->write(out);
                     if(recruit) log.write_recruit(out);
+                    if(mobilize) {
+                        out<<','<<training.choice;
+                        for(int value:training.view) out<<','<<value;
+                    }
                     if(first) {
                         out<<','<<selection.action;
                         for(int v:selection.view) out<<','<<v;
@@ -369,6 +385,10 @@ int main(int argc,char** argv) try {
     }
     if(recruit) std::cout<<",first_muster,muster_count,first_peace_muster,peace_towns,peace_count,"
                          "first_four,combined_turn,combined_supply";
+    if(mobilize) {
+        std::cout<<",threshold";
+        for(auto name:mobilize_names) std::cout<<",obs_"<<name;
+    }
     if(first) {
         std::cout<<",first_action";
         for(auto k:expansion_names) std::cout<<",first_obs_"<<k;
