@@ -656,7 +656,82 @@ void field_finance() {
     CHECK(a.supply==3 && log.paid==4);
 }
 
+void strategy_controls() {
+    auto v=front_line();
+    Strategy p;
+    CHECK(p.orders(v)==plan_war(v,Policy::Adaptive));
+    p.declare_at=2;
+    auto o=p.orders(v);
+    CHECK(o.declare_on<0 && o.muster_at==v.home);
+    p.recruit_at=2;
+    CHECK(p.orders(v).muster_at<0);
+    v.cities.push_back(v.home+1);
+    CHECK(p.orders(v).declare_on==1 && p.orders(v).muster_at==v.home+1);
+    p.army_limit=1;
+    CHECK(p.orders(v).muster_at<0);
+    v.wars.set(1);
+    p.recruit_at=6;
+    CHECK(p.orders(v).muster_at>=0);
+    p.reserve=38;
+    CHECK(p.orders(v).muster_at<0);
+    v.rivals.push_back({v.home+4,1,5});
+    CHECK(p.orders(v).muster_at>=0);
+    p.defense_range=2;
+    CHECK(p.orders(v).danger<0 && p.orders(v).muster_at<0);
+    v.rivals[0].pos=v.home+2;
+    CHECK(p.orders(v).danger>=0 && p.orders(v).muster_at>=0);
+}
+
+void strategy_observation() {
+    Campaign a(42,Focus::Science,true), b(42,Focus::Science,true);
+    Strategy s{4,4,38,2,2,50,Policy::Expansion};
+    a.game.strategy=b.game.strategy=s;
+    auto& x=a.game.players[0];
+    auto& y=b.game.players[0];
+    int remote=b.game.players[1].home;
+    CHECK(!y.known[remote]);
+    b.game.world.tiles[remote].land=Grove;
+    b.game.players[1].troops[0]={remote,7,0,Unit::Shield};
+    b.game.conflict.industry[remote].project=Project::Launch;
+    b.game.observe(y);
+    b.observe_projects(y);
+    CHECK(x==y && s.orders(x)==s.orders(y));
+    CHECK(decide(x,s.opening)==decide(y,s.opening));
+    a.step(200);
+    b.step(200);
+    CHECK(a.game.conflict.industry[x.home]==b.game.conflict.industry[y.home]);
+    CHECK(s.science_city(0) && !s.science_city(1));
+    CHECK(!a.committed);
+    x.culture=2500;
+    a.step(200);
+    CHECK(a.committed==Focus::Culture);
+    x.knowledge=4000;
+    x.era=3;
+    a.step(200);
+    CHECK(a.committed==Focus::Culture);
+}
+
+void strategy_baselines() {
+    for(int pct:{0,100}) {
+        Rules rules;
+        rules.doctrine=Doctrine::Budget;
+        Campaign old(1234,pct?Focus::Science:Focus::Culture,true,30,rules);
+        Campaign current(1234,Focus::Science,true);
+        current.game.strategy=Strategy{1,1,38,3,138,pct};
+        Result result;
+        do {
+            result=old.step(200);
+            CHECK(current.step(200)==result);
+            CHECK(current.game.players==old.game.players);
+            CHECK(current.game.conflict.industry==old.game.conflict.industry);
+        } while(result.reason==Finish::Running);
+    }
+}
+
 int main() {
+    strategy_controls();
+    strategy_observation();
+    strategy_baselines();
     field_actions();
     field_occupation();
     field_visibility();
@@ -678,5 +753,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"21 suites passed: tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"24 suites passed: strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

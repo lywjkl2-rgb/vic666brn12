@@ -10,6 +10,7 @@ struct FieldLog {
     int target_turns=0, disconnected=0, attack_turns=0, defense_turns=0, muster_turns=0;
     int group_turns=0, retreat_turns=0, hold_turns=0, reserve_turns=0;
     int attempts=0, blocked=0, displaced=0, no_bypass=0, diversions=0;
+    int first_declaration=0;
     int paid=0, towns50=-1, pop50=-1;
     std::bitset<cells> occupied, previously_lost;
     int reversals=0, recoveries=0;

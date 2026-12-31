@@ -4,6 +4,16 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 7 · CPU로 전략 2,400개 자동 선발
+
+선발 전에 정한 기준으로 후보를 세 단계에 걸쳐 줄였습니다. **선발 1위는 새 지도 3,000개에서 339승(11.30%)**을 기록했습니다. 같은 지도에서 기존 과학·정착비 유보 정책은 197승(6.57%), 문화·정착비 유보 정책은 249승(8.30%)이었습니다.
+
+1위는 도시 확장과 문화를 우선하고, 도시가 4개 이상일 때 평시 병력 모집과 선제 선전포고를 허용했습니다. 339승 모두 문화 승리였습니다. 자체 시뮬레이터의 규칙 기반 정책이며 실제 문명 VI 승률은 미측정입니다.
+
+[선발 과정과 검증 결과](research/step-07.md) · [저장된 정책 3개](research/step-07-policy.json) · [실험 집계](research/step-07.json)
+
+![선발 단계별 후보 수와 새 지도에서 측정한 단독 승률](research/step-07.png)
+
 ## Step 6 · 수도 점령과 도시 확장의 균형
 
 첫 진영의 병력 운용만 바꿔 **본 실험 55,000판과 별도 검증 10,000판**을 실행했습니다. 수도 우선 정책으로 첫 목표를 점령한 판은 354판에서 806판으로 늘었지만, 단독 승률은 5.96%에서 4.84%로 낮아졌습니다.
@@ -40,14 +50,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make field
+make search
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/field.py
+py -3 tools/search.py
 ```
 
-기본 Step 6 실험은 CPU 1스레드로 지도 30개에서 11가지 조건을 비교합니다. 실행 후 `out/field/report.html`에서 정책별 결과를 볼 수 있습니다. [Step 6 연구일지](research/step-06.md)에 총 65,000판 재현 명령이 있습니다. Step 5는 `make study`, Step 4는 `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드에서 후보 60개로 동작을 점검합니다. 결과는 `out/search/report.html`에 저장합니다. 전체 탐색과 저장된 1위 전략 재실행은 [Step 7 연구일지](research/step-07.md)의 명령을 사용합니다. Step 6은 `make field`, Step 5는 `make study`, Step 4는 `make campaign`으로 실행합니다.

@@ -1,5 +1,6 @@
 #pragma once
 #include "tactics.hpp"
+#include "strategy.hpp"
 
 namespace lab {
 struct Game {
@@ -9,6 +10,7 @@ struct Game {
     Conflict conflict;
     bool societies, warfare;
     int rival_bonus;
+    std::optional<Strategy> strategy;
     Doctrine doctrine=Doctrine::Baseline;
     int first_upkeep=2;
     int round=0;
@@ -249,20 +251,26 @@ struct Game {
         for(auto& v:players) {
             if(v.eliminated) continue;
             Policy role=v.id==0?style:Policy(v.id%3);
-            actions[v.id]=decide(v,role);
+            bool custom=v.id==0 && strategy.has_value();
+            actions[v.id]=decide(v,custom?strategy->opening:role);
             if((explore || (v.id==0 && advanced_scout(doctrine))) && !v.scout_wait) {
                 int d=explore_frontier(v);
                 if(d>=0) actions[v.id].heading=d;
             }
             if(warfare) {
-                orders[v.id]=v.id==0 && doctrine!=Doctrine::Baseline
-                    ?field_orders(v,role,doctrine):plan_war(v,role,capitals);
+                if(custom) orders[v.id]=strategy->orders(v);
+                else if(v.id==0 && doctrine!=Doctrine::Baseline)
+                    orders[v.id]=field_orders(v,role,doctrine);
+                else orders[v.id]=plan_war(v,role,capitals);
                 if(log && v.id==0) log_orders(*log,v,orders[v.id],round);
             }
         }
         for(auto& v:players) {
             auto& o=orders[v.id];
-            if(o.declare_on>=0) Conflict::declare(v,players[o.declare_on],round);
+            if(o.declare_on<0) continue;
+            Conflict::declare(v,players[o.declare_on],round);
+            if(log && v.id==0 && !log->first_declaration && v.wars[o.declare_on])
+                log->first_declaration=round;
         }
         for(int j=0;j<majors;j++) {
             int i=(round+j)%majors;

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab · 전략 자동 탐색</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f4f1;color:#172d32;font:16px/1.55 system-ui,sans-serif;margin:0;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1000px;padding:30px 24px;margin:auto}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{font:bold 13px monospace;letter-spacing:1.4px;color:#147060}h1{font-size:clamp(25px,4vw,34px);margin:14px 0 2px;letter-spacing:-1px}
+p,small{color:#516669;margin:0;font-size:14px}h2{font-size:18px;margin:0}
+section{background:#fff;border:1px solid #dbe4df;border-radius:16px;padding:19px 24px;margin:16px 0}
+select{max-width:100%;padding:8px 10px;border:1px solid #c9d5ce;background:#fff;border-radius:7px;font:inherit;font-size:14px;color:inherit}
+#stages{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:10px}
+#stages div{padding:14px;background:#e0ebe7;border-radius:10px;font-size:14px}#stages div:last-child{background:#183f43;color:#fff}
+strong{display:block;font-size:25px}#plan,#delta{background:#f1f6f4;padding:12px 14px;border-radius:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:162px 1fr 76px 75px;align-items:center;gap:10px;padding:6px 0;font-size:15px}
+#chart{margin:12px 0}.row b,.row small{text-align:right}.track{background:#edf1ef;height:15px;border-radius:4px;overflow:hidden}
+i{display:block;height:100%;background:#29867a}.top{background:#735aa7}#delta{color:#195d55;font-weight:650}
+@media(max-width:650px){main{padding:20px 12px}section{padding:15px 12px}nav{display:grid;grid-template-columns:100%}#stages{grid-template-columns:1fr 1fr}
+.row{font-size:12px;grid-template-columns:110px 1fr 44px 50px;gap:6px}.row small{font-size:12px}strong{font-size:22px}}
+</style>
+<main>
+<header><span>FRONTIER LAB</span><span>07 / SEARCH</span></header>
+<h1>자동 선발한 전략은 새 지도에서도 강할까?</h1>
+<p id="setup"></p>
+<div id="stages"></div>
+<section>
+<nav><h2>검증 전에 확정한 결선 후보</h2><select id="pick" aria-label="결선 순위"></select></nav>
+<p id="plan"></p>
+</section>
+<section>
+<nav><h2>첫 진영 단독 승률</h2><select id="mode" aria-label="실험 선택"><option>결선과 기존 전략</option><option>전쟁과 모집 시점</option><option>선발 1위의 설정 변경</option></select></nav>
+<div id="chart"></div>
+<p id="note"></p>
+</section>
+<section>
+<nav><h2>같은 지도에서 승률 차이</h2><select id="pair" aria-label="비교 대상"></select></nav>
+<p id="delta"></p>
+</section>
+<small>8개 진영 · 상대 보급 +30% · 결사와 휴전 허용 · 최대 200턴. 독립 모의실험 결과이며 실제 게임과의 차이는 아직 검증하지 않았습니다.</small>
+</main>
+<script>
+const d=__DATA__,el=id=>document.getElementById(id),n=x=>x.toLocaleString('ko-KR');
+const names={pick1:'선발 1위',pick2:'선발 2위',pick3:'선발 3위',budget:'과학 · 정착비 유보',develop:'과학 · 6도시 유예',culture_budget:'문화 · 정착비 유보',culture_develop:'문화 · 6도시 유예',war1:'기존 기준',recruit6:'평시 모집 유예',both6:'두 조치 결합',simple:'문화 · 확장 · 유보',early:'도시 수 제한 해제',adaptive:'상황 대응형',science:'과학 우선',wide:'전 지역 대응'};
+for(let i=2;i<=6;i++)names['war'+i]='선전포고 '+i+'도시';
+el('setup').textContent='선발 '+n(d.screening_games)+'판 · 주 검증 '+n(d.validation_games)+'판 · 보조 실험 '+n(d.sensitivity_games)+'판'+(d.validation.maps<100?' · 실행 확인용 소표본':'');
+el('stages').innerHTML=d.stages.map((s,i)=>'<div>'+(i+1)+'차 · 지도 '+n(s.maps)+'개<strong>'+n(s.candidates)+'개 후보</strong></div>').join('')+'<div>새 지도 '+n(d.validation.maps)+'개<strong>결선 3개</strong></div>';
+d.finalists.forEach((f,i)=>el('pick').add(new Option('선발 '+(i+1)+'위 · 후보 '+f.id,i)));
+function plan(){
+ const s=d.finalists[el('pick').selectedIndex].plan;
+ el('plan').textContent=(s.opening?'확장형':'상황 대응형')+' · 과학 '+s.science_pct+'% / 문화 '+(100-s.science_pct)+'% · 선전포고 '+s.declare_at+'도시부터 · 평시 모집 '+s.recruit_at+'도시부터 · 평시 '+s.army_limit+'분대까지 · 보급 '+s.reserve+' 유보 · '+(s.defense_range===138?'전 지역 대응':'도시 주변 '+s.defense_range+'칸 대응');
+}
+let group;
+function chart(){
+ const mode=el('mode').selectedIndex;
+ group=mode===2?d.sensitivity:d.validation;
+ const ids=[['pick1','pick2','pick3','budget','develop','culture_budget','culture_develop'],['war1','war2','war3','war4','war5','war6','recruit6','both6','develop'],Object.keys(d.sensitivity.arms)][mode];
+ const scale=Math.max(1,...ids.map(k=>group.arms[k].win_pct));
+ el('chart').innerHTML=ids.map(k=>{
+  const a=group.arms[k];
+  return '<div class="row"><span>'+names[k]+'</span><div class="track"><i class="'+(k==='pick1'?'top':'')+'" style="width:'+100*a.win_pct/scale+'%"></i></div><small>'+n(a.win)+'승</small><b>'+a.win_pct.toFixed(2)+'%</b></div>';
+ }).join('');
+ el('note').textContent='조건별 '+n(group.maps)+'판 중 단독 승리 비율입니다. 막대는 0부터 표시된 최댓값까지입니다.';
+ el('pair').replaceChildren();
+ for(const key in group.pairs) {
+  const pair=key.split('_minus_');
+  if(pair.every(k=>ids.includes(k))) el('pair').add(new Option(pair.map(k=>names[k]).join(' − '),key));
+ }
+ compare();
+}
+function compare(){
+ const a=group.pairs[el('pair').value],x=a.win_difference_pp,h=a.approx_95_half_width_pp;
+ const pp=v=>(v>0?'+':'')+v.toFixed(2)+'%p';
+ el('delta').textContent=pp(x)+(h>0?' · 근사 95% 구간 '+pp(x-h)+' ~ '+pp(x+h):' · 표본에서 차이 없음')+' · 앞 조건에서만 '+a.only_first+'승, 뒤 조건에서만 '+a.only_second+'승';
+}
+el('pick').onchange=plan;el('mode').onchange=chart;el('pair').onchange=compare;
+plan();chart();
+</script>
+</html>

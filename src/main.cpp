@@ -20,6 +20,22 @@ static int number(std::string_view s, int lo,int hi) {
     return x;
 }
 
+static std::vector<Strategy> read_strategies(int maps) {
+    std::vector<Strategy> plans;
+    for(std::string line;std::getline(std::cin,line);) {
+        std::istringstream input(line);
+        std::string a,b,c,d,e,f,g,extra;
+        if(!(input>>a>>b>>c>>d>>e>>f>>g) || input>>extra)
+            throw std::invalid_argument("expected declare recruit reserve army defense science opening");
+        plans.push_back({number(a,1,max_cities),number(b,1,max_cities),
+            number(c,0,200),number(d,1,max_squads),number(e,1,width+height),
+            number(f,0,100),Policy(number(g,0,2))});
+        if(plans.size()>100000u/maps) throw std::invalid_argument("too many search episodes");
+    }
+    if(plans.empty()) throw std::invalid_argument("no strategies");
+    return plans;
+}
+
 static void metrics(std::ostream& out, int seed, const Game& game) {
     const auto& v=game.players[0];
     out<<seed<<','<<v.round<<','<<v.cities.size()<<','<<v.second_city<<','
@@ -62,10 +78,13 @@ static void snapshot(std::ostream& out, int seed, const Game& game) {
 int main(int argc,char** argv) try {
     bool study=argc>1 && std::string_view(argv[1])=="study";
     bool field=argc>1 && std::string_view(argv[1])=="field";
-    bool campaign=field || study || (argc>1 && std::string_view(argv[1])=="campaign");
+    bool search=argc>1 && std::string_view(argv[1])=="search";
+    bool campaign=search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
     if(campaign) { argc--; argv++; }
     Rules rules;
-    if(field) {
+    if(search) {
+        if(argc!=4) throw std::invalid_argument("usage: frontier search FIRST_SEED MAPS THREADS < plans.txt");
+    } else if(field) {
         if(argc!=10) throw std::invalid_argument(
             "usage: frontier field FIRST_SEED GAMES ROUNDS THREADS FOCUS TRUCES RIVAL_BONUS DOCTRINE UPKEEP");
         rules.doctrine=Doctrine(number(argv[8],0,6));
@@ -86,14 +105,20 @@ int main(int argc,char** argv) try {
     if(!campaign && argc!=9 && argc!=10) throw std::invalid_argument(
         "usage: frontier FIRST_SEED GAMES ROUNDS THREADS SOCIETIES POLICY TRACE RIVAL_BONUS [WAR]");
     int seed=number(argv[1],0,2000000000), count=number(argv[2],1,1000000);
-    int rounds=number(argv[3],1,250), threads=number(argv[4],1,64);
+    int maps=count;
+    std::vector<Strategy> plans;
+    if(search) {
+        plans=read_strategies(maps);
+        count=maps*int(plans.size());
+    }
+    int rounds=search?200:number(argv[3],1,250), threads=number(argv[search?3:4],1,64);
     bool societies=campaign || number(argv[5],0,1);
     Policy policy=campaign?Policy::Adaptive:Policy(number(argv[6],0,2));
     bool trace=!campaign && number(argv[7],0,1);
-    int bonus=number(argv[campaign?7:8],0,100);
+    int bonus=search?30:number(argv[campaign?7:8],0,100);
     bool combat=campaign || argc==9 || number(argv[9],0,1);
-    Focus focus=campaign?Focus(number(argv[5],0,1)):Focus::Science;
-    bool diplomacy=campaign && number(argv[6],0,1);
+    Focus focus=campaign && !search?Focus(number(argv[5],0,1)):Focus::Science;
+    bool diplomacy=search || (campaign && number(argv[6],0,1));
     if(trace) {
         if(count!=1) throw std::invalid_argument("trace requires exactly one episode");
         Game game(seed,societies,bonus,combat);
@@ -115,22 +140,25 @@ int main(int argc,char** argv) try {
             while((i=next.fetch_add(1))<count) {
                 std::ostringstream out;
                 if(campaign) {
-                    auto match=std::make_unique<Campaign>(seed+i,focus,diplomacy,bonus,rules);
+                    int map_seed=seed+i%maps;
+                    auto match=std::make_unique<Campaign>(map_seed,focus,diplomacy,bonus,rules);
+                    if(search) match->game.strategy=plans[i/maps];
                     CapitalAudit audit;
                     FieldLog log;
                     Result result;
                     do {
-                        result=match->step(rounds,field?&log:nullptr);
+                        result=match->step(rounds,(field || search)?&log:nullptr);
                         if(study) audit.sample(match->game);
                     } while(result.reason==Finish::Running);
-                    metrics(out,seed+i,match->game);
+                    metrics(out,map_seed,match->game);
                     const auto& v=match->game.players[0];
                     constexpr const char* names[]={"running","science","culture","region","draw","timeout"};
                     out<<','<<names[int(result.reason)]<<','<<result.winner<<','<<v.era<<','
                        <<v.culture<<','<<v.gold<<','<<v.launches<<','<<v.festivals<<','
                        <<v.treaties<<','<<v.seen_final_project.count()<<','<<result.player_finished;
                     if(study) audit.write(out,match->game);
-                    if(field) log.write(out);
+                    if(field || search) log.write(out);
+                    if(search) out<<','<<i/maps<<','<<log.first_declaration;
                 } else {
                     Game game(seed+i,societies,bonus,combat);
                     for(int t=0;t<rounds;t++) game.step(policy);
@@ -141,7 +169,7 @@ int main(int argc,char** argv) try {
         } catch(const std::exception& e) {
             std::lock_guard guard(lock);
             if(!error) error=std::make_exception_ptr(
-                std::runtime_error("seed "+std::to_string(seed+i)+": "+e.what()));
+                std::runtime_error("seed "+std::to_string(seed+i%maps)+": "+e.what()));
             next=count;
         }
     };
@@ -154,9 +182,10 @@ int main(int argc,char** argv) try {
     std::cout<<"seed,turn,cities,second_city,population,supply,knowledge,guards,"
                "seen,contacts,warnings,raids,losses,breaches,cleared,improvements,interceptions,failed_sites,first_warning,first_raid,joined_turn,first_war,battles,fallen,taken,ceded,eliminated,survived,home_held,region_held,society";
     if(campaign) std::cout<<",reason,winner,era,culture,gold,launches,festivals,treaties,threats_seen,player_finished";
-    if(field) std::cout<<",selected,route,adjacent,siege,first_capture,first_loss,retaken,target_turns,disconnected,"
+    if(field || search) std::cout<<",selected,route,adjacent,siege,first_capture,first_loss,retaken,target_turns,disconnected,"
                          "attack_turns,defense_turns,muster_turns,group_turns,retreat_turns,hold_turns,reserve_turns,"
                          "paid,towns50,pop50,reversals,recoveries,attempts,blocked,displaced,no_bypass,diversions";
+    if(search) std::cout<<",candidate,first_declaration";
     if(study) std::cout<<",capitals_seen,peak_held,seats_seen_all,seats_held_two,seats_held_three,seats_held_four,seats_ready";
     std::cout<<'\n';
     for(auto& row:rows) std::cout<<row<<'\n';

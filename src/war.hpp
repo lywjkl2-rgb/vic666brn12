@@ -18,7 +18,8 @@ struct Orders {
 
 // Only player memory is available to strategy. In particular a remembered city
 // can still draw a march even if a third party captured it under fog.
-inline Orders plan_war(const Player& v,Policy style,bool capitals=false) {
+inline Orders plan_war(const Player& v,Policy style,bool capitals=false,
+                       bool allow_declaration=true,int defense_range=width+height) {
     Orders orders;
     int objective=-1, best=width+height, priority=best;
     bool marching=false;
@@ -34,14 +35,20 @@ inline Orders plan_war(const Player& v,Policy style,bool capitals=false) {
     orders.objective=objective;
     int army=0;
     for(auto& unit:v.troops) army+=unit.hp>0;
-    if(objective>=0 && !v.wars[v.memory[objective].owner] &&
+    if(allow_declaration && objective>=0 && !v.wars[v.memory[objective].owner] &&
        army>=(style==Policy::Watch?3:1) && (marching || best<=(style==Policy::Watch?7:18)))
         orders.declare_on=v.memory[objective].owner;
 
     int danger=-1;
-    for(auto r:v.rivals)
-        if(v.wars[r.owner] && (!marching || nearest(v.cities,r.pos)<=2) && (danger<0 || nearest(v.cities,r.pos)<nearest(v.cities,danger)))
+    int closest=width+height+1;
+    for(auto r:v.rivals) {
+        if(!v.wars[r.owner]) continue;
+        int d=nearest(v.cities,r.pos);
+        if(d<=defense_range && (!marching || d<=2) && d<closest) {
             danger=r.pos;
+            closest=d;
+        }
+    }
     orders.danger=danger;
     if(army<max_squads && (objective>=0 || v.wars.any()) &&
        v.supply>=muster_cost+(style==Policy::Expansion && !v.wars.any()?settlement_cost:0)) {

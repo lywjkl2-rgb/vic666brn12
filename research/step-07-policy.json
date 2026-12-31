@@ -1,0 +1,69 @@
+{
+  "stages": [
+    {
+      "seed": 700000,
+      "maps": 24,
+      "candidates": 2400,
+      "kept": 120,
+      "distinct": 187,
+      "seconds": 84.3032,
+      "sha256": "015bceaeb1ec536e415bbb56c10717f6552ea5d5f9c52b8f96fe6aa5ec3be7a2"
+    },
+    {
+      "seed": 710000,
+      "maps": 128,
+      "candidates": 120,
+      "kept": 12,
+      "distinct": 101,
+      "seconds": 22.06565,
+      "sha256": "81aa5b2f38f693f6742aee645011a8cf33b529527770e66cfae103de2676cdb6"
+    },
+    {
+      "seed": 720000,
+      "maps": 768,
+      "candidates": 12,
+      "kept": 3,
+      "distinct": 12,
+      "seconds": 12.80667,
+      "sha256": "574525ef920a166fb4f9ffb38bbadc9bf6a2d68df5e05f81604077b55ab27de0"
+    }
+  ],
+  "finalists": [
+    {
+      "id": 53,
+      "plan": {
+        "declare_at": 4,
+        "recruit_at": 4,
+        "reserve": 19,
+        "army_limit": 2,
+        "defense_range": 2,
+        "science_pct": 0,
+        "opening": 1
+      }
+    },
+    {
+      "id": 91,
+      "plan": {
+        "declare_at": 3,
+        "recruit_at": 3,
+        "reserve": 57,
+        "army_limit": 1,
+        "defense_range": 2,
+        "science_pct": 0,
+        "opening": 1
+      }
+    },
+    {
+      "id": 190,
+      "plan": {
+        "declare_at": 4,
+        "recruit_at": 1,
+        "reserve": 57,
+        "army_limit": 2,
+        "defense_range": 2,
+        "science_pct": 0,
+        "opening": 1
+      }
+    }
+  ]
+}

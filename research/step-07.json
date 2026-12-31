@@ -1,0 +1,919 @@
+{
+  "model": "Frontier Lab 0.7",
+  "profile_id": "gs-online-standard-societies-v1",
+  "threads": 4,
+  "rival_bonus": 30,
+  "societies": true,
+  "truces": true,
+  "limit": 200,
+  "screening_games": 82176,
+  "validation_games": 45000,
+  "stages": [
+    {
+      "seed": 700000,
+      "maps": 24,
+      "candidates": 2400,
+      "kept": 120,
+      "distinct": 187,
+      "seconds": 84.3032,
+      "sha256": "015bceaeb1ec536e415bbb56c10717f6552ea5d5f9c52b8f96fe6aa5ec3be7a2"
+    },
+    {
+      "seed": 710000,
+      "maps": 128,
+      "candidates": 120,
+      "kept": 12,
+      "distinct": 101,
+      "seconds": 22.06565,
+      "sha256": "81aa5b2f38f693f6742aee645011a8cf33b529527770e66cfae103de2676cdb6"
+    },
+    {
+      "seed": 720000,
+      "maps": 768,
+      "candidates": 12,
+      "kept": 3,
+      "distinct": 12,
+      "seconds": 12.80667,
+      "sha256": "574525ef920a166fb4f9ffb38bbadc9bf6a2d68df5e05f81604077b55ab27de0"
+    }
+  ],
+  "finalists": [
+    {
+      "id": 53,
+      "plan": {
+        "declare_at": 4,
+        "recruit_at": 4,
+        "reserve": 19,
+        "army_limit": 2,
+        "defense_range": 2,
+        "science_pct": 0,
+        "opening": 1
+      }
+    },
+    {
+      "id": 91,
+      "plan": {
+        "declare_at": 3,
+        "recruit_at": 3,
+        "reserve": 57,
+        "army_limit": 1,
+        "defense_range": 2,
+        "science_pct": 0,
+        "opening": 1
+      }
+    },
+    {
+      "id": 190,
+      "plan": {
+        "declare_at": 4,
+        "recruit_at": 1,
+        "reserve": 57,
+        "army_limit": 2,
+        "defense_range": 2,
+        "science_pct": 0,
+        "opening": 1
+      }
+    }
+  ],
+  "validation": {
+    "seed": 800000,
+    "maps": 3000,
+    "arms": {
+      "pick1": {
+        "win": 339,
+        "loss": 2577,
+        "draw": 84,
+        "timeout": 0,
+        "win_pct": 11.3,
+        "war_pct": 93.9,
+        "declaration_pct": 88.4,
+        "mean": {
+          "paid": 366.414,
+          "muster_turns": 18.6607,
+          "towns50": 4.2813,
+          "pop50": 16.6777,
+          "battles": 55.4277,
+          "turn": 127.666,
+          "survived": 0.9973
+        },
+        "victories": {
+          "science": 0,
+          "culture": 339,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 4,
+          "recruit_at": 4,
+          "reserve": 19,
+          "army_limit": 2,
+          "defense_range": 2,
+          "science_pct": 0,
+          "opening": 1
+        },
+        "engine_seconds": 4.12532,
+        "sha256": "c5ed9d2b97658280a2f01cbf9e1357775c07494137ae0fe30ae120e2f655a69c"
+      },
+      "pick2": {
+        "win": 331,
+        "loss": 2595,
+        "draw": 74,
+        "timeout": 0,
+        "win_pct": 11.0333,
+        "war_pct": 93.9333,
+        "declaration_pct": 88.9,
+        "mean": {
+          "paid": 366.66,
+          "muster_turns": 18.8263,
+          "towns50": 4.2803,
+          "pop50": 16.719,
+          "battles": 55.2713,
+          "turn": 127.703,
+          "survived": 0.9973
+        },
+        "victories": {
+          "science": 0,
+          "culture": 331,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 3,
+          "recruit_at": 3,
+          "reserve": 57,
+          "army_limit": 1,
+          "defense_range": 2,
+          "science_pct": 0,
+          "opening": 1
+        },
+        "engine_seconds": 4.15098,
+        "sha256": "a65a82aec8415ed61bdaf190740dd09c3e8b99118a5c1735e7e9439bacab94e3"
+      },
+      "pick3": {
+        "win": 320,
+        "loss": 2604,
+        "draw": 76,
+        "timeout": 0,
+        "win_pct": 10.6667,
+        "war_pct": 93.9,
+        "declaration_pct": 88.2667,
+        "mean": {
+          "paid": 373.032,
+          "muster_turns": 18.7147,
+          "towns50": 4.2427,
+          "pop50": 16.601,
+          "battles": 55.1157,
+          "turn": 127.7193,
+          "survived": 0.997
+        },
+        "victories": {
+          "science": 0,
+          "culture": 320,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 4,
+          "recruit_at": 1,
+          "reserve": 57,
+          "army_limit": 2,
+          "defense_range": 2,
+          "science_pct": 0,
+          "opening": 1
+        },
+        "engine_seconds": 4.19277,
+        "sha256": "5f159a028fa4cd5dda6bf54b908d9381b13383206d124f1257fa85d4b2da806d"
+      },
+      "war1": {
+        "win": 176,
+        "loss": 2785,
+        "draw": 39,
+        "timeout": 0,
+        "win_pct": 5.8667,
+        "war_pct": 93.2,
+        "declaration_pct": 87.9667,
+        "mean": {
+          "paid": 374.6767,
+          "muster_turns": 18.385,
+          "towns50": 3.9483,
+          "pop50": 16.8637,
+          "battles": 52.6217,
+          "turn": 128.114,
+          "survived": 0.9877
+        },
+        "victories": {
+          "science": 176,
+          "culture": 0,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 1,
+          "recruit_at": 1,
+          "reserve": 0,
+          "army_limit": 3,
+          "defense_range": 138,
+          "science_pct": 100,
+          "opening": 0
+        },
+        "engine_seconds": 3.97914,
+        "sha256": "b7b0f06791a29cca1c989fd3da68741e78c515d27b826637fd2d9b3c81982692"
+      },
+      "war2": {
+        "win": 176,
+        "loss": 2786,
+        "draw": 38,
+        "timeout": 0,
+        "win_pct": 5.8667,
+        "war_pct": 93.1667,
+        "declaration_pct": 87.3667,
+        "mean": {
+          "paid": 376.632,
+          "muster_turns": 18.3293,
+          "towns50": 3.9413,
+          "pop50": 16.849,
+          "battles": 52.4227,
+          "turn": 128.1077,
+          "survived": 0.9913
+        },
+        "victories": {
+          "science": 176,
+          "culture": 0,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 2,
+          "recruit_at": 1,
+          "reserve": 0,
+          "army_limit": 3,
+          "defense_range": 138,
+          "science_pct": 100,
+          "opening": 0
+        },
+        "engine_seconds": 3.93685,
+        "sha256": "98a8def036731a7a6316b49aa9f7ff0c2832e6e7f49c015db0e9a67b53dc0f22"
+      },
+      "war3": {
+        "win": 179,
+        "loss": 2785,
+        "draw": 36,
+        "timeout": 0,
+        "win_pct": 5.9667,
+        "war_pct": 93.1667,
+        "declaration_pct": 86.2,
+        "mean": {
+          "paid": 379.3223,
+          "muster_turns": 18.1967,
+          "towns50": 3.9277,
+          "pop50": 16.8293,
+          "battles": 52.052,
+          "turn": 128.1517,
+          "survived": 0.9913
+        },
+        "victories": {
+          "science": 179,
+          "culture": 0,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 3,
+          "recruit_at": 1,
+          "reserve": 0,
+          "army_limit": 3,
+          "defense_range": 138,
+          "science_pct": 100,
+          "opening": 0
+        },
+        "engine_seconds": 3.73853,
+        "sha256": "2a0971cb0ae2fb0a9c40c2583a6f2bde5ec6a278fc2f28cf3d42ce47e9b69d61"
+      },
+      "war4": {
+        "win": 167,
+        "loss": 2799,
+        "draw": 34,
+        "timeout": 0,
+        "win_pct": 5.5667,
+        "war_pct": 93.0333,
+        "declaration_pct": 84.1333,
+        "mean": {
+          "paid": 381.9737,
+          "muster_turns": 17.924,
+          "towns50": 3.9073,
+          "pop50": 16.7573,
+          "battles": 51.3347,
+          "turn": 128.146,
+          "survived": 0.9917
+        },
+        "victories": {
+          "science": 167,
+          "culture": 0,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 4,
+          "recruit_at": 1,
+          "reserve": 0,
+          "army_limit": 3,
+          "defense_range": 138,
+          "science_pct": 100,
+          "opening": 0
+        },
+        "engine_seconds": 4.74325,
+        "sha256": "af179d91651a535eb528a034e54e6b860be19eed365b8055484ed0fc76276654"
+      },
+      "war5": {
+        "win": 175,
+        "loss": 2779,
+        "draw": 46,
+        "timeout": 0,
+        "win_pct": 5.8333,
+        "war_pct": 92.7,
+        "declaration_pct": 81.0333,
+        "mean": {
+          "paid": 384.593,
+          "muster_turns": 17.3903,
+          "towns50": 3.8973,
+          "pop50": 16.7237,
+          "battles": 49.6457,
+          "turn": 128.0767,
+          "survived": 0.992
+        },
+        "victories": {
+          "science": 175,
+          "culture": 0,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 5,
+          "recruit_at": 1,
+          "reserve": 0,
+          "army_limit": 3,
+          "defense_range": 138,
+          "science_pct": 100,
+          "opening": 0
+        },
+        "engine_seconds": 7.86845,
+        "sha256": "434e90af54f4a167816f7b6f1ec91cb09a3a52062fd82ec86f795c790e4ec146"
+      },
+      "war6": {
+        "win": 180,
+        "loss": 2772,
+        "draw": 48,
+        "timeout": 0,
+        "win_pct": 6.0,
+        "war_pct": 92.3667,
+        "declaration_pct": 76.6667,
+        "mean": {
+          "paid": 386.845,
+          "muster_turns": 16.7443,
+          "towns50": 3.8957,
+          "pop50": 16.718,
+          "battles": 47.6783,
+          "turn": 127.999,
+          "survived": 0.992
+        },
+        "victories": {
+          "science": 180,
+          "culture": 0,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 6,
+          "recruit_at": 1,
+          "reserve": 0,
+          "army_limit": 3,
+          "defense_range": 138,
+          "science_pct": 100,
+          "opening": 0
+        },
+        "engine_seconds": 7.55353,
+        "sha256": "8d19651a45c08a202efdc5a23ed09f18d2ec638946891b32a0a924bd9f5538a0"
+      },
+      "recruit6": {
+        "win": 195,
+        "loss": 2763,
+        "draw": 42,
+        "timeout": 0,
+        "win_pct": 6.5,
+        "war_pct": 92.9333,
+        "declaration_pct": 87.4,
+        "mean": {
+          "paid": 330.488,
+          "muster_turns": 18.1003,
+          "towns50": 4.128,
+          "pop50": 17.1517,
+          "battles": 50.549,
+          "turn": 128.0173,
+          "survived": 0.9937
+        },
+        "victories": {
+          "science": 195,
+          "culture": 0,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 1,
+          "recruit_at": 6,
+          "reserve": 0,
+          "army_limit": 3,
+          "defense_range": 138,
+          "science_pct": 100,
+          "opening": 0
+        },
+        "engine_seconds": 7.58598,
+        "sha256": "3cd6058ca6590a15c4be9f86ed8142e6b31fead626d4cc623994ba4f05f5c2db"
+      },
+      "both6": {
+        "win": 198,
+        "loss": 2762,
+        "draw": 40,
+        "timeout": 0,
+        "win_pct": 6.6,
+        "war_pct": 92.9333,
+        "declaration_pct": 79.8333,
+        "mean": {
+          "paid": 330.1713,
+          "muster_turns": 17.818,
+          "towns50": 4.129,
+          "pop50": 17.154,
+          "battles": 49.7133,
+          "turn": 128.0007,
+          "survived": 0.995
+        },
+        "victories": {
+          "science": 198,
+          "culture": 0,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 6,
+          "recruit_at": 6,
+          "reserve": 0,
+          "army_limit": 3,
+          "defense_range": 138,
+          "science_pct": 100,
+          "opening": 0
+        },
+        "engine_seconds": 5.4963,
+        "sha256": "d010def5b2b60d55eb9805363d80904abe5c7bd333c091ceb25c1ffcd927ffa1"
+      },
+      "budget": {
+        "win": 197,
+        "loss": 2766,
+        "draw": 37,
+        "timeout": 0,
+        "win_pct": 6.5667,
+        "war_pct": 93.2,
+        "declaration_pct": 87.9333,
+        "mean": {
+          "paid": 370.6473,
+          "muster_turns": 18.7773,
+          "towns50": 4.1403,
+          "pop50": 17.2043,
+          "battles": 53.614,
+          "turn": 128.0703,
+          "survived": 0.9947
+        },
+        "victories": {
+          "science": 197,
+          "culture": 0,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 1,
+          "recruit_at": 1,
+          "reserve": 38,
+          "army_limit": 3,
+          "defense_range": 138,
+          "science_pct": 100,
+          "opening": 0
+        },
+        "engine_seconds": 4.67745,
+        "sha256": "adb0c37ca8313ea03a0748037fbda1fadd23354d63344eaa889556c0281eec3e"
+      },
+      "culture_budget": {
+        "win": 249,
+        "loss": 2691,
+        "draw": 60,
+        "timeout": 0,
+        "win_pct": 8.3,
+        "war_pct": 93.1667,
+        "declaration_pct": 87.7667,
+        "mean": {
+          "paid": 370.202,
+          "muster_turns": 18.6363,
+          "towns50": 4.1353,
+          "pop50": 17.1873,
+          "battles": 54.0297,
+          "turn": 127.9127,
+          "survived": 0.9943
+        },
+        "victories": {
+          "science": 0,
+          "culture": 249,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 1,
+          "recruit_at": 1,
+          "reserve": 38,
+          "army_limit": 3,
+          "defense_range": 138,
+          "science_pct": 0,
+          "opening": 0
+        },
+        "engine_seconds": 4.50201,
+        "sha256": "87a30e2e6b53a701b748ad056d0cd5806947a667a1096dfb25f3d558a30acd80"
+      },
+      "develop": {
+        "win": 199,
+        "loss": 2761,
+        "draw": 40,
+        "timeout": 0,
+        "win_pct": 6.6333,
+        "war_pct": 92.9333,
+        "declaration_pct": null,
+        "mean": {
+          "paid": 328.8873,
+          "muster_turns": 18.0877,
+          "towns50": 4.1283,
+          "pop50": 17.152,
+          "battles": 50.3917,
+          "turn": 128.01,
+          "survived": 0.9943
+        },
+        "victories": {
+          "science": 199,
+          "culture": 0,
+          "region": 0
+        },
+        "settings": {
+          "doctrine": 6,
+          "focus": 0
+        },
+        "engine_seconds": 4.41716,
+        "sha256": "a7ab34ea364322414d3f9cf27fad83b3318d7ba4e873c727e022aa3aaa06e1d5"
+      },
+      "culture_develop": {
+        "win": 247,
+        "loss": 2688,
+        "draw": 65,
+        "timeout": 0,
+        "win_pct": 8.2333,
+        "war_pct": 92.9333,
+        "declaration_pct": null,
+        "mean": {
+          "paid": 328.402,
+          "muster_turns": 17.79,
+          "towns50": 4.1233,
+          "pop50": 17.1277,
+          "battles": 50.873,
+          "turn": 127.842,
+          "survived": 0.9933
+        },
+        "victories": {
+          "science": 0,
+          "culture": 247,
+          "region": 0
+        },
+        "settings": {
+          "doctrine": 6,
+          "focus": 1
+        },
+        "engine_seconds": 4.21375,
+        "sha256": "f55f353c5501b469576566873b162ade6aa49169a388e3af123704ad39005ea5"
+      }
+    },
+    "pairs": {
+      "pick1_minus_budget": {
+        "win_difference_pp": 4.7333,
+        "approx_95_half_width_pp": 1.2317,
+        "only_first": 252,
+        "only_second": 110
+      },
+      "pick1_minus_develop": {
+        "win_difference_pp": 4.6667,
+        "approx_95_half_width_pp": 1.2145,
+        "only_first": 246,
+        "only_second": 106
+      },
+      "pick1_minus_culture_budget": {
+        "win_difference_pp": 3,
+        "approx_95_half_width_pp": 1.1822,
+        "only_first": 210,
+        "only_second": 120
+      },
+      "pick1_minus_culture_develop": {
+        "win_difference_pp": 3.0667,
+        "approx_95_half_width_pp": 1.1963,
+        "only_first": 215,
+        "only_second": 123
+      },
+      "war2_minus_war1": {
+        "win_difference_pp": 0,
+        "approx_95_half_width_pp": 0.0,
+        "only_first": 0,
+        "only_second": 0
+      },
+      "war3_minus_war1": {
+        "win_difference_pp": 0.1,
+        "approx_95_half_width_pp": 0.1728,
+        "only_first": 5,
+        "only_second": 2
+      },
+      "war4_minus_war1": {
+        "win_difference_pp": -0.3,
+        "approx_95_half_width_pp": 0.4183,
+        "only_first": 16,
+        "only_second": 25
+      },
+      "war5_minus_war1": {
+        "win_difference_pp": -0.0333,
+        "approx_95_half_width_pp": 0.5881,
+        "only_first": 40,
+        "only_second": 41
+      },
+      "war6_minus_war1": {
+        "win_difference_pp": 0.1333,
+        "approx_95_half_width_pp": 0.7276,
+        "only_first": 64,
+        "only_second": 60
+      },
+      "recruit6_minus_war1": {
+        "win_difference_pp": 0.6333,
+        "approx_95_half_width_pp": 0.7701,
+        "only_first": 79,
+        "only_second": 60
+      },
+      "both6_minus_war1": {
+        "win_difference_pp": 0.7333,
+        "approx_95_half_width_pp": 0.7999,
+        "only_first": 86,
+        "only_second": 64
+      },
+      "develop_minus_war1": {
+        "win_difference_pp": 0.7667,
+        "approx_95_half_width_pp": 0.7809,
+        "only_first": 83,
+        "only_second": 60
+      },
+      "both6_minus_war6": {
+        "win_difference_pp": 0.6,
+        "approx_95_half_width_pp": 0.7332,
+        "only_first": 72,
+        "only_second": 54
+      },
+      "both6_minus_recruit6": {
+        "win_difference_pp": 0.1,
+        "approx_95_half_width_pp": 0.2694,
+        "only_first": 10,
+        "only_second": 7
+      },
+      "develop_minus_both6": {
+        "win_difference_pp": 0.0333,
+        "approx_95_half_width_pp": 0.2848,
+        "only_first": 10,
+        "only_second": 9
+      }
+    }
+  },
+  "sensitivity": {
+    "seed": 810000,
+    "maps": 2000,
+    "arms": {
+      "pick1": {
+        "win": 217,
+        "loss": 1725,
+        "draw": 58,
+        "timeout": 0,
+        "win_pct": 10.85,
+        "war_pct": 94.55,
+        "declaration_pct": 88.95,
+        "mean": {
+          "paid": 366.266,
+          "muster_turns": 19.235,
+          "towns50": 4.3215,
+          "pop50": 16.7535,
+          "battles": 57.186,
+          "turn": 127.6705,
+          "survived": 0.997
+        },
+        "victories": {
+          "science": 0,
+          "culture": 217,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 4,
+          "recruit_at": 4,
+          "reserve": 19,
+          "army_limit": 2,
+          "defense_range": 2,
+          "science_pct": 0,
+          "opening": 1
+        },
+        "engine_seconds": 5.77628,
+        "sha256": "65d09dddd02ba90027a8196ba1be2015fe0e684910dcef3c05206a51202edbe8"
+      },
+      "simple": {
+        "win": 193,
+        "loss": 1752,
+        "draw": 55,
+        "timeout": 0,
+        "win_pct": 9.65,
+        "war_pct": 94.55,
+        "declaration_pct": 90.1,
+        "mean": {
+          "paid": 379.573,
+          "muster_turns": 19.222,
+          "towns50": 4.2585,
+          "pop50": 16.663,
+          "battles": 55.9655,
+          "turn": 127.827,
+          "survived": 0.9965
+        },
+        "victories": {
+          "science": 0,
+          "culture": 193,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 1,
+          "recruit_at": 1,
+          "reserve": 38,
+          "army_limit": 3,
+          "defense_range": 138,
+          "science_pct": 0,
+          "opening": 1
+        },
+        "engine_seconds": 4.6922,
+        "sha256": "76832ab534ee1e03d2a89bc3b70b9ae595b87b97d49ebf9b5378b1ecb4aa00ac"
+      },
+      "adaptive": {
+        "win": 186,
+        "loss": 1756,
+        "draw": 58,
+        "timeout": 0,
+        "win_pct": 9.3,
+        "war_pct": 93.95,
+        "declaration_pct": 87.5,
+        "mean": {
+          "paid": 354.923,
+          "muster_turns": 18.848,
+          "towns50": 4.179,
+          "pop50": 17.2345,
+          "battles": 55.861,
+          "turn": 127.8625,
+          "survived": 0.994
+        },
+        "victories": {
+          "science": 0,
+          "culture": 186,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 4,
+          "recruit_at": 4,
+          "reserve": 19,
+          "army_limit": 2,
+          "defense_range": 2,
+          "science_pct": 0,
+          "opening": 0
+        },
+        "engine_seconds": 4.94477,
+        "sha256": "d5d0c2d1275193743284c97c0bc481568b45a215ca122b0be593cd2c55cd8f57"
+      },
+      "science": {
+        "win": 155,
+        "loss": 1818,
+        "draw": 27,
+        "timeout": 0,
+        "win_pct": 7.75,
+        "war_pct": 94.55,
+        "declaration_pct": 88.95,
+        "mean": {
+          "paid": 365.578,
+          "muster_turns": 19.499,
+          "towns50": 4.3255,
+          "pop50": 16.765,
+          "battles": 56.583,
+          "turn": 127.865,
+          "survived": 0.997
+        },
+        "victories": {
+          "science": 155,
+          "culture": 0,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 4,
+          "recruit_at": 4,
+          "reserve": 19,
+          "army_limit": 2,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 1
+        },
+        "engine_seconds": 4.81076,
+        "sha256": "2ad0499a821020ebea1a9aeccfed6f1471631325eb2fcf8303a7679de6f2fa8f"
+      },
+      "wide": {
+        "win": 187,
+        "loss": 1763,
+        "draw": 50,
+        "timeout": 0,
+        "win_pct": 9.35,
+        "war_pct": 94.55,
+        "declaration_pct": 89.0,
+        "mean": {
+          "paid": 367.228,
+          "muster_turns": 19.432,
+          "towns50": 4.309,
+          "pop50": 16.7305,
+          "battles": 57.186,
+          "turn": 127.7895,
+          "survived": 0.9975
+        },
+        "victories": {
+          "science": 0,
+          "culture": 187,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 4,
+          "recruit_at": 4,
+          "reserve": 19,
+          "army_limit": 2,
+          "defense_range": 138,
+          "science_pct": 0,
+          "opening": 1
+        },
+        "engine_seconds": 4.87608,
+        "sha256": "324eb6bc88aae8dd9229860f5826bf969c957a92218f59e09b42110f8a8d15b3"
+      },
+      "early": {
+        "win": 213,
+        "loss": 1736,
+        "draw": 51,
+        "timeout": 0,
+        "win_pct": 10.65,
+        "war_pct": 94.55,
+        "declaration_pct": 89.85,
+        "mean": {
+          "paid": 374.827,
+          "muster_turns": 19.1165,
+          "towns50": 4.2735,
+          "pop50": 16.688,
+          "battles": 56.3515,
+          "turn": 127.7955,
+          "survived": 0.9965
+        },
+        "victories": {
+          "science": 0,
+          "culture": 213,
+          "region": 0
+        },
+        "settings": {
+          "declare_at": 1,
+          "recruit_at": 1,
+          "reserve": 19,
+          "army_limit": 2,
+          "defense_range": 2,
+          "science_pct": 0,
+          "opening": 1
+        },
+        "engine_seconds": 4.65277,
+        "sha256": "07289587fab49760e0dc783fa986b08e8517a100ac0d8f100b55228d6d6bb67a"
+      }
+    },
+    "pairs": {
+      "pick1_minus_simple": {
+        "win_difference_pp": 1.2,
+        "approx_95_half_width_pp": 1.0544,
+        "only_first": 70,
+        "only_second": 46
+      },
+      "pick1_minus_adaptive": {
+        "win_difference_pp": 1.55,
+        "approx_95_half_width_pp": 1.4087,
+        "only_first": 119,
+        "only_second": 88
+      },
+      "pick1_minus_science": {
+        "win_difference_pp": 3.1,
+        "approx_95_half_width_pp": 1.1766,
+        "only_first": 104,
+        "only_second": 42
+      },
+      "pick1_minus_wide": {
+        "win_difference_pp": 1.5,
+        "approx_95_half_width_pp": 0.852,
+        "only_first": 53,
+        "only_second": 23
+      },
+      "pick1_minus_early": {
+        "win_difference_pp": 0.2,
+        "approx_95_half_width_pp": 0.8083,
+        "only_first": 36,
+        "only_second": 32
+      }
+    }
+  },
+  "sensitivity_games": 12000
+}
