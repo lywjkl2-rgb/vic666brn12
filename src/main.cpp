@@ -108,7 +108,8 @@ int main(int argc,char** argv) try {
     bool study=argc>1 && std::string_view(argv[1])=="study";
     bool field=argc>1 && std::string_view(argv[1])=="field";
     bool search=argc>1 && std::string_view(argv[1])=="search";
-    bool joint=argc>1 && std::string_view(argv[1])=="joint";
+    bool first=argc>1 && std::string_view(argv[1])=="first";
+    bool joint=first || (argc>1 && std::string_view(argv[1])=="joint");
     bool opportunity=argc>1 && std::string_view(argv[1])=="opportunity";
     bool expansion=argc>1 && std::string_view(argv[1])=="expand";
     bool audit50=argc>1 && std::string_view(argv[1])=="timing50";
@@ -132,7 +133,8 @@ int main(int argc,char** argv) try {
                 "usage: frontier joint FIRST_SEED MAPS THREADS BONUS ROTATION CULTURE_PCT END FACILITIES SCOPE");
             window={OpportunityRun::start,number(argv[7],60,OpportunityRun::last),ExpansionMode::Fixed};
             facilities=number(argv[8],0,1);
-            joint_mode=number(argv[9],0,3);
+            joint_mode=number(argv[9],first?2:0,3);
+            if(first && facilities) throw std::invalid_argument("first requires the fixed priority");
             audit50=true;
             argc-=3;
         }
@@ -202,6 +204,10 @@ int main(int argc,char** argv) try {
         int inputs=intervene?int(OpportunityView{}.size()):int(std::size(expansion_names));
         for(auto& stage:expansion_rules) stage=read_choices(maps,inputs);
     }
+    if(first) {
+        policies=read_choices(maps,int(OpportunityView{}.size()));
+        if(policies.size()!=1) throw std::invalid_argument("first requires a single shared policy");
+    }
     if(choice) policies=read_choices(maps,features);
     if(arena) {
         plans=read_strategies(1);
@@ -253,6 +259,11 @@ int main(int argc,char** argv) try {
                     ExpansionRun trial;
                     std::optional<JointRun> simultaneous;
                     if(joint) simultaneous.emplace(joint_mode,window.end,facilities);
+                    FirstChoice selection;
+                    if(first) {
+                        selection.policy=policies.front();
+                        simultaneous->seats[0].first=&selection;
+                    }
                     OpportunityRun event;
                     event.end=window.end;
                     event.intervene=intervene;
@@ -296,6 +307,10 @@ int main(int argc,char** argv) try {
                     if(audit50) for(int value:progress) out<<','<<value;
                     if(expansion || joint) for(int value:trial.losses) out<<','<<value;
                     if(joint) simultaneous->write(out);
+                    if(first) {
+                        out<<','<<selection.action;
+                        for(int v:selection.view) out<<','<<v;
+                    }
                     if(expansion) {
                         for(int j=0;j<2;++j) {
                             out<<','<<trial.actions[j];
@@ -349,6 +364,11 @@ int main(int argc,char** argv) try {
             std::cout<<",keep"<<j;
             for(auto name:expansion_names) std::cout<<",s"<<j<<'_'<<name;
         }
+    }
+    if(first) {
+        std::cout<<",first_action";
+        for(auto k:expansion_names) std::cout<<",first_obs_"<<k;
+        for(auto k:opportunity_extra) std::cout<<",first_obs_"<<k;
     }
     if(opportunity) OpportunityRun::header(std::cout);
     if(study) std::cout<<",capitals_seen,peak_held,seats_seen_all,seats_held_two,seats_held_three,seats_held_four,seats_ready";

@@ -6,6 +6,13 @@ namespace lab {
 constexpr const char* opportunity_extra[]={"turn","route_time","build_time","priority"};
 using OpportunityView=std::array<int,std::size(expansion_names)+std::size(opportunity_extra)>;
 
+// Only the first affordable joint opportunity is a learned decision.
+struct FirstChoice {
+    ChoicePolicy policy{};
+    OpportunityView view{};
+    int action=-1;
+};
+
 struct OpportunityRun final : CivilianPolicy {
     static constexpr int start=16, last=120;
     int end=60;
@@ -18,6 +25,7 @@ struct OpportunityRun final : CivilianPolicy {
     int pending=0, expected=-1;
     bool allow_joint=false;
     int completed=0;
+    FirstChoice* first=nullptr;
 
     void choose(const Player& v, Policy style, int turn, Action& order) override {
         expected=-1;
@@ -33,8 +41,10 @@ struct OpportunityRun final : CivilianPolicy {
         if(route.pos<0) { ++no_route; return; }
 
         bool send=priority;
-        if(events<2) {
-            auto& x=states[events];
+        const bool enough=v.supply>=settlement_cost+builder_cost;
+        const bool deciding=first && enough && rich==0;
+        if(events<2 || deciding) {
+            OpportunityView x{};
             auto baseline=expansion_view(v);
             std::copy(baseline.begin(),baseline.end(),x.begin());
             int travel=0;
@@ -44,15 +54,21 @@ struct OpportunityRun final : CivilianPolicy {
             x[i++]=travel;
             x[i++]=1+travel_time(v.memory[build.work].land);
             x[i]=priority;
-            if(intervene) send=rules[events].alternate(x);
-            dispatches[events]=send;
+            if(events<2) {
+                states[events]=x;
+                if(intervene) send=rules[events].alternate(x);
+                dispatches[events]=send;
+            }
+            if(deciding) {
+                first->view=x;
+                first->action=allow_joint && first->policy.alternate(x);
+            }
         }
         ++events;
         late+=turn>60;
         changed+=send!=priority;
-        bool enough=v.supply>=settlement_cost+builder_cost;
         rich+=enough;
-        if(allow_joint && enough) {
+        if(allow_joint && enough && (!deciding || first->action)) {
             order.work=build.work;
             order.site=settle.site;
             expected=2;

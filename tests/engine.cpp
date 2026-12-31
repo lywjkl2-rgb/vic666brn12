@@ -1013,6 +1013,47 @@ void opportunity_limits() {
     CHECK(trial.late==1 && trial.departures==1 && trial.deferred==1);
 }
 
+void first_choice() {
+    auto act=[](OpportunityRun& event,Player v,int t) {
+        auto order=decide(v,Policy::Expansion,t<=60?Intervention::Settle:Intervention::None);
+        event.choose(v,Policy::Expansion,t,order);
+        return order;
+    };
+    FirstChoice choice;
+    choice.policy.voters.fill({2,48,true});
+    OpportunityRun trial;
+    trial.first=&choice;
+    trial.allow_joint=true;
+    // Affordable for just one order. Neither event consumes the learned choice.
+    act(trial,construction_choice(38),16);
+    act(trial,construction_choice(47),17);
+    CHECK(trial.events==2 && choice.action==-1);
+    auto one=act(trial,construction_choice(48),18);
+    CHECK(one.site>=0 && one.work<0 && choice.action==0 && choice.view[16]==18);
+    auto both=act(trial,construction_choice(48),19);
+    CHECK(both.site>=0 && both.work>=0 && choice.view[16]==18 && choice.action==0);
+
+    auto hidden=construction_choice(49);
+    auto other=hidden;
+    other.memory[hidden.home+6]={Ridge,Camp,-1};
+    CHECK(!other.known[hidden.home+6]);
+    FirstChoice a,b;
+    a.policy=b.policy=choice.policy;
+    OpportunityRun x,y;
+    x.first=&a; y.first=&b;
+    x.allow_joint=y.allow_joint=true;
+    auto order=act(x,hidden,61);
+    CHECK(order==act(y,other,61) && order.site>=0 && order.work>=0);
+    CHECK(a.action==1 && b.action==1 && a.view==b.view && a.view.back()==0);
+    FirstChoice late;
+    late.policy=choice.policy;
+    OpportunityRun z;
+    z.first=&late;
+    z.allow_joint=true;
+    auto build=act(z,construction_choice(48),61);
+    CHECK(late.action==0 && build.site<0 && build.work>=0);
+}
+
 void joint_execution() {
     Game g(135);
     for(int mask=0;mask<4;mask++) {
@@ -1089,6 +1130,7 @@ void supply_control() {
 }
 
 int main() {
+    first_choice();
     supply_control();
     joint_execution();
     joint_constraints();
@@ -1126,5 +1168,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"37 suites passed: supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"38 suites passed: first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

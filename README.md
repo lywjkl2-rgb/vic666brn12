@@ -4,6 +4,16 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 16 · 첫 동시 행동을 학습한 결과
+
+**새 지도 12,000개에서 학습 모델 2,557승, 항상 동시 행동 2,563승이었습니다.** 승률 차이는 −0.050%p로 개선 근거가 부족해 항상 동시 행동을 유지합니다. 상대 일곱 문명은 기회마다 두 행동을 함께 하고 보급 수입 가산은 0%인 모의실험입니다.
+
+![같은 지도에서 기존 전략 21.28%, 항상 동시 21.36%, 처음만 하나 21.17%, 학습 모델 21.31%](research/step-16-rates.png)
+
+훈련 18,000개와 개발 4,000개로 개척자 출발과 건설자의 시설 건설을 같은 턴에 시작할지 결정하는 규칙을 골랐습니다. 학습 모델은 첫 기회에만 개입합니다. 전체 100,000판을 실행했으며 실제 문명 VI 승률은 아직 측정하지 않았습니다.
+
+[Step 16 연구일지](research/step-16.md) · [시드별 보고서](research/step-16.html) · [학습 모델](research/step-16-model.json) · [집계](research/step-16.json) · [직접 실행](#직접-실행)
+
 ## Step 15 · 누구에게 동시 행동을 허용하면 승률이 바뀔까?
 
 **상대 일곱 문명에 동시 행동을 허용하자 내 단독 승률이 약 4%p 낮아졌습니다.** 내 문명에 허용할 때의 변화는 +0.150%p와 −0.050%p로 방향을 판정하기 어려웠습니다. 동시 행동은 개척자가 출발하는 턴에 건설자가 시설 건설도 시작하는 규칙입니다.
@@ -142,14 +152,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make roles
+make first
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/roles.py
+py -3 tools/first.py
 ```
 
-기본 실행은 CPU 1스레드에서 소규모 비교 실험 200판을 진행합니다. 결과는 `out/roles/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 15 연구일지](research/step-15.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-15.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 14부터 순서대로 `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드에서 소규모 비교 실험 400판을 진행합니다. 결과는 `out/first/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 16 연구일지](research/step-16.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-16.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 15부터 순서대로 `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
