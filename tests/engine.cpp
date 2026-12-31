@@ -793,13 +793,13 @@ void choice_boundary() {
     CHECK(x[12]==2 && x[13]==2 && x[14]==0);
     ChoicePolicy policy;
     policy.voters.fill({14,0,true});
-    CHECK(!policy.science(x));
+    CHECK(!policy.alternate(x));
     x[14]=1;
-    CHECK(policy.science(x));
+    CHECK(policy.alternate(x));
     policy.voters[0].above=false;
-    CHECK(policy.science(x));
+    CHECK(policy.alternate(x));
     policy.voters[1].above=false;
-    CHECK(!policy.science(x));
+    CHECK(!policy.alternate(x));
     Campaign c(29,Focus::Culture,true);
     Decision d;
     d.apply(c,policy);
@@ -846,7 +846,57 @@ void choice_visibility() {
     CHECK(x.action>=0 && x.x==z.x && x.action==z.action);
 }
 
+void timing_windows() {
+    ChoicePolicy alternate;
+    alternate.voters.fill({0,-1,true});
+    Campaign a(471,Focus::Science,true);
+    a.game.strategies[0]=Strategy{4,4,19,2,2,0,Policy::Expansion};
+    Decision d;
+    d.apply(a,alternate,0);
+    CHECK(d.action==1 && a.commitments[0]==Focus::Science);
+    a.step(200);
+    CHECK(a.game.conflict.industry[a.game.players[0].home].project==Project::Lab);
+    Campaign b(471,Focus::Science,true);
+    b.game.strategies[0]=a.game.strategies[0];
+    for(int i=0;i<10;++i) b.step(200);
+    Decision scout;
+    scout.apply(b,alternate,10,Intervention::Scout);
+    CHECK(scout.action==1 && b.commitments[0]==Focus::Culture);
+    for(int i=11;i<=31;++i) {
+        b.step(200);
+        CHECK(b.game.active_change(0)==(i<=30 ? Intervention::Scout:Intervention::None));
+        for(int seat=1;seat<majors;++seat) CHECK(b.game.active_change(seat)==Intervention::None);
+    }
+    scout.apply(b,alternate,31,Intervention::Army);
+    CHECK(b.game.active_change(0)==Intervention::None);
+}
+
+void timing_controls() {
+    auto v=front_line();
+    Strategy s{4,4,19,2,2,0,Policy::Expansion};
+    v.supply=70;
+    CHECK(s.orders(v).muster_at==-1);
+    CHECK(s.orders(v,Intervention::Army).muster_at==v.home);
+    CHECK(s.orders(v,Intervention::Army).declare_on==-1);
+    v.warnings=1;
+    CHECK(decide(v,s.opening,Intervention::Guard).recruit);
+    CHECK(!decide(v,s.opening).recruit);
+    v.warnings=0;
+    CHECK(decide(v,s.opening,Intervention::Guard)==decide(v,s.opening));
+    v.cities.push_back(v.home+1);
+    CHECK(decide(v,s.opening).work>=0);
+    CHECK(decide(v,s.opening,Intervention::Settle).work<0);
+    v.settler.pos=v.home;
+    CHECK(decide(v,s.opening,Intervention::Settle).work>=0);
+    auto x=observe_choice(v,0,0,2500);
+    CHECK(x[15]==6 && x[21]==1);
+    v.memory[v.home+20]={Ridge,Camp,-1};
+    CHECK(x==observe_choice(v,0,0,2500));
+}
+
 int main() {
+    timing_windows();
+    timing_controls();
     choice_boundary();
     choice_visibility();
     arena_policies();
@@ -875,5 +925,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"28 suites passed: choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"30 suites passed: timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

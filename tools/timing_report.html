@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 10 · 승패를 바꾸는 첫 선택</title>
+<style>
+*{box-sizing:border-box}body{background:#eef2f4;margin:0;color:#17364a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:20px}header,section{padding:26px 32px;background:white;border-radius:16px;margin:15px 0}
+header{background:#113247;color:white}.k{font-size:14px;color:#087869;letter-spacing:1.3px;font-weight:700}header .k{color:#86e4cb}
+h1,h2,h3,p{margin:4px 0 12px}h1{font-size:32px}h2{font-size:25px;letter-spacing:-.7px}h3{font-size:18px}small,.dim{font-size:14px;color:#4c697b}
+.flex,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.flex{justify-content:space-between}
+select{border:1px solid #b3c8d3;padding:6px;background:white;color:inherit;font:inherit;border-radius:6px}
+.note{background:#e5f5ef;padding:12px 16px;border-radius:10px;color:#124c46;margin:14px 0 6px}
+.matrix{display:grid;grid-template-columns:138px repeat(6,minmax(0,1fr));gap:5px;align-items:center;text-align:center;margin:12px 0}
+.matrix b{text-align:left;font-size:15px}.matrix strong{padding:12px 0;border-radius:5px}.matrix span{font-size:14px}
+.panel{border:1px solid #d2e0e6;border-radius:12px;padding:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}
+.legend{font-size:15px;margin:12px 0}.legend span:before{display:inline-block;content:"";width:12px;height:12px;margin-right:6px;background:var(--c);border-radius:3px}
+.chart{display:grid;grid-template-columns:64px 1fr 1fr 88px;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #dce7ea}
+.chart b{text-align:right}.side{display:flex;align-items:center;gap:6px;font-size:14px}.side.left{flex-direction:row-reverse}
+i{display:block;height:13px;width:var(--w);background:var(--c);border-radius:3px}.rail{background:#e9f0f3;border-radius:3px;margin:3px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid #d6e1e7;text-align:right;padding:8px 3px}td:first-child,th:first-child{text-align:left}
+.stage{display:flex;background:#eff3f6;border-radius:9px;margin:14px 0;overflow:hidden}.stage div{padding:10px 5px;flex:1;text-align:center}.stage b{display:block}.stage div:nth-child(2){background:#087769;color:white}
+@media(max-width:730px){main{padding:8px}header,section{padding:17px 12px}h1{font-size:25px}h2{font-size:21px}.grid{grid-template-columns:1fr}.matrix{grid-template-columns:64px repeat(6,minmax(0,1fr));gap:3px}.matrix b,.matrix span,.matrix strong{font-size:12px}.matrix strong{padding:10px 0}.chart{grid-template-columns:37px 1fr 1fr 57px;gap:3px;font-size:12px}.side{font-size:12px;gap:3px}.stage{font-size:13px}.panel{padding:12px}td,th{font-size:12px;padding:6px 2px}.legend{font-size:13px}}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　10　　선택 시점 실험</div>
+<h1>어느 결정을 앞당기면 더 이길까?</h1>
+<p>53번과 같은 출발지에서 한 가지 행동만 바꿨습니다. 승패가 자주 바뀌는 선택과 평균 승률을 끌어올리는 선택을 따로 살폈습니다.</p><b id="meta"></b></header>
+<section id="scan"><div class="k">01　/　30가지 비교</div>
+<div class="flex"><h2>언제 승패가 달라졌을까?</h2>
+<select id="metric" aria-label="표에 표시할 지표"><option value="flips">승패가 바뀐 지도 수</option><option value="net">순증한 승수</option><option value="room">추가 승리 기회</option></select></div>
+<p id="scanIntro"></p><div id="matrix" class="matrix"></div>
+<div class="note" id="highlight"></div><small>0턴은 첫 시설 착공 전입니다. 과학 전환은 게임이 끝날 때까지, 다른 행동은 표시된 시점 직후 20턴만 적용했습니다.</small></section>
+<section id="pairs"><div class="k">02　/　승패가 바뀐 방향</div>
+<div class="flex"><h2>얻은 승리와 잃은 승리</h2><select id="effect" aria-label="행동 선택"></select></div>
+<div class="legend"><span style="--c:#b2522b">기존 53번만 승리</span><span style="--c:#08796d">변형만 승리</span></div>
+<div id="sides"></div><div class="note" id="pairnote"></div>
+<small>오른쪽 수치는 변형의 승수에서 기존 승수를 뺀 값입니다. 양쪽 모두 이긴 지도와 모두 단독 승리에 실패한 지도는 막대에서 제외했습니다.</small></section>
+<section id="replica"><div class="k">03　/　새 지도에서 추가 검증</div>
+<h2>21~40턴에 개척자를 우선하면</h2>
+<div class="stage"><div><b>1~20턴</b>기본 운영</div><div><b>21~40턴</b>개척자 우선</div><div><b>41턴 이후</b>기본 운영</div></div>
+<p>도시가 6개 미만이고 개척자가 이동 중이지 않을 때 새 타일 개량을 미뤄 보급을 모았습니다. 진행 중이던 공사는 계속했습니다.</p>
+<div class="grid" id="confirm"></div>
+<div class="flex"><h3>50턴의 평균 상태</h3><select id="opponent" aria-label="50턴 지표 대진 선택"><option value="base">기본 상대</option><option value="finalists">결선 상대</option></select></div>
+<table><thead><tr><th>지표</th><th>기존 53번</th><th>개척자 우선</th><th>차이</th></tr></thead><tbody id="progress"></tbody></table>
+<div class="note" id="confirmnote"></div><small>승률 차이 옆의 ±는 짝지은 근사 95% 구간의 반폭입니다. 50턴 전에 탈락한 진영은 그 시점의 지표를 0으로 기록했습니다.</small>
+</section>
+<section id="models"><div class="k">04　/　두 가지 학습 실험</div>
+<div class="flex"><h2>관측으로 골라 쓰면 더 강할까?</h2><select id="lineup" aria-label="학습 평가 대진"><option value="base">기본 상대</option><option value="finalists">결선 상대</option></select></div>
+<p id="training"></p><div class="grid" id="evaluation"></div>
+<div class="note" id="verdict"></div><small>학습 정책은 세 표 중 두 표로 결정합니다. 고정 규칙 추가 검증과 학습 평가는 다른 지도를 사용합니다. 같은 카드 안의 승률끼리 비교하세요.</small>
+</section>
+<section><h2>실험 조건과 한계</h2><p>Frontier Lab 0.10 자체 모의실험입니다. 상대 일곱 진영의 보급 수입을 30% 높이고 결사와 휴전을 켰습니다. 최대 200턴이며 단독 승리만 승수에 포함합니다. 결선 상대는 53·91·190번을 순서대로 반복합니다.</p>
+<p>지도마다 두 선택을 각각 실행한 결과는 탐색과 사후 검증에 씁니다. 훈련은 선택 시점까지의 공개 관측과 무작위로 실행한 한 행동의 최종 승점만 이용합니다. 조건별 지도를 구분해 평가했습니다.</p>
+<small>출처는 summary.json 및 저장한 정책입니다. 실제 문명 VI 신 난이도에서의 성적은 아직 측정하지 않았습니다.</small></section>
+</main>
+<script>
+const d=__DATA__,s=d.screening,$=id=>document.getElementById(id);
+const names={route:'과학 전환',scout:'경계 정찰',settle:'개척자 우선',guard:'경비병 충원',army:'분대 모집'};
+const cases={base:'기본 상대',finalists:'결선 상대'},turns=Object.keys(s.views).map(Number).sort((a,b)=>a-b);
+const num=n=>n.toLocaleString('ko-KR'),pct=x=>x.toFixed(2)+'%',sign=x=>(x>0?'+':'')+x;
+const diff=p=>sign(p.win_difference_pp.toFixed(2))+' ± '+p.approx_95_half_width_pp.toFixed(2)+'%p';
+const teal='#08796d',orange='#b2522b',blue='#607e9a';
+$('meta').textContent=(d.full?'본 실험':'소규모 실행 점검')+'　·　총 '+num(d.games)+'판　·　최대 200턴';
+function matrix(){
+ const mode=$('metric').value,net=mode==='net';
+ const val=r=>net?r.only_first-r.only_second:r[mode],max=Math.max(1,...s.records.map(r=>Math.abs(val(r))));
+ $('scanIntro').textContent='각 조건에서 같은 지도 '+num(s.maps)+'개를 사용했습니다. '+({flips:'숫자는 두 전략 중 한쪽만 단독 승리한 지도 수입니다.',net:'녹색은 승수 증가, 주황색은 감소입니다.',room:'두 전략 중 더 많이 이긴 전략이 놓치고 다른 전략만 이긴 지도 수입니다.'})[mode];
+ $('matrix').innerHTML='<b>선택 시점</b>'+turns.map(t=>'<span>'+t+'턴</span>').join('')+Object.entries(names).map(([key,label])=>'<b>'+label+'</b>'+turns.map(t=>{
+ const r=s.records.find(x=>x.turn===t&&x.effect===key),v=val(r),f=Math.abs(v)/max;
+ const style='background:color-mix(in srgb,'+(v<0?orange:teal)+' '+(6+94*f)+'%,white);color:'+(f>.62?'white':'#112d3d');
+ return '<strong style="'+style+'" aria-label="'+label+' '+t+'턴 '+v+'개">'+(net?sign(v):v)+'</strong>';
+ }).join('')).join('');
+ const best=s.records.reduce((a,b)=>val(b)>val(a)?b:a);
+ $('highlight').textContent=names[best.effect]+' · '+best.turn+'턴에서 가장 컸습니다. 변형만 이긴 지도 '+best.only_first+'개, 기존 53번만 이긴 지도 '+best.only_second+'개로 승수 차이는 '+sign(best.only_first-best.only_second)+'승입니다.';
+}
+$('metric').onchange=matrix;matrix();
+$('effect').innerHTML=Object.entries(names).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+function sides(){
+ const rows=s.records.filter(r=>r.effect===$('effect').value),max=Math.max(1,...rows.flatMap(r=>[r.only_first,r.only_second]));
+ const bar=(x,c)=>'<i style="--w:'+x*70/max+'%;--c:'+c+'"></i>'+x;
+ $('sides').innerHTML=rows.map(r=>'<div class="chart"><b>'+r.turn+'턴</b><div class="side left">'+bar(r.only_second,orange)+'</div><div class="side">'+bar(r.only_first,teal)+'</div><b>'+sign(r.only_first-r.only_second)+'승</b></div>').join('');
+ $('pairnote').textContent='첫 시설을 짓기 전 평균 '+s.views[0].explored.toFixed(1)+'칸, 70턴에는 평균 '+s.views[70].explored.toFixed(1)+'칸을 탐색했습니다. '+names[$('effect').value]+' 전략만 이긴 지도는 두 시점에 각각 '+rows[0].only_first+'개와 '+rows.at(-1).only_first+'개입니다.';
+}
+$('effect').onchange=sides;sides();
+function rail(label,r,c,max){
+ return '<div class="flex"><span>'+label+'</span><b>'+num(r.win)+'승　'+pct(r.win_pct)+'</b></div><div class="rail"><i style="--c:'+c+';--w:'+100*r.win_pct/max+'%"></i></div>';
+}
+const peak=Math.max(1,...Object.values(d.confirmation).flatMap(t=>Object.values(t.runs).map(x=>x.win_pct)));
+$('confirm').innerHTML=Object.entries(cases).map(([key,name])=>{
+ const t=d.confirmation[key],r=t.runs;
+ return '<div class="panel"><h3>'+name+' · '+num(r.control.games)+'판</h3>'+rail('기존 53번',r.control,blue,peak)+rail('개척자 우선',r.change,teal,peak)+'<b>승률 차이　'+diff(t.pair)+'</b></div>';
+}).join('');
+function progress(){
+ const t=d.confirmation[$('opponent').value],r=t.runs;
+ $('progress').innerHTML=Object.entries({cities50:'도시',population50:'인구',improvements50:'개량',supply50:'보급 잔액'}).map(([k,name])=>{
+ const a=r.control.progress[k],b=r.change.progress[k];
+ return '<tr><td>'+name+'</td><td>'+a.toFixed(2)+'</td><td>'+b.toFixed(2)+'</td><td>'+sign((b-a).toFixed(2))+'</td></tr>';
+ }).join('');
+ $('confirmnote').textContent='개척자를 우선했을 때만 이긴 지도는 '+t.pair.only_first+'개, 기존 53번으로만 이긴 지도는 '+t.pair.only_second+'개입니다. 순승수 차이는 '+sign(r.change.win-r.control.win)+'승입니다.';
+}
+$('opponent').onchange=progress;progress();
+function models(){
+ const e=d.evaluation[$('lineup').value];
+ const max=Math.max(1,...Object.values(e).flatMap(t=>Object.values(t.runs).map(x=>x.win_pct)));
+ $('training').textContent='고정 전략이 놓치는 승리 기회가 많은 시점을 골랐습니다. 새 지도 '+num(e.route.runs.control.games)+'개를 모든 전략에 공통으로 사용했습니다.';
+ $('evaluation').innerHTML=Object.entries(e).map(([k,t])=>{
+ const a=t.runs,p=d.model.policies[k],title=names[p.effect];
+ return '<div class="panel"><h3>'+p.turn+'턴 · '+title+'</h3>'+rail('기존 53번',a.control,blue,max)+rail(title,a.change,orange,max)+rail('학습 정책',a.learned,teal,max)+'<b>53번 대비　'+(t.vs.control.approx_95_half_width_pp?diff(t.vs.control):'승리 지도 동일')+'</b><br><small>변형 채택 '+num(a.learned.switches)+' / '+num(a.learned.decisions)+'회</small></div>';
+ }).join('');
+ const pass=Object.values(d.evaluation.base).some(r=>r.passes_primary);
+ $('verdict').textContent='기본 상대에서 두 고정 전략을 모두 유의하게 앞선 학습 정책이 '+(pass?'있었습니다.':'없었습니다.')+' 네 비교에 대해 각각 양측 정확 이항검정 p < 0.0125를 적용했습니다.';
+}
+$('lineup').onchange=models;models();
+</script></html>

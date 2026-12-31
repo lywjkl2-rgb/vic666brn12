@@ -13,6 +13,11 @@ struct Game {
     std::array<std::optional<Strategy>,majors> strategies{};
     Doctrine doctrine=Doctrine::Baseline;
     int first_upkeep=2;
+    Intervention change=Intervention::None;
+    int change_until=0;
+    Intervention active_change(int seat) const {
+        return seat==0 && round<=change_until?change:Intervention::None;
+    }
     int round=0;
 
     explicit Game(uint64_t seed,bool enabled=true,int bonus=30,bool combat=true,int rotation=0):
@@ -252,13 +257,14 @@ struct Game {
             if(v.eliminated) continue;
             Policy role=v.id==0?style:Policy(v.id%3);
             const auto& strategy=strategies[v.id];
-            actions[v.id]=decide(v,strategy?strategy->opening:role);
-            if((explore || (v.id==0 && advanced_scout(doctrine))) && !v.scout_wait) {
+            Intervention active=active_change(v.id);
+            actions[v.id]=decide(v,strategy?strategy->opening:role,active);
+            if((active==Intervention::Scout || explore || (v.id==0 && advanced_scout(doctrine))) && !v.scout_wait) {
                 int d=explore_frontier(v);
                 if(d>=0) actions[v.id].heading=d;
             }
             if(warfare) {
-                if(strategy) orders[v.id]=strategy->orders(v);
+                if(strategy) orders[v.id]=strategy->orders(v,active);
                 else if(v.id==0 && doctrine!=Doctrine::Baseline)
                     orders[v.id]=field_orders(v,role,doctrine);
                 else orders[v.id]=plan_war(v,role,capitals);

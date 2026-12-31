@@ -4,6 +4,18 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 10 · 21~40턴에 개척자를 우선한 결과
+
+**별도 검증에서 기본 상대 승률이 11.38%에서 13.60%로, 결선 상대 승률이 7.00%에서 9.10%로 올랐습니다.** 기존 53번 전략에서 도시가 6개 미만이고 개척자가 이동 중이지 않을 때 21~40턴의 새 타일 개량을 미뤘습니다. 이 결과는 자체 시뮬레이터의 고정 규칙 실험입니다.
+
+![개척자 우선 전략 검증. 기본 상대에서 111승, 결선 상대에서 42승이 늘었습니다.](research/step-10-replica.png)
+
+여섯 시점과 다섯 선택을 비교했습니다. 초반 정찰을 바꿨을 때 승패가 가장 자주 바뀌었습니다. 정찰과 과학·문화 방향을 고르는 학습 모델 두 개는 기존 53번을 넘지 못했습니다.
+
+![초반 선택 30가지에 따라 한쪽만 이긴 지도 수. 0턴에 경계 정찰을 택하면 2,000개 중 322개입니다.](research/step-10-scan.png)
+
+[연구일지와 통계 검증](research/step-10.md) · [비교 지표와 대진을 바꿀 수 있는 보고서](research/step-10.html) · [정책 설정](research/step-10-model.json) · [집계](research/step-10.json)
+
 ## Step 9 · 70턴에 진로를 고르는 첫 학습 정책
 
 **기존 53번을 유지합니다.** 주 평가 5,000판에서 기존 53번이 574승(11.48%), 학습 정책이 570승(11.40%)을 기록했습니다. 이 결과는 자체 시뮬레이터의 단독 승률입니다.
@@ -74,14 +86,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make learn
+make timing
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/learn.py
+py -3 tools/timing.py
 ```
 
-기본 실행은 CPU 1스레드에서 소규모 훈련과 검증 1,432판을 진행합니다. 결과는 `out/learn/report.html`에 저장됩니다. 전체 실험과 모델 재실행은 [Step 9 연구일지](research/step-09.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-09.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 8부터 순서대로 `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드에서 소규모 탐색과 훈련·검증 1,120판을 진행합니다. 결과는 `out/timing/report.html`에 저장됩니다. 전체 실험과 정책 재실행은 [Step 10 연구일지](research/step-10.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-10.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 9부터 순서대로 `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.

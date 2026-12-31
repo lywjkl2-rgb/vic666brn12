@@ -6,6 +6,7 @@ namespace lab {
 // Independent research rules. Names describe functional proxies, not game data.
 enum Order { Unaffiliated, Trade, Inquiry, Ritual, Vanguard };
 enum class Policy { Adaptive, Expansion, Watch };
+enum class Intervention { Route, Scout, Settle, Guard, Army, None };
 struct Expedition {
     int pos=-1, wait=0;
     std::vector<int> route; // Destination first, next step last.
@@ -71,7 +72,7 @@ inline int nearest(const std::vector<int>& towns,int p) {
 
 // Only the player's observations and remembered tiles cross this boundary.
 // Checking an unseen settlement conflict belongs to the engine after submission.
-inline Action decide(const Player& v, Policy style) {
+inline Action decide(const Player& v, Policy style, Intervention change=Intervention::None) {
     Action a;
     bool threatened=v.warnings>0;
     auto choose=[&](Order o){
@@ -103,9 +104,12 @@ inline Action decide(const Player& v, Policy style) {
     }
     int reserve=style==Policy::Watch ? 3 : style==Policy::Expansion ? 0 : 1;
     if(threatened && style!=Policy::Expansion) reserve+=v.warnings;
+    if(change==Intervention::Guard && threatened) reserve=std::max(reserve,1+v.warnings);
+    // Defer new improvements only while saving for a settler. Ongoing work continues.
+    bool saving=change==Intervention::Settle && v.settler.pos<0 && v.cities.size()<max_cities;
     if(v.guards<reserve && v.supply>=guard_cost) {
         a.recruit=true;
-    } else if(v.builder<0 && v.improvements<int(v.cities.size()) &&
+    } else if(!saving && v.builder<0 && v.improvements<int(v.cities.size()) &&
               v.supply>=builder_cost && (v.cities.size()>1 || style!=Policy::Expansion)) {
         for(int c:v.cities) {
             for(int q:geometry.adjacent[c]) {

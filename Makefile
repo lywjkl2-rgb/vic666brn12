@@ -1,7 +1,7 @@
 CXX ?= g++
 CXXFLAGS ?= -O3 -std=c++20 -Wall -Wextra -Wpedantic -pthread
 HEADERS := $(wildcard src/*.hpp)
-.PHONY: all test demo bench campaign study field search arena learn
+.PHONY: all test demo bench campaign study field search arena learn timing
 all: build/frontier
 
 build:
@@ -40,3 +40,6 @@ arena: build/frontier
 
 learn: build/frontier
 	python3 tools/learn.py
+
+timing: build/frontier
+	python3 tools/timing.py

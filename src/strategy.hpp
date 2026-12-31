@@ -10,14 +10,15 @@ struct Strategy {
     int defense_range=width+height, science_pct=100;
     Policy opening=Policy::Adaptive;
 
-    Orders orders(const Player& v) const {
+    Orders orders(const Player& v, Intervention change=Intervention::None) const {
         const int towns=int(v.cities.size());
         auto o=plan_war(v,Policy::Adaptive,false,towns>=declare_at,defense_range);
         if(o.muster_at<0) return o;
         int active=0;
         for(const auto& u:v.troops) active+=u.hp>0;
         bool peacetime=!v.wars.any();
-        bool delay=peacetime && (towns<recruit_at || active>=army_limit);
+        int minimum=change==Intervention::Army?1:recruit_at;
+        bool delay=peacetime && (towns<minimum || active>=army_limit);
         bool save=o.danger<0 && towns<max_cities && v.settler.pos<0 &&
                   v.supply<muster_cost+reserve;
         if(delay || save) {

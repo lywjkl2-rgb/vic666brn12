@@ -42,7 +42,7 @@ def fit(samples):
     best = max(totals)
     split = (0, -1, int(totals[1] > totals[0]))
     minimum = max(1, len(samples)//20)
-    for f in range(len(FEATURES)):
+    for f in range(len(samples[0][0])):
         values = sorted((x[f], a, reward) for x, a, reward in samples)
         left = [0, 0]
         for i, (cut, arm, reward) in enumerate(values[:-1], 1):
@@ -56,13 +56,18 @@ def fit(samples):
     return split
 
 
-def rollout(folder, name, seed, maps, threads, case, pct, policy, opening="53"):
+def rollout(folder, name, seed, maps, threads, case, pct, policy, opening="53", *, timing=None, obs=OBS, audit=()):
     plans = arena.load_plans()
     plans["balanced"] = replace(plans["53"], science_pct=50)
     rivals, bonus, rotation = arena.CASES[case]
     seats = (opening,)+rivals
     binary = ROOT / "build" / ("frontier.exe" if os.name == "nt" else "frontier")
     args = [binary, "choice", *map(str, (seed, maps, threads, bonus, rotation, pct))]
+    turn = 70
+    if timing is not None:
+        turn, effect = timing
+        args[1] = "timing50" if audit else "timing"
+        args.extend((str(turn), str(effect)))
     if isinstance(policy, str):
         line = "coins "+policy
     else:
@@ -71,15 +76,15 @@ def rollout(folder, name, seed, maps, threads, case, pct, policy, opening="53"):
     result = subprocess.run(args, input=data, text=True, capture_output=True)
     if result.returncode:
         raise ValueError(result.stderr.strip())
-    rows, seconds, raw = campaign.parse_run(result, seed, maps, 200, extra=("action",)+OBS)
+    rows, seconds, raw = campaign.parse_run(result, seed, maps, 200, extra=("action",)+obs+audit)
     for i, r in enumerate(rows):
         if r["action"] == -1:
-            if (r["turn"] > 70 and not 0 < r["eliminated"] <= 70) or any(r[k] for k in OBS):
+            if (r["turn"] > turn and not 0 < r["eliminated"] <= turn) or any(r[k] for k in obs):
                 raise ValueError("Missing decision")
             continue
-        x = tuple(r[k] for k in OBS)
+        x = tuple(r[k] for k in obs)
         action = int(policy[i]) if isinstance(policy, str) else predict(policy, x)
-        if action != r["action"] or r["turn"] <= 70 or not x[0]:
+        if action != r["action"] or r["turn"] <= turn or not x[0]:
             raise ValueError("Unexpected action")
     (folder / (name+".csv")).write_bytes(raw.encode())
     stats = campaign.aggregate(rows, seconds, raw)

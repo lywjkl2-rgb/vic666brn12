@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "features": [
+    "towns",
+    "population",
+    "supply",
+    "wars",
+    "rivals",
+    "warnings",
+    "explored",
+    "contacts",
+    "knowledge",
+    "culture",
+    "labs",
+    "theatres",
+    "science_eta",
+    "culture_eta",
+    "eta_gap",
+    "plains",
+    "groves",
+    "ridges",
+    "camps",
+    "guards",
+    "improvements",
+    "settling",
+    "raids"
+  ],
+  "opening": {
+    "declare_at": 4,
+    "recruit_at": 4,
+    "reserve": 19,
+    "army_limit": 2,
+    "defense_range": 2,
+    "science_pct": 0,
+    "opening": 1
+  },
+  "coins": [
+    17,
+    43,
+    89
+  ],
+  "full": true,
+  "policies": {
+    "route": {
+      "turn": 0,
+      "effect": "route",
+      "voters": [
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ]
+      ]
+    },
+    "opening": {
+      "turn": 0,
+      "effect": "scout",
+      "voters": [
+        [
+          17,
+          5,
+          1
+        ],
+        [
+          6,
+          15,
+          0
+        ],
+        [
+          16,
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  "fixed": {
+    "turn": 20,
+    "effect": "settle",
+    "duration": 20
+  }
+}
