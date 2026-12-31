@@ -1,5 +1,5 @@
 #include "study.hpp"
-#include "choice.hpp"
+#include "expansion.hpp"
 #include <iostream>
 #include <set>
 
@@ -894,7 +894,63 @@ void timing_controls() {
     CHECK(x==observe_choice(v,0,0,2500));
 }
 
+void expansion_visibility() {
+    auto v=front_line();
+    v.supply=47;
+    auto x=expansion_view(v);
+    CHECK(x[11]==1 && x[12]==site_score(v,v.home+4) && x[13]==1);
+    CHECK(prioritize_settler(x));
+    v.visible.reset(v.home+4); // Still remembered
+    v.memory[v.home+6]={Ridge,Camp,-1}; // Unknown
+    CHECK(x==expansion_view(v));
+    v.blocked.set(v.home+4);
+    CHECK(!prioritize_settler(expansion_view(v)));
+    v.blocked.reset();
+    v.memory[v.home+2].land=Sea;
+    CHECK(expansion_view(v)[11]==0);
+    v.memory[v.home+2].land=Plain;
+    v.supply=48;
+    CHECK(!prioritize_settler(expansion_view(v)));
+    v.supply=47;
+    v.warnings=1;
+    CHECK(!prioritize_settler(expansion_view(v)));
+    v.warnings=0;
+    v.rivals.push_back({v.home+2,1,5});
+    CHECK(prioritize_settler(expansion_view(v)));
+    v.wars.set(1);
+    CHECK(!prioritize_settler(expansion_view(v)));
+}
+
+void expansion_windows() {
+    for(int stop:{50,60,70}) {
+        Game g(123);
+        ExpansionRun trial;
+        std::array<ChoicePolicy,2> rules;
+        rules[0].voters.fill({0,-1,stop>50});
+        rules[1].voters.fill({0,-1,stop>60});
+        for(int i=1;i<=75;++i) {
+            trial.before(g,{16,60,ExpansionMode::Learned},rules);
+            ++g.round;
+            CHECK(g.active_change(0)==(i>=16 && i<=stop ? Intervention::Settle:Intervention::None));
+            CHECK(g.active_change(1)==Intervention::None);
+        }
+        CHECK(trial.actions[0]==(stop>50));
+        CHECK(trial.actions[1]==(stop==50?-1:int(stop==70)));
+    }
+    Game g(13);
+    g.players[0]=front_line();
+    ExpansionRun trial;
+    for(int i=1;i<=6;++i) {
+        g.players[0].supply=i==3?48:47;
+        trial.before(g,{2,4,ExpansionMode::Conditional},{});
+        ++g.round;
+        CHECK(g.active_change(0)==(i==2 || i==4 ? Intervention::Settle:Intervention::None));
+    }
+}
+
 int main() {
+    expansion_visibility();
+    expansion_windows();
     timing_windows();
     timing_controls();
     choice_boundary();
@@ -925,5 +981,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"30 suites passed: timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"32 suites passed: expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "full": true,
+  "opening": {
+    "declare_at": 4,
+    "recruit_at": 4,
+    "reserve": 19,
+    "army_limit": 2,
+    "defense_range": 2,
+    "science_pct": 0,
+    "opening": 1
+  },
+  "window": [
+    16,
+    60
+  ],
+  "features": [
+    "cities",
+    "population",
+    "supply",
+    "facilities",
+    "settler",
+    "builder",
+    "guards",
+    "barbarians",
+    "wars",
+    "enemies",
+    "raids",
+    "sites",
+    "quality",
+    "plains",
+    "hills",
+    "explored"
+  ],
+  "seeds": [
+    17,
+    43,
+    89
+  ],
+  "rules": [
+    [
+      [
+        2,
+        236,
+        1
+      ],
+      [
+        12,
+        14,
+        1
+      ],
+      [
+        2,
+        64,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        23,
+        0
+      ],
+      [
+        13,
+        10,
+        1
+      ],
+      [
+        15,
+        197,
+        1
+      ]
+    ]
+  ]
+}

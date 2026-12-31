@@ -1,5 +1,5 @@
 #include "study.hpp"
-#include "choice.hpp"
+#include "expansion.hpp"
 #include <memory>
 #include <atomic>
 #include <charconv>
@@ -108,18 +108,29 @@ int main(int argc,char** argv) try {
     bool study=argc>1 && std::string_view(argv[1])=="study";
     bool field=argc>1 && std::string_view(argv[1])=="field";
     bool search=argc>1 && std::string_view(argv[1])=="search";
+    bool expansion=argc>1 && std::string_view(argv[1])=="expand";
     bool audit50=argc>1 && std::string_view(argv[1])=="timing50";
     bool timing=audit50 || (argc>1 && std::string_view(argv[1])=="timing");
     bool choice=timing || (argc>1 && std::string_view(argv[1])=="choice");
     int features=timing?int(std::size(feature_names)):choice_features;
     int decision_turn=choice_turn;
     Intervention intervention=Intervention::Route;
-    bool arena=choice || (argc>1 && std::string_view(argv[1])=="arena");
+    bool arena=expansion || choice || (argc>1 && std::string_view(argv[1])=="arena");
     bool campaign=arena || search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
     if(campaign) { argc--; argv++; }
     Rules rules;
     int view_turn=0;
+    Window window;
     if(arena) {
+        if(expansion) {
+            if(argc!=10) throw std::invalid_argument(
+                "usage: frontier expand FIRST_SEED MAPS THREADS BONUS ROTATION CULTURE_PCT START END MODE");
+            window.start=number(argv[7],1,189);
+            window.end=number(argv[8],window.start+1,190);
+            window.mode=ExpansionMode(number(argv[9],0,3));
+            argc-=3;
+            audit50=true;
+        }
         if(timing) {
             if(argc!=9) throw std::invalid_argument(
                 "usage: frontier timing FIRST_SEED MAPS THREADS BONUS ROTATION CULTURE_PCT TURN EFFECT < policy_and_lineup.txt");
@@ -164,6 +175,9 @@ int main(int argc,char** argv) try {
         count=maps*int(plans.size());
     }
     std::vector<ChoicePolicy> policies;
+    std::array<std::vector<ChoicePolicy>,2> expansion_rules;
+    if(window.mode==ExpansionMode::Learned)
+        for(auto& stage:expansion_rules) stage=read_choices(maps,int(std::size(expansion_names)));
     if(choice) policies=read_choices(maps,features);
     if(arena) {
         plans=read_strategies(1);
@@ -212,13 +226,23 @@ int main(int argc,char** argv) try {
                     FieldLog log;
                     Result result;
                     Decision decision;
+                    ExpansionRun trial;
+                    std::array<ChoicePolicy,2> decisions{};
+                    if(window.mode==ExpansionMode::Learned) {
+                        for(int j=0;j<2;++j) {
+                            const auto& stage=expansion_rules[j];
+                            decisions[j]=stage[stage.size()==1?0:i];
+                        }
+                    }
                     std::array<int,4> progress{};
                     do {
+                        if(expansion) trial.before(match->game,window,decisions);
                         if(choice && match->game.round==decision_turn)
                             decision.apply(*match,policies[policies.size()==1?0:i],decision_turn,intervention);
                         result=match->step(rounds,(field || search)?&log:nullptr);
                         if(audit50 && match->game.round==50) {
                             const auto& v=match->game.players[0];
+                            if(expansion) trial.losses={v.ceded,v.fallen,v.losses,v.breaches};
                             if(!v.eliminated)
                                 progress={int(v.cities.size()),v.population,v.improvements,v.supply};
                         }
@@ -240,6 +264,13 @@ int main(int argc,char** argv) try {
                         for(int j=0;j<features;++j) out<<','<<decision.x[j];
                     }
                     if(audit50) for(int value:progress) out<<','<<value;
+                    if(expansion) {
+                        for(int value:trial.losses) out<<','<<value;
+                        for(int j=0;j<2;++j) {
+                            out<<','<<trial.actions[j];
+                            for(int value:trial.states[j]) out<<','<<value;
+                        }
+                    }
                     if(study) audit.write(out,match->game);
                     if(field || search) log.write(out);
                     if(search) out<<','<<i/maps<<','<<log.first_declaration;
@@ -279,6 +310,13 @@ int main(int argc,char** argv) try {
         for(int j=0;j<features;++j) std::cout<<",obs_"<<feature_names[j];
     }
     if(audit50) std::cout<<",cities50,population50,improvements50,supply50";
+    if(expansion) {
+        std::cout<<",ceded50,fallen50,losses50,breaches50";
+        for(int j=0;j<2;++j) {
+            std::cout<<",keep"<<j;
+            for(auto name:expansion_names) std::cout<<",s"<<j<<'_'<<name;
+        }
+    }
     if(study) std::cout<<",capitals_seen,peak_held,seats_seen_all,seats_held_two,seats_held_three,seats_held_four,seats_ready";
     std::cout<<'\n';
     for(auto& row:rows) std::cout<<row<<'\n';

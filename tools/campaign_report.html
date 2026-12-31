@@ -41,7 +41,7 @@ const data=__DATA__;
 const el=id=>document.getElementById(id);
 const exp=data.profile.experiment, n=data.arms.science_truce.games;
 const fmt=n=>n.toLocaleString('ko-KR');
-el('setup').textContent='지도 '+fmt(n)+'개 × 4조건 · 최대 '+exp.rounds+'턴 · 8개 진영 · 상대 보급 +'+exp.rival_supply_bonus_pct+'% · 결사 켬';
+el('setup').textContent='지도 '+fmt(n)+'개 × 4조건 · 최대 '+exp.rounds+'턴 · 8개 진영 · 상대 보급 +'+exp.rival_supply_bonus_pct+'% · 비밀결사 켬';
 const names={science_truce:'과학 · 휴전 허용',science_war:'과학 · 휴전 없음',culture_truce:'문화 · 휴전 허용',culture_war:'문화 · 휴전 없음'};
 const metrics=[
  ['단독 승률',a=>a.win_pct,'%','동시 달성과 미결을 포함해 전체 지도 수로 나눴습니다.'],

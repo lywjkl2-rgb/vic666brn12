@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 11 · 개척자 우선 기간</title>
+<style>
+*{box-sizing:border-box}body{background:#eff3f5;margin:0;color:#19364b;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}header,section{padding:25px 32px;background:white;border-radius:15px;margin:15px 0}
+header{background:#123248;color:#fff}.k{color:#057768;font-size:14px;font-weight:700;letter-spacing:1px}header .k{color:#8be3c9}
+h1,h2,p{margin:5px 0 12px}h1{font-size:31px}h2{font-size:25px;letter-spacing:-.7px}small{color:#4c697b;font-size:14px;display:block;margin-top:12px}
+nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:space-between}
+select{border:1px solid #bdcdd5;padding:6px;background:white;color:inherit;font:inherit;border-radius:7px}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:16px}
+#matrix{display:grid;grid-template-columns:80px repeat(6,minmax(0,1fr));gap:6px;text-align:center;margin:14px 0;align-items:center}
+#matrix strong{padding:10px 0;border-radius:6px}.pick{box-shadow:inset 0 0 0 3px #132f45}.old{box-shadow:inset 0 0 0 3px #d38922}
+.row{display:grid;grid-template-columns:132px auto 80px 86px;gap:10px;align-items:center;margin:14px 0}
+.row span,.row strong{text-align:right}.track{background:#edf2f4;border-radius:4px}.track i{display:block;height:21px;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{text-align:right;padding:7px 1px;border-bottom:1px solid #dae4e9}td:first-child,th:first-child{text-align:left}td:nth-child(3){color:#067667;font-weight:bold}
+#stops{display:flex;gap:7px}article{flex:1;text-align:center;border-radius:8px;padding:12px 4px;background:#edf3f6}article b{display:block;font-size:23px}article:nth-child(2){background:#107968;color:white}
+@media(max-width:680px){main{padding:7px}header,section{padding:17px 11px}h1{font-size:24px}h2{font-size:21px}#matrix{grid-template-columns:38px repeat(6,minmax(0,1fr));font-size:11px;gap:2px}.row{grid-template-columns:77px auto 47px 56px;gap:4px;font-size:13px}.track i{height:15px}td,th{font-size:12px}#stops{font-size:13px}article b{font-size:17px}small{font-size:13px}.note{padding:10px}}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　11　　확장 전략 실험</div>
+<h1>개척자를 몇 턴까지 우선할까?</h1>
+<p id="intro"></p>도시가 6개 미만이고 이동 중인 개척자가 없을 때 건설자가 새 시설을 짓는 일을 미뤘습니다. 이미 시작한 작업은 계속됩니다.</header>
+<section id="scan"><div class="k">01　/　기간 탐색</div>
+<nav><h2>시작 턴과 마지막 턴을 따로 바꿨습니다</h2><select id="metric" aria-label="탐색 지표"><option value="win">단독 승수</option><option value="cities50">50턴 도시 수</option><option value="improvements50">50턴 건설자 시설 수</option></select></nav>
+<p id="guide"></p><div id="matrix"></div><div class="note" id="selection"></div>
+<small>짙을수록 값이 큽니다. 남색 테두리는 선발한 기간, 주황색은 Step 10 기준입니다. 건설자 시설 수는 농장·광산 같은 시설을 완성한 누적 횟수입니다.</small></section>
+<section id="wins"><div class="k">02　/　새 지도에서의 단독 승률</div>
+<nav><h2 id="title"></h2><select id="case" aria-label="평가 조건"><option value="base">기본 상대</option><option value="finalists">결선 상대</option><option value="rotate">시작 위치 순환</option></select></nav>
+<p id="condition"></p><div id="bars"></div><div class="note" id="delta"></div><small id="test"></small></section>
+<section id="progress"><div class="k">03　/　50턴의 상황</div><h2 id="compare"></h2>
+<p>지도 한 개당 평균입니다. 건설자 시설과 도시에서 생산한 건물은 구분합니다.</p>
+<table><thead id="head"></thead><tbody id="stats"></tbody></table>
+<small>보급은 개척자와 시설 건설 등에 쓰는 모의 자원입니다. 방어 병력 손실은 야만인 습격으로 소모한 모의 수치입니다. 탈락 시 도시·인구·시설·보급은 0으로, 손실은 누적으로 집계했습니다. 차이는 반올림 전 값으로 계산했습니다.</small></section>
+<section id="learn"><div class="k">04　/　두 번의 선택</div>
+<h2 id="question"></h2><p id="training"></p><div id="stops"></div>
+<div class="note" id="paired"></div><small id="excluded"></small></section>
+<section><h2>실험을 읽는 법</h2>
+<p>대진을 바꾸면 02~04가 함께 바뀝니다. 53번은 이전에 선발한 문화 중심 전략입니다. 조건부 전략은 탐색한 육로로 갈 수 있는 도시 건설 후보지가 있고, 보이는 야만인 정찰병이나 전쟁 중인 적의 군사 유닛이 없고, 보급이 48 미만일 때만 개척자를 우선합니다.</p>
+<p>주 평가는 기본 상대에서 진행했습니다. 세 후보를 53번 및 Step 10과 각각 비교해 여섯 번 검정했습니다. 두 비교에서 모두 승률이 높고 양측 정확 이항검정 p가 각각 0.05/6 미만이면 개선으로 판단합니다. 다른 두 대진은 보조 자료입니다.</p>
+<small>Frontier Lab 0.11 자체 실험 · 8문명 · 상대 보급 수입 +30% · 비밀결사와 휴전 사용 · 최대 200턴 · 실제 문명 VI 승률은 아직 측정하지 않았습니다.</small></section>
+</main>
+<script>
+const d=__DATA__;
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('ko-KR');
+const [s,e]=d.model.window, span=s+'~'+e+'턴', scan=d.screening, grid=Object.values(scan.grid);
+const starts=[...new Set(grid.map(r=>r.window[0]))], ends=[...new Set(grid.map(r=>r.window[1]))];
+const selected=scan.grid['scan_'+s+'_'+e], ties=grid.filter(r=>r.win===selected.win).length;
+$('intro').textContent=(d.full?'본 실험':'소규모 동작 점검')+' · 자체 모의실험 '+fmt(d.games)+'판';
+$('guide').textContent='왼쪽은 시작 턴, 위쪽은 마지막 턴입니다. 각 칸에 같은 지도 '+fmt(selected.games)+'개를 썼습니다.';
+$('selection').textContent=span+' 선발 · '+fmt(selected.win)+'승. '+(ties>1?'공동 1위 '+ties+'개 중 기간이 가장 짧은 쪽을 골랐습니다. 기간도 같으면 먼저 시작하는 쪽을 택합니다.':'가장 많이 이긴 기간입니다.');
+function matrix(){
+ const key=$('metric').value, value=r=>key==='win'?r.win:r.progress[key];
+ const values=grid.map(value), lo=Math.min(...values), hi=Math.max(...values);
+ let html='<b>턴</b>'+ends.map(x=>'<b>'+x+'</b>').join('');
+ for(const a of starts){
+  html+='<b>'+a+'</b>';
+  for(const b of ends){
+   const x=value(scan.grid['scan_'+a+'_'+b]), t=(x-lo)/(hi-lo||1);
+   const cls=a===s&&b===e?'pick':a===21&&b===40?'old':'';
+   html+='<strong class="'+cls+'" style="background:hsl(171 58% '+(95-69*t)+'%);color:'+(t>.70?'white':'#102e41')+'">'+(key==='win'?x:x.toFixed(2))+'</strong>';
+  }
+ }
+ $('matrix').innerHTML=html;
+}
+const labels={original:'53번 원본',old:'21~40턴',best:span,conditional:'조건부',learned:'학습 모델'};
+const colors={original:'#95acba',old:'#bd7b22',best:'#087969',conditional:'#65829b',learned:'#395b9d'};
+function render(){
+ const key=$('case').value, label=$('case').selectedOptions[0].text, res=d.evaluation[key], r=res.runs;
+ const max=Math.max(1,...Object.values(r).map(x=>x.win_pct)), diff=res.vs.best.old;
+ $('title').textContent=label+' · 전략별 '+fmt(r.best.games)+'판';
+ $('condition').textContent=(key==='base'?'주 평가':'보조 검증')+' · 같은 지도에서 단독으로 이긴 판만 셉니다.';
+ $('bars').innerHTML=Object.keys(labels).map(k=>'<div class="row"><b>'+labels[k]+'</b><div class="track"><i style="width:'+100*r[k].win_pct/max+'%;background:'+colors[k]+'"></i></div><span>'+fmt(r[k].win)+'승</span><strong>'+r[k].win_pct.toFixed(2)+'%</strong></div>').join('');
+ $('delta').textContent=span+'만 이긴 지도 '+diff.only_first+'개, 21~40턴만 이긴 지도 '+diff.only_second+'개. 단독 승률 차이는 '+(diff.win_difference_pp>0?'+':'')+diff.win_difference_pp.toFixed(2)+'%p입니다.';
+ $('test').textContent='두 고정 기간의 차이 · 근사 95% 오차 반폭 ±'+diff.approx_95_half_width_pp.toFixed(2)+'%p · p = '+diff.p.toPrecision(3)+(key==='base'&&d.full?' · 두 대조군을 모두 앞서 검정 기준 통과　'+(res.passes_primary.map(x=>labels[x]).join(', ')||'없음'):' · 참고용 결과입니다.');
+ $('compare').textContent=label+' · 개척자 우선 기간에 따른 차이';
+ $('head').innerHTML='<tr><th>항목</th><th>21~40턴</th><th>'+span+'</th><th>차이</th></tr>';
+ const fields={cities50:'도시 수',population50:'인구',improvements50:'건설자 시설 수',supply50:'보급',ceded50:'도시 상실',fallen50:'군사 유닛 손실',losses50:'방어 병력 손실',breaches50:'야만인 습격 피해 횟수'};
+ $('stats').innerHTML=Object.entries(fields).map(([k,name])=>{
+  const a=r.old.progress[k],b=r.best.progress[k];
+  return '<tr><td>'+name+'</td><td>'+a.toFixed(3)+'</td><td>'+b.toFixed(3)+'</td><td>'+(b>a?'+':'')+(b-a).toFixed(3)+'</td></tr>';
+ }).join('');
+ const m=r.learned, pair=res.learned_vs_fixed, times=[Math.max(s,e-10),e,e+10];
+ $('question').textContent=label+' · 학습 모델이 개척자 우선을 끝낸 턴';
+ $('training').textContent='현재 보급과 도시 건설 후보지 등 관측값으로 우선 기간을 10턴 더 연장할지 정합니다. 각 시점에 세 규칙이 투표합니다.';
+ const counts=[m.decisions[0]-m.continued[0],m.decisions[1]-m.continued[1],m.continued[1]];
+ $('stops').innerHTML=times.map((t,i)=>'<article>'+t+'턴까지<b>'+fmt(counts[i])+'판</b></article>').join('');
+ $('paired').textContent='학습 모델만 이긴 지도는 '+pair.only_first+'개, '+span+' 고정 전략만 이긴 지도는 '+pair.only_second+'개였습니다.';
+ $('excluded').textContent='판단 시점에 도달하지 못한 '+(m.games-counts.reduce((a,b)=>a+b,0))+'판은 위 세 칸에서 제외했습니다. 다음 턴부터 시설 건설을 허용하며, 실제로 바로 건설한다는 뜻은 아닙니다.';
+}
+$('metric').onchange=matrix;$('case').onchange=render;matrix();render();
+</script>
+</html>

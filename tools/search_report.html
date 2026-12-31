@@ -29,7 +29,7 @@ i{display:block;height:100%;background:#29867a}.top{background:#735aa7}#delta{co
 <p id="plan"></p>
 </section>
 <section>
-<nav><h2>첫 진영 단독 승률</h2><select id="mode" aria-label="실험 선택"><option>결선과 기존 전략</option><option>전쟁과 모집 시점</option><option>선발 1위의 설정 변경</option></select></nav>
+<nav><h2>첫 진영 단독 승률</h2><select id="mode" aria-label="실험 선택"><option>결선과 기존 전략</option><option>전쟁과 훈련 시점</option><option>선발 1위의 설정 변경</option></select></nav>
 <div id="chart"></div>
 <p id="note"></p>
 </section>
@@ -37,18 +37,18 @@ i{display:block;height:100%;background:#29867a}.top{background:#735aa7}#delta{co
 <nav><h2>같은 지도에서 승률 차이</h2><select id="pair" aria-label="비교 대상"></select></nav>
 <p id="delta"></p>
 </section>
-<small>8개 진영 · 상대 보급 +30% · 결사와 휴전 허용 · 최대 200턴. 독립 모의실험 결과이며 실제 게임과의 차이는 아직 검증하지 않았습니다.</small>
+<small>8개 진영 · 상대 보급 +30% · 비밀결사와 휴전 허용 · 최대 200턴. 독립 모의실험 결과이며 실제 게임과의 차이는 아직 검증하지 않았습니다.</small>
 </main>
 <script>
 const d=__DATA__,el=id=>document.getElementById(id),n=x=>x.toLocaleString('ko-KR');
-const names={pick1:'선발 1위',pick2:'선발 2위',pick3:'선발 3위',budget:'과학 · 정착비 유보',develop:'과학 · 6도시 유예',culture_budget:'문화 · 정착비 유보',culture_develop:'문화 · 6도시 유예',war1:'기존 기준',recruit6:'평시 모집 유예',both6:'두 조치 결합',simple:'문화 · 확장 · 유보',early:'도시 수 제한 해제',adaptive:'상황 대응형',science:'과학 우선',wide:'전 지역 대응'};
+const names={pick1:'선발 1위',pick2:'선발 2위',pick3:'선발 3위',budget:'과학 · 개척자 비용 유보',develop:'과학 · 6도시 유예',culture_budget:'문화 · 개척자 비용 유보',culture_develop:'문화 · 6도시 유예',war1:'기존 기준',recruit6:'평시 군사 유닛 훈련 유예',both6:'두 조치 결합',simple:'문화 · 확장 · 유보',early:'도시 수 제한 해제',adaptive:'상황 대응형',science:'과학 우선',wide:'전 지역 대응'};
 for(let i=2;i<=6;i++)names['war'+i]='선전포고 '+i+'도시';
 el('setup').textContent='선발 '+n(d.screening_games)+'판 · 주 검증 '+n(d.validation_games)+'판 · 보조 실험 '+n(d.sensitivity_games)+'판'+(d.validation.maps<100?' · 실행 확인용 소표본':'');
 el('stages').innerHTML=d.stages.map((s,i)=>'<div>'+(i+1)+'차 · 지도 '+n(s.maps)+'개<strong>'+n(s.candidates)+'개 후보</strong></div>').join('')+'<div>새 지도 '+n(d.validation.maps)+'개<strong>결선 3개</strong></div>';
 d.finalists.forEach((f,i)=>el('pick').add(new Option('선발 '+(i+1)+'위 · 후보 '+f.id,i)));
 function plan(){
  const s=d.finalists[el('pick').selectedIndex].plan;
- el('plan').textContent=(s.opening?'확장형':'상황 대응형')+' · 과학 '+s.science_pct+'% / 문화 '+(100-s.science_pct)+'% · 선전포고 '+s.declare_at+'도시부터 · 평시 모집 '+s.recruit_at+'도시부터 · 평시 '+s.army_limit+'분대까지 · 보급 '+s.reserve+' 유보 · '+(s.defense_range===138?'전 지역 대응':'도시 주변 '+s.defense_range+'칸 대응');
+ el('plan').textContent=(s.opening?'확장형':'상황 대응형')+' · 과학 '+s.science_pct+'% / 문화 '+(100-s.science_pct)+'% · 선전포고 '+s.declare_at+'도시부터 · 평시 군사 유닛 훈련 '+s.recruit_at+'도시부터 · 평시 군사 유닛 '+s.army_limit+'기까지 · 보급 '+s.reserve+' 유보 · '+(s.defense_range===138?'전 지역 대응':'도시 주변 '+s.defense_range+'칸 대응');
 }
 let group;
 function chart(){

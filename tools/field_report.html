@@ -2,7 +2,7 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Frontier Lab · 첫 수도 목표와 정착 비용</title>
+<title>Frontier Lab · 첫 수도 목표와 개척자 비용</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f4f1;color:#162e32;font:16px/1.55 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
 main{max-width:990px;margin:auto;padding:30px 23px}header,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
@@ -26,27 +26,27 @@ table{width:100%;border-collapse:collapse;text-align:right;margin:14px 0}td,th{p
 </section>
 <section>
 <nav><h2>같은 지도에서 첫 진영 비교</h2><select id="pair" aria-label="정책 비교"></select></nav>
-<table><thead><tr><th>정책</th><th>50턴 도시</th><th>50턴 인구</th><th>정착 자금 부족¹</th><th>단독 승률</th></tr></thead><tbody id="rows"></tbody></table>
-<p id="delta"></p><p>¹ 분대를 모집한 직후 예정한 개척자 비용을 낼 수 없었던 판의 비율입니다.</p>
+<table><thead><tr><th>정책</th><th>50턴 도시</th><th>50턴 인구</th><th>개척자 비용 부족¹</th><th>단독 승률</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="delta"></p><p>¹ 군사 유닛을 훈련한 직후 예정한 개척자 비용을 낼 수 없었던 판의 비율입니다.</p>
 </section>
 <p>독립 시뮬레이터의 고정 정책 실험입니다. 상단 막대와 비율은 첫 수도 목표를 정한 판을 기준으로 합니다. 단독 승률은 모든 판을 포함합니다.</p>
 </main>
 <script>
 const d=__DATA__, el=id=>document.getElementById(id),fmt=x=>x.toLocaleString('ko-KR');
-const names={base:'기준',capitals:'정찰 + 수도 우선',group:'집결·후퇴 추가',hold:'점령지 주둔 추가',reserve:'주둔 + 자금 유보',budget:'정착 자금 유보',develop:'6도시 전쟁 유예',free:'기준 · 유지비 0',heavy:'기준 · 유지비 4',budget_free:'유보 · 유지비 0',budget_heavy:'유보 · 유지비 4'};
+const names={base:'기준',capitals:'정찰 + 수도 우선',group:'집결·후퇴 추가',hold:'점령지 주둔 추가',reserve:'주둔 + 자금 유보',budget:'개척자 비용 유보',develop:'6도시 전쟁 유예',free:'기준 · 유지비 0',heavy:'기준 · 유지비 4',budget_free:'유보 · 유지비 0',budget_heavy:'유보 · 유지비 4'};
 el('setup').textContent=(d.confirm?'추가 검증':'본 실험')+' · 지도 '+fmt(d.games)+'개 × '+Object.keys(d.arms).length+'조건 · 과학 우선 · 상대 보급 +30% · 휴전 허용';
 for(const key in d.arms) el('arm').add(new Option(names[key],key));
 for(const key in d.pairs) el('pair').add(new Option(key.split('_minus_').map(x=>names[x]).join(' − '),key));
 el('pair').value='budget_minus_base';
 function stages(){
  const a=d.arms[el('arm').value],e=a.events;
- el('stages').innerHTML=Object.entries({selected:'수도 목표 선택',route:'육로 확인',adjacent:'분대 인접',siege:'도시 공격',first_capture:'첫 점령'}).map(([k,label])=>{
+ el('stages').innerHTML=Object.entries({selected:'수도 목표 선택',route:'육로 확인',adjacent:'군사 유닛 인접',siege:'도시 공격',first_capture:'첫 점령'}).map(([k,label])=>{
  const pct=e.selected?100*e[k]/e.selected:0;
  return '<div class="row"><span>'+label+'</span><div class="track"><i style="width:'+pct+'%"></i></div><b>'+fmt(e[k])+'판</b><small>'+(e.selected?pct.toFixed(1)+'%':'—')+'</small></div>';
  }).join('');
  el('record').textContent='첫 점령 후 '+fmt(e.first_loss)+'판에서 그 수도를 잃었고, 그중 '+fmt(e.retaken)+'판에서 다시 점령했습니다.';
  const t=a.arrival;
- el('timing').textContent='목표를 처음 선택한 턴의 중앙값은 분대가 인접한 판에서 '+(t.reached.selected??'—')+'턴, 인접하지 못한 판에서 '+(t.missed.selected??'—')+'턴입니다.';
+ el('timing').textContent='목표를 처음 선택한 턴의 중앙값은 군사 유닛이 인접한 판에서 '+(t.reached.selected??'—')+'턴, 인접하지 못한 판에서 '+(t.missed.selected??'—')+'턴입니다.';
 }
 function pair(){
  const k=el('pair').value,c=d.pairs[k],x=c.win_difference_pp,h=c.approx_95_half_width_pp;

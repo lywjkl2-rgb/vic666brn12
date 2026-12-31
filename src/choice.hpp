@@ -37,12 +37,12 @@ inline Features observe_choice(const Player& v,int labs,int theatres,int culture
 struct Split {
     int feature=0, cut=0;
     bool above=false;
-    bool alternate(const Features& x) const { return (x[feature]>cut)==above; }
+    bool alternate(const auto& x) const { return (x[feature]>cut)==above; }
 };
 
 struct ChoicePolicy {
     std::array<Split,3> voters{};
-    bool alternate(const Features& x) const {
+    bool alternate(const auto& x) const {
         int votes=0;
         for(auto& voter:voters) votes+=voter.alternate(x);
         return votes>=2;

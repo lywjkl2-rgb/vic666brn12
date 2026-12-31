@@ -70,6 +70,17 @@ inline int nearest(const std::vector<int>& towns,int p) {
     return best;
 }
 
+inline int site_score(const Player& v,int p) {
+    const auto& t=v.memory[p];
+    if(!v.known[p] || t.land==Sea || t.feature!=Empty || v.blocked[p]) return -1;
+    int d=nearest(v.cities,p);
+    if(d<4 || d>7) return -1;
+    int value=10-d+(t.land==Grove?3:t.land==Plain?2:1);
+    for(int q:geometry.adjacent[p])
+        if(q>=0 && v.known[q] && v.memory[q].land!=Sea) value++;
+    return value;
+}
+
 // Only the player's observations and remembered tiles cross this boundary.
 // Checking an unseen settlement conflict belongs to the engine after submission.
 inline Action decide(const Player& v, Policy style, Intervention change=Intervention::None) {
@@ -125,13 +136,7 @@ inline Action decide(const Player& v, Policy style, Intervention change=Interven
     if(v.settler.pos<0 && v.supply>=settlement_cost && v.cities.size()<max_cities) {
         best=-1;
         for(int p:v.discovered) {
-            auto t=v.memory[p];
-            if(t.land==Sea || t.feature!=Empty || v.blocked[p]) continue;
-            int d=nearest(v.cities,p);
-            if(d<4 || d>7) continue;
-            int value=10-d+(t.land==Grove?3:t.land==Plain?2:1);
-            for(int q:geometry.adjacent[p])
-                if(q>=0 && v.known[q] && v.memory[q].land!=Sea) value++;
+            int value=site_score(v,p);
             if(value>best) { best=value; a.site=p; }
         }
         if(a.site<0 && v.guards<2) a.recruit=true;
