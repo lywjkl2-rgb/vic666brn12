@@ -1,0 +1,124 @@
+#pragma once
+#include "simulation.hpp"
+#include <ostream>
+
+namespace lab {
+// Independent research model. These scales have not been calibrated to a game build.
+enum class TourismMode { Legacy, Normal, MuteHome };
+constexpr int culture_per_resident=50, tourism_per_visitor=100*majors;
+
+struct Attractions {
+    int writing=0, artifacts=0, coast=0;
+    int total() const { return writing+artifacts+coast; }
+    bool operator==(const Attractions&) const = default;
+};
+
+// The city keeps its collection on capture. Only our own city, facilities
+// and observed terrain are needed to update an attraction.
+inline void collect(City& c, int knowledge, Attractions& a) {
+    if(c.theatre && c.writing_age<32) ++c.writing_age;
+    if(c.museum && knowledge>=900 && c.dig_age<36) ++c.dig_age;
+    a.writing+=(c.writing_age/16)*(knowledge>=900?4:2);
+    a.artifacts+=(c.dig_age/12)*3;
+}
+
+inline int coastal_tourism(const Player& v) {
+    if(v.knowledge<3200) return 0;
+    int sum=0;
+    for(int p:v.discovered) {
+        if(!v.improved[p] || v.memory[p].land!=Plain || v.memory[p].feature!=Empty) continue;
+        for(int q:geometry.adjacent[p]) {
+            if(q>=0 && v.known[q] && v.memory[q].land==Sea) {
+                sum+=4;
+                break;
+            }
+        }
+    }
+    return sum;
+}
+
+// Engine-only counters. Row i accumulates tourism from destination i
+// toward each origin j. Neither this matrix nor its totals go to a policy.
+struct Tourism {
+    using Counts=std::array<int,majors>;
+    std::array<Counts,majors> pressure{};
+    std::array<std::bitset<majors>,majors> met{};
+    std::array<Attractions,majors> sources{};
+    Counts domestic{}, foreign{}, target{};
+    std::bitset<majors> alive;
+    std::array<int,8> hundred{};
+
+    void discover(const Player& v) {
+        auto meet=[&](int j) {
+            if(j>=0 && j<majors && j!=v.id) {
+                met[v.id].set(j);
+                met[j].set(v.id);
+            }
+        };
+        for(auto u:v.rivals) meet(u.owner);
+        for(int j=0;j<majors;++j) if(v.wars[j]) meet(j);
+        if(met[v.id].count()==majors-1) return;
+        for(int p:v.discovered)
+            if(v.visible[p]) meet(v.memory[p].owner);
+    }
+
+    void resolve(const Counts& culture, TourismMode mode) {
+        domestic.fill(0);
+        foreign.fill(0);
+        target.fill(0);
+        for(int i=0;i<majors;++i) if(alive[i])
+            domestic[i]=culture[i]/culture_per_resident;
+        for(int i=0;i<majors;++i) if(alive[i]) {
+            int output=(i==0 && mode==TourismMode::MuteHome)?0:sources[i].total();
+            for(int j=0;j<majors;++j) if(i!=j && alive[j] && met[i][j]) {
+                pressure[i][j]+=output;
+                int visitors=pressure[i][j]/tourism_per_visitor;
+                foreign[i]+=visitors;
+                domestic[j]=std::max(0,domestic[j]-visitors);
+            }
+        }
+        // Compute thresholds only after every civilization's traffic settles.
+        for(int i=0;i<majors;++i) if(alive[i])
+            for(int j=0;j<majors;++j) if(i!=j && alive[j])
+                target[i]=std::max(target[i],domestic[j]+1);
+    }
+
+    bool won(int i) const { return alive[i] && target[i]>0 && foreign[i]>=target[i]; }
+
+    void advance(Game& g,TourismMode mode) {
+        Counts culture{};
+        alive.reset();
+        sources.fill({});
+        for(const auto& v:g.players) if(!v.eliminated) {
+            int i=v.id;
+            alive.set(i);
+            culture[i]=v.culture;
+            discover(v);
+            auto& a=sources[i];
+            for(int p:v.cities) collect(g.conflict.industry[p],v.knowledge,a);
+            a.coast=coastal_tourism(v);
+        }
+        resolve(culture,mode);
+        if(g.round==100 && alive[0])
+            hundred={culture[0],sources[0].writing,sources[0].artifacts,sources[0].coast,
+                     int((met[0]&alive).count()),domestic[0],foreign[0],target[0]};
+    }
+
+    static void header(std::ostream& out) {
+        out<<",culture100,writing100,artifacts100,coast100,met100,domestic100,foreign100,target100";
+        for(int i=0;i<majors;++i) {
+            for(auto field:{"alive","earned","domestic","foreign","target","met","legacy_projects"})
+                out<<','<<field<<i;
+            for(int j=0;j<majors;++j) out<<",pressure"<<i<<'_'<<j;
+        }
+    }
+    void write(std::ostream& out,const Game& g) const {
+        for(int n:hundred) out<<','<<n;
+        for(int i=0;i<majors;++i) {
+            out<<','<<alive[i]<<','<<g.players[i].culture<<','<<domestic[i]<<','<<foreign[i]
+               <<','<<target[i]<<','<<met[i].to_ulong()<<','<<g.players[i].festivals;
+            for(int n:pressure[i]) out<<','<<n;
+        }
+    }
+};
+} // namespace lab

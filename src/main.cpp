@@ -113,7 +113,9 @@ int main(int argc,char** argv) try {
     bool first=argc>1 && std::string_view(argv[1])=="first";
     bool once=argc>1 && std::string_view(argv[1])=="once";
     bool culture_log=argc>1 && std::string_view(argv[1])=="culture";
-    bool follow=culture_log || once || (argc>1 && std::string_view(argv[1])=="follow");
+    bool mute=argc>1 && std::string_view(argv[1])=="tourism-zero";
+    bool tourism=mute || (argc>1 && std::string_view(argv[1])=="tourism");
+    bool follow=tourism || culture_log || once || (argc>1 && std::string_view(argv[1])=="follow");
     bool declare=follow || (argc>1 && std::string_view(argv[1])=="declare");
     bool gates=declare || (argc>1 && std::string_view(argv[1])=="gates");
     bool outbreak=gates || (argc>1 && std::string_view(argv[1])=="outbreak");
@@ -132,6 +134,7 @@ int main(int argc,char** argv) try {
     bool campaign=arena || search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
     if(campaign) { argc--; argv++; }
     Rules rules;
+    if(tourism) rules.tourism=mute?TourismMode::MuteHome:TourismMode::Normal;
     int view_turn=0;
     Window window;
     bool intervene=false;
@@ -357,6 +360,7 @@ int main(int argc,char** argv) try {
                         }
                     }
                     if(culture_log) culture.write(out);
+                    if(tourism) match->tourism.write(out,match->game);
                     if(first) {
                         out<<','<<selection.action;
                         for(int v:selection.view) out<<','<<v;
@@ -430,6 +434,7 @@ int main(int argc,char** argv) try {
         if(follow) std::cout<<",first_target,next_four,next_target,next_wars,sent_four,next_sent";
     }
     if(culture_log) CultureLog::header(std::cout);
+    if(tourism) Tourism::header(std::cout);
     if(first) {
         std::cout<<",first_action";
         for(auto k:expansion_names) std::cout<<",first_obs_"<<k;

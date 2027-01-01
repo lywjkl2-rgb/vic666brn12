@@ -4,6 +4,16 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 25 · 문화와 관광객을 분리했습니다
+
+**우리 외국인 관광객 수가 다른 모든 생존 문명의 국내 관광객 수를 넘어야 문화 승리입니다.** 새 모형은 접촉한 문명별로 관광을 누적합니다. 저서·유물·해안 시설의 획득과 관광객 환산율은 아직 실전 검증 전입니다.
+
+![새 모형에서 1만 판 중 9,917판이 누적 문화 2,500 이상이었고, 종료 시 생존한 9,995판에서 외국인 관광객은 평균 11.47명, 목표는 89.23명이었습니다.](research/step-25-race.png)
+
+새 지도 10,000개에서 모든 문명의 문화 승리가 0건이었습니다. 두 대륙을 잇는 항해가 없어 우리 문명이 만난 상대는 최대 세 문명이었습니다. 우리 관광을 0으로 만든 대조군과 고정 지도 검사를 합쳐 26,000판을 실행했습니다. **Step 24까지의 문화 프로젝트 성적은 구형 모형의 기록입니다.** 현재 문화 승리 학습이나 실전 성과의 기준으로 사용하지 않습니다.
+
+[연구일지와 그림 6장](research/step-25.md) · [관광객 판정과 시드별 보고서](research/step-25.html) · [집계](research/step-25.json) · [실험 도구](tools/tourism.py)
+
 ## Step 24 · 상대가 이겼을 때 우리는 어디까지 갔을까?
 
 **상대가 단독 승리한 20,761판 중 18,928판(91.17%)에서 우리는 문화 최종 프로젝트를 4~7회 완료했습니다.** 자체 시뮬레이터에서는 문화 2,500에 도달한 뒤 프로젝트를 총 8회 완료하면 문화 승리 조건을 충족합니다.
@@ -232,14 +242,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make culture
+make tourism
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/culture.py
+py -3 tools/tourism.py
 ```
 
-기본 실행은 CPU 1스레드로 지도 50개에서 기록을 켜고 끄며 총 100판을 진행합니다. 결과는 `out/culture/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 24 연구일지](research/step-24.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-24.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 23부터 순서대로 `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드로 지도 50개에서 두 관광 조건 및 구형 대조군을 합쳐 총 125판을 진행합니다. 결과는 `out/tourism/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 25 연구일지](research/step-25.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-25.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 24부터 순서대로 `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.

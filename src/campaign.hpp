@@ -1,5 +1,5 @@
 #pragma once
-#include "simulation.hpp"
+#include "tourism.hpp"
 
 namespace lab {
 enum class Focus { Science, Culture };
@@ -10,6 +10,7 @@ struct Rules {
     int project_cost=72, unlock_pct=100, rotation=0;
     bool respond=true, explore=false, capitals=false, region_only=false;
     int culture_pct=100;
+    TourismMode tourism=TourismMode::Legacy;
     int culture_required() const { return 25*unlock_pct*culture_pct/100; }
 };
 inline int technology(int knowledge) {
@@ -24,7 +25,9 @@ inline Project choose_project(const Player& v,const City& city,Focus focus,const
         if(allow_final && v.era>=3 && (rules.unlock_pct==100 || v.knowledge>=32*rules.unlock_pct)) return Project::Launch;
     } else {
         if(!city.theatre) return Project::Theatre;
-        if(allow_final && v.culture>=rules.culture_required()) return Project::Festival;
+        if(rules.tourism!=TourismMode::Legacy) {
+            if(!city.museum) return Project::Museum;
+        } else if(allow_final && v.culture>=rules.culture_required()) return Project::Festival;
     }
     if(!city.market) return Project::Market;
     if(!city.lab) return Project::Lab;
@@ -69,6 +72,7 @@ inline void produce(Player& v,City& city,int p,Focus focus,const Rules& rules={}
     switch(city.project) {
         case Project::Lab: city.lab=true; break;
         case Project::Theatre: city.theatre=true; break;
+        case Project::Museum: city.museum=true; break;
         case Project::Market: city.market=true; break;
         case Project::Launch: v.launches++; break;
         case Project::Festival: v.festivals++; break;
@@ -86,13 +90,13 @@ struct Result {
     bool operator==(const Result&) const = default;
 };
 
-inline Result adjudicate(const Game& game,int limit,bool region_only=false) {
+inline Result adjudicate(const Game& game,int limit,bool region_only=false,const Tourism* visitors=nullptr) {
     Result result;
     for(const auto& v:game.players) {
         if(v.eliminated) continue;
         Finish reason=Finish::Running;
         if(!region_only && v.launches>=final_projects) reason=Finish::Science;
-        else if(!region_only && v.festivals>=final_projects) reason=Finish::Culture;
+        else if(!region_only && (visitors?visitors->won(v.id):v.festivals>=final_projects)) reason=Finish::Culture;
         else if(controls_region(v)) reason=Finish::Region;
         if(reason==Finish::Running) continue;
         if(result.winner>=0) return {Finish::Draw,-1,result.player_finished};
@@ -108,6 +112,7 @@ struct Campaign {
     Focus focus;
     bool diplomacy;
     Rules rules;
+    Tourism tourism;
     explicit Campaign(uint64_t seed,Focus choice,bool peace,int bonus=30,Rules options={}):
         game(seed,true,bonus,true,options.rotation),focus(choice),diplomacy(peace),rules(options) {
         for(auto& v:game.players) v.respond=rules.respond;
@@ -149,7 +154,7 @@ struct Campaign {
                 // once per turn before resolving any city's production.
                 if(!committed) {
                     bool science=v.era>=3 && v.knowledge>=32*rules.unlock_pct;
-                    bool culture=v.culture>=rules.culture_required();
+                    bool culture=rules.tourism==TourismMode::Legacy && v.culture>=rules.culture_required();
                     if(s.science_pct==100 || (s.science_pct>0 && science &&
                        (!culture || s.science_pct>=50))) committed=Focus::Science;
                     else if(s.science_pct==0 || culture) committed=Focus::Culture;
@@ -165,6 +170,10 @@ struct Campaign {
             v.era=technology(v.knowledge);
         }
         for(auto& v:players) observe_projects(v);
+        if(rules.tourism!=TourismMode::Legacy) {
+            tourism.advance(game,rules.tourism);
+            return adjudicate(game,limit,rules.region_only,&tourism);
+        }
         return adjudicate(game,limit,rules.region_only);
     }
 };

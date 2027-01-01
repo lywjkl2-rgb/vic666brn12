@@ -310,6 +310,115 @@ void replay_and_population() {
     CHECK(orders.size()==5);
 }
 
+void tourist_race() {
+    Tourism t;
+    t.alive.set(0).set(1).set(2);
+    Tourism::Counts culture{50000,150,100};
+    t.met[0].set(1).set(2);
+    t.sources[0].writing=799;
+    t.resolve(culture,TourismMode::Normal);
+    CHECK(!t.won(0) && t.foreign[0]==0 && t.domestic[0]==1000);
+    t.sources[0].writing=1;
+    t.resolve(culture,TourismMode::Normal);
+    CHECK(t.foreign[0]==2 && t.domestic[1]==2 && t.domestic[2]==1);
+    CHECK(t.target[0]==3 && !t.won(0)); // exact tie with the largest rival
+    t.sources[0].writing=800;
+    t.resolve(culture,TourismMode::Normal);
+    CHECK(t.foreign[0]==4 && t.target[0]==2 && t.won(0));
+    t.alive.reset(1);
+    t.resolve(culture,TourismMode::Normal);
+    CHECK(t.foreign[0]==3 && t.pressure[0][1]==1600 && t.target[0]==1);
+    t.alive.reset(2);
+    t.resolve(culture,TourismMode::Normal);
+    CHECK(!t.won(0) && !t.won(1));
+}
+
+void tourist_visibility() {
+    Tourism t;
+    Player v;
+    v.discovered={12};
+    v.memory[12].owner=2;
+    t.discover(v);
+    CHECK(t.met[0].none());
+    v.visible.set(12);
+    v.rivals.push_back({13,1,5});
+    t.discover(v);
+    CHECK(t.met[0].count()==2 && t.met[1][0] && t.met[2][0]);
+    v.visible.reset();
+    v.rivals.clear();
+    t.discover(v);
+    t.alive.set();
+    t.sources[0].writing=1600;
+    t.resolve({},TourismMode::MuteHome);
+    CHECK(!t.won(0) && t.pressure[0][1]==0);
+    t.resolve({},TourismMode::Normal);
+    CHECK(!t.pressure[0][0] && !t.pressure[0][3] && t.foreign[0]==4);
+    // Unmet civilizations still defend the global victory threshold.
+    Tourism::Counts culture{};
+    culture[7]=5000;
+    t.resolve(culture,TourismMode::Normal);
+    CHECK(t.target[0]==101 && !t.won(0));
+}
+
+void tourist_sources() {
+    City c;
+    c.theatre=c.museum=true;
+    Attractions a;
+    for(int i=0;i<15;++i) collect(c,899,a);
+    CHECK(a.total()==0);
+    collect(c,899,a);
+    CHECK(a.writing==2 && c.dig_age==0);
+    for(int i=0;i<40;++i) {
+        a={};
+        collect(c,900,a);
+    }
+    CHECK(a.writing==8 && a.artifacts==9);
+    Player v;
+    v.knowledge=3200;
+    v.discovered={12};
+    v.improved.set(12);
+    v.memory[12].land=Plain;
+    CHECK(!coastal_tourism(v));
+    v.known.set(13);
+    CHECK(coastal_tourism(v)==4);
+    v.improved.reset();
+    CHECK(!coastal_tourism(v));
+    v.culture=99999;
+    CHECK(choose_project(v,c,Focus::Culture,Rules{.tourism=TourismMode::Normal})!=Project::Festival);
+}
+
+void tourism_control() {
+    auto a=std::make_unique<Campaign>(2100000,Focus::Culture,true,0,Rules{.tourism=TourismMode::Normal});
+    auto z=std::make_unique<Campaign>(2100000,Focus::Culture,true,0,Rules{.tourism=TourismMode::MuteHome});
+    for(int i=0;i<200;++i) {
+        auto t=a->step(200), u=z->step(200);
+        CHECK(a->game.players==z->game.players && a->game.conflict.industry==z->game.conflict.industry);
+        CHECK(a->tourism.sources==z->tourism.sources && !z->tourism.foreign[0]);
+        for(const auto& v:a->game.players) CHECK(!v.festivals);
+        if(t.reason!=Finish::Running || u.reason!=Finish::Running) break;
+    }
+    // A complete production and adjudication turn, one visitor below the threshold.
+    auto race=std::make_unique<Campaign>(1,Focus::Culture,true,0,Rules{.tourism=TourismMode::Normal});
+    auto& c=race->game.conflict.industry[race->game.players[0].home];
+    c.theatre=true;
+    c.writing_age=15;
+    race->tourism.met[0].set(1);
+    race->tourism.met[1].set(0);
+    race->tourism.pressure[0][1]=798;
+    auto victory=race->step(200);
+    CHECK(victory.reason==Finish::Culture && victory.winner==0 && race->tourism.foreign[0]==1);
+    Game g(1);
+    g.players[0].festivals=8;
+    Tourism t;
+    CHECK(adjudicate(g,200,false,&t).reason==Finish::Running);
+    t.alive.set();
+    t.target.fill(2);
+    t.foreign[0]=2;
+    CHECK(adjudicate(g,200,false,&t).reason==Finish::Culture);
+    t.foreign[1]=3;
+    CHECK(adjudicate(g,200,false,&t).reason==Finish::Draw);
+}
+
 void culture_milestones() {
     Campaign sim(12,Focus::Culture,true,0);
     auto& g=sim.game;
@@ -1557,6 +1666,10 @@ int main() {
     rotation_and_audit();
     study_fog();
     study_controls();
+    tourist_race();
+    tourist_visibility();
+    tourist_sources();
+    tourism_control();
     culture_milestones();
     culture_passive();
     industry_and_capture();
@@ -1572,5 +1685,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"52 suites passed: culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"56 suites passed: tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

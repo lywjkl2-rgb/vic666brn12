@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 25 · 문화와 관광객</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;color:#18374a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}
+header,section{background:white;margin:15px 0;padding:24px 32px;border-radius:15px}
+header{background:#123248;color:white}
+h1,h2,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.6px}
+.k{color:#057768;letter-spacing:1px;font-weight:700;font-size:14px}header .k{color:#91e7cf}
+small{display:block;color:#4b6374;margin-top:12px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+select,input,button{color:#18374a;font:inherit;background:white;border:1px solid #aec3cc;border-radius:7px;padding:6px 8px;max-width:100%}
+button,select{cursor:pointer}button{background:#154663;color:white;border-color:transparent}button:disabled{opacity:.55;cursor:default}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 4px;border-bottom:1px solid #d9e3e8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f6f8;color:#3f5868}tbody th{background:none}
+input{width:128px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:#eff4f8;border-radius:10px;padding:14px 16px}
+.card b{display:block;font-size:24px;margin:3px 0}
+.card:last-child{background:#d9f4eb;color:#07584e}
+
+@media(max-width:740px){
+main{padding:6px}header,section{padding:16px 10px}h1{font-size:23px}h2{font-size:20px}small,.meta{font-size:13px}
+td,th{font-size:12px;padding:8px 2px}button,input,select{font-size:14px}
+.note{padding:10px}.cards{grid-template-columns:1fr;gap:6px}
+.card{padding:10px}.card b{font-size:19px}.k{font-size:12px}
+
+}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c77818}
+.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;font-size:14px;text-align:center;margin-top:20px}
+.bars i{display:block;background:#168278;border-radius:5px 5px 0 0;margin:4px 0;border-bottom:1px solid #859aaa}
+.meter{height:18px;overflow:hidden;background:#e8eff3;border-radius:6px;margin:5px 0 14px}
+.meter i{display:block;height:100%;background:#09796c}
+.meter.blue i{background:#3876a5}
+#try{width:100%;accent-color:#047766}
+#result{font-size:19px;font-weight:bold}
+@media(max-width:540px){.bars{font-size:11px;gap:2px}.line{font-size:14px}.meta{font-size:12px}}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　25</div>
+<h1>문화는 방어에, 관광은 유치에</h1>
+<p>우리 문명을 방문한 외국인 관광객 수가 다른 모든 문명의 국내 관광객 수를 넘어야 합니다. 이번 실험은 이 판정을 검사합니다.</p>
+<label>평가 지도　<select id="batch"><option value="fresh">새 지도</option><option value="anchor">고정 지도</option></select></label>
+<p id="scope"></p></header>
+<section id="rule">
+<div class="k">01　/　판정 예시 · 가상 수치</div>
+<h2>상대 국내 관광객이 최대 80명이라면?</h2>
+<div class="cards"><div class="card">우리 국내 관광객<b>120명</b>우리 목표에서 제외</div>
+<div class="card">상대 국내 관광객<b>80명</b>가장 많은 상대 기준</div>
+<div class="card">필요한 외국인 관광객<b>81명</b>동률보다 한 명 더</div></div>
+<label for="try">우리 외국인 관광객 수를 바꿔 보세요.</label>
+<input type="range" id="try" min="0" max="120" value="80">
+<div class="note" id="result" aria-live="polite"></div>
+<small>예시는 상대 수치를 고정합니다. 대국에서는 다른 문명의 국내 관광객이 변하면 필요한 인원도 달라집니다.</small>
+</section>
+<section id="race"><div class="k">02　/　기본 관광 적용 · T</div>
+<h2>종료 시점에 몇 명까지 모았을까?</h2><p class="meta"></p>
+<div id="cards" class="cards"></div>
+<div id="finish"></div><div class="note" id="summary"></div>
+<small id="ending"></small></section>
+<section id="sources"><div class="k">03　/　100턴 · T</div>
+<h2>관광은 어디에서 나왔을까?</h2><p class="meta"></p><div id="income"></div>
+<div class="note" id="hundred"></div>
+<small>막대는 같은 눈금의 턴당 평균 관광입니다. 저서는 문화 건물에, 유물은 박물관에 쌓입니다. 해안 시설은 기술 조건과 지형을 만족한 건설자 시설을 셉니다. 획득 과정과 산출량은 자체 가정입니다.</small>
+</section>
+<section id="contacts"><div class="k">04　/　관광이 전달되는 범위 · T</div>
+<h2>상대 일곱 문명 중 몇 곳과 만났을까?</h2><p class="meta"></p>
+<label>관측 시점　<select id="moment"><option value="100">100턴</option><option value="end">종료 시점</option></select></label>
+<div id="hist" class="bars"></div>
+<div class="note" id="distribution"></div>
+<small>가로축은 접촉한 상대 문명 수, 막대 위는 판수입니다. 100턴은 그때 생존한 상대, 종료 시점은 그동안 만난 모든 상대를 셉니다. 도시 국가는 제외합니다.</small>
+</section>
+<section id="control"><div class="k">05　/　같은 지도에서 조건 하나 바꾸기</div>
+<h2>우리 관광만 0으로 만들면?</h2><p class="meta"></p>
+<table><thead><tr><th>우리 문명</th><th>기본 T</th><th>관광 차단 Z</th></tr></thead><tbody id="compare"></tbody></table>
+<p id="checks" class="note"></p>
+<small>100턴 수치는 그 턴에 생존한 판의 평균입니다. Z는 관광을 생산하되 상대에게 전달하지 않습니다. 문화, 생산, 상대의 관광 수입과 행동 규칙은 그대로 유지합니다.</small></section>
+<section id="seeds"><div class="k">06　/　개별 대국 · T</div>
+<h2>상대별로 환산한 외국인 관광객</h2><p class="meta"></p>
+<div class="line"><label>시드　<input id="seed" type="number"></label>
+<button id="best">목표에 가장 근접한 판</button><button id="next">다음 지도</button></div>
+<div id="story" class="note"></div>
+<table><thead><tr><th>접촉한 상대</th><th>누적 관광</th><th>외국인 관광객</th></tr></thead><tbody id="record"></tbody></table>
+<small>상대별 누적 관광 800마다 1명으로 계산합니다. 상대끼리 나머지를 합산하지 않습니다. 탈락 문명과의 교류는 최종 인원에서 제외합니다. 근접도는 생존한 판의 외국인 관광객 수를 필요 인원으로 나눈 값입니다.</small>
+</section>
+<section><h2>검증 범위</h2><p id="audit"></p>
+<p>단순화한 연구 모형입니다. 누적 문화 50당 국내 관광객 1명을 만들고 타국으로 유치된 인원을 뺍니다. 여행을 보내는 상대별 환산값과 관광원 수치는 실제 온라인 속도에서 미검증입니다. 국경 개방·교역로, 위인 경쟁, 불가사의, 국립공원, 록 밴드 등은 아직 반영하지 않았습니다.</p>
+<small>시드와 관광객 집계는 사후 검사용입니다. 정책에는 전달하지 않습니다. 구형의 문화 2,500 및 프로젝트 8회 규칙은 회귀 검사에만 사용합니다.</small></section>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id), num=x=>x==null?'—':x.toLocaleString('ko-KR'), dec=x=>x==null?'—':x.toFixed(2);
+const fill=(id,value)=>el(id).textContent=value;
+const tr=(...cells)=>'<tr>'+cells.map((x,i)=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>';
+function meter(name,text,value,max,color=''){
+ return '<div class="line"><b>'+name+'</b><span>'+text+'</span></div><div class="meter '+color+'"><i style="width:'+(100*value/Math.max(max,1))+'%"></i></div>';
+}
+function example(){
+ const n=Number(el('try').value);
+ fill('result',n+'명　·　'+(n>80?'문화 승리 조건 충족':(n===80?'동률입니다. ':'')+(81-n)+'명이 더 필요합니다.'));
+}
+let group,t,z,run,first,records;
+function chart(){
+ const end=el('moment').value==='end', counts=end?t.contacts_end:t.contacts100;
+ el('hist').innerHTML=counts.map((n,i)=>'<div>'+num(n)+'<i style="height:'+Math.round(140*n/Math.max(...counts,1))+'px"></i>'+i+'곳</div>').join('');
+ fill('distribution','비교한 '+num(end?t.survivors:t.n100)+'판 중 네 문명 이상과 접촉한 판은 '+num(counts.slice(4).reduce((a,b)=>a+b,0))+'판입니다.');
+}
+function show(){
+ const seed=el('seed').valueAsNumber, r=records[seed-first];
+ el('record').innerHTML='';
+ el('next').disabled=!r || seed>=first+records.length-1;
+ if(!r){fill('story','이 묶음에 포함된 시드를 입력하세요.');return}
+ const [turn,why,winner,out,culture,domestic,visitors,target]=r;
+ const end={culture:'문화 승리',science:'과학 승리',region:'지역 승리',draw:'동시 달성',timeout:'시간 초과'}[why];
+ fill('story',turn+'턴 종료　·　'+(winner<0?'':winner===0?'우리 ':'상대 ')+end+'　/　우리 누적 문화 '+num(culture)+'　/　'+
+ (out?out+'턴에 우리 탈락':'우리 국내 관광객 '+domestic+'명, 외국인 관광객 '+visitors+'명, 필요 '+target+'명'));
+ for(let i=1;i<=7;i++) if(r[16]&(1<<i)){
+   const [p,alive]=r[16+i];
+   el('record').innerHTML+=tr('상대 '+i,num(p),!alive||out?'집계 제외':Math.floor(p/data.visitor)+'명');
+ }
+ if(!el('record').innerHTML)el('record').innerHTML=tr('접촉 없음','0','0명');
+}
+function best(){el('seed').value=t.closest??first;show()}
+function render(){
+ const k=el('batch').value;
+ group=data.batches[k];t=group.groups.T;z=group.groups.Z;run=group.runs.T;
+ first=run.seed;records=data.records[k];
+ const label=(data.full?'본 실험':'동작 점검')+' · '+(k==='fresh'?'새':'고정')+' 지도 '+num(t.n)+'개 · 시드 '+first+'~'+(first+t.n-1);
+ document.querySelectorAll('.meta').forEach(e=>e.textContent=label);
+ fill('scope',label);
+ const cards=[['우리 단독 승리',run.win],['상대 단독 승리',t.endings.opponent||0],['동시 달성',(t.endings.shared||0)+(t.endings.others_tied||0)]];
+ el('cards').innerHTML=cards.map(([a,n])=>'<div class="card">'+a+'<b>'+num(n)+'판</b>'+dec(100*n/t.n)+'%</div>').join('');
+ const f=t.end.foreign0,g=t.end.target0;
+ el('finish').innerHTML=meter('우리 외국인 관광객',dec(f)+'명',f,Math.max(f,g))+meter('승리에 필요한 인원',dec(g)+'명',g,Math.max(f,g),'blue');
+ fill('summary','누적 문화 2,500 이상이었던 '+num(t.at_least_2500)+'판을 포함해 전체 '+num(t.n)+'판 중 우리가 문화 승리 조건을 충족한 판은 '+num(t.eligible)+'판입니다.');
+ fill('ending','막대는 우리와 상대가 남아 있는 '+num(t.survivors)+'판의 종료 시점 평균입니다. 전체 집계에는 우리 탈락 '+num(t.eliminated)+'판이 포함됩니다. 과학 단독 승리 '+num(run.global_endings.science||0)+'판, 시간 초과 '+num(run.timeout)+'판입니다.');
+ const s=t.at100, u=z.at100, values=[s.writing100,s.artifacts100,s.coast100];
+ el('income').innerHTML=values.map((v,i)=>meter(['저서','유물','해안 시설'][i],dec(v)+'　·　산출한 판 '+num(t.active100[i]),v,Math.max(...values))).join('');
+ fill('hundred','100턴까지 생존한 '+num(t.n100)+'판에서 턴당 평균 관광 '+dec(values.reduce((a,b)=>a+b,0))+', 접촉한 상대 평균 '+dec(s.met100)+'개 문명입니다.');
+ el('compare').innerHTML=[['100턴 누적 문화','culture100'],['100턴 국내 관광객','domestic100'],['100턴 외국인 관광객','foreign100'],['100턴 필요 인원','target100']].map(([a,key])=>tr(a,dec(s[key]),dec(u[key]))).join('')+
+ tr('종료 시 외국인 관광객',dec(f),dec(z.end.foreign0))+tr('우리 문화 승리 조건 충족',num(t.eligible)+'판',num(z.eligible)+'판')+tr('전체 문명 중 한 곳 이상 충족',num(t.any_eligible)+'판',num(z.any_eligible)+'판');
+ fill('checks',num(group.paired.common100)+'쌍에서 100턴 누적 문화, 관광원별 산출량, 접촉 수가 모두 같았습니다. 종료 시점 평균은 각 조건에서 우리와 상대가 남아 있는 판 기준입니다.');
+ el('seed').min=first;el('seed').max=first+t.n-1;
+ fill('audit','고정 지도의 구형 B '+num(data.batches.anchor.runs.legacy.games)+'판과 두 묶음의 T·Z를 합쳐 '+num(data.games)+'판을 실행했습니다. 지도당 각 조건을 한 번씩 적용했습니다. 단독 승률은 전체 판수 중 우리 단독 승리 비율입니다.');
+ chart();best();
+}
+el('batch').onchange=render;el('try').oninput=example;el('moment').onchange=chart;
+el('seed').oninput=show;el('best').onclick=best;
+el('next').onclick=()=>{el('seed').stepUp();show()};
+example();render();
+</script></html>

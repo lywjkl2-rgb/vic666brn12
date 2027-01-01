@@ -84,11 +84,12 @@ inline Orders plan_war(const Player& v,Policy style,bool capitals=false,
 }
 
 // Engine-only adjudication. All orders are frozen before any player acts.
-enum class Project { Idle, Lab, Theatre, Market, Launch, Festival };
+enum class Project { Idle, Lab, Theatre, Market, Launch, Festival, Museum };
 struct City {
     Project project=Project::Idle;
     int work=0;
-    bool lab=false, theatre=false, market=false;
+    bool lab=false, theatre=false, market=false, museum=false;
+    int writing_age=0, dig_age=0;
     bool operator==(const City&) const = default;
 };
 
