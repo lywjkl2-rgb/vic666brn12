@@ -4,6 +4,14 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 33 · 여덟 전략의 첫 경쟁 리그
+
+512개 지도에서 각 전략이 모든 자리와 출발지를 두 번씩 맡았습니다. 확장 후 과학에 집중한 D가 8,192판 중 2,252승으로 두 배치에서 모두 선두였습니다. 단독 승리 7,541판은 전부 과학 승리였습니다.
+
+![두 배치의 전략별 승수와 승률](research/step-33-rank.png)
+
+[Step 33 연구일지](research/step-33.md) · [지도별 보고서](research/step-33.html) · [집계](research/step-33.json) · [직접 실행](#직접-실행)
+
 ## Step 32 · 여덟 문명의 항해와 교역
 
 같은 전략으로 출발 위치를 순환했습니다. 전원에게 항해와 교역을 허용해도 256개 지도 중 147개는 자리 배정에 따라 승리한 출발지나 무승부 여부가 달라졌습니다.
@@ -306,14 +314,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make parity
+make league
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/parity.py
+py -3 tools/league.py
 ```
 
-기본 실행은 CPU 1스레드로 지도 4개에서 네 조건을 각각 8회씩 비교해 총 128판을 진행합니다. 결과는 `out/parity/report.html`에 저장됩니다. [Step 32 연구일지](research/step-32.md)와 [완성된 보고서](research/step-32.html)를 참고하세요. 이전 실험은 Step 31부터 순서대로 `make roster`, `make writers`, `make sources`, `make trade`, `make voyage`, `make reach`, `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드로 지도 4개에서 비교 8판과 경쟁 16판씩 총 96판을 진행합니다. 결과는 `out/league/report.html`에 저장됩니다. [Step 33 연구일지](research/step-33.md)와 [완성된 보고서](research/step-33.html)를 참고하세요. 이전 실험은 Step 32부터 순서대로 `make parity`, `make roster`, `make writers`, `make sources`, `make trade`, `make voyage`, `make reach`, `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
