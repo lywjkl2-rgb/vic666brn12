@@ -4,6 +4,16 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 21 · 선전포고 시점 재검증
+
+**새 지도 40,000개에서 5도시부터 선전포고를 허용한 B가 71승 더 거뒀습니다.** 단독 승률은 A 21.6225%, B 21.8000%입니다. 차이 +0.1775%p의 근사 95% 신뢰구간은 −0.0472~+0.4022%p로, 승률 개선을 재확인하기에는 근거가 부족했습니다. B를 잠정 유지합니다.
+
+![자체 시뮬레이터에서 20단계와 21단계의 단독 승률 차이 및 새 지도 10,000개씩 네 구간별 결과입니다.](research/step-21-blocks.png)
+
+50턴까지 전쟁을 겪은 판은 2,950판 줄었고 군사 유닛 손실은 20.3% 감소했습니다. 고정 지도 2,000개와 새 지도 40,000개에서 두 전략을 각각 실행한 총 84,000판입니다. 실제 문명 VI 승률은 미측정입니다.
+
+[Step 21 연구일지](research/step-21.md) · [시드별 보고서](research/step-21.html) · [집계](research/step-21.json) · [직접 실행](#직접-실행)
+
 ## Step 20 · 군사 유닛은 미리 훈련하고 선전포고만 늦추면?
 
 **도시가 4개일 때부터 평시 군사 유닛 훈련을 허용하고, 선전포고는 5개부터 허용하는 B를 다음 연구의 기준으로 채택했습니다.** 같은 새 지도 20,000개에서 기존 A의 4,291승보다 82승 많은 4,373승을 거뒀습니다. 단독 승률은 21.455%에서 21.865%로 올랐습니다.
@@ -192,14 +202,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make gates
+make replicate
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/gates.py
+py -3 tools/replicate.py
 ```
 
-기본 실행은 CPU 1스레드에서 지도 50개에서 네 전략을 한 번씩 비교하는 200판을 진행합니다. 결과는 `out/gates/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 20 연구일지](research/step-20.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-20.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 19부터 순서대로 `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드에서 지도 50개에서 두 전략을 한 번씩 비교하는 100판을 진행합니다. 결과는 `out/replicate/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 21 연구일지](research/step-21.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-21.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 20부터 순서대로 `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.

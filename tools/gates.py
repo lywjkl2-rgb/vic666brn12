@@ -86,14 +86,18 @@ def audit(data):
     for a,b in ("AC","BD"):
         mobilize.paired(data[a], data[b])
     for a,b in ("AB","CD"):
-        for x,y in zip(data[a],data[b],strict=True):
-            if x["seed"]!=y["seed"] or any(x[k]!=y[k] for k in EXTRA[:5]):
-                raise ValueError("Unmatched declaration decision")
-            if not x["opportunity"] and x!=y:
-                raise ValueError("Diverged without a declaration opportunity")
-            if x["opportunity"]>50 and any(x[k]!=y[k] for k in
-                    ("fallen50","cities50","ceded50","starts50","sent50","received50")):
-                raise ValueError("Early state changed before the decision")
+        audit_declarations(data[a], data[b])
+
+
+def audit_declarations(early, late):
+    for x,y in zip(early,late,strict=True):
+        if x["seed"]!=y["seed"] or any(x[k]!=y[k] for k in EXTRA[:5]):
+            raise ValueError("Unmatched declaration decision")
+        if not x["opportunity"] and x!=y:
+            raise ValueError("Diverged without a declaration opportunity")
+        if x["opportunity"]>50 and any(x[k]!=y[k] for k in
+                ("fallen50","cities50","ceded50","starts50","sent50","received50")):
+            raise ValueError("Early state changed before the decision")
 
 
 def estimate(delta, binary=False):
