@@ -101,13 +101,13 @@ def verify(r,arm,*,reach_from=0):
     return qualified
 
 
-def read(folder,name,arm,stats):
+def read(folder,name,arm,stats,*,extra=()):
     raw=(folder/f"{name}_{arm}.csv").read_bytes()
     if hashlib.sha256(raw).hexdigest()!=stats["csv_sha256"]:
         raise ValueError("CSV digest mismatch")
     with (folder/f"{name}_{arm}.csv").open(encoding="utf-8") as f:
         reader=csv.DictReader(f)
-        if tuple(reader.fieldnames)!=campaign.COLUMNS+campaign.EXTRA+mobilize.EXTRA+culture.BASE+EXTRA:
+        if tuple(reader.fieldnames)!=campaign.COLUMNS+campaign.EXTRA+mobilize.EXTRA+culture.BASE+EXTRA+extra:
             raise ValueError("Unexpected columns")
         for i,row in enumerate(reader):
             if int(row["seed"])!=stats["seed"]+i:

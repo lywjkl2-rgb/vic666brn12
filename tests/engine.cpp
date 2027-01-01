@@ -2,6 +2,7 @@
 #include "joint.hpp"
 #include "declare.hpp"
 #include "culture_log.hpp"
+#include "voyage_log.hpp"
 #include <iostream>
 #include <memory>
 #include <set>
@@ -308,6 +309,104 @@ void replay_and_population() {
         }
     }
     CHECK(orders.size()==5);
+}
+
+void sail_technology() {
+    Player v;
+    Navigation nav;
+    v.scout=tile(10,12);
+    int coast=v.scout+1,deep=coast+1;
+    v.known.set(v.scout).set(coast).set(deep);
+    v.memory[v.scout].land=Plain;
+    v.knowledge=179;
+    nav.enabled=true;
+    CHECK(!nav.can_enter(v,coast) && nav.direction(v,4)==4);
+    v.knowledge=180;
+    CHECK(known_coast(v,coast) && !known_coast(v,deep));
+    CHECK(nav.can_enter(v,coast) && !nav.can_enter(v,deep));
+    CHECK(nav.direction(v,4)==0);
+    nav.moved(v,coast,22);
+    v.scout=coast;
+    v.knowledge=899;
+    CHECK(!nav.can_enter(v,deep));
+    v.knowledge=900;
+    CHECK(nav.can_enter(v,deep) && !nav.can_enter(v,deep+1));
+    CHECK(!nav.can_enter(v,-1) && !nav.can_enter(v,cells));
+    nav.moved(v,deep,63);
+    v.scout=deep;
+    nav.observed(v,63);
+    CHECK(nav.ocean==63 && nav.embark==22 && nav.sea_steps==2);
+    v.memory[deep+1].land=Grove;
+    v.known.set(deep+1);
+    CHECK(nav.direction(v,-1)==0);
+    nav.moved(v,deep+1,64);
+    CHECK(nav.landed && !nav.can_enter(v,coast));
+}
+
+void sail_visibility() {
+    auto a=std::make_unique<Game>(42);
+    auto b=std::make_unique<Game>(*a);
+    auto& v=a->players[0];
+    auto& w=b->players[0];
+    v.knowledge=w.knowledge=900;
+    for(int p=0;p<cells;++p) if(!v.known[p]) {
+        b->world.tiles[p].land=Plain;
+        b->world.tiles[p].owner=3;
+    }
+    a->observe(v);
+    b->observe(w);
+    CHECK(v==w);
+    Navigation first,second;
+    first.enabled=second.enabled=true;
+    CHECK(first.direction(v,5)==second.direction(w,5));
+    // Unknown tiles in the memory array must also be ignored.
+    v.memory[v.scout].land=w.memory[w.scout].land=Sea;
+    for(int p=0;p<cells;++p) if(!w.known[p]) w.memory[p].land=Ridge;
+    CHECK(first.direction(v,5)==second.direction(w,5));
+    CHECK(first.course==second.course);
+}
+
+void sail_movement() {
+    auto g=std::make_unique<Game>(43);
+    g->navigation.enabled=true;
+    g->round=73;
+    for(int i=0;i<2;++i) {
+        auto& v=g->players[i];
+        int p=v.scout;
+        g->world.tiles[p+1]={};
+        v.known.set(p+1);
+        v.memory[p+1]={};
+        v.knowledge=i?900:179;
+        g->execute(v,Action{.heading=0});
+        CHECK(v.scout==p);
+        if(i) continue;
+        v.knowledge=180;
+        g->execute(v,Action{.heading=0});
+        CHECK(v.scout==p+1 && v.scout_wait==0);
+        g->world.tiles[p+2].land=Ridge;
+        v.memory[p+2].land=Ridge;
+        v.known.set(p+2);
+        g->execute(v,Action{.heading=0});
+        CHECK(v.scout==p+2 && v.scout_wait==1);
+    }
+}
+
+void sail_history() {
+    auto a=std::make_unique<Campaign>(2100000,Focus::Culture,true,0,Rules{.tourism=TourismMode::Normal});
+    auto b=std::make_unique<Campaign>(2100000,Focus::Culture,true,0,Rules{.tourism=TourismMode::Normal});
+    b->game.navigation.enabled=true;
+    while(a->game.players[0].knowledge<180 && a->game.round<100) {
+        CHECK(a->step(200)==b->step(200));
+        CHECK(a->game.players==b->game.players && a->tourism.met==b->tourism.met);
+    }
+    CHECK(!b->game.navigation.embark);
+    VoyageLog log;
+    b->game.round=95;
+    b->tourism.met[0].set(2).set(4).set(5).set(7);
+    log.sample(*b);
+    b->game.round=100;
+    log.sample(*b);
+    CHECK(log.fourth==95 && log.ever100>=4);
 }
 
 void tourism_links() {
@@ -1728,6 +1827,10 @@ int main() {
     rotation_and_audit();
     study_fog();
     study_controls();
+    sail_technology();
+    sail_visibility();
+    sail_movement();
+    sail_history();
     tourism_links();
     tourism_onset();
     reach_visibility();
@@ -1750,5 +1853,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"59 suites passed: tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"63 suites passed: sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

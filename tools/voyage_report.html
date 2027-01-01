@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 27 · 정찰병의 해상 탐험</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;color:#18374a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}
+header,section{background:white;margin:15px 0;padding:24px 32px;border-radius:15px}
+header{background:#123248;color:white}
+h1,h2,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.6px}
+.k{color:#057768;letter-spacing:1px;font-weight:700;font-size:14px}header .k{color:#91e7cf}
+small{display:block;color:#4b6374;margin-top:12px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+select,input,button{color:#18374a;font:inherit;background:white;border:1px solid #aec3cc;border-radius:7px;padding:6px 8px;max-width:100%}
+button,select{cursor:pointer}button{background:#154663;color:white;border-color:transparent}button:disabled{opacity:.55;cursor:default}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 4px;border-bottom:1px solid #d9e3e8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f6f8;color:#3f5868}tbody th{background:none}
+input{width:128px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:#eff4f8;border-radius:10px;padding:14px 16px}
+.card b{display:block;font-size:24px;margin:3px 0}
+.card:last-child{background:#d9f4eb;color:#07584e}
+
+@media(max-width:740px){
+main{padding:6px}header,section{padding:16px 10px}h1{font-size:23px}h2{font-size:20px}small,.meta{font-size:13px}
+td,th{font-size:12px;padding:8px 2px}button,input,select{font-size:14px}
+.note{padding:10px}.cards{grid-template-columns:1fr;gap:6px}
+.card{padding:10px}.card b{font-size:19px}.k{font-size:12px}
+
+}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c77818}
+#map{display:block;background:#142f43;border-radius:12px;width:100%;margin:8px 0}
+#turn{width:100%;accent-color:#097e72}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin:6px 0}
+.legend span:before{content:'';display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:5px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.chips button{background:#e6f0f4;color:#19435a;font-size:14px;border:0}
+.chips button[aria-pressed=true]{background:#056c63;color:white}
+.track{height:16px;background:#edf2f6;border-radius:5px;overflow:hidden;margin:4px 0 12px}
+.track i{height:100%;background:#117f74;display:block}
+.track i.land{background:#37749b}
+.focus{font-weight:bold;background:#e1f4ed}
+#cases{margin-top:12px}
+@media(max-width:520px){.line,.legend,.chips button,td,th{font-size:12px}.chips button{padding:4px}td,th{word-break:normal}#seed{width:97px}}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　27</div>
+<h1>바다를 건너 네 번째 문명을 찾아서</h1>
+<p>우리 정찰병 한 기가 승선할 수 있게 했습니다. 두 조건 모두 실제로 만난 상대하고만 관광을 주고받습니다.</p>
+<label>지도 묶음　<select id="batch"><option value="fresh">새 지도</option><option value="anchor">고정 지도</option></select></label>
+<p id="scope"></p></header>
+<section id="route">
+<div class="k">01　/　정찰병의 항로 · 해상 탐험 S</div>
+<h2>정찰병이 지나간 길</h2><div class="line"><span id="example"></span><b id="here"></b></div>
+<svg id="map" role="img" aria-label="해당 턴까지 발견한 지형과 정찰병의 실제 경로"></svg>
+<div class="legend"><span style="--c:#142f43">미탐색</span><span style="--c:#3784aa">바다</span><span style="--c:#acd49d">육지</span><span style="--c:#ffd162">이동 경로</span><span style="--c:#da513d">현재 위치</span></div>
+<input type="range" id="turn" min="0" aria-label="항로를 확인할 턴">
+<div class="chips" id="stops"></div>
+<small>번호나 슬라이더로 시점을 바꾸세요. 지도는 그때까지 우리 문명이 발견한 지형을 보여 줍니다. 현재 시야 밖의 기억도 포함합니다. 가로로 이어지는 지도를 항로에 맞춰 펼쳤습니다. 아래 시드 조회와 별개인 고정 사례입니다.</small>
+</section>
+<section id="events"><div class="k">02　/　도달한 판수와 시점 · S</div>
+<h2>승선부터 네 번째 문명 접촉까지</h2><p class="meta"></p>
+<div id="bars"></div><div id="stages" class="note"></div>
+<small>막대 길이는 전체 판수 대비 비율입니다. 턴 중앙값은 해당 사건이 있었던 판만 사용합니다. 바다에서도 상대 도시나 군사 유닛을 볼 수 있어 상륙과 접촉의 순서는 달라질 수 있습니다.</small></section>
+<section id="contacts"><div class="k">03　/　육지 정찰 T와 해상 탐험 S</div>
+<h2>네 문명 이상을 만난 판은 얼마나 늘었을까?</h2><p class="meta"></p>
+<div class="cards" id="cards"></div>
+<table><thead><tr><th>접촉한 상대</th><th>육지 정찰</th><th>해상 탐험</th></tr></thead><tbody id="counts"></tbody></table>
+<div class="note" id="gain"></div>
+<small>종료까지 접촉한 서로 다른 주요 문명 수입니다. 도시 국가는 제외하고, 접촉 후 탈락한 상대와 우리가 탈락한 판도 셉니다. 차이의 근사 95% 구간은 지도 표본의 불확실성만 나타냅니다.</small></section>
+<section id="impact"><div class="k">04　/　같은 시드끼리 비교</div>
+<h2>접촉과 관광은 함께 늘었을까?</h2><p class="meta"></p>
+<div class="line"><label>관측 시점　<select id="moment"><option value="end">종료 시점</option><option value="at100">100턴</option></select></label><b id="pairs"></b></div>
+<table><thead><tr><th>우리 문명 · 평균</th><th>육지 정찰</th><th>해상 탐험</th><th>차이</th></tr></thead><tbody id="compare"></tbody></table>
+<div class="note" id="wins"></div>
+<small>평균은 두 조건 모두 우리와 상대가 남아 있는 같은 지도끼리 계산합니다. 진척률은 지도별 외국인 관광객 수를 필요 인원으로 나눈 비율입니다. 승수는 탈락을 포함한 전체 판수 기준입니다.</small>
+</section>
+<section id="seeds"><div class="k">05　/　시드별 결과</div>
+<h2>한 지도의 두 가지 탐험 결과</h2><p class="meta"></p>
+<div class="line"><label>시드　<input id="seed" type="number"></label>
+<select id="kind" aria-label="해상 탐험 사례 선택"><option value="all">전체 지도</option><option value="both">상륙과 네 번째 접촉</option><option value="stalled">상륙 후 네 번째 미접촉</option><option value="before">상륙 전 네 번째 접촉</option><option value="water">상륙 없이 네 번째 접촉</option></select>
+<button id="next">다음 사례</button></div>
+<div id="story" class="note" aria-live="polite"></div>
+<table id="cases"><thead><tr><th>기록</th><th>육지 정찰</th><th>해상 탐험</th></tr></thead><tbody id="caseRows"></tbody></table>
+<small>조건으로 고른 첫 지도부터 조회합니다. 시드를 직접 입력하면 전체에서 찾습니다. 접촉 수는 누적값이고 외국인 관광객과 목표는 각 판이 끝난 턴 기준입니다.</small></section>
+<section><h2>모형의 범위</h2><p id="audit"></p>
+<p>이전 턴까지 누적 과학 180에 도달하면 확인한 육지 옆의 해안에, 900에 도달하면 해양에도 진입할 수 있습니다. 바다에서는 한 턴에 한 칸 이동합니다. 다른 문명과 나머지 유닛은 기존 육지 이동을 유지합니다.</p>
+<small>자체 시뮬레이터의 실험 가정입니다. 실제 문명 VI의 기술·이동 비용과 승률은 미검증입니다. 시드와 조사용 지표는 정책에 전달하지 않습니다.</small></section>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id),put=(id,x)=>el(id).textContent=x;
+const n=x=>x==null?'—':x.toLocaleString('ko-KR'), d=x=>x==null?'—':x.toFixed(2), sign=x=>(x>0?'+':'')+d(x);
+const tr=(label,...cells)=>'<tr><th>'+label+'</th>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const events=['첫 승선','첫 해양 진입','다른 대륙 상륙','네 번째 문명 접촉'];
+let b,t,s,records,first,total,frames,stops,selection;
+function route(){
+ const turn=Number(el('turn').value), frame=frames[turn], tiles=new Map(), path=[];
+ let x=frames[0][0]%84;
+ for(const [p,_,count,added] of frames.slice(0,turn+1)){
+  for(const [q,land] of added)tiles.set(q,land);
+  if(p<0)continue;
+  x+=((p%84-x+212*84+42)%84)-42;
+  path.push([x,Math.floor(p/84)]);
+ }
+ const xs=path.map(a=>a[0]),mid=Math.round((Math.min(...xs)+Math.max(...xs))/2);
+ const coord=(x,y)=>[12*x+6*(y%2),10.3923*y];
+ const center=p=>coord(mid+((p%84-mid+212*84+42)%84)-42,Math.floor(p/84));
+ const pts=[...tiles.keys()].map(center), range=(j,fn)=>fn(...pts.map(a=>a[j]));
+ let left=range(0,Math.min)-16,top=range(1,Math.min)-16;
+ const width=range(0,Math.max)-left+16,height=range(1,Math.max)-top+16;
+ const map=el('map');
+ map.setAttribute('viewBox',[left,top,width,height].join(' '));
+ map.style.aspectRatio=width/height;
+ map.style.maxHeight='490px';
+ let svg='';
+ for(const [p,land] of tiles){
+  const [x,y]=center(p);
+  svg+='<path d="M'+x+' '+(y-6.93)+'l6 3.465v6.93l-6 3.465l-6 -3.465v-6.93Z" fill="'+['#3784aa','#b9dc99','#79b68c','#c7bb86'][land]+'" stroke="#193b4c" stroke-width=".55"/>';
+ }
+ const points=path.map(([x,y])=>coord(x,y).join(',')).join(' ');
+ for(const [stroke,w] of [['#383f36',4.8],['#ffda65',2.8]])
+  svg+='<polyline fill="none" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round" points="'+points+'"/>';
+ for(const [i,[time]] of stops.entries())if(time<=turn&&frames[time][0]>=0){
+  const [a,c]=center(frames[time][0]);
+  svg+='<circle cx="'+a+'" cy="'+c+'" r="9" fill="'+(time===turn?'#da513d':'#123248')+'" stroke="white" stroke-width="1.6"/><text x="'+a+'" y="'+(c+4)+'" fill="white" font-size="12" font-weight="bold" text-anchor="middle">'+(i+1)+'</text>';
+ }
+ if(frame[0]>=0&&!stops.some(([time])=>time===turn)){
+  const [a,c]=center(frame[0]);
+  svg+='<circle cx="'+a+'" cy="'+c+'" r="6" fill="#da513d" stroke="white" stroke-width="2"/>';
+ }
+ map.innerHTML=svg;
+ put('here',turn+'턴　·　누적 과학 '+n(frame[1])+'　·　상대 '+frame[2]+'곳 접촉');
+ Array.from(el('stops').children).forEach((button,i)=>button.setAttribute('aria-pressed',turn===stops[i][0]));
+}
+function impact(){
+ const pair=b.paired[el('moment').value];
+ put('pairs',n(pair.n)+'쌍');
+ el('compare').innerHTML=[['접촉한 문명','contacts'],['외국인 관광객','visitors'],['필요 인원','target'],['문화 승리 진척률','percent']].map(([label,k])=>{
+  const suffix=k==='percent'?'%':'';
+  return tr(label,d(pair.baseline[k])+suffix,d(pair.expanded[k])+suffix,sign(pair.expanded[k]-pair.baseline[k])+suffix+(suffix?'p':''));
+ }).join('');
+ put('wins','해상 탐험에서 접촉 수가 늘어난 지도 '+n(pair.more_contacts)+'개, 줄어든 지도 '+n(pair.fewer_contacts)+'개입니다. 전체 '+n(total)+'판 중 우리 단독 승리는 육지 정찰 '+n(b.runs.T.win)+'판, 해상 탐험 '+n(b.runs.S.win)+'판입니다.');
+}
+function show(){
+ const i=el('seed').valueAsNumber-first, r=records.S[i],a=records.T[i];
+ el('next').disabled=!r || i===selection.at(-1);
+ el('caseRows').innerHTML='';
+ if(!r){put('story',selection.length?'이 묶음에 포함된 시드를 입력하세요.':'이 조건에 해당하는 지도가 없습니다.');return}
+ put('story',n(selection.length)+'개 중 '+n(selection.indexOf(i)+1)+'번째 지도　·　해상 탐험에서 접촉한 상대 '+r[11]+'곳');
+ const end=x=>(x[10]<0?'':x[10]===0?'우리 ':'상대 ')+({science:'과학 승리',culture:'문화 승리',region:'지역 승리',draw:'동시 달성',timeout:'시간 초과'}[x[9]]);
+ const turn=x=>x?x+'턴':'미도달',vis=x=>x[8]?x[8]+'턴 탈락':x[6]+' / '+x[7]+'명';
+ el('caseRows').innerHTML=events.map((e,j)=>tr(e,turn(a[j+1]),turn(r[j+1]))).join('')+
+  tr('100턴 누적 접촉',a[0]<100?'종료':a[5]+'곳',r[0]<100?'종료':r[5]+'곳')+
+  tr('종료까지 접촉',a[11]+'곳',r[11]+'곳')+tr('외국인 / 필요',vis(a),vis(r))+tr('종료 턴',turn(a[0]),turn(r[0]))+tr('결과',end(a),end(r));
+}
+function choose(seed){
+ const kind=el('kind').value;
+ selection=records.S.map((r,i)=>i).filter(i=>{
+  const r=records.S[i];
+  return ({all:true,both:r[3]&&r[4],stalled:r[3]&&!r[4],before:r[4]&&r[4]<r[3],water:!r[3]&&r[4]})[kind];
+ });
+ el('seed').value=seed??(selection.length?first+selection[0]:'');show();
+}
+function render(){
+ const batch=el('batch').value;
+ b=data.batches[batch];t=b.groups.T;s=b.groups.S;records=data.records[batch];first=b.runs.T.seed;total=t.n;
+ const label=(data.full?'본 실험':'동작 점검')+' · '+(batch==='fresh'?'새':'고정')+' 지도 '+n(total)+'개 · 시드 '+first+'~'+(first+total-1);
+ put('scope',label);document.querySelectorAll('.meta').forEach(e=>e.textContent=label);
+ put('example','시드 '+b.example);
+ frames=records.trace.frames;
+ const sample=records.S[b.example-first];
+ stops=[[0,'출발'],...events.map((e,i)=>[sample[i+1],e]).filter(([time])=>time),[sample[0],'종료']];
+ el('stops').replaceChildren();
+ stops.forEach(([time,name],i)=>{const btn=document.createElement('button');btn.textContent=(i+1)+' · '+name+' '+time+'턴';btn.onclick=()=>{el('turn').value=time;route()};el('stops').append(btn)});
+ el('turn').max=sample[0];el('turn').value=sample[4]||sample[0];route();
+ el('bars').innerHTML=['embark','ocean','overseas','fourth'].map((k,i)=>{
+  const e=s.events[k],p=100*e.n/total;
+  return '<div class="line"><b>'+events[i]+'</b><span>'+n(e.n)+'판 ('+d(p)+'%)　·　중앙값 '+n(e.median)+'턴</span></div><div class="track"><i style="width:'+p+'%"></i></div>';
+ }).join('');
+ put('stages','다른 대륙에 상륙하고도 네 번째 문명을 만나지 못한 판은 '+n(s.landing_only)+'판입니다. 상륙 없이 네 번째 문명을 만난 경우도 '+n(s.fourth_only)+'판 있었습니다.');
+ const c=b.paired.fourth;
+ el('cards').innerHTML=[['육지 정찰',n(t.events.fourth.n)+'판'],['해상 탐험',n(s.events.fourth.n)+'판'],['달성률 차이',sign(c.delta_pp)+'%p']].map(([a,v])=>'<div class="card">'+a+'<b>'+v+'</b></div>').join('');
+ el('counts').innerHTML=t.counts.map((v,j)=>tr(j+'곳',n(v)+'판',n(s.counts[j])+'판')).join('');
+ put('gain','100턴까지 네 번째 문명을 만난 판은 육지 정찰 '+n(t.by100)+'판, 해상 탐험 '+n(s.by100)+'판입니다. 종료까지 달성률 차이의 근사 95% 구간은 '+c.ci95.map(sign).join(' ~ ')+'%p입니다.');
+ impact();el('seed').min=first;el('seed').max=first+total-1;el('kind').value='all';choose(b.example);
+ put('audit','두 조건을 지도마다 한 번씩 실행했습니다. 고정 지도와 새 지도를 합쳐 '+n(data.games)+'판입니다. 단독 승률의 분모에는 탈락과 동시 달성도 포함합니다. 시야 밖 지형을 정찰 경로 결정에 사용하지 않았습니다.');
+}
+el('batch').onchange=render;el('moment').onchange=impact;el('turn').oninput=route;
+el('kind').onchange=()=>choose();el('seed').oninput=()=>{el('kind').value='all';choose(el('seed').value)};
+el('next').onclick=()=>{el('seed').value=first+selection[selection.indexOf(el('seed').valueAsNumber-first)+1];show()};render();
+</script></html>

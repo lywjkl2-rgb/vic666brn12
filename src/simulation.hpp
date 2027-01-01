@@ -1,6 +1,7 @@
 #pragma once
 #include "tactics.hpp"
 #include "strategy.hpp"
+#include "navigation.hpp"
 
 namespace lab {
 // The optional policy sees only its own observation and the supply remaining
@@ -19,6 +20,7 @@ struct TrainingPolicy {
 
 struct Game {
     World world;
+    Navigation navigation;
     std::array<Player,majors> players{};
     std::array<Patrol,camps> patrols{};
     Conflict conflict;
@@ -168,9 +170,11 @@ struct Game {
         if(v.scout_wait>0) v.scout_wait--;
         else if(a.heading>=0 && a.heading<6) {
             int dest=geometry.adjacent[v.scout][a.heading];
-            if(dest>=0 && world.tiles[dest].land!=Sea) {
+            bool sail=navigation.enabled && v.id==0;
+            if(dest>=0 && (sail?navigation.can_enter(v,dest):world.tiles[dest].land!=Sea)) {
+                if(sail) navigation.moved(v,dest,round);
                 v.scout=dest;
-                v.scout_wait=travel_time(world.tiles[dest].land)-1;
+                v.scout_wait=world.tiles[dest].land==Sea?0:travel_time(world.tiles[dest].land)-1;
                 v.heading=a.heading;
             }
         }
@@ -283,6 +287,8 @@ struct Game {
                 int d=explore_frontier(v);
                 if(d>=0) actions[v.id].heading=d;
             }
+            if(navigation.enabled && v.id==0)
+                actions[0].heading=navigation.direction(v,actions[0].heading);
             if(warfare) {
                 if(strategy) orders[v.id]=strategy->orders(v,active);
                 else if(v.id==0 && doctrine!=Doctrine::Baseline)
@@ -357,6 +363,7 @@ struct Game {
             }
             v.round=round;
             observe(v);
+            if(navigation.enabled && v.id==0) navigation.observed(v,round);
         }
     }
 };

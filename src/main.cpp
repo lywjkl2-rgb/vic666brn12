@@ -2,6 +2,7 @@
 #include "joint.hpp"
 #include "declare.hpp"
 #include "culture_log.hpp"
+#include "voyage_log.hpp"
 #include <memory>
 #include <atomic>
 #include <charconv>
@@ -117,7 +118,10 @@ int main(int argc,char** argv) try {
     // A diagnostic onset only. This never changes contact or the policy's view.
     std::string_view mode=argc>1?argv[1]:"";
     int reach=mode.starts_with("reach-")?number(mode.substr(6),1,200):0;
-    bool tourism=reach || mute || (argc>1 && std::string_view(argv[1])=="tourism");
+    bool voyage_view=mode=="voyage-view";
+    bool sailing=voyage_view || mode=="voyage";
+    bool voyage=sailing || mode=="voyage-land";
+    bool tourism=voyage || reach || mute || (argc>1 && std::string_view(argv[1])=="tourism");
     bool follow=tourism || culture_log || once || (argc>1 && std::string_view(argv[1])=="follow");
     bool declare=follow || (argc>1 && std::string_view(argv[1])=="declare");
     bool gates=declare || (argc>1 && std::string_view(argv[1])=="gates");
@@ -209,6 +213,7 @@ int main(int argc,char** argv) try {
     if(!campaign && argc!=9 && argc!=10) throw std::invalid_argument(
         "usage: frontier FIRST_SEED GAMES ROUNDS THREADS SOCIETIES POLICY TRACE RIVAL_BONUS [WAR]");
     int seed=number(argv[1],0,2000000000), count=number(argv[2],1,1000000);
+    if(voyage_view && count!=1) throw std::invalid_argument("voyage-view requires one map");
     int maps=count;
     std::vector<Strategy> plans;
     if(search) {
@@ -278,6 +283,12 @@ int main(int argc,char** argv) try {
                         for(size_t seat=0;seat<plans.size();++seat)
                             match->game.strategies[seat]=plans[seat];
                     }
+                    VoyageLog journey;
+                    match->game.navigation.enabled=sailing;
+                    if(voyage_view) {
+                        out<<'[';
+                        journey.frame(out,*match);
+                    }
                     CapitalAudit audit;
                     CultureLog culture;
                     FieldLog log;
@@ -328,9 +339,19 @@ int main(int argc,char** argv) try {
                             if(!v.eliminated)
                                 progress={int(v.cities.size()),v.population,v.improvements,v.supply};
                         }
+                        if(voyage) journey.sample(*match);
+                        if(voyage_view) {
+                            out<<',';
+                            journey.frame(out,*match);
+                        }
                         if(culture_log) culture.sample(*match);
                         if(study) audit.sample(match->game);
                     } while(result.reason==Finish::Running && match->game.round!=view_turn);
+                    if(voyage_view) {
+                        out<<']';
+                        rows[i]=out.str();
+                        continue;
+                    }
                     if(view_turn) {
                         snapshot(out,map_seed,match->game);
                         rows[i]=out.str();
@@ -365,6 +386,7 @@ int main(int argc,char** argv) try {
                     }
                     if(culture_log) culture.write(out);
                     if(tourism) match->tourism.write(out,match->game);
+                    if(voyage) journey.write(out,match->game.navigation);
                     if(first) {
                         out<<','<<selection.action;
                         for(int v:selection.view) out<<','<<v;
@@ -398,7 +420,7 @@ int main(int argc,char** argv) try {
         for(int j=0;j<std::min(threads,count);j++) pool.emplace_back(worker);
     }
     if(error) std::rethrow_exception(error);
-    if(view_turn) {
+    if(view_turn || voyage_view) {
         std::cout<<rows.front();
         return 0;
     }
@@ -439,6 +461,7 @@ int main(int argc,char** argv) try {
     }
     if(culture_log) CultureLog::header(std::cout);
     if(tourism) Tourism::header(std::cout);
+    if(voyage) VoyageLog::header(std::cout);
     if(first) {
         std::cout<<",first_action";
         for(auto k:expansion_names) std::cout<<",first_obs_"<<k;

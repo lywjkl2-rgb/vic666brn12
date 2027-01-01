@@ -1,0 +1,784 @@
+{
+  "version": "Frontier Lab 0.27",
+  "full": true,
+  "threads": 4,
+  "batches": {
+    "anchor": {
+      "runs": {
+        "T": {
+          "games": 2000,
+          "win": 0,
+          "draw": 0,
+          "loss": 2000,
+          "timeout": 0,
+          "win_pct": 0.0,
+          "global_endings": {
+            "science": 1896,
+            "draw": 104
+          },
+          "mean": {
+            "turn": 135.8995,
+            "survived": 0.9995,
+            "cities": 6.517,
+            "battles": 60.379,
+            "treaties": 3.1435,
+            "threats_seen": 0.8005
+          },
+          "engine_seconds": 3.33699,
+          "games_per_second": 599.3,
+          "csv_sha256": "7db4a7ed5fe0b01b53a2e368b0b74e25261bce08de41730d27c717ef9a60acae",
+          "common_sha256": "dfb9ab9a2aea9ee95ea9342cb0f9dbfd12e3f75d0cd4a8be862d1cbead7b7a3d",
+          "seed": 2100000
+        },
+        "S": {
+          "games": 2000,
+          "win": 0,
+          "draw": 0,
+          "loss": 2000,
+          "timeout": 0,
+          "win_pct": 0.0,
+          "global_endings": {
+            "science": 1890,
+            "draw": 110
+          },
+          "mean": {
+            "turn": 135.825,
+            "survived": 1,
+            "cities": 6.2955,
+            "battles": 55.385,
+            "treaties": 2.6885,
+            "threats_seen": 0.9475
+          },
+          "engine_seconds": 3.29393,
+          "games_per_second": 607.2,
+          "csv_sha256": "7c57df456df0d1f68a8f2de3ba9344af94aaa235f4aef60b8802dfae0c9d3380",
+          "seed": 2100000
+        }
+      },
+      "groups": {
+        "T": {
+          "n": 2000,
+          "endings": {
+            "opponent": 1896,
+            "others_tied": 104
+          },
+          "eligible": 0,
+          "any_eligible": 0,
+          "own_culture": 0,
+          "eliminated": 1,
+          "n100": 1999,
+          "at100": {
+            "culture100": 2536.53977,
+            "writing100": 43.11956,
+            "artifacts100": 30.68284,
+            "coast100": 0.04002,
+            "met100": 1.95148,
+            "domestic100": 49.28914,
+            "foreign100": 2.50025,
+            "target100": 52.82841
+          },
+          "active100": [
+            1998,
+            1996,
+            9
+          ],
+          "contacts100": [
+            110,
+            495,
+            776,
+            618,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survivors": 1999,
+          "end": {
+            "culture": 4434.28464,
+            "domestic0": 81.78089,
+            "foreign0": 11.55328,
+            "target0": 89.30415
+          },
+          "at_least_2500": 1988,
+          "positive": 1945,
+          "contacts_end": [
+            42,
+            233,
+            652,
+            1072,
+            0,
+            0,
+            0,
+            0
+          ],
+          "closest": 2100369,
+          "events": {
+            "coast_ready": {
+              "n": 2000,
+              "q1": 34.0,
+              "median": 37.0,
+              "q3": 39.0
+            },
+            "ocean_ready": {
+              "n": 2000,
+              "q1": 64.0,
+              "median": 69.0,
+              "q3": 72.0
+            },
+            "embark": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "ocean": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "overseas": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "fourth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "by100": 0,
+          "landing_only": 0,
+          "fourth_only": 0,
+          "before_landing": 0,
+          "on_landing": 0,
+          "after_landing": {
+            "n": 0,
+            "q1": null,
+            "median": null,
+            "q3": null
+          },
+          "counts": [
+            42,
+            233,
+            652,
+            1073,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "n": 2000,
+          "endings": {
+            "opponent": 1890,
+            "others_tied": 110
+          },
+          "eligible": 0,
+          "any_eligible": 0,
+          "own_culture": 0,
+          "eliminated": 0,
+          "n100": 2000,
+          "at100": {
+            "culture100": 2525.779,
+            "writing100": 42.92,
+            "artifacts100": 30.747,
+            "coast100": 0.02,
+            "met100": 2.045,
+            "domestic100": 49.175,
+            "foreign100": 2.2405,
+            "target100": 52.842
+          },
+          "active100": [
+            2000,
+            1998,
+            6
+          ],
+          "contacts100": [
+            122,
+            543,
+            664,
+            500,
+            139,
+            29,
+            3,
+            0
+          ],
+          "survivors": 2000,
+          "end": {
+            "culture": 4381.1165,
+            "domestic0": 79.6855,
+            "foreign0": 13.248,
+            "target0": 88.871
+          },
+          "at_least_2500": 1993,
+          "positive": 1980,
+          "contacts_end": [
+            12,
+            129,
+            371,
+            615,
+            523,
+            282,
+            55,
+            13
+          ],
+          "closest": 2100369,
+          "events": {
+            "coast_ready": {
+              "n": 2000,
+              "q1": 34.0,
+              "median": 37.0,
+              "q3": 39.0
+            },
+            "ocean_ready": {
+              "n": 2000,
+              "q1": 64.75,
+              "median": 69.0,
+              "q3": 72.0
+            },
+            "embark": {
+              "n": 2000,
+              "q1": 38.0,
+              "median": 43.0,
+              "q3": 52.0
+            },
+            "ocean": {
+              "n": 1988,
+              "q1": 68.0,
+              "median": 72.0,
+              "q3": 77.0
+            },
+            "overseas": {
+              "n": 1739,
+              "q1": 81.0,
+              "median": 87.0,
+              "q3": 93.0
+            },
+            "fourth": {
+              "n": 873,
+              "q1": 103.0,
+              "median": 113.0,
+              "q3": 123.0
+            }
+          },
+          "by100": 175,
+          "landing_only": 869,
+          "fourth_only": 3,
+          "before_landing": 8,
+          "on_landing": 7,
+          "after_landing": {
+            "n": 855,
+            "q1": 16.0,
+            "median": 26.0,
+            "q3": 35.0
+          },
+          "counts": [
+            12,
+            129,
+            371,
+            615,
+            523,
+            282,
+            55,
+            13
+          ]
+        }
+      },
+      "paired": {
+        "fourth": {
+          "only_s": 873,
+          "only_t": 0,
+          "delta_pp": 43.65,
+          "ci95": [
+            41.4759,
+            45.8241
+          ]
+        },
+        "wins": {
+          "win_difference_pp": 0,
+          "approx_95_half_width_pp": 0.0,
+          "only_first": 0,
+          "only_second": 0
+        },
+        "at100": {
+          "n": 1999,
+          "baseline": {
+            "visitors": 2.50025,
+            "target": 52.828414,
+            "domestic": 49.289145,
+            "shortfall": 50.328164,
+            "percent": 4.768202,
+            "contacts": 1.962981
+          },
+          "expanded": {
+            "visitors": 2.241621,
+            "target": 52.84092,
+            "domestic": 49.189595,
+            "shortfall": 50.5993,
+            "percent": 4.278148,
+            "contacts": 2.054027
+          },
+          "difference": {
+            "visitors": -0.258629,
+            "target": 0.012506,
+            "domestic": -0.09955,
+            "shortfall": 0.271136,
+            "percent": -0.490055
+          },
+          "ci95": [
+            -0.598245,
+            -0.381865
+          ],
+          "higher": 392,
+          "lower": 644,
+          "more_contacts": 621,
+          "fewer_contacts": 487
+        },
+        "end": {
+          "n": 1999,
+          "baseline": {
+            "visitors": 11.553277,
+            "target": 89.304152,
+            "domestic": 81.78089,
+            "shortfall": 77.750875,
+            "percent": 12.941594,
+            "contacts": 2.377689
+          },
+          "expanded": {
+            "visitors": 13.253627,
+            "target": 88.871936,
+            "domestic": 79.713857,
+            "shortfall": 75.618309,
+            "percent": 14.945651,
+            "contacts": 3.31916
+          },
+          "difference": {
+            "visitors": 1.70035,
+            "target": -0.432216,
+            "domestic": -2.067034,
+            "shortfall": -2.132566,
+            "percent": 2.004057
+          },
+          "ci95": [
+            1.704353,
+            2.30376
+          ],
+          "higher": 1201,
+          "lower": 662,
+          "more_contacts": 1263,
+          "fewer_contacts": 207
+        }
+      },
+      "example": 2100000,
+      "trace_sha256": "56e931bf7490a0bc256baac431c3da9d3387aaaa391f81249396f6dedaec6417"
+    },
+    "fresh": {
+      "runs": {
+        "T": {
+          "games": 10000,
+          "win": 0,
+          "draw": 0,
+          "loss": 10000,
+          "timeout": 0,
+          "win_pct": 0.0,
+          "global_endings": {
+            "science": 9455,
+            "draw": 545
+          },
+          "mean": {
+            "turn": 135.8794,
+            "survived": 0.9999,
+            "cities": 6.4828,
+            "battles": 61.1614,
+            "treaties": 3.1264,
+            "threats_seen": 0.806
+          },
+          "engine_seconds": 16.8237,
+          "games_per_second": 594.4,
+          "csv_sha256": "d1af236dd5674b1bafd3abb22ebbc94cacf1ba33756200e458b9befe716a1f54",
+          "common_sha256": "8eb5ad94d8ab690a6d5752e415e6ecd8044bb2bfcdb5573df5d3cc66c4713d72",
+          "seed": 4300000
+        },
+        "S": {
+          "games": 10000,
+          "win": 0,
+          "draw": 0,
+          "loss": 10000,
+          "timeout": 0,
+          "win_pct": 0.0,
+          "global_endings": {
+            "science": 9452,
+            "draw": 548
+          },
+          "mean": {
+            "turn": 135.8244,
+            "survived": 0.9999,
+            "cities": 6.29,
+            "battles": 55.024,
+            "treaties": 2.6727,
+            "threats_seen": 0.9547
+          },
+          "engine_seconds": 17.7928,
+          "games_per_second": 562.0,
+          "csv_sha256": "fdba12141b96eaeb28d57a1bbf6fa0c4c0154136f28af5fb97c742aeb01f1be4",
+          "seed": 4300000
+        }
+      },
+      "groups": {
+        "T": {
+          "n": 10000,
+          "endings": {
+            "opponent": 9455,
+            "others_tied": 545
+          },
+          "eligible": 0,
+          "any_eligible": 0,
+          "own_culture": 0,
+          "eliminated": 1,
+          "n100": 9999,
+          "at100": {
+            "culture100": 2536.66487,
+            "writing100": 43.12111,
+            "artifacts100": 30.78668,
+            "coast100": 0.0224,
+            "met100": 1.94389,
+            "domestic100": 49.31513,
+            "foreign100": 2.48085,
+            "target100": 52.84988
+          },
+          "active100": [
+            9999,
+            9977,
+            37
+          ],
+          "contacts100": [
+            510,
+            2532,
+            3966,
+            2991,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survivors": 9999,
+          "end": {
+            "culture": 4427.69817,
+            "domestic0": 81.71527,
+            "foreign0": 11.47285,
+            "target0": 89.25853
+          },
+          "at_least_2500": 9947,
+          "positive": 9754,
+          "contacts_end": [
+            190,
+            1228,
+            3287,
+            5294,
+            0,
+            0,
+            0,
+            0
+          ],
+          "closest": 4305553,
+          "events": {
+            "coast_ready": {
+              "n": 10000,
+              "q1": 33.0,
+              "median": 37.0,
+              "q3": 39.0
+            },
+            "ocean_ready": {
+              "n": 9999,
+              "q1": 64.0,
+              "median": 69.0,
+              "q3": 72.0
+            },
+            "embark": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "ocean": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "overseas": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "fourth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "by100": 0,
+          "landing_only": 0,
+          "fourth_only": 0,
+          "before_landing": 0,
+          "on_landing": 0,
+          "after_landing": {
+            "n": 0,
+            "q1": null,
+            "median": null,
+            "q3": null
+          },
+          "counts": [
+            190,
+            1228,
+            3288,
+            5294,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "n": 10000,
+          "endings": {
+            "opponent": 9452,
+            "others_tied": 548
+          },
+          "eligible": 0,
+          "any_eligible": 0,
+          "own_culture": 0,
+          "eliminated": 1,
+          "n100": 9999,
+          "at100": {
+            "culture100": 2523.0138,
+            "writing100": 42.80368,
+            "artifacts100": 30.68977,
+            "coast100": 0.014,
+            "met100": 2.0361,
+            "domestic100": 49.15402,
+            "foreign100": 2.19832,
+            "target100": 52.91949
+          },
+          "active100": [
+            9999,
+            9978,
+            19
+          ],
+          "contacts100": [
+            629,
+            2565,
+            3577,
+            2389,
+            730,
+            102,
+            6,
+            1
+          ],
+          "survivors": 9999,
+          "end": {
+            "culture": 4374.90559,
+            "domestic0": 79.62636,
+            "foreign0": 13.11771,
+            "target0": 88.9668
+          },
+          "at_least_2500": 9954,
+          "positive": 9879,
+          "contacts_end": [
+            85,
+            614,
+            1922,
+            3113,
+            2582,
+            1352,
+            298,
+            33
+          ],
+          "closest": 4301221,
+          "events": {
+            "coast_ready": {
+              "n": 10000,
+              "q1": 33.0,
+              "median": 37.0,
+              "q3": 39.0
+            },
+            "ocean_ready": {
+              "n": 10000,
+              "q1": 64.0,
+              "median": 69.0,
+              "q3": 72.0
+            },
+            "embark": {
+              "n": 10000,
+              "q1": 38.0,
+              "median": 43.0,
+              "q3": 52.0
+            },
+            "ocean": {
+              "n": 9936,
+              "q1": 68.0,
+              "median": 72.0,
+              "q3": 77.0
+            },
+            "overseas": {
+              "n": 8708,
+              "q1": 81.0,
+              "median": 87.0,
+              "q3": 93.0
+            },
+            "fourth": {
+              "n": 4265,
+              "q1": 103.0,
+              "median": 113.0,
+              "q3": 124.0
+            }
+          },
+          "by100": 847,
+          "landing_only": 4449,
+          "fourth_only": 6,
+          "before_landing": 34,
+          "on_landing": 49,
+          "after_landing": {
+            "n": 4176,
+            "q1": 16.0,
+            "median": 26.0,
+            "q3": 37.0
+          },
+          "counts": [
+            85,
+            614,
+            1923,
+            3113,
+            2582,
+            1352,
+            298,
+            33
+          ]
+        }
+      },
+      "paired": {
+        "fourth": {
+          "only_s": 4265,
+          "only_t": 0,
+          "delta_pp": 42.65,
+          "ci95": [
+            41.6806,
+            43.6194
+          ]
+        },
+        "wins": {
+          "win_difference_pp": 0,
+          "approx_95_half_width_pp": 0.0,
+          "only_first": 0,
+          "only_second": 0
+        },
+        "at100": {
+          "n": 9998,
+          "baseline": {
+            "visitors": 2.481096,
+            "target": 52.84947,
+            "domestic": 49.316963,
+            "shortfall": 50.368374,
+            "percent": 4.73962,
+            "contacts": 1.955491
+          },
+          "expanded": {
+            "visitors": 2.19854,
+            "target": 52.919384,
+            "domestic": 49.156631,
+            "shortfall": 50.720844,
+            "percent": 4.192148,
+            "contacts": 2.046409
+          },
+          "difference": {
+            "visitors": -0.282557,
+            "target": 0.069914,
+            "domestic": -0.160332,
+            "shortfall": 0.35247,
+            "percent": -0.547472
+          },
+          "ci95": [
+            -0.597284,
+            -0.497661
+          ],
+          "higher": 1995,
+          "lower": 3268,
+          "more_contacts": 3043,
+          "fewer_contacts": 2323
+        },
+        "end": {
+          "n": 9998,
+          "baseline": {
+            "visitors": 11.473495,
+            "target": 89.258452,
+            "domestic": 81.718344,
+            "shortfall": 77.784957,
+            "percent": 12.896449,
+            "contacts": 2.368574
+          },
+          "expanded": {
+            "visitors": 13.119024,
+            "target": 88.968294,
+            "domestic": 79.631126,
+            "shortfall": 75.84927,
+            "percent": 14.777267,
+            "contacts": 3.290758
+          },
+          "difference": {
+            "visitors": 1.645529,
+            "target": -0.290158,
+            "domestic": -2.087217,
+            "shortfall": -1.935687,
+            "percent": 1.880817
+          },
+          "ci95": [
+            1.746789,
+            2.014846
+          ],
+          "higher": 6003,
+          "lower": 3292,
+          "more_contacts": 6413,
+          "fewer_contacts": 1089
+        }
+      },
+      "example": 4300003,
+      "trace_sha256": "b8806090ac3f699ba38980212522cd9edac10ff57c33f96e70b12b88c393e861"
+    }
+  },
+  "baseline": {
+    "source": "step-20",
+    "arm": "B",
+    "plan": {
+      "declare_at": 5,
+      "recruit_at": 4,
+      "reserve": 19,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 0,
+      "opening": 1
+    },
+    "bonus": 0,
+    "societies": true,
+    "truces": true,
+    "rotation": 0,
+    "limit": 200,
+    "priority": [
+      16,
+      60
+    ],
+    "joint": "all",
+    "culture_pct": 100
+  },
+  "reach_from": 0,
+  "coast": 180,
+  "ocean": 900,
+  "games": 24000,
+  "engine_seconds": 41.24742
+}

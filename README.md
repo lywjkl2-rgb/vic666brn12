@@ -4,6 +4,16 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 27 · 정찰병이 바다를 건너면?
+
+**새 지도 10,000개 중 8,708개에서 다른 대륙에 상륙했고, 4,265개에서 네 번째 상대 문명을 만났습니다.** 같은 지도를 육지에서만 정찰했을 때 네 번째 상대를 만난 판은 없었습니다. 이번에는 두 조건 모두 접촉한 문명 사이에서만 관광을 주고받았습니다.
+
+![시드 4300003의 107턴 관측 지도. 오른쪽에서 출발한 정찰병이 89턴에 다른 대륙에 상륙하고 107턴에 네 번째 상대를 만났습니다.](research/step-27-route.png)
+
+노란 선은 정찰병의 이동 경로이고 짙은 남색은 미탐색 영역입니다. 보고서에서 턴별로 지도를 볼 수 있습니다. 대국 종료 시 두 조건에서 모두 생존한 9,998쌍의 외국인 관광객은 육지 정찰 평균 11.47명, 해상 탐험 평균 13.12명이었습니다. 두 조건 모두 우리 단독 승리는 0/10,000이었습니다.
+
+[실험 방법과 해석](research/step-27.md) · [항로 지도와 시드별 보고서](research/step-27.html) · [집계와 CSV 해시](research/step-27.json)
+
 ## Step 26 · 관광이 일곱 문명에 닿으면?
 
 **75턴부터 우리와 모든 생존 문명 사이에 관광을 전달하자 평균 진척률은 13.03%에서 45.16%로 올랐습니다.** 같은 지도 9,995쌍에서 각 판의 외국인 관광객 수를 필요 인원으로 나눠 비교했습니다. 새 지도 10,000개에서 문화 단독 승리는 2판(0.02%)이었습니다.
@@ -252,14 +262,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make reach
+make voyage
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/reach.py
+py -3 tools/voyage.py
 ```
 
-기본 실행은 CPU 1스레드로 지도 50개에서 네 가지 관광 전달 조건을 한 번씩 적용해 총 200판을 진행합니다. 결과는 `out/reach/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 26 연구일지](research/step-26.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-26.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 25부터 순서대로 `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드로 지도 50개에서 육지 정찰과 해상 탐험을 한 번씩 적용해 총 100판을 진행합니다. 결과는 `out/voyage/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 27 연구일지](research/step-27.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-27.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 26부터 순서대로 `make reach`, `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
