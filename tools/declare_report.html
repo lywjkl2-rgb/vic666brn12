@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 22 · 선전포고 판단 학습</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;color:#18374a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}
+header,section{background:white;margin:15px 0;padding:24px 32px;border-radius:15px}
+header{background:#123248;color:white}
+h1,h2,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.6px}
+.k{color:#057768;letter-spacing:1px;font-weight:700;font-size:14px}header .k{color:#91e7cf}
+small{display:block;color:#4b6374;margin-top:12px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+select,input,button{color:#18374a;font:inherit;background:white;border:1px solid #aec3cc;border-radius:7px;padding:6px 8px;max-width:100%}
+button,select{cursor:pointer}button{background:#154663;color:white;border-color:transparent}button:disabled{opacity:.55;cursor:default}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 4px;border-bottom:1px solid #d9e3e8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f6f8;color:#3f5868}tbody th{background:none}
+input{width:128px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:#eff4f8;border-radius:10px;padding:14px 16px}
+.card b{display:block;font-size:24px;margin:3px 0}
+.card:last-child{background:#d9f4eb;color:#07584e}
+
+@media(max-width:740px){
+main{padding:6px}header,section{padding:16px 10px}h1{font-size:23px}h2{font-size:20px}small,.meta{font-size:13px}
+td,th{font-size:12px;padding:8px 2px}button,input,select{font-size:14px}
+.note{padding:10px}.cards{grid-template-columns:1fr;gap:6px}
+.card{padding:10px}.card b{font-size:19px}.k{font-size:12px}
+
+}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c77818}
+.strip{display:flex;height:26px;overflow:hidden;border-radius:7px;margin:14px 0 6px}
+.strip i:nth-child(1){background:#ac5b1a}.strip i:nth-child(2){background:#09776d}.strip i:nth-child(3){background:#c5d5de}
+.legend{font-size:14px;display:flex;flex-wrap:wrap;gap:12px}
+.vote{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.vote div{padding:12px;background:#e9f0f6;border-radius:8px}
+.vote b{display:block;font-size:19px}.vote div.attack{background:#fff0dc;color:#713800}
+.vote div.wait{background:#def3ee;color:#0c5951}
+@media(max-width:650px){.vote{grid-template-columns:1fr}.vote b{font-size:16px}.vote div{padding:6px 10px}.legend{font-size:12px}}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　22　　선전포고 판단 학습</div>
+<h1>도시가 네 개일 때, 지금 공격할까 기다릴까?</h1>
+<p>A는 4도시, B는 5도시부터 선전포고를 허용합니다. 학습 전략 L은 두 전략의 명령이 처음 달라지는 턴에 한 번 선택하고 그 기준을 유지합니다. 평시 군사 유닛 훈련은 모두 4도시부터 허용합니다.</p>
+<div class="line"><label>평가 지도　<select id="batch"></select></label><span id="total"></span></div>
+<div>자체 시뮬레이터에서 실행했습니다. 실제 문명 VI 승률은 미측정입니다.</div>
+</header>
+<section id="training">
+<div class="k">01　/　선택 기회가 있었던 지도</div>
+<h2>어떤 결과로 학습했을까?</h2>
+<p id="trainingMeta"></p>
+<table><thead><tr><th>묶음</th><th>지도 수</th><th>선택 기회</th><th>A만 승리</th><th>B만 승리</th></tr></thead><tbody id="samples"></tbody></table>
+<div class="note" id="learn"></div>
+<small>단독 승리에 1점, 나머지에 0점을 줍니다. A와 B의 점수 차이로 학습합니다. 선택 기회가 있는 지도 중 양쪽 결과가 같은 지도도 포함합니다. 개발 묶음은 모델 선택에만 사용합니다.</small>
+</section>
+<section id="rules">
+<div class="k">02　/　개발 지도에서 고른 규칙</div>
+<h2 id="model"></h2>
+<div class="line" id="dev"></div>
+<table><thead><tr><th>학습 자료</th><th>A를 선택하는 조건</th></tr></thead><tbody id="splits"></tbody></table>
+<div id="explain" class="note"></div>
+<small>목표 거리는 내 도시 중 목표와 가장 가까운 도시부터 잰 타일 수입니다. 목표는 이미 발견한 정보로 정합니다. 보급은 이 시뮬레이터의 모의 자원입니다.</small>
+</section>
+<section id="primary">
+<div class="k">03　/　모델을 고정한 뒤의 평가</div>
+<h2 id="headline"></h2><p class="meta"></p>
+<div class="cards" id="wins"></div>
+<table><thead><tr><th>비교</th><th>얻은 승리</th><th>잃은 승리</th><th>승률 차이</th></tr></thead><tbody id="pairs"></tbody></table>
+<div class="note" id="result"></div>
+<small>첫 번째 전략만 단독 승리하면 얻은 승리, 두 번째 전략만 단독 승리하면 잃은 승리입니다. 새 지도 전체에서 L이 B보다 많이 이기고 양측 정확 이항검정 p &lt; 0.05일 때만 L을 채택합니다.</small>
+</section>
+<section id="effect">
+<div class="k">04　/　선택과 초반 전쟁</div>
+<h2>실제로 선전포고한 지도는 몇 개일까?</h2><p class="meta"></p>
+<div id="bar" class="strip"></div><div id="legend" class="legend"></div>
+<p id="rate" class="note"></p>
+<table><thead><tr><th>50턴까지</th><th>A · 공격</th><th>B · 대기</th><th>L · 학습</th></tr></thead><tbody id="early"></tbody></table>
+<small>막대는 대국 전체의 첫 선택입니다. 표는 50턴까지의 기록입니다. 우리 명령을 미뤄도 상대가 전쟁을 시작할 수 있습니다. 손실은 문명 간 전투에서 잃은 군사 유닛입니다.</small>
+</section>
+<section id="diagnosis">
+<div class="k">05　/　평가 후 살펴본 공격 선택</div>
+<h2>어떤 공격에서 승패가 달라졌을까?</h2><p class="meta"></p>
+<table><thead><tr><th>공격 선택 조건</th><th>지도 수</th><th>L만 승리</th><th>B만 승리</th><th>순증감</th></tr></thead><tbody id="groups"></tbody></table>
+<div class="note" id="balance"></div>
+<small>L이 A를 선택한 지도에서만 L과 B가 달라질 수 있습니다. 이 분류는 평가가 끝난 뒤 결과를 설명하기 위한 것입니다. 모델과 채택 기준은 그대로 유지합니다.</small>
+</section>
+<section id="seeds">
+<div class="k">06　/　한 판씩 따라가기</div>
+<h2>이 지도에서 왜 그렇게 결정했을까?</h2><p class="meta"></p>
+<div class="line"><label>시드 <input type="number" id="seed"></label>
+<select id="kind" aria-label="시드 사례"><option value="gain">L만 승리 · B와 비교</option><option value="loss">B만 승리 · L과 비교</option><option value="attack">L이 공격 선택</option><option value="wait">L이 대기 선택</option><option value="none">선택 기회 없음</option><option value="all">전체 지도</option></select>
+<button id="next">다음 사례</button></div>
+<p id="status" aria-live="polite"></p>
+<div id="votes" class="vote"></div>
+<div id="choice" class="note"></div>
+<table><thead><tr><th>결과</th><th>A</th><th>B</th><th>L</th></tr></thead><tbody id="record"></tbody></table>
+<small>시드를 직접 입력하면 전체에서 조회합니다. 표시한 수치는 선택 직전 관측입니다. 승패와 상대의 명령, 시드는 결정할 때 제공되지 않습니다.</small>
+</section>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id),num=n=>n.toLocaleString('ko-KR');
+const pct=x=>(100*x).toFixed(3)+'%',pp=x=>(x>0?'+':'')+(100*x).toFixed(3)+'%p';
+const row=(k,...vals)=>'<tr><th scope="row">'+k+'</th>'+vals.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const batch=el('batch'),kind=el('kind'),seed=el('seed'),b=data.batches,m=data.model;
+const labels=data.full?{fresh:'새 지도 · 주 판정',anchor:'고정 지도 · 이전 결과 확인'}:{fresh:'점검 묶음 2',anchor:'점검 묶음 1'};
+for(const k of ['fresh','anchor'])batch.add(new Option(labels[k],k));
+el('total').textContent=(data.full?'본 실험':'동작 점검')+' 합계 '+num(data.games)+'판';
+const names=['턴','군사 유닛 수','전쟁 상대 수','보급','목표 거리','시야 내 상대 병력','가까운 상대 병력','인구','개척자 이동 여부','발견한 타일 수','목표 시야 여부','군사 유닛 체력 합계'];
+function condition([f,c,above]){
+  if(c===-1)return above?'항상 공격':'항상 대기';
+  return names[f]+' '+c+(f===4?'타일':'')+(above?' 초과':' 이하');
+}
+const groups=[b.train1,b.train2,b.train3],sum=fn=>groups.reduce((s,g)=>s+fn(g),0);
+const nTrain=sum(g=>g.runs.A.games),nChoice=sum(g=>g.decisions),nDiff=sum(g=>g.only_A+g.only_B);
+el('trainingMeta').textContent='훈련 지도 '+num(nTrain)+'개와 별도 개발 지도 '+num(b.dev.runs.A.games)+'개에서 A와 B를 한 번씩 실행했습니다.';
+el('samples').innerHTML=[...groups,b.dev].map((g,i)=>row(i===3?'개발':'훈련 '+(i+1),...[g.runs.A.games,g.decisions,g.only_A,g.only_B].map(num))).join('');
+el('learn').textContent='훈련 지도 중 '+num(nChoice)+'개에서 선택할 수 있었습니다. 이 중 한쪽만 이긴 지도는 '+num(nDiff)+'개입니다.';
+const vote=m.selected==='vote';
+el('model').textContent=vote?'세 규칙 중 두 개 이상이 찬성하면 공격합니다':'전체 훈련 지도로 만든 단일 규칙을 사용합니다';
+el('dev').textContent='개발 '+num(b.dev.runs.A.games)+'판　·　단일 규칙 '+num(m.dev_wins.pooled)+'승　·　다수결 '+num(m.dev_wins.vote)+'승　·　기준 B '+num(b.dev.runs.B.win)+'승';
+el('splits').innerHTML=[m.candidates.pooled[0],...m.candidates.vote].map((s,i)=>row(i?'훈련 '+i:'훈련 전체',condition(s))).join('');
+el('explain').textContent=vote?'훈련 1·2·3에서 각각 배운 규칙이 한 표씩 행사합니다. 공격 표가 모자라면 B를 택합니다.':'훈련 전체 행의 조건을 만족할 때 A를 따릅니다. 나머지는 B를 따릅니다.';
+let g,records,matches;
+function render(){
+ g=b[batch.value];records=data.records[batch.value];
+ const n=g.runs.A.games,first=g.runs.A.seed,w=g.contrasts.LB.win;
+ document.querySelectorAll('.meta').forEach(e=>e.textContent=labels[batch.value]+' · 전략별 '+num(n)+'판 · 시드 '+first+'~'+(first+n-1));
+ el('headline').textContent=!data.full?'동작 점검용 결과입니다':batch.value==='anchor'?'고정 지도의 A와 B는 21단계와 일치합니다':data.adopted?'학습 전략 L을 채택합니다':'잠정 기준 B를 유지합니다';
+ el('wins').innerHTML=['A','B','L'].map((k,i)=>'<div class="card">'+k+' · '+['4도시부터','5도시부터','학습 전략'][i]+'<b>'+pct(g.runs[k].win/n)+'</b>'+num(g.runs[k].win)+'승</div>').join('');
+ el('pairs').innerHTML=['LB','LA','AB'].map(k=>{const x=g.contrasts[k].win;return row(k[0]+' − '+k[1],num(x.positive),num(x.negative),pp(x.mean))}).join('');
+ el('result').textContent='L − B　'+pp(w.mean)+'　·　근사 95% 구간 '+pp(w.mean-w.half95)+' ~ '+pp(w.mean+w.half95)+'　·　p = '+Number(w.p).toPrecision(4);
+ const counts=[g.choices.A,g.choices.B,g.choices.none];
+ el('bar').innerHTML=counts.map(v=>'<i style="width:'+100*v/n+'%"></i>').join('');
+ el('legend').innerHTML=counts.map((v,i)=>'<b style="color:'+['#994609','#03695e','#4b6374'][i]+'">'+['A 공격','B 대기','기회 없음'][i]+'　'+num(v)+'판</b>').join('');
+ el('rate').textContent=g.decisions?'선택한 '+num(g.decisions)+'판 중 '+pct(counts[0]/g.decisions)+'에서 바로 선전포고했습니다. 전체 지도의 '+pct(counts[0]/n)+'입니다.':'선택 기회가 없었습니다.';
+ el('early').innerHTML=[['우리 선전포고 명령','own50','판'],['전쟁 경험','early','판'],['군사 유닛 손실','losses','기']].map(([title,f,u])=>row(title,...['A','B','L'].map(k=>num(g.runs[k][f])+u))).join('');
+ const attacks=records.filter(r=>r[1]===4);
+ const [f,c,above]=m.policy[2];
+ const yes=r=>(r[0][f]>c)===Boolean(above);
+ const groups=vote?[[condition(m.policy[2]),attacks.filter(yes)],['그 밖의 공격',attacks.filter(r=>!yes(r))]]:[['전체 공격',attacks]];
+ const signed=n=>(n>0?'+':'')+num(n);
+ el('groups').innerHTML=groups.map(([name,rows])=>{
+   const plus=rows.filter(tests.gain).length,minus=rows.filter(tests.loss).length;
+   return row(name,num(rows.length),num(plus),num(minus),signed(plus-minus));
+ }).join('');
+ el('balance').textContent='공격을 선택한 '+num(attacks.length)+'판 중 '+num(w.positive+w.negative)+'판에서 단독 승리 여부가 달라졌습니다. 합계는 '+signed(w.positive-w.negative)+'승입니다.';
+ seed.min=first;seed.max=first+n-1;filter();
+}
+const tests={gain:([x,d,a,b])=>d===4&&a[0]&&!b[0],loss:([x,d,a,b])=>d===4&&!a[0]&&b[0],attack:r=>r[1]===4,wait:r=>r[1]===5,none:r=>!r[1],all:()=>true};
+function filter(){
+ matches=records.map((_,i)=>i).filter(i=>tests[kind.value](records[i]));
+ el('next').disabled=matches.length<2;
+ show(0);
+}
+function show(index){
+ const i=matches[index];
+ for(const id of ['record','votes','choice'])el(id).innerHTML='';
+ if(i===undefined){el('status').textContent=matches.length?'범위 안의 정수 시드를 입력하세요.':'해당 사례가 없습니다.';seed.value='';return}
+ seed.value=g.runs.A.seed+i;
+ const [x,d,a,b]=records[i],l=d===4?a:b;
+ el('status').textContent=num(matches.length)+'개 중 '+num(index+1)+'번째 지도'+(d?'　·　'+x[0]+'턴에 선택':'');
+ if(d){
+   el('votes').innerHTML=(vote?m.policy:[m.policy[0]]).map(s=>{
+     const [f,c,above]=s,yes=(x[f]>c)===Boolean(above);
+     return '<div class="'+(yes?'attack':'wait')+'">'+condition(s)+'<b>관측값 '+x[f]+' → '+(yes?'공격':'대기')+'</b></div>';
+   }).join('');
+ }
+ el('choice').textContent=d?(d===4?'A 선택 · 즉시 선전포고':'B 선택 · 5도시까지 대기')+'　/　군사 유닛 '+x[1]+'기, 전쟁 상대 '+x[2]+'개 문명, 보급 '+x[3]+', 목표 거리 '+x[4]+'타일':'두 전략의 명령이 갈리지 않아 선택하지 않았습니다.';
+ el('record').innerHTML=['단독 승리','우리 첫 선전포고 명령','첫 전쟁','50턴까지 군사 유닛 손실'].map((k,j)=>row(k,...[a,b,l].map(r=>j===0?(r[0]?'승리':'—'):j===3?r[3]+'기':r[j]?r[j]+'턴':'없음'))).join('');
+}
+batch.onchange=render;kind.onchange=filter;
+seed.onchange=()=>{const i=Number(seed.value)-g.runs.A.seed;kind.value='all';filter();show(i)};
+el('next').onclick=()=>show((matches.indexOf(Number(seed.value)-g.runs.A.seed)+1)%matches.length);
+render();
+</script>
+</html>

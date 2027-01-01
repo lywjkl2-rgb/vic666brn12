@@ -1,6 +1,6 @@
 #include "study.hpp"
 #include "joint.hpp"
-#include "mobilize.hpp"
+#include "declare.hpp"
 #include <iostream>
 #include <memory>
 #include <set>
@@ -657,6 +657,61 @@ void field_finance() {
     CHECK(b==rival && log.paid==4);
     g.grow(a,&log);
     CHECK(a.supply==3 && log.paid==4);
+}
+
+void declaration_choice() {
+    auto v=front_line();
+    Strategy p{5,4,19,2,2,0,Policy::Expansion};
+    Declare d;
+    d.policy.voters.fill({2,0,false}); // only declare at peace
+    d.decide(v,p,Intervention::None,39);
+    CHECK(!d.choice);
+    for(int i=1;i<4;i++) v.cities.push_back(v.home+i);
+    v.truce_until[1]=100;
+    d.decide(v,p,Intervention::None,40);
+    CHECK(!d.choice && p.declare_at==5);
+    v.truce_until[1]=0;
+    auto q=p;
+    auto wait=d;
+    d.decide(v,p,Intervention::None,41);
+    CHECK(d.choice==4 && p.orders(v).declare_on==1 && d.view[4]==2);
+    CHECK(d.view[1]==1 && d.view[11]==5 && d.view[10]==1);
+    auto first=d.view;
+    v.wars.set(2);
+    wait.decide(v,q,Intervention::None,41);
+    CHECK(wait.choice==5 && q.orders(v).declare_on<0 && wait.view[2]==1);
+    d.decide(v,p,Intervention::None,42);
+    CHECK(d.choice==4 && d.view==first && p.declare_at==4);
+    v.wars.reset();
+    wait.decide(v,q,Intervention::None,42);
+    CHECK(wait.choice==5 && wait.view[0]==41 && wait.view[2]==1);
+    v.cities.push_back(v.home+4);
+    CHECK(q.orders(v).declare_on==1);
+}
+
+void declaration_visibility() {
+    auto game=std::make_unique<Game>(2100000);
+    auto& v=game->players[0];
+    v=front_line();
+    for(int i=1;i<4;i++) v.cities.push_back(v.home+i);
+    int hidden=tile(35,30);
+    CHECK(!v.known[hidden] && !v.visible[hidden]);
+    Strategy a{5,4,19,2,2,0,Policy::Expansion},b=a;
+    Declare x,y;
+    x.policy.voters.fill({5,0,false});
+    y.policy=x.policy;
+    x.decide(v,a,Intervention::None,40);
+    game->world.tiles[hidden].land=Ridge;
+    game->players[1].troops[0]={hidden,5,0};
+    game->players[1].supply+=500;
+    v.memory[hidden]={Plain,Capital,1};
+    y.decide(v,b,Intervention::None,40);
+    CHECK(x.choice==4 && y.choice==4 && x.view==y.view);
+    Declare visible;
+    visible.policy=x.policy;
+    v.rivals.push_back({v.home+4,1,5});
+    visible.decide(v,b,Intervention::None,40);
+    CHECK(visible.choice==5 && visible.view[6]==1);
 }
 
 void independent_thresholds() {
@@ -1349,6 +1404,8 @@ void supply_control() {
 }
 
 int main() {
+    declaration_choice();
+    declaration_visibility();
     independent_thresholds();
     declaration_observation();
     outbreak_commands();
@@ -1395,5 +1452,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"46 suites passed: independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"48 suites passed: declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

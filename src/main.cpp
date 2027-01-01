@@ -1,6 +1,6 @@
 #include "study.hpp"
 #include "joint.hpp"
-#include "mobilize.hpp"
+#include "declare.hpp"
 #include <memory>
 #include <atomic>
 #include <charconv>
@@ -110,7 +110,8 @@ int main(int argc,char** argv) try {
     bool field=argc>1 && std::string_view(argv[1])=="field";
     bool search=argc>1 && std::string_view(argv[1])=="search";
     bool first=argc>1 && std::string_view(argv[1])=="first";
-    bool gates=argc>1 && std::string_view(argv[1])=="gates";
+    bool declare=argc>1 && std::string_view(argv[1])=="declare";
+    bool gates=declare || (argc>1 && std::string_view(argv[1])=="gates");
     bool outbreak=gates || (argc>1 && std::string_view(argv[1])=="outbreak");
     bool mobilize=outbreak || (argc>1 && std::string_view(argv[1])=="mobilize");
     bool recruit=mobilize || (argc>1 && std::string_view(argv[1])=="recruit");
@@ -214,7 +215,7 @@ int main(int argc,char** argv) try {
         if(policies.size()!=1) throw std::invalid_argument("first requires a single shared policy");
     }
     if(mobilize) {
-        policies=read_choices(maps,int(std::size(mobilize_names)));
+        policies=read_choices(maps,declare?int(std::size(declare_names)):int(std::size(mobilize_names)));
         if(policies.size()!=1 || joint_mode!=3 || facilities)
             throw std::invalid_argument("mobilize requires one shared rule and joint starts for all");
     }
@@ -223,6 +224,8 @@ int main(int argc,char** argv) try {
         plans=read_strategies(1);
         if(plans.size()!=1 && plans.size()!=majors)
             throw std::invalid_argument("expected 1 or 8 strategies");
+        if(declare && plans[0].declare_at!=5)
+            throw std::invalid_argument("declare starts with a five-city declaration threshold");
         if(mobilize && plans[0].recruit_at!=4)
             throw std::invalid_argument("mobilize starts with a four-city strategy");
         if(view_turn && maps!=1) throw std::invalid_argument("view requires one map");
@@ -272,8 +275,12 @@ int main(int argc,char** argv) try {
                     if(gates) log.declaration=&limits;
                     Result result;
                     Decision decision;
-                    Mobilize training;
-                    if(mobilize) training.policy=policies[0];
+                    Declare attack;
+                    auto& training=attack.training;
+                    if(declare) attack.policy=policies[0];
+                    else if(mobilize) training.policy=policies[0];
+                    TrainingPolicy* hook=mobilize?&training:nullptr;
+                    if(declare) hook=&attack;
                     ExpansionRun trial;
                     std::optional<JointRun> simultaneous;
                     if(joint) simultaneous.emplace(joint_mode,window.end,facilities);
@@ -299,7 +306,7 @@ int main(int argc,char** argv) try {
                         if(choice && match->game.round==decision_turn)
                             decision.apply(*match,policies[policies.size()==1?0:i],decision_turn,intervention);
                         result=match->step(rounds,(field || search || recruit)?&log:nullptr,policy_hook,
-                                           mobilize?&training:nullptr);
+                                           hook);
                         if(audit50 && match->game.round==50) {
                             const auto& v=match->game.players[0];
                             if(expansion || joint) trial.losses={v.ceded,v.fallen,v.losses,v.breaches};
@@ -332,6 +339,10 @@ int main(int argc,char** argv) try {
                         for(int value:training.view) out<<','<<value;
                         if(outbreak) declarations.write(out);
                         if(gates) limits.write(out);
+                        if(declare) {
+                            out<<','<<attack.choice;
+                            for(int value:attack.view) out<<','<<value;
+                        }
                     }
                     if(first) {
                         out<<','<<selection.action;
@@ -399,6 +410,10 @@ int main(int argc,char** argv) try {
         if(outbreak) std::cout<<",first_out,first_in,opening,opponents,own,incoming,reciprocal,first_multi,"
                                 "sent50,received50,failed_out50,failed_in50,starts50,mutual50";
         if(gates) std::cout<<",opportunity,ready_army,ready_wars,ready_supply,ready_range,first_out_towns,opening_army";
+    }
+    if(declare) {
+        std::cout<<",declare_choice";
+        for(auto name:declare_names) std::cout<<",declare_"<<name;
     }
     if(first) {
         std::cout<<",first_action";
