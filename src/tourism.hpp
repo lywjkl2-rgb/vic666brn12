@@ -1,5 +1,6 @@
 #pragma once
 #include "trade.hpp"
+#include "writers.hpp"
 #include <ostream>
 
 namespace lab {
@@ -15,10 +16,10 @@ struct Attractions {
 
 // The city keeps its collection on capture. Only our own city, facilities
 // and observed terrain are needed to update an attraction.
-inline void collect(City& c, int knowledge, Attractions& a) {
-    if(c.theatre && c.writing_age<32) ++c.writing_age;
+inline void collect(City& c, int knowledge, Attractions& a,bool compete=false) {
+    if(!compete && c.theatre && c.writing_age<32) ++c.writing_age;
     if(c.museum && knowledge>=900 && c.dig_age<36) ++c.dig_age;
-    a.writing+=(c.writing_age/16)*(knowledge>=900?4:2);
+    a.writing+=(compete?c.books:c.writing_age/16)*(knowledge>=900?4:2);
     a.artifacts+=(c.dig_age/12)*3;
 }
 
@@ -45,6 +46,7 @@ struct Tourism {
     std::array<std::bitset<majors>,majors> met{};
     std::array<Attractions,majors> sources{};
     TradeRoute trade;
+    WriterRace writers;
     Counts domestic{}, foreign{}, target{};
     std::bitset<majors> alive;
     std::array<int,8> hundred{};
@@ -88,7 +90,8 @@ struct Tourism {
 
     bool won(int i) const { return alive[i] && target[i]>0 && foreign[i]>=target[i]; }
 
-    void advance(Game& g,TourismMode mode,int reach_from=0,TradeMode commerce=TradeMode::Off) {
+    void advance(Game& g,TourismMode mode,int reach_from=0,TradeMode commerce=TradeMode::Off,bool compete=false) {
+        if(compete) writers.advance(g);
         Counts culture{};
         alive.reset();
         sources.fill({});
@@ -98,7 +101,7 @@ struct Tourism {
             culture[i]=v.culture;
             discover(v);
             auto& a=sources[i];
-            for(int p:v.cities) collect(g.conflict.industry[p],v.knowledge,a);
+            for(int p:v.cities) collect(g.conflict.industry[p],v.knowledge,a,compete);
             a.coast=coastal_tourism(v);
         }
         if(commerce!=TradeMode::Off && mode==TourismMode::Normal)

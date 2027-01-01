@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 30 · 위대한 작가와 걸작 저서</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;color:#18374a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}
+header,section{background:white;margin:15px 0;padding:24px 32px;border-radius:15px}
+header{background:#123248;color:white}
+h1,h2,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.6px}
+.k{color:#057768;letter-spacing:1px;font-weight:700;font-size:14px}header .k{color:#91e7cf}
+small{display:block;color:#4b6374;margin-top:12px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+select,input,button{color:#18374a;font:inherit;background:white;border:1px solid #aec3cc;border-radius:7px;padding:6px 8px;max-width:100%}
+button,select{cursor:pointer}button{background:#154663;color:white;border-color:transparent}button:disabled{opacity:.55;cursor:default}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 4px;border-bottom:1px solid #d9e3e8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f6f8;color:#3f5868}tbody th{background:none}
+input{width:128px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:#eff4f8;border-radius:10px;padding:14px 16px}
+.card b{display:block;font-size:24px;margin:3px 0}
+.card:last-child{background:#d9f4eb;color:#07584e}
+
+@media(max-width:740px){
+main{padding:6px}header,section{padding:16px 10px}h1{font-size:23px}h2{font-size:20px}small,.meta{font-size:13px}
+td,th{font-size:12px;padding:8px 2px}button,input,select{font-size:14px}
+.note{padding:10px}.cards{grid-template-columns:1fr;gap:6px}
+.card{padding:10px}.card b{font-size:19px}.k{font-size:12px}
+
+}
+.bar{background:#eaf1f4;margin:4px 0 15px;height:16px;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:#197c72}
+@media(max-width:500px){td,th{word-break:normal}.line{font-size:14px}}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　30</div>
+<h1>위대한 작가를 영입하면 저서가 얼마나 쌓일까?</h1>
+<p id="intro"></p><select aria-label="지도 묶음" id="batch"><option value="fresh">새 지도</option><option value="anchor">고정 지도</option></select></header>
+<section id="rules"><div class="k">01　/　공개 자료와 모형의 경계</div>
+<h2>작가 한 명에서 저서 두 점까지</h2>
+<div class="cards"><div class="card">극장가 + 원형 극장<b>턴당 2점</b>각각 작가 점수 +1</div><div class="card">박물관 추가 시<b>턴당 3점</b>작가 점수 +1</div><div class="card">원형 극장 한 곳<b>슬롯 2개</b>작가당 저서 2점</div></div>
+<p>공개 기본 XML에서 고전 시대 기본 비용 60과 온라인 속도 비용 배율 50%를 확인했습니다.</p>
+<div class="note">이번 모형은 첫 비용을 30점으로 가정합니다. 매 턴 2점만 쌓고 경쟁에서 이기면 점수 발생 15번째 턴에 영입할 수 있습니다.</div>
+<small>공개본의 작가 25명 기준입니다. 세계 시대 보정, 정책 카드, 후원, 인물 이동, 궁전 슬롯은 생략했습니다. 설치본과 실제 영입 턴은 미검증입니다.</small></section>
+<section id="race"><div class="k">02　/　같은 지도에서 영입 방식 비교</div>
+<h2>첫 저서와 종료 시 슬롯</h2><p class="maps"></p>
+<div id="occupancy"></div><div id="totals"></div><small>점유율은 종료 시 우리 도시 전체의 전시 저서 수를 저서 슬롯 수로 나눴습니다. 첫 산출은 도달한 판의 중앙값입니다. 미전시 작품은 빈 슬롯을 기다립니다.</small></section>
+<section id="impact"><div class="k">03　/　생산과 전달</div>
+<h2>저서 관광과 외국인 관광객</h2><p class="maps"></p>
+<table><thead><tr><th>판당 평균</th><th>자동 생성</th><th>영입 경쟁</th></tr></thead><tbody id="metrics"></tbody></table>
+<div class="note" id="change"></div><small>탈락한 판도 포함합니다. 기본 관광은 접촉한 생존 상대마다 따로 전달됩니다. 상대별 전달 합계는 저서에서 발생한 기본 관광만, 외국인 관광객은 모든 관광원과 교역 보정을 포함합니다.</small></section>
+<section id="seeds"><div class="k">04　/　시드별 비교</div><h2>한 지도에서 두 방식 비교</h2><p class="maps"></p>
+<div class="line"><label>시드 <input id="seed" type="number"></label><select id="kind" aria-label="조건"><option value="all">전체</option><option value="up">저서 관광 증가</option><option value="down">저서 관광 감소</option><option value="wait">미전시 작품 보유</option></select><button id="next">다음 사례</button></div>
+<table><thead><tr><th>항목</th><th>자동 생성</th><th>영입 경쟁</th></tr></thead><tbody id="detail"></tbody></table>
+<small>자동 생성에는 영입 절차가 없습니다. 도시를 점령하면 이미 전시된 작품도 함께 넘어옵니다.</small></section></main>
+<script>
+const d=__DATA__, $=id=>document.getElementById(id),n=x=>x.toLocaleString('ko-KR'),f=x=>x==null?'—':x.toFixed(2),row=(...v)=>'<tr>'+v.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+$('intro').textContent=(d.full?'본 실험':'소규모 점검')+' · 자체 시뮬레이터 '+n(d.games)+'판 · '+d.threads+'스레드 · 엔진 '+f(d.engine_seconds)+'초';
+let records,start;
+function render(){
+ const k=$('batch').value,b=d.batches[k],p=b.groups.P,w=b.groups.W,a=b.paired.primary;
+ records=d.records[k];start=b.runs.P.seed;
+ document.querySelectorAll('.maps').forEach(el=>el.textContent=$('batch').selectedOptions[0].text+' '+n(p.n)+'개 · 시드 '+start+'~'+(start+p.n-1));
+ $('occupancy').innerHTML=[p,w].map((g,i)=>'<div class="line"><b>'+(i?'영입 경쟁':'자동 생성')+'</b><span>첫 산출 '+n(g.first.median)+'턴 · 점유율 '+f(g.occupancy)+'%</span></div><div class="bar"><i style="width:'+g.occupancy+'%;background:'+(i?'#197c72':'#467395')+'"></i></div>').join('');
+ $('totals').innerHTML='<div class="note">영입 경쟁에서 첫 작가 영입 중앙값은 '+n(w.hire.median)+'턴입니다. 우리 문명은 평균 '+f(w.means.writer_hired)+'명을 영입했고 '+n(w.waiting)+'판에서 전시하지 못한 저서가 남았습니다.</div>';
+ $('metrics').innerHTML=row('누적 저서 관광',f(p.means.produced_writing),f(w.means.produced_writing))+row('상대별 전달 합계',f(p.flow.sent/p.n),f(w.flow.sent/w.n))+row('외국인 관광객',f(p.means.foreign0)+'명',f(w.means.foreign0)+'명')+row('우리 단독 승리',b.runs.P.win+'판',b.runs.W.win+'판')+row('엔진 시간',f(b.runs.P.engine_seconds)+'초',f(b.runs.W.engine_seconds)+'초');
+ $('change').textContent='영입 경쟁의 평균 누적 저서 관광 차이 '+f(a.mean)+' · 근사 95% 구간 '+a.ci95.map(f).join(' ~ ')+' · 증가 '+n(b.paired.higher)+'판 · 감소 '+n(b.paired.lower)+'판';
+ $('kind').value='all';pick(true);
+}
+function show(){
+ const pair=records[Number($('seed').value)-start];
+ $('detail').innerHTML=pair?['첫 저서 관광 턴','첫 영입 턴','영입 수','미전시 저서','전시 저서','슬롯','누적 저서 관광','외국인 관광객','필요 인원','종료 턴'].map((label,i)=>row(label,...pair.map((r,j)=>!j&&i>=1&&i<=3?'—':i<2&&!r[i]?'없음':n(r[i])))).join(''):row('시드 범위 확인','—','—');
+}
+function pick(first){
+ let pos=Number($('seed').value)-start,k=$('kind').value;
+ if(first||!Number.isInteger(pos)||pos<0||pos>=records.length)pos=-1;
+ for(let i=1;i<=records.length;i++){
+  const idx=(pos+i)%records.length,[p,w]=records[idx];
+  if(k==='all'||k==='wait'&&w[3]||k==='up'&&w[6]>p[6]||k==='down'&&w[6]<p[6]){
+   $('next').disabled=false;$('seed').value=start+idx;show();return;
+  }
+ }
+ $('next').disabled=true;$('seed').value='';$('detail').innerHTML=row('해당 사례 없음','—','—');
+}
+$('batch').onchange=render;$('kind').onchange=()=>pick(true);$('next').onclick=()=>pick(false);
+$('seed').oninput=()=>{$('kind').value='all';$('next').disabled=false;show()};render();
+</script></html>

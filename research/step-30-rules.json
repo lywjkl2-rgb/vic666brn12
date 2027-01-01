@@ -1,0 +1,35 @@
+{
+  "base_cost": {
+    "ERA_ATOMIC": 960,
+    "ERA_CLASSICAL": 60,
+    "ERA_INDUSTRIAL": 420,
+    "ERA_INFORMATION": 1320,
+    "ERA_MEDIEVAL": 120,
+    "ERA_MODERN": 660,
+    "ERA_RENAISSANCE": 240
+  },
+  "candidates": {
+    "ERA_ATOMIC": 2,
+    "ERA_CLASSICAL": 4,
+    "ERA_INDUSTRIAL": 5,
+    "ERA_INFORMATION": 1,
+    "ERA_MEDIEVAL": 3,
+    "ERA_MODERN": 5,
+    "ERA_RENAISSANCE": 5
+  },
+  "online": 50,
+  "points": {
+    "BUILDING_AMPHITHEATER": 1,
+    "BUILDING_MUSEUM_ART": 1,
+    "BUILDING_MUSEUM_ARTIFACT": 1,
+    "DISTRICT_THEATER": 1
+  },
+  "slots": 2,
+  "source": "base_xml",
+  "tourism_column": {
+    "4": 50
+  },
+  "works_per_writer": {
+    "2": 25
+  }
+}

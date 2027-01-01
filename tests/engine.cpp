@@ -1980,7 +1980,49 @@ void source_passive() {
     }
 }
 
+void writer_pool() {
+    CHECK(WriterRace::cost(0)==30 && WriterRace::cost(3)==30);
+    CHECK(WriterRace::cost(4)==60 && WriterRace::cost(24)==660 && !WriterRace::cost(25));
+    auto g=std::make_unique<Game>(7);
+    g->conflict.industry.resize(cells);
+    WriterRace race;
+    for(int i:{0,1}) g->conflict.industry[g->players[i].home].theatre=true;
+    for(g->round=1;g->round<=14;++g->round) race.advance(*g);
+    CHECK(race.awarded==0 && race.points[0]==28);
+    race.advance(*g);
+    CHECK(race.awarded==1 && race.hired[0]+race.hired[1]==1);
+    ++g->round;
+    race.advance(*g);
+    CHECK(race.hired[0]==1 && race.hired[1]==1);
+    for(int i:{0,1}) CHECK(g->conflict.industry[g->players[i].home].books==2);
+    CHECK(race.points[0]==2 && race.points[1]==2);
+}
+
+void writer_slots() {
+    auto g=std::make_unique<Game>(8);
+    g->conflict.industry.resize(cells);
+    WriterRace race;
+    auto& v=g->players[0];
+    auto& c=g->conflict.industry[v.home];
+    c.theatre=c.museum=true;
+    c.books=1;
+    race.points[0]=27;
+    g->round=1;
+    race.advance(*g);
+    CHECK(race.first==1 && c.books==2 && race.waiting[0]==1);
+    Attractions a;
+    collect(c,900,a,true);
+    CHECK(a.writing==8 && !c.writing_age && c.dig_age==1);
+    race.awarded=25;
+    c.books=0;
+    ++g->round;
+    race.advance(*g);
+    CHECK(c.books==1 && !race.waiting[0] && race.awarded==25);
+}
+
 int main() {
+    writer_pool();
+    writer_slots();
     source_timing();
     source_elimination();
     source_passive();
@@ -2051,5 +2093,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"70 suites passed: source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"72 suites passed: writer pool, writer slots, source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

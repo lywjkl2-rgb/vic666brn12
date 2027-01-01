@@ -1,7 +1,7 @@
 CXX ?= g++
 CXXFLAGS ?= -O3 -std=c++20 -Wall -Wextra -Wpedantic -pthread
 HEADERS := $(wildcard src/*.hpp)
-.PHONY: all test demo bench campaign study field search arena learn timing expansion opportunity joint supply roles first recruit mobilize outbreak gates replicate declare once culture tourism reach voyage trade sources
+.PHONY: all test demo bench campaign study field search arena learn timing expansion opportunity joint supply roles first recruit mobilize outbreak gates replicate declare once culture tourism reach voyage trade sources writers
 all: build/frontier
 
 build:
@@ -100,3 +100,6 @@ trade: build/frontier
 
 sources: build/frontier
 	python3 tools/sources.py
+
+writers: build/frontier
+	python3 tools/writers.py

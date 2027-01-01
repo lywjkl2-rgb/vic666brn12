@@ -89,7 +89,7 @@ struct City {
     Project project=Project::Idle;
     int work=0;
     bool lab=false, theatre=false, market=false, museum=false;
-    int writing_age=0, dig_age=0;
+    int writing_age=0, dig_age=0, books=0;
     bool operator==(const City&) const = default;
 };
 

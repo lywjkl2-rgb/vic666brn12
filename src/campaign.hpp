@@ -13,6 +13,7 @@ struct Rules {
     TourismMode tourism=TourismMode::Legacy;
     int reach_from=0; // 0 keeps observed contacts only
     TradeMode commerce=TradeMode::Off;
+    bool compete=false;
     int culture_required() const { return 25*unlock_pct*culture_pct/100; }
 };
 inline int technology(int knowledge) {
@@ -173,7 +174,7 @@ struct Campaign {
         }
         for(auto& v:players) observe_projects(v);
         if(rules.tourism!=TourismMode::Legacy) {
-            tourism.advance(game,rules.tourism,rules.reach_from,rules.commerce);
+            tourism.advance(game,rules.tourism,rules.reach_from,rules.commerce,rules.compete);
             return adjudicate(game,limit,rules.region_only,&tourism);
         }
         return adjudicate(game,limit,rules.region_only);
