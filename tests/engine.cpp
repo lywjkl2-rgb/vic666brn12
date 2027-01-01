@@ -2034,7 +2034,70 @@ void writer_slots() {
     CHECK(c.books==1 && !race.waiting[0] && race.awarded==25);
 }
 
+void seat_visibility() {
+    auto a=std::make_unique<Game>(888,true,0);
+    for(int i=0;i<majors;++i) {
+        auto b=std::make_unique<Game>(*a);
+        auto& v=a->players[i];
+        auto& w=b->players[i];
+        v.knowledge=w.knowledge=900;
+        for(int p=0;p<cells;++p) if(distance(v.home,p)>4) {
+            b->world.tiles[p]={Sea,Capital,(i+1)%majors};
+        }
+        b->players[(i+1)%majors].troops[0].hp=5;
+        b->players[(i+1)%majors].troops[0].pos=a->players[(i+1)%majors].home;
+        a->observe(v);
+        b->observe(w);
+        CHECK(v==w);
+        CHECK(decide(v,Policy::Adaptive,Intervention::None)==decide(w,Policy::Adaptive,Intervention::None));
+        CHECK(Strategy{}.orders(v)==Strategy{}.orders(w));
+        CHECK(choose_route(v)==choose_route(w));
+        Navigation x,y;
+        x.enabled=y.enabled=true;
+        CHECK(x.direction(v,2)==y.direction(w,2));
+    }
+}
+
+void seat_access() {
+    auto game=std::make_unique<Game>(42,true,0);
+    auto& g=*game;
+    Tourism t;
+    for(int i=0;i<majors;++i) {
+        int j=(i+1)%majors;
+        auto& v=g.players[i];
+        v=corridor(6);
+        v.id=i;
+        v.scout=v.home=v.cities.front();
+        int dest=v.discovered.back();
+        v.memory[v.home].owner=i;
+        v.memory[dest].owner=j;
+        v.memory[tile(1,10)].land=Sea;
+        auto& nav=g.navigator(i);
+        nav.enabled=true;
+        CHECK(nav.direction(v,-1)==0);
+        CHECK(nav.can_enter(v,tile(1,10)));
+        CHECK(choose_route(v)==(Connection{v.home,dest,j,6}));
+        v.visible.reset(dest);
+        CHECK(choose_route(v).partner<0);
+        v.visible.set(dest);
+        for(int p:v.discovered) g.world.tiles[p]=v.memory[p];
+        auto& route=t.merchant(i);
+        g.round=i+1;
+        route.advance(g,TradeMode::Plus,5,t.pressure[i],i);
+        CHECK(route.first==i+1 && t.pressure[i][j]==1);
+        v.visible.reset(dest);
+        route.advance(g,TradeMode::Plus,3,t.pressure[i],i);
+        CHECK(route.turns==2 && t.pressure[i][j]==2);
+        g.world.tiles[v.home].owner=j;
+        route.advance(g,TradeMode::Plus,8,t.pressure[i],i);
+        CHECK(route.route.partner<0 && route.turns==2);
+    }
+    for(int i=0;i<majors;++i) CHECK(t.merchant(i).first==i+1);
+}
+
 int main() {
+    seat_visibility();
+    seat_access();
     writer_roster();
     writer_pool();
     writer_slots();
@@ -2108,5 +2171,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"73 suites passed: writer roster, writer pool, writer slots, source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"75 suites passed: seat visibility, seat access, writer roster, writer pool, writer slots, source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

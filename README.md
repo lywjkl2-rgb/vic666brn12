@@ -4,6 +4,14 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 32 · 여덟 문명의 항해와 교역
+
+같은 전략으로 출발 위치를 순환했습니다. 전원에게 항해와 교역을 허용해도 256개 지도 중 147개는 자리 배정에 따라 승리한 출발지나 무승부 여부가 달라졌습니다.
+
+![전원 허용 시 자리별 실행 횟수와 단독 승수](research/step-32-seats.png)
+
+[Step 32 연구일지](research/step-32.md) · [지도별 보고서](research/step-32.html) · [집계](research/step-32.json) · [직접 실행](#직접-실행)
+
 ## Step 31 · 설치본의 위대한 작가 후보 수
 
 설치본에서 확인한 후보 29명과 기존 25명을 같은 지도에서 비교했습니다. 새 지도 1만 개에서 첫 영입 턴은 모두 같았습니다. 전시하지 못한 저서가 남은 판은 1,542판에서 3,863판으로 늘었습니다. 두 조건 모두 우리 문명의 단독 승리는 없었습니다.
@@ -298,14 +306,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make roster
+make parity
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/roster.py
+py -3 tools/parity.py
 ```
 
-기본 실행은 CPU 1스레드로 지도 50개에서 두 가지 작가 후보 수를 한 번씩 비교해 총 100판을 진행합니다. 결과는 `out/roster/report.html`에 저장됩니다. [Step 31 연구일지](research/step-31.md)와 [완성된 보고서](research/step-31.html)를 참고하세요. 이전 실험은 Step 30부터 순서대로 `make writers`, `make sources`, `make trade`, `make voyage`, `make reach`, `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드로 지도 4개에서 네 조건을 각각 8회씩 비교해 총 128판을 진행합니다. 결과는 `out/parity/report.html`에 저장됩니다. [Step 32 연구일지](research/step-32.md)와 [완성된 보고서](research/step-32.html)를 참고하세요. 이전 실험은 Step 31부터 순서대로 `make roster`, `make writers`, `make sources`, `make trade`, `make voyage`, `make reach`, `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.

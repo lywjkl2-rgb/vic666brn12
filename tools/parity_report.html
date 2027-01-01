@@ -1,0 +1,41 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 32 · 8개 문명의 행동 기회</title>
+<style>
+*{box-sizing:border-box}body{background:#eff4f7;color:#183550;font:16px/1.65 system-ui,sans-serif;margin:0}main{max-width:900px;margin:auto;padding:14px}
+section{background:white;margin:18px 0;border-radius:16px;padding:clamp(12px,3vw,32px)}h1,h2{line-height:1.35;margin:10px 0}b{color:#067967}p,small{color:#455e70}p{margin:12px 0 0}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #e0e9ee}th:first-child,td:first-child{text-align:left}
+td.bar{background:linear-gradient(to right,#c2eee4 var(--n),transparent var(--n))}button,input{font:inherit;border-radius:8px;border:1px solid #9fb6bf;padding:5px 9px}button{background:#125977;color:white;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;text-align:center;margin-top:14px}.grid span{padding:6px 0;border-radius:4px;background:#e1f1f5}.grid .draw{background:#ffebcf}
+@media(max-width:560px){main{padding:6px}table,.grid{font-size:12px}td,th{padding:5px 1px}h2{font-size:20px}input{max-width:125px}button{padding:4px}.grid{gap:2px}}
+</style>
+<main><b>FRONTIER LAB　/　32</b><h1>같은 전략을 여덟 자리에 앉히면</h1>
+<div id="intro"></div>
+<section id="access"><b>01　/　행동 기회</b><h2>누가 항해와 교역을 시작했을까?</h2>
+<div id="cases"></div><p>항해는 정찰병의 첫 승선, 교역은 첫 교역로 개설을 센다. 숫자는 한 번 이상 실행한 자리 수다. A에서도 0번은 두 행동을 할 수 있다.</p>
+<div id="pairs"></div><small class="source"></small></section>
+<section id="seats"><b>02　/　전원 허용 조건 D</b><h2>자리별 실행 횟수와 단독 승수</h2><div id="results"></div>
+<p>항해·교역 열은 실행한 대국 수다. 탐색은 종료까지 발견한 평균 타일 수다. 막대는 각 자리의 단독 승률이며 무승부도 분모에 포함한다.</p><small class="source"></small></section>
+<section id="rotate"><b>03　/　지도별 확인</b><h2>누가 같은 출발지에서 이겼을까?</h2><div id="consistency"></div>
+<p><label>시드 <input type="number" id="seed"></label> <button id="prev">이전</button> <button id="next">다음</button></p>
+<div id="matrix" class="grid"></div>
+<p>열은 출발 위치를 옮긴 칸 수다. 각 칸의 숫자는 이긴 문명의 원래 출발지 번호이며 ‘–’는 단독 승자가 없는 판이다. 같은 행의 숫자가 달라지면 자리 배정에 따라 결과가 바뀐 것이다.</p><small class="source"></small></section>
+</main>
+<script>
+const d=__DATA__, el=id=>document.getElementById(id), n=d.maps*8, keys=Object.keys(d.groups), fmt=x=>x.toLocaleString('ko-KR');
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+el('intro').textContent='독립 시뮬레이션 · 지도 '+d.maps+'개 × 8회 배정 × 4조건 = '+fmt(d.games)+'판. 전원 같은 혼합 전략, 작가 29명, 추가 보급 없음, 최대 200턴.';
+document.querySelectorAll('.source').forEach(x=>x.textContent='Frontier Lab · 시드 '+d.first+'~'+(d.first+d.maps-1)+' · 조건당 '+fmt(n)+'판');
+el('cases').innerHTML=table(['전원 허용 범위','항해','교역','0번 승','무승부¹'],keys.map((k,i)=>{
+ const g=d.groups[k];return [[ 'A　없음','B　항해','C　교역','D　둘 다'][i],g.embark.filter(Boolean).length,g.route.filter(Boolean).length,g.wins[0],n-g.wins.reduce((a,b)=>a+b,0)]}));
+el('pairs').innerHTML='<p>항해 확대 시 A→B '+fmt(d.changed.AB)+'판, C→D '+fmt(d.changed.CD)+'판에서 승자가 바뀌었다. 교역 확대 시 A→C '+d.changed.AC+'판, B→D '+d.changed.BD+'판이었다. ¹ 시간 만료 포함</p>';
+const g=d.groups.D, seats=Array.from({length:8},(_,i)=>i);
+el('results').innerHTML=table(['자리','항해','교역','탐색','승수','승률'],seats.map(i=>[i,fmt(g.embark[i]),fmt(g.route[i]),(g.known[i]/n).toFixed(1),g.wins[i],(100*g.wins[i]/n).toFixed(2)+'%']));
+document.querySelectorAll('#results td:last-child').forEach(x=>{x.className='bar';x.style.setProperty('--n',x.textContent)});
+el('consistency').innerHTML='<p>D에서 8회 모두 같은 출발지가 단독 승리한 지도 <b>'+g.same_winner+'개</b> · 모두 무승부 '+(g.consistent-g.same_winner)+'개 · 결과가 달라진 지도 <b>'+(d.maps-g.consistent)+'개</b></p>';
+const seed=el('seed');seed.min=d.first;seed.max=d.first+d.maps-1;seed.value=d.first;
+function show(step){
+ const j=Math.min(d.maps-1,Math.max(0,Math.trunc(Number(seed.value))-d.first+step));seed.value=d.first+j;
+ el('matrix').innerHTML=['회전',...seats,...keys.flatMap(k=>[k,...d.records[k][j]])].map(x=>x===-1?'<span class="draw">–</span>':'<span>'+x+'</span>').join('');
+}
+el('prev').onclick=()=>show(-1);el('next').onclick=()=>show(1);seed.onchange=()=>show(0);show(0);
+</script></html>

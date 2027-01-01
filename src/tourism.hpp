@@ -46,6 +46,11 @@ struct Tourism {
     std::array<std::bitset<majors>,majors> met{};
     std::array<Attractions,majors> sources{};
     TradeRoute trade;
+    bool all_trade=false;
+    std::array<TradeRoute,majors-1> other_trade{};
+    TradeRoute& merchant(int seat) {
+        return seat ? other_trade[seat-1] : trade;
+    }
     WriterRace writers;
     Counts domestic{}, foreign{}, target{};
     std::bitset<majors> alive;
@@ -105,7 +110,8 @@ struct Tourism {
             a.coast=coastal_tourism(v);
         }
         if(commerce!=TradeMode::Off && mode==TourismMode::Normal)
-            trade.advance(g,commerce,sources[0].total(),pressure[0]);
+            for(int i=0;i<(all_trade?majors:1);++i)
+                merchant(i).advance(g,commerce,sources[i].total(),pressure[i],i);
         resolve(culture,mode,reach_from>0 && g.round>=reach_from);
         if(g.round==100 && alive[0])
             hundred={culture[0],sources[0].writing,sources[0].artifacts,sources[0].coast,

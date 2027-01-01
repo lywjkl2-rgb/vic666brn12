@@ -153,7 +153,8 @@ int main(int argc,char** argv) try {
     int features=timing?int(std::size(feature_names)):choice_features;
     int decision_turn=choice_turn;
     Intervention intervention=Intervention::Route;
-    bool arena=joint || opportunity || expansion || choice || (argc>1 && std::string_view(argv[1])=="arena");
+    int parity=mode.starts_with("parity-")?number(mode.substr(7),0,3):-1;
+    bool arena=parity>=0 || joint || opportunity || expansion || choice || (argc>1 && std::string_view(argv[1])=="arena");
     bool campaign=arena || search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
     if(campaign) { argc--; argv++; }
     Rules rules;
@@ -161,6 +162,11 @@ int main(int argc,char** argv) try {
     rules.compete=pool_mode || mode=="writers";
     if(trade) rules.commerce=mode=="trade-control"?TradeMode::Control:TradeMode::Plus;
     if(tourism) rules.tourism=mute?TourismMode::MuteHome:TourismMode::Normal;
+    if(parity>=0) {
+        rules.compete=true;
+        rules.tourism=TourismMode::Normal;
+        rules.commerce=TradeMode::Plus;
+    }
     int view_turn=0;
     Window window;
     bool intervene=false;
@@ -258,6 +264,8 @@ int main(int argc,char** argv) try {
         plans=read_strategies(1);
         if(plans.size()!=1 && plans.size()!=majors)
             throw std::invalid_argument("expected 1 or 8 strategies");
+        if(parity>=0 && (plans.size()!=majors || view_turn || number(argv[4],0,100)!=0))
+            throw std::invalid_argument("parity requires eight strategies, zero bonus and no view");
         if(declare && plans[0].declare_at!=5)
             throw std::invalid_argument("declare starts with a five-city declaration threshold");
         if(mobilize && plans[0].recruit_at!=4)
@@ -305,6 +313,12 @@ int main(int argc,char** argv) try {
                     VoyageLog journey;
                     TourismLog ledger;
                     match->game.navigation.enabled=sailing;
+                    if(parity>=0) {
+                        match->tourism.writers.pool={5,4,5,5,6,2,2};
+                        match->tourism.all_trade=parity&2;
+                        for(int j=0;j<majors;++j)
+                            match->game.navigator(j).enabled=!j || (parity&1);
+                    }
                     if(voyage_view) {
                         out<<'[';
                         journey.frame(out,*match);
@@ -411,6 +425,11 @@ int main(int argc,char** argv) try {
                     if(trade) match->tourism.trade.write(out);
                     if(audit_tourism) ledger.write(out);
                     if(writers) match->tourism.writers.write(out,match->game,rules.compete);
+                    if(parity>=0) for(int j=0;j<majors;++j) {
+                        auto& g=match->game;
+                        out<<','<<g.world.starts[j]<<','<<g.navigator(j).embark
+                           <<','<<match->tourism.merchant(j).first<<','<<g.players[j].known.count();
+                    }
                     if(pool_mode) out<<','<<match->tourism.writers.second;
                     if(first) {
                         out<<','<<selection.action;
@@ -490,6 +509,8 @@ int main(int argc,char** argv) try {
     if(trade) TradeRoute::header(std::cout);
     if(audit_tourism) TourismLog::header(std::cout);
     if(writers) WriterRace::header(std::cout);
+    if(parity>=0) for(int j=0;j<majors;++j)
+        for(auto key:{"spawn","embark","route","known"}) std::cout<<','<<key<<j;
     if(pool_mode) std::cout<<",writer_second";
     if(first) {
         std::cout<<",first_action";

@@ -49,10 +49,10 @@ struct TradeRoute {
     std::array<int,majors> duration{}, base{}, extra{};
 
     // Engine settles a lost link. Reveal neither hidden owner nor terrain to the planner.
-    void advance(const Game& g,TradeMode mode,int output,std::array<int,majors>& pressure) {
-        const auto& v=g.players[0];
+    void advance(const Game& g,TradeMode mode,int output,std::array<int,majors>& pressure,int seat=0) {
+        const auto& v=g.players[seat];
         if(route.partner>=0 && (v.eliminated || v.wars[route.partner] ||
-           g.world.tiles[route.origin].owner!=0 ||
+           g.world.tiles[route.origin].owner!=seat ||
            g.world.tiles[route.destination].owner!=route.partner)) route={};
         if(route.partner<0) {
             route=choose_route(v);
