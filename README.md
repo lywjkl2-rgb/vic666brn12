@@ -4,6 +4,16 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 26 · 관광이 일곱 문명에 닿으면?
+
+**75턴부터 우리와 모든 생존 문명 사이에 관광을 전달하자 평균 진척률은 13.03%에서 45.16%로 올랐습니다.** 같은 지도 9,995쌍에서 각 판의 외국인 관광객 수를 필요 인원으로 나눠 비교했습니다. 새 지도 10,000개에서 문화 단독 승리는 2판(0.02%)이었습니다.
+
+![가상 관광 확대의 시작 시점별 결과. 기준과 100턴 확대는 0승, 75턴 확대는 2승, 첫 턴 확대는 7승입니다.](research/step-26-timing.png)
+
+관광을 전달할 수 있는 범위만 바꿨습니다. 시야와 실제 접촉 수는 그대로이며 항해나 실전 승률은 아직 검증하지 않았습니다.
+
+[연구일지와 그림 5장](research/step-26.md) · [시드별 보고서](research/step-26.html) · [집계](research/step-26.json) · [실험 도구](tools/reach.py)
+
 ## Step 25 · 문화와 관광객을 분리했습니다
 
 **우리 외국인 관광객 수가 다른 모든 생존 문명의 국내 관광객 수를 넘어야 문화 승리입니다.** 새 모형은 접촉한 문명별로 관광을 누적합니다. 저서·유물·해안 시설의 획득과 관광객 환산율은 아직 실전 검증 전입니다.
@@ -242,14 +252,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make tourism
+make reach
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/tourism.py
+py -3 tools/reach.py
 ```
 
-기본 실행은 CPU 1스레드로 지도 50개에서 두 관광 조건 및 구형 대조군을 합쳐 총 125판을 진행합니다. 결과는 `out/tourism/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 25 연구일지](research/step-25.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-25.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 24부터 순서대로 `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드로 지도 50개에서 네 가지 관광 전달 조건을 한 번씩 적용해 총 200판을 진행합니다. 결과는 `out/reach/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 26 연구일지](research/step-26.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-26.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 25부터 순서대로 `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.

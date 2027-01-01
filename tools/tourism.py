@@ -55,7 +55,7 @@ def prepare(folder,threads,full):
     return runs
 
 
-def verify(r,arm):
+def verify(r,arm,*,reach_from=0):
     def require(ok):
         if not ok:
             raise ValueError(f"Inconsistent tourism in {arm} on {r['seed']}")
@@ -69,7 +69,8 @@ def verify(r,arm):
         require(0<=mask<2**N and not mask & (1<<i))
         for j in range(N):
             value=r[f"pressure{i}_{j}"]
-            require(value>=0 and (not value or mask & (1<<j)))
+            extra=0<reach_from<=r["turn"] and (i==0)!=(j==0)
+            require(value>=0 and (not value or mask & (1<<j) or extra))
             require(bool(mask & (1<<j))==bool(r[f"met{j}"] & (1<<i)))
             if i==0 and arm=="Z":
                 require(value==0)
@@ -118,8 +119,8 @@ def average(rows,keys):
     return {k:round(mean(r[k] for r in rows),5) if rows else None for k in keys}
 
 
-def analyze(rows,arm):
-    qualified=[verify(r,arm) for r in rows]
+def analyze(rows,arm,*,reach_from=0):
+    qualified=[verify(r,arm,reach_from=reach_from) for r in rows]
     at100=[r for r in rows if r["culture100"]]
     end=[r for r in rows if r["alive0"] and r["target0"]]
     nearest=max(end,key=lambda r:r["foreign0"]/r["target0"],default=None)

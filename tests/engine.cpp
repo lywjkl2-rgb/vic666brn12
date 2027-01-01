@@ -310,6 +310,68 @@ void replay_and_population() {
     CHECK(orders.size()==5);
 }
 
+void tourism_links() {
+    Tourism t;
+    t.alive.set(0).set(1).set(2);
+    t.met[0].set(1);
+    t.met[1].set(0);
+    t.sources[0].writing=15;
+    t.sources[1].artifacts=7;
+    t.sources[2].coast=4;
+    t.sources[3].coast=9; // eliminated
+    t.resolve({},TourismMode::Normal);
+    CHECK(t.pressure[0][1]==15 && t.pressure[0][2]==0);
+    t.resolve({},TourismMode::Normal,true);
+    CHECK(t.pressure[0][1]==30 && t.pressure[1][0]==14);
+    CHECK(t.pressure[0][2]==15 && t.pressure[2][0]==4);
+    CHECK(t.pressure[1][2]==0 && t.pressure[2][1]==0);
+    CHECK(!t.pressure[0][3] && !t.pressure[3][0] && !t.pressure[0][0]);
+    CHECK(!t.met[0][2] && !t.met[2][0]);
+    t.met[0].set(2);
+    t.met[2].set(0);
+    t.resolve({},TourismMode::Normal,true);
+    CHECK(t.pressure[0][2]==30 && t.pressure[2][0]==8);
+}
+
+void tourism_onset() {
+    auto g=std::make_unique<Game>(13);
+    g->conflict.industry.resize(cells);
+    for(auto& v:g->players) {
+        auto& c=g->conflict.industry[v.home];
+        c.theatre=true;
+        c.writing_age=16;
+        v.visible.reset();
+        v.rivals.clear();
+    }
+    Tourism t;
+    g->round=74;
+    t.advance(*g,TourismMode::Normal,75);
+    CHECK(t.pressure[0][1]==0 && !t.met[0].any());
+    g->round=75;
+    t.advance(*g,TourismMode::Normal,75);
+    CHECK(t.pressure[0][1]==2 && t.pressure[1][0]==2 && !t.met[0].any());
+    CHECK(!t.pressure[1][2]);
+}
+
+void reach_visibility() {
+    auto t=std::make_unique<Campaign>(2100000,Focus::Culture,true,0,Rules{.tourism=TourismMode::Normal});
+    auto r=std::make_unique<Campaign>(2100000,Focus::Culture,true,0,Rules{.tourism=TourismMode::Normal,.reach_from=75});
+    std::array<std::array<int,majors>,majors> extra{};
+    for(int turn=1;turn<=200;++turn) {
+        auto a=t->step(200),b=r->step(200);
+        CHECK(t->game.players==r->game.players && t->game.conflict.industry==r->game.conflict.industry);
+        CHECK(t->tourism.met==r->tourism.met && t->tourism.sources==r->tourism.sources);
+        const auto& s=t->tourism;
+        for(int i=0;i<majors;++i) for(int j=0;j<majors;++j) {
+            if(turn>=75 && s.alive[i] && s.alive[j] && !s.met[i][j] && (i==0)!=(j==0))
+                extra[i][j]+=s.sources[i].total();
+            CHECK(s.pressure[i][j]+extra[i][j]==r->tourism.pressure[i][j]);
+        }
+        if(a.reason!=Finish::Running || b.reason!=Finish::Running) break;
+    }
+    CHECK(r->tourism.foreign[0]>t->tourism.foreign[0]);
+}
+
 void tourist_race() {
     Tourism t;
     t.alive.set(0).set(1).set(2);
@@ -1666,6 +1728,9 @@ int main() {
     rotation_and_audit();
     study_fog();
     study_controls();
+    tourism_links();
+    tourism_onset();
+    reach_visibility();
     tourist_race();
     tourist_visibility();
     tourist_sources();
@@ -1685,5 +1750,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"56 suites passed: tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"59 suites passed: tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

@@ -62,7 +62,7 @@ struct Tourism {
             if(v.visible[p]) meet(v.memory[p].owner);
     }
 
-    void resolve(const Counts& culture, TourismMode mode) {
+    void resolve(const Counts& culture, TourismMode mode, bool expand_home=false) {
         domestic.fill(0);
         foreign.fill(0);
         target.fill(0);
@@ -70,7 +70,9 @@ struct Tourism {
             domestic[i]=culture[i]/culture_per_resident;
         for(int i=0;i<majors;++i) if(alive[i]) {
             int output=(i==0 && mode==TourismMode::MuteHome)?0:sources[i].total();
-            for(int j=0;j<majors;++j) if(i!=j && alive[j] && met[i][j]) {
+            for(int j=0;j<majors;++j) if(i!=j && alive[j]) {
+                // The extra route exists solely for scoring. Never write met[].
+                if(!met[i][j] && !(expand_home && (i==0 || j==0))) continue;
                 pressure[i][j]+=output;
                 int visitors=pressure[i][j]/tourism_per_visitor;
                 foreign[i]+=visitors;
@@ -85,7 +87,7 @@ struct Tourism {
 
     bool won(int i) const { return alive[i] && target[i]>0 && foreign[i]>=target[i]; }
 
-    void advance(Game& g,TourismMode mode) {
+    void advance(Game& g,TourismMode mode,int reach_from=0) {
         Counts culture{};
         alive.reset();
         sources.fill({});
@@ -98,7 +100,7 @@ struct Tourism {
             for(int p:v.cities) collect(g.conflict.industry[p],v.knowledge,a);
             a.coast=coastal_tourism(v);
         }
-        resolve(culture,mode);
+        resolve(culture,mode,reach_from>0 && g.round>=reach_from);
         if(g.round==100 && alive[0])
             hundred={culture[0],sources[0].writing,sources[0].artifacts,sources[0].coast,
                      int((met[0]&alive).count()),domestic[0],foreign[0],target[0]};

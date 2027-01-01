@@ -1,0 +1,1336 @@
+{
+  "version": "Frontier Lab 0.26",
+  "full": true,
+  "threads": 4,
+  "batches": {
+    "anchor": {
+      "runs": {
+        "T": {
+          "games": 2000,
+          "win": 0,
+          "draw": 0,
+          "loss": 2000,
+          "timeout": 0,
+          "win_pct": 0.0,
+          "global_endings": {
+            "science": 1896,
+            "draw": 104
+          },
+          "mean": {
+            "turn": 135.8995,
+            "survived": 0.9995,
+            "cities": 6.517,
+            "battles": 60.379,
+            "treaties": 3.1435,
+            "threats_seen": 0.8005
+          },
+          "engine_seconds": 3.33598,
+          "games_per_second": 599.5,
+          "csv_sha256": "dfb9ab9a2aea9ee95ea9342cb0f9dbfd12e3f75d0cd4a8be862d1cbead7b7a3d",
+          "seed": 2100000
+        },
+        "R75": {
+          "games": 2000,
+          "win": 1,
+          "draw": 0,
+          "loss": 1999,
+          "timeout": 0,
+          "win_pct": 0.05,
+          "global_endings": {
+            "science": 1895,
+            "draw": 104,
+            "culture": 1
+          },
+          "mean": {
+            "turn": 135.898,
+            "survived": 0.9995,
+            "cities": 6.517,
+            "battles": 60.378,
+            "treaties": 3.143,
+            "threats_seen": 0.8005
+          },
+          "engine_seconds": 3.47617,
+          "games_per_second": 575.3,
+          "csv_sha256": "8b399c86ad5e97acc733b75c9a5152a8f2d31fafd2172902cbba3a695de5ccbe",
+          "seed": 2100000
+        },
+        "R100": {
+          "games": 2000,
+          "win": 0,
+          "draw": 0,
+          "loss": 2000,
+          "timeout": 0,
+          "win_pct": 0.0,
+          "global_endings": {
+            "science": 1896,
+            "draw": 104
+          },
+          "mean": {
+            "turn": 135.8995,
+            "survived": 0.9995,
+            "cities": 6.517,
+            "battles": 60.379,
+            "treaties": 3.1435,
+            "threats_seen": 0.8005
+          },
+          "engine_seconds": 3.42374,
+          "games_per_second": 584.2,
+          "csv_sha256": "0db4bee715c9e640e0e42273f7c38c832adf8ea08bafc91252b11553004760a9",
+          "seed": 2100000
+        },
+        "R1": {
+          "games": 2000,
+          "win": 3,
+          "draw": 1,
+          "loss": 1996,
+          "timeout": 0,
+          "win_pct": 0.15,
+          "global_endings": {
+            "science": 1893,
+            "draw": 104,
+            "culture": 3
+          },
+          "mean": {
+            "turn": 135.891,
+            "survived": 0.9995,
+            "cities": 6.517,
+            "battles": 60.371,
+            "treaties": 3.142,
+            "threats_seen": 0.8005
+          },
+          "engine_seconds": 3.43251,
+          "games_per_second": 582.7,
+          "csv_sha256": "4be97c7298e36ad04d1daa5f95435e942e368384af3ca7f6a9246a124ccd9456",
+          "seed": 2100000
+        }
+      },
+      "groups": {
+        "T": {
+          "n": 2000,
+          "endings": {
+            "opponent": 1896,
+            "others_tied": 104
+          },
+          "eligible": 0,
+          "any_eligible": 0,
+          "own_culture": 0,
+          "eliminated": 1,
+          "n100": 1999,
+          "at100": {
+            "culture100": 2536.53977,
+            "writing100": 43.11956,
+            "artifacts100": 30.68284,
+            "coast100": 0.04002,
+            "met100": 1.95148,
+            "domestic100": 49.28914,
+            "foreign100": 2.50025,
+            "target100": 52.82841
+          },
+          "active100": [
+            1998,
+            1996,
+            9
+          ],
+          "contacts100": [
+            110,
+            495,
+            776,
+            618,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survivors": 1999,
+          "end": {
+            "culture": 4434.28464,
+            "domestic0": 81.78089,
+            "foreign0": 11.55328,
+            "target0": 89.30415
+          },
+          "at_least_2500": 1988,
+          "positive": 1945,
+          "contacts_end": [
+            42,
+            233,
+            652,
+            1072,
+            0,
+            0,
+            0,
+            0
+          ],
+          "closest": 2100369,
+          "successes": []
+        },
+        "R75": {
+          "n": 2000,
+          "endings": {
+            "opponent": 1895,
+            "others_tied": 104,
+            "win": 1
+          },
+          "eligible": 1,
+          "any_eligible": 1,
+          "own_culture": 1,
+          "eliminated": 1,
+          "n100": 1999,
+          "at100": {
+            "culture100": 2536.53977,
+            "writing100": 43.11956,
+            "artifacts100": 30.68284,
+            "coast100": 0.04002,
+            "met100": 1.95148,
+            "domestic100": 47.22061,
+            "foreign100": 8.27564,
+            "target100": 51.95198
+          },
+          "active100": [
+            1998,
+            1996,
+            9
+          ],
+          "contacts100": [
+            110,
+            495,
+            776,
+            618,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survivors": 1999,
+          "end": {
+            "culture": 4434.15258,
+            "domestic0": 67.4032,
+            "foreign0": 38.15358,
+            "target0": 85.2076
+          },
+          "at_least_2500": 1988,
+          "positive": 1998,
+          "contacts_end": [
+            42,
+            233,
+            652,
+            1072,
+            0,
+            0,
+            0,
+            0
+          ],
+          "closest": 2100369,
+          "successes": [
+            2100369
+          ]
+        },
+        "R100": {
+          "n": 2000,
+          "endings": {
+            "opponent": 1896,
+            "others_tied": 104
+          },
+          "eligible": 0,
+          "any_eligible": 0,
+          "own_culture": 0,
+          "eliminated": 1,
+          "n100": 1999,
+          "at100": {
+            "culture100": 2536.53977,
+            "writing100": 43.11956,
+            "artifacts100": 30.68284,
+            "coast100": 0.04002,
+            "met100": 1.95148,
+            "domestic100": 49.28914,
+            "foreign100": 2.50025,
+            "target100": 52.82841
+          },
+          "active100": [
+            1998,
+            1996,
+            9
+          ],
+          "contacts100": [
+            110,
+            495,
+            776,
+            618,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survivors": 1999,
+          "end": {
+            "culture": 4434.28464,
+            "domestic0": 71.58929,
+            "foreign0": 30.10005,
+            "target0": 86.37569
+          },
+          "at_least_2500": 1988,
+          "positive": 1998,
+          "contacts_end": [
+            42,
+            233,
+            652,
+            1072,
+            0,
+            0,
+            0,
+            0
+          ],
+          "closest": 2100369,
+          "successes": []
+        },
+        "R1": {
+          "n": 2000,
+          "endings": {
+            "opponent": 1893,
+            "others_tied": 103,
+            "win": 3,
+            "shared": 1
+          },
+          "eligible": 4,
+          "any_eligible": 4,
+          "own_culture": 3,
+          "eliminated": 1,
+          "n100": 1999,
+          "at100": {
+            "culture100": 2536.53977,
+            "writing100": 43.11956,
+            "artifacts100": 30.68284,
+            "coast100": 0.04002,
+            "met100": 1.95148,
+            "domestic100": 46.05703,
+            "foreign100": 11.34267,
+            "target100": 51.49975
+          },
+          "active100": [
+            1998,
+            1996,
+            9
+          ],
+          "contacts100": [
+            110,
+            495,
+            776,
+            618,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survivors": 1999,
+          "end": {
+            "culture": 4433.56028,
+            "domestic0": 65.81241,
+            "foreign0": 40.73087,
+            "target0": 84.82341
+          },
+          "at_least_2500": 1988,
+          "positive": 1998,
+          "contacts_end": [
+            42,
+            233,
+            652,
+            1072,
+            0,
+            0,
+            0,
+            0
+          ],
+          "closest": 2100369,
+          "successes": [
+            2100369,
+            2101194,
+            2101212,
+            2101762
+          ]
+        }
+      },
+      "comparisons": {
+        "R75": {
+          "end": {
+            "n": 1999,
+            "baseline": {
+              "visitors": 11.553277,
+              "target": 89.304152,
+              "domestic": 81.78089,
+              "shortfall": 77.750875,
+              "percent": 12.941594
+            },
+            "expanded": {
+              "visitors": 38.153577,
+              "target": 85.207604,
+              "domestic": 67.403202,
+              "shortfall": 47.054027,
+              "percent": 45.056891
+            },
+            "difference": {
+              "visitors": 26.6003,
+              "target": -4.096548,
+              "domestic": -14.377689,
+              "shortfall": -30.696848,
+              "percent": 32.115297
+            },
+            "ci95": [
+              31.653351,
+              32.577242
+            ],
+            "higher": 1998,
+            "lower": 0
+          },
+          "at100": {
+            "n": 1999,
+            "baseline": {
+              "visitors": 2.50025,
+              "target": 52.828414,
+              "domestic": 49.289145,
+              "shortfall": 50.328164,
+              "percent": 4.768202
+            },
+            "expanded": {
+              "visitors": 8.275638,
+              "target": 51.951976,
+              "domestic": 47.22061,
+              "shortfall": 43.676338,
+              "percent": 16.094588
+            },
+            "difference": {
+              "visitors": 5.775388,
+              "target": -0.876438,
+              "domestic": -2.068534,
+              "shortfall": -6.651826,
+              "percent": 11.326386
+            },
+            "ci95": [
+              11.087349,
+              11.565423
+            ],
+            "higher": 1875,
+            "lower": 0
+          },
+          "same_turn": {
+            "n": 1998,
+            "baseline": {
+              "visitors": 11.542042,
+              "target": 89.302803,
+              "domestic": 81.759259,
+              "shortfall": 77.760761,
+              "percent": 12.929575
+            },
+            "expanded": {
+              "visitors": 38.134134,
+              "target": 85.211712,
+              "domestic": 67.383383,
+              "shortfall": 47.077578,
+              "percent": 45.029392
+            },
+            "difference": {
+              "visitors": 26.592092,
+              "target": -4.091091,
+              "domestic": -14.375876,
+              "shortfall": -30.683183,
+              "percent": 32.099817
+            },
+            "ci95": [
+              31.638638,
+              32.560996
+            ],
+            "higher": 1997,
+            "lower": 0
+          },
+          "changed_turn": 1,
+          "wins": {
+            "win_difference_pp": 0.05,
+            "approx_95_half_width_pp": 0.098,
+            "only_first": 1,
+            "only_second": 0
+          }
+        },
+        "R100": {
+          "end": {
+            "n": 1999,
+            "baseline": {
+              "visitors": 11.553277,
+              "target": 89.304152,
+              "domestic": 81.78089,
+              "shortfall": 77.750875,
+              "percent": 12.941594
+            },
+            "expanded": {
+              "visitors": 30.10005,
+              "target": 86.375688,
+              "domestic": 71.589295,
+              "shortfall": 56.275638,
+              "percent": 34.90798
+            },
+            "difference": {
+              "visitors": 18.546773,
+              "target": -2.928464,
+              "domestic": -10.191596,
+              "shortfall": -21.475238,
+              "percent": 21.966386
+            },
+            "ci95": [
+              21.61872,
+              22.314052
+            ],
+            "higher": 1991,
+            "lower": 0
+          },
+          "at100": {
+            "n": 1999,
+            "baseline": {
+              "visitors": 2.50025,
+              "target": 52.828414,
+              "domestic": 49.289145,
+              "shortfall": 50.328164,
+              "percent": 4.768202
+            },
+            "expanded": {
+              "visitors": 2.50025,
+              "target": 52.828414,
+              "domestic": 49.289145,
+              "shortfall": 50.328164,
+              "percent": 4.768202
+            },
+            "difference": {
+              "visitors": 0,
+              "target": 0,
+              "domestic": 0,
+              "shortfall": 0,
+              "percent": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "higher": 0,
+            "lower": 0
+          },
+          "same_turn": {
+            "n": 1999,
+            "baseline": {
+              "visitors": 11.553277,
+              "target": 89.304152,
+              "domestic": 81.78089,
+              "shortfall": 77.750875,
+              "percent": 12.941594
+            },
+            "expanded": {
+              "visitors": 30.10005,
+              "target": 86.375688,
+              "domestic": 71.589295,
+              "shortfall": 56.275638,
+              "percent": 34.90798
+            },
+            "difference": {
+              "visitors": 18.546773,
+              "target": -2.928464,
+              "domestic": -10.191596,
+              "shortfall": -21.475238,
+              "percent": 21.966386
+            },
+            "ci95": [
+              21.61872,
+              22.314052
+            ],
+            "higher": 1991,
+            "lower": 0
+          },
+          "changed_turn": 0,
+          "wins": {
+            "win_difference_pp": 0,
+            "approx_95_half_width_pp": 0.0,
+            "only_first": 0,
+            "only_second": 0
+          }
+        },
+        "R1": {
+          "end": {
+            "n": 1999,
+            "baseline": {
+              "visitors": 11.553277,
+              "target": 89.304152,
+              "domestic": 81.78089,
+              "shortfall": 77.750875,
+              "percent": 12.941594
+            },
+            "expanded": {
+              "visitors": 40.730865,
+              "target": 84.823412,
+              "domestic": 65.812406,
+              "shortfall": 44.094547,
+              "percent": 48.376383
+            },
+            "difference": {
+              "visitors": 29.177589,
+              "target": -4.48074,
+              "domestic": -15.968484,
+              "shortfall": -33.656328,
+              "percent": 35.434788
+            },
+            "ci95": [
+              34.939185,
+              35.930392
+            ],
+            "higher": 1998,
+            "lower": 0
+          },
+          "at100": {
+            "n": 1999,
+            "baseline": {
+              "visitors": 2.50025,
+              "target": 52.828414,
+              "domestic": 49.289145,
+              "shortfall": 50.328164,
+              "percent": 4.768202
+            },
+            "expanded": {
+              "visitors": 11.342671,
+              "target": 51.49975,
+              "domestic": 46.057029,
+              "shortfall": 40.157079,
+              "percent": 22.302174
+            },
+            "difference": {
+              "visitors": 8.842421,
+              "target": -1.328664,
+              "domestic": -3.232116,
+              "shortfall": -10.171086,
+              "percent": 17.533972
+            },
+            "ci95": [
+              17.212564,
+              17.85538
+            ],
+            "higher": 1959,
+            "lower": 0
+          },
+          "same_turn": {
+            "n": 1996,
+            "baseline": {
+              "visitors": 11.537575,
+              "target": 89.314128,
+              "domestic": 81.718938,
+              "shortfall": 77.776553,
+              "percent": 12.922006
+            },
+            "expanded": {
+              "visitors": 40.686874,
+              "target": 84.847194,
+              "domestic": 65.759519,
+              "shortfall": 44.160822,
+              "percent": 48.29673
+            },
+            "difference": {
+              "visitors": 29.149299,
+              "target": -4.466934,
+              "domestic": -15.959419,
+              "shortfall": -33.615731,
+              "percent": 35.374724
+            },
+            "ci95": [
+              34.883217,
+              35.866231
+            ],
+            "higher": 1995,
+            "lower": 0
+          },
+          "changed_turn": 3,
+          "wins": {
+            "win_difference_pp": 0.15,
+            "approx_95_half_width_pp": 0.1697,
+            "only_first": 3,
+            "only_second": 0
+          }
+        }
+      }
+    },
+    "fresh": {
+      "runs": {
+        "T": {
+          "games": 10000,
+          "win": 0,
+          "draw": 0,
+          "loss": 10000,
+          "timeout": 0,
+          "win_pct": 0.0,
+          "global_endings": {
+            "science": 9468,
+            "draw": 532
+          },
+          "mean": {
+            "turn": 135.7657,
+            "survived": 0.9995,
+            "cities": 6.4974,
+            "battles": 61.0994,
+            "treaties": 3.131,
+            "threats_seen": 0.7957
+          },
+          "engine_seconds": 15.6536,
+          "games_per_second": 638.8,
+          "csv_sha256": "87b257072c00bd68c4224f5725129afc40480026ea929bc9bc834b4a7011fd27",
+          "seed": 4200000
+        },
+        "R75": {
+          "games": 10000,
+          "win": 2,
+          "draw": 0,
+          "loss": 9998,
+          "timeout": 0,
+          "win_pct": 0.02,
+          "global_endings": {
+            "science": 9466,
+            "draw": 532,
+            "culture": 2
+          },
+          "mean": {
+            "turn": 135.7638,
+            "survived": 0.9995,
+            "cities": 6.4974,
+            "battles": 61.0966,
+            "treaties": 3.1308,
+            "threats_seen": 0.7957
+          },
+          "engine_seconds": 19.9354,
+          "games_per_second": 501.6,
+          "csv_sha256": "de7144e372409e30f784e5e545a7ab53d57317b588b723f06da0072cfd15b30e",
+          "seed": 4200000
+        },
+        "R100": {
+          "games": 10000,
+          "win": 0,
+          "draw": 0,
+          "loss": 10000,
+          "timeout": 0,
+          "win_pct": 0.0,
+          "global_endings": {
+            "science": 9468,
+            "draw": 532
+          },
+          "mean": {
+            "turn": 135.7657,
+            "survived": 0.9995,
+            "cities": 6.4974,
+            "battles": 61.0994,
+            "treaties": 3.131,
+            "threats_seen": 0.7957
+          },
+          "engine_seconds": 20.2808,
+          "games_per_second": 493.1,
+          "csv_sha256": "780769fc7a3c9eb2dc4c3487c4f4f0d19635900e071748e38b7cdfab9eff6e89",
+          "seed": 4200000
+        },
+        "R1": {
+          "games": 10000,
+          "win": 7,
+          "draw": 1,
+          "loss": 9992,
+          "timeout": 0,
+          "win_pct": 0.07,
+          "global_endings": {
+            "science": 9461,
+            "draw": 532,
+            "culture": 7
+          },
+          "mean": {
+            "turn": 135.7617,
+            "survived": 0.9995,
+            "cities": 6.4973,
+            "battles": 61.0946,
+            "treaties": 3.1307,
+            "threats_seen": 0.7957
+          },
+          "engine_seconds": 18.7667,
+          "games_per_second": 532.9,
+          "csv_sha256": "cac6495ccf4faeb0d3c3874084ca043c5029750a2500a49b22de2620c1e0b7e6",
+          "seed": 4200000
+        }
+      },
+      "groups": {
+        "T": {
+          "n": 10000,
+          "endings": {
+            "opponent": 9468,
+            "others_tied": 532
+          },
+          "eligible": 0,
+          "any_eligible": 0,
+          "own_culture": 0,
+          "eliminated": 5,
+          "n100": 9996,
+          "at100": {
+            "culture100": 2542.29922,
+            "writing100": 43.26751,
+            "artifacts100": 30.94748,
+            "coast100": 0.03241,
+            "met100": 1.95298,
+            "domestic100": 49.42367,
+            "foreign100": 2.5116,
+            "target100": 52.80882
+          },
+          "active100": [
+            9993,
+            9963,
+            49
+          ],
+          "contacts100": [
+            470,
+            2541,
+            3974,
+            3011,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survivors": 9995,
+          "end": {
+            "culture": 4432.45493,
+            "domestic0": 81.78149,
+            "foreign0": 11.5901,
+            "target0": 89.16428
+          },
+          "at_least_2500": 9929,
+          "positive": 9786,
+          "contacts_end": [
+            156,
+            1217,
+            3249,
+            5373,
+            0,
+            0,
+            0,
+            0
+          ],
+          "closest": 4200212,
+          "successes": []
+        },
+        "R75": {
+          "n": 10000,
+          "endings": {
+            "opponent": 9466,
+            "others_tied": 532,
+            "win": 2
+          },
+          "eligible": 2,
+          "any_eligible": 2,
+          "own_culture": 2,
+          "eliminated": 5,
+          "n100": 9996,
+          "at100": {
+            "culture100": 2542.29922,
+            "writing100": 43.26751,
+            "artifacts100": 30.94748,
+            "coast100": 0.03241,
+            "met100": 1.95298,
+            "domestic100": 47.33453,
+            "foreign100": 8.34274,
+            "target100": 51.92897
+          },
+          "active100": [
+            9993,
+            9963,
+            49
+          ],
+          "contacts100": [
+            470,
+            2541,
+            3974,
+            3011,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survivors": 9995,
+          "end": {
+            "culture": 4432.31106,
+            "domestic0": 67.42001,
+            "foreign0": 38.18249,
+            "target0": 85.07384
+          },
+          "at_least_2500": 9929,
+          "positive": 9980,
+          "contacts_end": [
+            156,
+            1217,
+            3249,
+            5373,
+            0,
+            0,
+            0,
+            0
+          ],
+          "closest": 4200227,
+          "successes": [
+            4200227,
+            4208504
+          ]
+        },
+        "R100": {
+          "n": 10000,
+          "endings": {
+            "opponent": 9468,
+            "others_tied": 532
+          },
+          "eligible": 0,
+          "any_eligible": 0,
+          "own_culture": 0,
+          "eliminated": 5,
+          "n100": 9996,
+          "at100": {
+            "culture100": 2542.29922,
+            "writing100": 43.26751,
+            "artifacts100": 30.94748,
+            "coast100": 0.03241,
+            "met100": 1.95298,
+            "domestic100": 49.42367,
+            "foreign100": 2.5116,
+            "target100": 52.80882
+          },
+          "active100": [
+            9993,
+            9963,
+            49
+          ],
+          "contacts100": [
+            470,
+            2541,
+            3974,
+            3011,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survivors": 9995,
+          "end": {
+            "culture": 4432.45493,
+            "domestic0": 71.64912,
+            "foreign0": 30.04832,
+            "target0": 86.26423
+          },
+          "at_least_2500": 9929,
+          "positive": 9980,
+          "contacts_end": [
+            156,
+            1217,
+            3249,
+            5373,
+            0,
+            0,
+            0,
+            0
+          ],
+          "closest": 4208504,
+          "successes": []
+        },
+        "R1": {
+          "n": 10000,
+          "endings": {
+            "opponent": 9461,
+            "others_tied": 531,
+            "win": 7,
+            "shared": 1
+          },
+          "eligible": 8,
+          "any_eligible": 8,
+          "own_culture": 7,
+          "eliminated": 5,
+          "n100": 9996,
+          "at100": {
+            "culture100": 2542.29922,
+            "writing100": 43.26751,
+            "artifacts100": 30.94748,
+            "coast100": 0.03241,
+            "met100": 1.95298,
+            "domestic100": 46.18547,
+            "foreign100": 11.43107,
+            "target100": 51.47249
+          },
+          "active100": [
+            9993,
+            9963,
+            49
+          ],
+          "contacts100": [
+            470,
+            2541,
+            3974,
+            3011,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survivors": 9995,
+          "end": {
+            "culture": 4432.14137,
+            "domestic0": 65.86913,
+            "foreign0": 40.88324,
+            "target0": 84.67904
+          },
+          "at_least_2500": 9929,
+          "positive": 9980,
+          "contacts_end": [
+            156,
+            1217,
+            3249,
+            5373,
+            0,
+            0,
+            0,
+            0
+          ],
+          "closest": 4208504,
+          "successes": [
+            4200227,
+            4200416,
+            4200820,
+            4204435,
+            4205967,
+            4208020,
+            4208504,
+            4209910
+          ]
+        }
+      },
+      "comparisons": {
+        "R75": {
+          "end": {
+            "n": 9995,
+            "baseline": {
+              "visitors": 11.590095,
+              "target": 89.164282,
+              "domestic": 81.781491,
+              "shortfall": 77.574187,
+              "percent": 13.030682
+            },
+            "expanded": {
+              "visitors": 38.182491,
+              "target": 85.073837,
+              "domestic": 67.42001,
+              "shortfall": 46.891446,
+              "percent": 45.159173
+            },
+            "difference": {
+              "visitors": 26.592396,
+              "target": -4.090445,
+              "domestic": -14.361481,
+              "shortfall": -30.682741,
+              "percent": 32.128491
+            },
+            "ci95": [
+              31.924272,
+              32.33271
+            ],
+            "higher": 9975,
+            "lower": 0
+          },
+          "at100": {
+            "n": 9996,
+            "baseline": {
+              "visitors": 2.511605,
+              "target": 52.808824,
+              "domestic": 49.423669,
+              "shortfall": 50.297219,
+              "percent": 4.800642
+            },
+            "expanded": {
+              "visitors": 8.342737,
+              "target": 51.928972,
+              "domestic": 47.334534,
+              "shortfall": 43.586234,
+              "percent": 16.242018
+            },
+            "difference": {
+              "visitors": 5.831132,
+              "target": -0.879852,
+              "domestic": -2.089136,
+              "shortfall": -6.710984,
+              "percent": 11.441376
+            },
+            "ci95": [
+              11.336165,
+              11.546587
+            ],
+            "higher": 9456,
+            "lower": 0
+          },
+          "same_turn": {
+            "n": 9993,
+            "baseline": {
+              "visitors": 11.586811,
+              "target": 89.166116,
+              "domestic": 81.774242,
+              "shortfall": 77.579306,
+              "percent": 13.026268
+            },
+            "expanded": {
+              "visitors": 38.177925,
+              "target": 85.078755,
+              "domestic": 67.41409,
+              "shortfall": 46.900831,
+              "percent": 45.148043
+            },
+            "difference": {
+              "visitors": 26.591114,
+              "target": -4.087361,
+              "domestic": -14.360152,
+              "shortfall": -30.678475,
+              "percent": 32.121775
+            },
+            "ci95": [
+              31.917728,
+              32.325822
+            ],
+            "higher": 9973,
+            "lower": 0
+          },
+          "changed_turn": 2,
+          "wins": {
+            "win_difference_pp": 0.02,
+            "approx_95_half_width_pp": 0.0277,
+            "only_first": 2,
+            "only_second": 0
+          }
+        },
+        "R100": {
+          "end": {
+            "n": 9995,
+            "baseline": {
+              "visitors": 11.590095,
+              "target": 89.164282,
+              "domestic": 81.781491,
+              "shortfall": 77.574187,
+              "percent": 13.030682
+            },
+            "expanded": {
+              "visitors": 30.048324,
+              "target": 86.264232,
+              "domestic": 71.649125,
+              "shortfall": 56.215908,
+              "percent": 34.904258
+            },
+            "difference": {
+              "visitors": 18.458229,
+              "target": -2.90005,
+              "domestic": -10.132366,
+              "shortfall": -21.358279,
+              "percent": 21.873576
+            },
+            "ci95": [
+              21.719412,
+              22.027739
+            ],
+            "higher": 9946,
+            "lower": 0
+          },
+          "at100": {
+            "n": 9996,
+            "baseline": {
+              "visitors": 2.511605,
+              "target": 52.808824,
+              "domestic": 49.423669,
+              "shortfall": 50.297219,
+              "percent": 4.800642
+            },
+            "expanded": {
+              "visitors": 2.511605,
+              "target": 52.808824,
+              "domestic": 49.423669,
+              "shortfall": 50.297219,
+              "percent": 4.800642
+            },
+            "difference": {
+              "visitors": 0,
+              "target": 0,
+              "domestic": 0,
+              "shortfall": 0,
+              "percent": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "higher": 0,
+            "lower": 0
+          },
+          "same_turn": {
+            "n": 9995,
+            "baseline": {
+              "visitors": 11.590095,
+              "target": 89.164282,
+              "domestic": 81.781491,
+              "shortfall": 77.574187,
+              "percent": 13.030682
+            },
+            "expanded": {
+              "visitors": 30.048324,
+              "target": 86.264232,
+              "domestic": 71.649125,
+              "shortfall": 56.215908,
+              "percent": 34.904258
+            },
+            "difference": {
+              "visitors": 18.458229,
+              "target": -2.90005,
+              "domestic": -10.132366,
+              "shortfall": -21.358279,
+              "percent": 21.873576
+            },
+            "ci95": [
+              21.719412,
+              22.027739
+            ],
+            "higher": 9946,
+            "lower": 0
+          },
+          "changed_turn": 0,
+          "wins": {
+            "win_difference_pp": 0,
+            "approx_95_half_width_pp": 0.0,
+            "only_first": 0,
+            "only_second": 0
+          }
+        },
+        "R1": {
+          "end": {
+            "n": 9995,
+            "baseline": {
+              "visitors": 11.590095,
+              "target": 89.164282,
+              "domestic": 81.781491,
+              "shortfall": 77.574187,
+              "percent": 13.030682
+            },
+            "expanded": {
+              "visitors": 40.883242,
+              "target": 84.67904,
+              "domestic": 65.869135,
+              "shortfall": 43.796798,
+              "percent": 48.628332
+            },
+            "difference": {
+              "visitors": 29.293147,
+              "target": -4.485243,
+              "domestic": -15.912356,
+              "shortfall": -33.777389,
+              "percent": 35.59765
+            },
+            "ci95": [
+              35.378661,
+              35.816638
+            ],
+            "higher": 9980,
+            "lower": 0
+          },
+          "at100": {
+            "n": 9996,
+            "baseline": {
+              "visitors": 2.511605,
+              "target": 52.808824,
+              "domestic": 49.423669,
+              "shortfall": 50.297219,
+              "percent": 4.800642
+            },
+            "expanded": {
+              "visitors": 11.431072,
+              "target": 51.472489,
+              "domestic": 46.185474,
+              "shortfall": 40.041417,
+              "percent": 22.472332
+            },
+            "difference": {
+              "visitors": 8.919468,
+              "target": -1.336335,
+              "domestic": -3.238195,
+              "shortfall": -10.255802,
+              "percent": 17.67169
+            },
+            "ci95": [
+              17.52896,
+              17.81442
+            ],
+            "higher": 9826,
+            "lower": 0
+          },
+          "same_turn": {
+            "n": 9988,
+            "baseline": {
+              "visitors": 11.580396,
+              "target": 89.171005,
+              "domestic": 81.757008,
+              "shortfall": 77.590609,
+              "percent": 13.017502
+            },
+            "expanded": {
+              "visitors": 40.865639,
+              "target": 84.692932,
+              "domestic": 65.847717,
+              "shortfall": 43.827493,
+              "percent": 48.591045
+            },
+            "difference": {
+              "visitors": 29.285242,
+              "target": -4.478074,
+              "domestic": -15.909291,
+              "shortfall": -33.763116,
+              "percent": 35.573543
+            },
+            "ci95": [
+              35.355169,
+              35.791916
+            ],
+            "higher": 9973,
+            "lower": 0
+          },
+          "changed_turn": 7,
+          "wins": {
+            "win_difference_pp": 0.07,
+            "approx_95_half_width_pp": 0.0518,
+            "only_first": 7,
+            "only_second": 0
+          }
+        }
+      }
+    }
+  },
+  "start": {
+    "T": 0,
+    "R75": 75,
+    "R100": 100,
+    "R1": 1
+  },
+  "baseline": {
+    "source": "step-20",
+    "arm": "B",
+    "plan": {
+      "declare_at": 5,
+      "recruit_at": 4,
+      "reserve": 19,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 0,
+      "opening": 1
+    },
+    "bonus": 0,
+    "societies": true,
+    "truces": true,
+    "rotation": 0,
+    "limit": 200,
+    "priority": [
+      16,
+      60
+    ],
+    "joint": "all",
+    "culture_pct": 100
+  },
+  "resident": 50,
+  "visitor": 800,
+  "games": 48000,
+  "engine_seconds": 88.3049
+}

@@ -114,7 +114,10 @@ int main(int argc,char** argv) try {
     bool once=argc>1 && std::string_view(argv[1])=="once";
     bool culture_log=argc>1 && std::string_view(argv[1])=="culture";
     bool mute=argc>1 && std::string_view(argv[1])=="tourism-zero";
-    bool tourism=mute || (argc>1 && std::string_view(argv[1])=="tourism");
+    // A diagnostic onset only. This never changes contact or the policy's view.
+    std::string_view mode=argc>1?argv[1]:"";
+    int reach=mode.starts_with("reach-")?number(mode.substr(6),1,200):0;
+    bool tourism=reach || mute || (argc>1 && std::string_view(argv[1])=="tourism");
     bool follow=tourism || culture_log || once || (argc>1 && std::string_view(argv[1])=="follow");
     bool declare=follow || (argc>1 && std::string_view(argv[1])=="declare");
     bool gates=declare || (argc>1 && std::string_view(argv[1])=="gates");
@@ -134,6 +137,7 @@ int main(int argc,char** argv) try {
     bool campaign=arena || search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
     if(campaign) { argc--; argv++; }
     Rules rules;
+    rules.reach_from=reach;
     if(tourism) rules.tourism=mute?TourismMode::MuteHome:TourismMode::Normal;
     int view_turn=0;
     Window window;
