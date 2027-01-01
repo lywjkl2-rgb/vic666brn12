@@ -49,17 +49,31 @@ struct OutbreakLog {
 struct DeclarationLog {
     int opportunity=0, troops=0, wars=0, supply=0, range=0;
     int first_towns=0, opening_army=0;
+    bool follow=false;
+    int first_target=0, next_four=0, next_target=0, next_wars=0;
+    int sent_four=0, next_sent=0;
 
     static int army(const Player& v) {
         return int(std::count_if(v.troops.begin(),v.troops.end(),[](auto& u){return u.hp>0;}));
     }
     void observe(const Player& v,const auto& plan,Intervention active,const auto& order,int turn) {
         if(!first_towns && order.declare_on>=0) first_towns=int(v.cities.size());
-        if(opportunity || v.cities.size()!=4) return;
+        if(follow && order.declare_on>=0) {
+            sent_four+=v.cities.size()==4;
+            if(opportunity && !next_sent) next_sent=turn;
+        }
+        if(v.cities.size()!=4 || (opportunity && (!follow || next_four))) return;
         auto early=plan;
         early.declare_at=4;
         const auto candidate=plan.declare_at==4 ? order : early.orders(v,active);
         if(candidate.declare_on<0) return;
+        if(opportunity) {
+            next_four=turn;
+            next_target=candidate.declare_on;
+            next_wars=int(v.wars.count());
+            return;
+        }
+        first_target=candidate.declare_on;
         opportunity=turn;
         troops=army(v);
         wars=int(v.wars.count());

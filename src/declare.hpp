@@ -12,10 +12,14 @@ struct Declare final : TrainingPolicy {
     ChoicePolicy policy{};
     std::array<int,std::size(declare_names)> view{};
     int choice=0;
+    bool once=false;
 
     Declare() { training.policy.voters.fill({0,-1,false}); } // fixed four-city recruitment
 
     void decide(const Player& v, Strategy& plan, Intervention active, int turn) override {
+        // The first order is already resolved. Only restore the threshold,
+        // including if we lost a city or are still fighting.
+        if(once && choice && turn>view[0]) plan.declare_at=5;
         training.decide(v,plan,active,turn);
         if(choice || v.eliminated || v.cities.size()!=4) return;
         Strategy now=plan;

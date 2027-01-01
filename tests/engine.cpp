@@ -659,6 +659,65 @@ void field_finance() {
     CHECK(a.supply==3 && log.paid==4);
 }
 
+void single_declaration() {
+    auto v=front_line();
+    Strategy p{5,4,19,2,2,0,Policy::Expansion};
+    Declare first;
+    first.once=true;
+    first.policy.voters.fill({0,-1,true});
+    DeclarationLog log;
+    log.follow=true;
+    auto issue=[&](int turn) {
+        first.decide(v,p,Intervention::None,turn);
+        auto order=p.orders(v);
+        log.observe(v,p,Intervention::None,order,turn);
+        return order.declare_on;
+    };
+    CHECK(issue(38)==-1 && !first.choice);
+    for(int i=1;i<4;i++) v.cities.push_back(v.home+i);
+    v.wars.set(3);
+    v.truce_until[1]=100;
+    CHECK(issue(39)==-1 && !first.choice);
+    v.truce_until[1]=0;
+    CHECK(issue(40)==1 && log.first_target==1 && log.wars==1 && log.sent_four==1);
+    auto initial=first.view;
+    v.wars.set(1);
+    v.memory[v.home+4]={Plain,Capital,2};
+    CHECK(issue(41)==-1 && p.declare_at==5 && v.wars.count()==2);
+    CHECK(log.next_four==41 && log.next_wars==2 && log.next_target==2);
+    CHECK(first.view==initial && !log.next_sent);
+    v.cities.pop_back();
+    CHECK(issue(42)==-1);
+    v.cities.push_back(v.home+3);
+    CHECK(issue(43)==-1 && log.sent_four==1);
+    v.cities.push_back(v.home-1);
+    CHECK(issue(44)==2 && log.next_sent==44 && log.next_four==41);
+    CHECK(log.sent_four==1 && log.opportunity==40);
+}
+
+void repeat_observation() {
+    auto v=front_line();
+    for(int i=1;i<4;i++) v.cities.push_back(v.home+i);
+    Strategy a{4,4,19,2,2,0,Policy::Expansion},b=a;
+    b.declare_at=5;
+    DeclarationLog x,y;
+    x.follow=y.follow=true;
+    for(int turn:{40,41,42}) {
+        if(turn==41) {
+            v.wars.set(1);
+            v.memory[v.home+4]={Plain,Capital,2};
+        }
+        auto copy=v;
+        x.observe(v,a,Intervention::None,a.orders(v),turn);
+        y.observe(v,b,Intervention::None,b.orders(v),turn);
+        CHECK(v==copy);
+        if(turn==41) v.wars.set(2);
+    }
+    CHECK(x.first_target==1 && x.next_target==2 && x.next_four==41 && x.next_sent==41);
+    CHECK(x.sent_four==2 && !y.sent_four && !y.next_sent);
+    CHECK(x.next_target==y.next_target && x.next_four==y.next_four && x.next_wars==y.next_wars);
+}
+
 void declaration_choice() {
     auto v=front_line();
     Strategy p{5,4,19,2,2,0,Policy::Expansion};
@@ -1404,6 +1463,8 @@ void supply_control() {
 }
 
 int main() {
+    single_declaration();
+    repeat_observation();
     declaration_choice();
     declaration_visibility();
     independent_thresholds();
@@ -1452,5 +1513,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"48 suites passed: declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"50 suites passed: single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

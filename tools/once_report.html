@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 23 · 첫 선전포고와 추가 선전포고</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;color:#18374a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}
+header,section{background:white;margin:15px 0;padding:24px 32px;border-radius:15px}
+header{background:#123248;color:white}
+h1,h2,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.6px}
+.k{color:#057768;letter-spacing:1px;font-weight:700;font-size:14px}header .k{color:#91e7cf}
+small{display:block;color:#4b6374;margin-top:12px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+select,input,button{color:#18374a;font:inherit;background:white;border:1px solid #aec3cc;border-radius:7px;padding:6px 8px;max-width:100%}
+button,select{cursor:pointer}button{background:#154663;color:white;border-color:transparent}button:disabled{opacity:.55;cursor:default}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 4px;border-bottom:1px solid #d9e3e8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f6f8;color:#3f5868}tbody th{background:none}
+input{width:128px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:#eff4f8;border-radius:10px;padding:14px 16px}
+.card b{display:block;font-size:24px;margin:3px 0}
+.card:last-child{background:#d9f4eb;color:#07584e}
+
+@media(max-width:740px){
+main{padding:6px}header,section{padding:16px 10px}h1{font-size:23px}h2{font-size:20px}small,.meta{font-size:13px}
+td,th{font-size:12px;padding:8px 2px}button,input,select{font-size:14px}
+.note{padding:10px}.cards{grid-template-columns:1fr;gap:6px}
+.card{padding:10px}.card b{font-size:19px}.k{font-size:12px}
+
+}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c77818}
+.strip{display:flex;height:26px;overflow:hidden;border-radius:7px;margin:14px 0 6px}
+.strip i:nth-child(1){background:#ac5b1a}.strip i:nth-child(2){background:#09776d}.strip i:nth-child(3){background:#c5d5de}
+.legend{font-size:14px;display:flex;flex-wrap:wrap;gap:12px}
+
+.paths{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.paths article{border-left:4px solid #265c82;border-radius:6px;padding:14px;background:#eff4f8}
+.paths article:last-child{border-color:#00796b;background:#e5f6ef}
+.paths b{display:block;font-size:19px;margin-bottom:8px}
+.paths span{color:#45637a;font-size:14px}
+.counts{margin:14px 0}
+.counts div{display:flex;justify-content:space-between;gap:8px}
+.counts i{height:14px;background:#e8eff2;display:block;border-radius:3px;margin:6px 0 12px;overflow:hidden}
+.counts em{display:block;height:100%;background:#276593}
+.counts em.last{background:#087968}
+.good{color:#00655b}.bad{color:#a04009}
+@media(max-width:650px){.paths{grid-template-columns:1fr}.paths article{padding:8px 12px}.paths b{font-size:16px;margin-bottom:3px}.counts div{font-size:14px}}
+</style>
+<main>
+<header>
+<div class="k">FRONTIER LAB　/　23　　선전포고 시점 비교</div>
+<h1>4도시에서 한 번만 선전포고하면 유리할까?</h1>
+<p>동일한 지도마다 A·B·C를 한 번씩 실행했습니다. 평시 군사 유닛 훈련은 모두 4도시부터 허용하고 상대 일곱 문명과 자리는 고정했습니다.</p>
+<div class="line"><label>지도 묶음　<select id="batch"></select></label><span id="total"></span></div>
+<div>자체 시뮬레이터 결과입니다. 실제 문명 VI 승률은 측정하지 않았습니다.</div>
+</header>
+<section id="design">
+<div class="k">01　/　세 전략의 차이</div>
+<h2>첫 기회와 다음 턴을 구분합니다</h2>
+<div class="paths">
+<article><b>A · 계속 허용</b>첫 기회에 선전포고<br><span>이후에도 4도시부터 허용</span></article>
+<article><b>B · 기존 기준</b>첫 기회에 대기<br><span>계속 5도시부터 허용</span></article>
+<article><b>C · 한 번만 허용</b>첫 기회에 선전포고<br><span>다음 턴부터 5도시 기준</span></article>
+</div>
+<div class="note">C와 B는 첫 기회의 명령만 다릅니다. A와 C는 첫 기회에 같은 명령을 내리고, 이후 추가 선전포고를 허용하는 도시 수가 다릅니다.</div>
+<small>첫 기회는 도시가 정확히 4개일 때 A가 처음 선전포고할 수 있는 턴입니다. 이미 전쟁 중일 수 있습니다. C에서도 진행 중인 전쟁과 그 결과는 계속 이어집니다.</small>
+</section>
+<section id="primary">
+<div class="k">02　/　단독 승률</div>
+<h2 id="headline"></h2><p class="meta"></p>
+<div id="wins" class="cards"></div>
+<table><thead><tr><th>전략 차이</th><th>얻은 승리</th><th>잃은 승리</th><th>순증감</th><th>승률 차이</th></tr></thead><tbody id="pairs"></tbody></table>
+<div class="note" id="result"></div>
+<small>앞 전략만 단독 승리하면 얻은 승리, 뒤 전략만 단독 승리하면 잃은 승리로 셉니다. 기회가 없는 지도도 분모에 포함합니다. 새 지도 전체에서 C가 B보다 많이 이기고 양측 정확 이항검정 p &lt; 0.05일 때만 C를 채택합니다.</small>
+</section>
+<section id="flow">
+<div class="k">03　/　명령이 갈리는 지도</div>
+<h2>추가 선전포고 기회가 얼마나 자주 올까?</h2><p class="meta"></p>
+<div class="counts" id="counts"></div>
+<div id="path" class="note"></div>
+<small>각 막대의 분모는 선택한 묶음 전체입니다. 첫 기회에는 A와 C가 같은 대상에 선전포고합니다. 다음에 도시가 4개일 때 A라면 다시 선전포고할 수 있어야 두 전략의 명령이 갈립니다.</small>
+</section>
+<section id="follow">
+<div class="k">04　/　추가 선전포고가 가능한 시점</div>
+<h2>추가 기회는 주로 언제 왔을까?</h2><p class="meta"></p>
+<div id="later" class="cards"></div><div class="strip" id="bar"></div>
+<div id="repeat" class="note"></div>
+<small>막대는 추가 기회가 온 지도 중 첫 추가 기회가 50턴 이내인 비율(주황)과 51턴 이후인 비율(초록)입니다. 추가 목표가 다른지는 첫 4도시 명령과 비교했습니다. 같은 상대와 휴전한 뒤 다시 선전포고할 수도 있습니다.</small>
+</section>
+<section id="war">
+<div class="k">05　/　전쟁과 피해</div>
+<h2>전쟁 경험과 손실은 얼마나 달랐을까?</h2><p class="meta"></p>
+<div class="line"><label>표시 단위　<select id="units"><option value="count">전체 합계</option><option value="rate">비율과 판당 평균</option></select></label></div>
+<table><thead><tr><th>50턴까지</th><th>A · 계속</th><th>B · 대기</th><th>C · 한 번</th></tr></thead><tbody id="early"></tbody></table>
+<div class="note" id="multi"></div>
+<small>전쟁 시작은 실제 전쟁 상태에 새로 들어간 상대별로 셉니다. 전쟁 경험은 해당 판을 한 번만 셉니다. 동시 전쟁은 두 문명 이상과 한꺼번에 싸운 경험입니다. 군사 유닛 손실은 문명 간 전투만 포함합니다.</small>
+</section>
+<section id="seeds">
+<div class="k">06　/　같은 지도 따라가기</div>
+<h2>언제 명령이 달라졌을까?</h2><p class="meta"></p>
+<div class="line"><label>시드 <input type="number" id="seed"></label>
+<select id="kind" aria-label="사례 고르기"><option value="repeat">A와 C의 추가 명령이 갈린 지도</option><option value="change">A와 C의 승패가 갈린 지도</option><option value="onlyA">A만 승리 · C와 비교</option><option value="onlyC">C만 승리 · A와 비교</option><option value="gain">C만 승리 · B와 비교</option><option value="loss">B만 승리 · C와 비교</option><option value="same">첫 기회만 있었던 지도</option><option value="none">4도시 기회 없음</option><option value="all">전체 지도</option></select>
+<button id="next">다음 사례</button></div>
+<div id="status" aria-live="polite"></div>
+<div class="note" id="story"></div>
+<table><thead><tr><th>관측 항목</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody id="record"></tbody></table>
+<small>시드를 직접 입력하면 선택한 묶음 전체에서 조회합니다. 첫 전쟁은 상대가 먼저 시작할 수도 있습니다. 첫 기회 이후 명령은 도시 수와 무관하게 그 턴 뒤에 우리가 처음 낸 선전포고 명령입니다.</small>
+</section>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id),num=n=>n.toLocaleString('ko-KR');
+const pct=x=>(100*x).toFixed(3)+'%',pp=x=>(x>0?'+':'')+(100*x).toFixed(3)+'%p';
+const signed=x=>(x>0?'+':'')+num(x);
+const row=(k,...vals)=>'<tr><th scope="row">'+k+'</th>'+vals.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const batch=el('batch'),kind=el('kind'),seed=el('seed');
+const labels=data.full?{fresh:'새 지도 · 주 판정',anchor:'고정 지도 · 이전 결과 확인'}:{fresh:'점검 묶음 2',anchor:'점검 묶음 1'};
+for(const key of ['fresh','anchor'])batch.add(new Option(labels[key],key));
+el('total').textContent=(data.full?'본 실험':'동작 점검')+' 합계 '+num(data.games)+'판';
+let g,records,matches;
+const cards=items=>items.map(([title,value,desc])=>'<div class="card">'+title+'<b>'+value+'</b>'+desc+'</div>').join('');
+function render(){
+  g=data.batches[batch.value];records=data.records[batch.value];
+  const n=g.runs.A.games,start=g.runs.A.seed,d=g.details,w=g.contrasts.CB.win;
+  document.querySelectorAll('.meta').forEach(e=>e.textContent=labels[batch.value]+' · 전략별 '+num(n)+'판 · 시드 '+start+'~'+(start+n-1));
+  el('headline').textContent=!data.full?'소규모 동작 점검입니다':batch.value==='anchor'?'A와 B의 기존 기록이 22단계와 일치합니다':data.selected==='C'?'첫 기회에만 선전포고하는 C를 채택합니다':'기존 기준 B를 유지합니다';
+  el('wins').innerHTML=cards(['A','B','C'].map((k,i)=>[k+' · '+['계속 허용','5도시까지 대기','한 번만 허용'][i],pct(g.runs[k].win/n),num(g.runs[k].win)+'승']));
+  el('pairs').innerHTML=['CB','AC','AB'].map(k=>{
+    const x=g.contrasts[k].win;
+    return row(k[0]+' − '+k[1],num(x.positive),num(x.negative),signed(x.positive-x.negative),pp(x.mean));
+  }).join('');
+  el('result').textContent='C − B　'+pp(w.mean)+'　·　근사 95% 구간 '+pp(w.mean-w.half95)+' ~ '+pp(w.mean+w.half95)+'　·　p = '+Number(w.p).toPrecision(4);
+  const changed=g.contrasts.AC.win.positive+g.contrasts.AC.win.negative;
+  el('counts').innerHTML=[['전체 지도',n],['4도시 첫 기회',d.first],['A와 C의 명령이 갈린 추가 기회',d.repeat],['A와 C의 단독 승리 여부도 달라짐',changed]].map(([k,v],i)=>
+   '<div><span>'+k+'</span><b>'+num(v)+'개 · '+pct(v/n)+'</b></div><i><em class="'+(i===3?'last':'')+'" style="width:'+100*v/n+'%"></em></i>').join('');
+  el('path').textContent='추가 기회가 없던 '+num(d.same_without_repeat)+'개 지도에서 A와 C의 기록이 모두 같았습니다.';
+  el('later').innerHTML=cards([['4도시 추가 기회',num(d.repeat)+'판','전체 대국 기준'],['50턴 이내',num(d.repeat50)+'판','주황색'],['51턴 이후',num(d.repeat-d.repeat50)+'판','초록색']]);
+  el('bar').innerHTML=d.repeat?[d.repeat50,d.repeat-d.repeat50].map(v=>'<i style="width:'+100*v/d.repeat+'%"></i>').join(''):'';
+  el('repeat').textContent='첫 추가 기회에 이미 전쟁 중이던 판은 '+num(d.repeat_at_war)+'판, 첫 목표와 다른 문명이 대상이었던 판은 '+num(d.other_target)+'판입니다. A가 4도시에서 첫 명령 이후 내린 추가 선전포고는 총 '+num(d.extra_orders)+'회입니다.';
+  const multi=[6,7,8].map(i=>num(records.filter(r=>r[i][5]>0).length));
+  el('multi').textContent='대국 종료까지 범위를 넓히면 동시에 여러 문명과 싸운 적이 있는 판은 A '+multi[0]+'판, B '+multi[1]+'판, C '+multi[2]+'판입니다.';
+  seed.min=start;seed.max=start+n-1;early();filter();
+}
+function early(){
+  const rate=el('units').value==='rate',n=g.runs.A.games;
+  el('early').innerHTML=[['전쟁 경험','early','판'],['전쟁 시작','starts50','회'],['동시 전쟁','multi50','판'],['군사 유닛 손실','losses','기'],['도시 상실','ceded50','회']].map(([title,k,u])=>{
+    return row(title,...['A','B','C'].map(key=>{
+      const r=g.runs[key],v=k==='starts50'?r.totals[k]:r[k];
+      return !rate?num(v)+u:u==='판'?pct(v/n):(v/n).toFixed(4)+u;
+    }));
+  }).join('');
+}
+const tests={onlyA:r=>r[6][0]&&!r[8][0],onlyC:r=>r[8][0]&&!r[6][0],repeat:r=>r[2]>0,change:r=>r[6][0]!==r[8][0],gain:r=>r[8][0]&&!r[7][0],loss:r=>r[7][0]&&!r[8][0],same:r=>r[0]&&!r[2],none:r=>!r[0],all:()=>true};
+function filter(){
+  matches=records.map((_,i)=>i).filter(i=>tests[kind.value](records[i]));
+  el('next').disabled=matches.length<2;
+  show(0);
+}
+function show(index){
+  const i=matches[index];
+  el('story').textContent='';el('record').innerHTML='';
+  if(i===undefined){el('status').textContent=matches.length?'범위 안의 정수 시드를 입력하세요.':'해당 사례가 없습니다.';seed.value='';return}
+  seed.value=g.runs.A.seed+i;
+  const [t,w,u,v,target,next,a,b,c]=records[i];
+  el('status').textContent=num(matches.length)+'개 중 '+num(index+1)+'번째 지도';
+  el('story').textContent=t?t+'턴에 A와 C는 문명 '+target+'에 선전포고했고 B는 기다렸습니다. 당시 전쟁 상대는 '+w+'개 문명이었습니다. '+(u?u+'턴에는 A만 4도시에서 문명 '+next+'에 추가 선전포고했습니다. 당시 A와 C는 각각 '+v+'개 문명과 전쟁 중이었습니다.':'A와 C에는 4도시 추가 기회가 없었습니다.'):'4도시 첫 기회가 없어서 세 전략의 결과가 같습니다.';
+  const turn=n=>n?n+'턴':'없음';
+  el('record').innerHTML=['단독 승리','우리 첫 선전포고','첫 기회 이후 다음 명령','4도시 선전포고 합계','첫 전쟁','첫 동시 전쟁','50턴까지 군사 유닛 손실','50턴까지 전쟁 시작'].map((k,j)=>row(k,...[a,b,c].map(r=>j===0?(r[0]?'승리':'—'):j===3||j===7?r[j]+'회':j===6?r[j]+'기':turn(r[j])))).join('');
+}
+el('units').onchange=early;batch.onchange=render;kind.onchange=filter;
+seed.onchange=()=>{const i=Number(seed.value)-g.runs.A.seed;kind.value='all';filter();show(i)};
+el('next').onclick=()=>show((matches.indexOf(Number(seed.value)-g.runs.A.seed)+1)%matches.length);
+render();
+</script>
+</html>

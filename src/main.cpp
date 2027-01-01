@@ -110,7 +110,9 @@ int main(int argc,char** argv) try {
     bool field=argc>1 && std::string_view(argv[1])=="field";
     bool search=argc>1 && std::string_view(argv[1])=="search";
     bool first=argc>1 && std::string_view(argv[1])=="first";
-    bool declare=argc>1 && std::string_view(argv[1])=="declare";
+    bool once=argc>1 && std::string_view(argv[1])=="once";
+    bool follow=once || (argc>1 && std::string_view(argv[1])=="follow");
+    bool declare=follow || (argc>1 && std::string_view(argv[1])=="declare");
     bool gates=declare || (argc>1 && std::string_view(argv[1])=="gates");
     bool outbreak=gates || (argc>1 && std::string_view(argv[1])=="outbreak");
     bool mobilize=outbreak || (argc>1 && std::string_view(argv[1])=="mobilize");
@@ -275,10 +277,13 @@ int main(int argc,char** argv) try {
                     if(gates) log.declaration=&limits;
                     Result result;
                     Decision decision;
+                    limits.follow=follow;
                     Declare attack;
+                    attack.once=once;
                     auto& training=attack.training;
                     if(declare) attack.policy=policies[0];
                     else if(mobilize) training.policy=policies[0];
+                    if(once) attack.policy.voters.fill({0,-1,true});
                     TrainingPolicy* hook=mobilize?&training:nullptr;
                     if(declare) hook=&attack;
                     ExpansionRun trial;
@@ -342,6 +347,9 @@ int main(int argc,char** argv) try {
                         if(declare) {
                             out<<','<<attack.choice;
                             for(int value:attack.view) out<<','<<value;
+                            if(follow) for(int value:{limits.first_target,limits.next_four,limits.next_target,
+                                                       limits.next_wars,limits.sent_four,limits.next_sent})
+                                out<<','<<value;
                         }
                     }
                     if(first) {
@@ -414,6 +422,7 @@ int main(int argc,char** argv) try {
     if(declare) {
         std::cout<<",declare_choice";
         for(auto name:declare_names) std::cout<<",declare_"<<name;
+        if(follow) std::cout<<",first_target,next_four,next_target,next_wars,sent_four,next_sent";
     }
     if(first) {
         std::cout<<",first_action";
