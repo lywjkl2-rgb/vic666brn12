@@ -9,17 +9,19 @@ struct WriterRace {
     static constexpr std::array<int,7> candidates{4,3,5,5,5,2,1};
     static constexpr std::array<int,7> base{60,120,240,420,660,960,1320};
     std::array<int,majors> points{}, hired{}, waiting{};
-    int awarded=0, first=0;
+    using Pool=std::array<int,7>;
+    Pool pool=candidates;
+    int awarded=0, first=0, second=0;
 
-    static int cost(int index) {
+    static int cost(int index,const Pool& counts=candidates) {
         for(size_t i=0;i<base.size();++i) {
-            if(index<candidates[i]) return base[i]/2;
-            index-=candidates[i];
+            if(index<counts[i]) return base[i]/2;
+            index-=counts[i];
         }
         return 0;
     }
     void advance(Game& g) {
-        int price=cost(awarded), best=-1;
+        int price=cost(awarded,pool), best=-1;
         for(int k=0;k<majors;++k) {
             int i=(g.round-1+k)%majors;
             const auto& v=g.players[i];
@@ -36,6 +38,7 @@ struct WriterRace {
             ++hired[best];
             waiting[best]+=2;
             if(!best && !first) first=g.round;
+            else if(!best && !second) second=g.round;
         }
         for(const auto& v:g.players) if(!v.eliminated && waiting[v.id]) {
             for(int p:v.cities) {

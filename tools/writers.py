@@ -54,10 +54,10 @@ def prepare(folder,threads,full):
     return runs
 
 
-def check(r,key):
+def check(r,key,limit=25):
     first,awards,hired,waiting,points,slots,books,total,pending=(r[k] for k in EXTRA)
     if not (min(r[k] for k in EXTRA)>=0 and books<=slots and books<=total and slots%2==0
-            and hired<=awards<=25 and first<=r["turn"] and bool(first)==bool(hired)
+            and hired<=awards<=limit and first<=r["turn"] and bool(first)==bool(hired)
             and waiting<=2*hired and waiting<=pending):
         raise ValueError("Invalid writer accounting")
     if key=="W" and total+pending!=2*awards:
@@ -66,9 +66,9 @@ def check(r,key):
         raise ValueError("Race active in baseline")
 
 
-def describe(rows,key):
+def describe(rows,key,limit=25):
     for r in rows:
-        check(r,key)
+        check(r,key,limit)
     slots=sum(r["book_slots"] for r in rows)
     books=sum(r["books"] for r in rows)
     return dict(flow=sources.flow(rows,"writing"),n=len(rows),first=culture.distribution([r["first_writing"] for r in rows if r["first_writing"]]),

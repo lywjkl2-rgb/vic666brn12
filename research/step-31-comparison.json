@@ -1,0 +1,30 @@
+{
+  "W": [
+    4,
+    3,
+    5,
+    5,
+    5,
+    2,
+    1
+  ],
+  "D": [
+    5,
+    4,
+    5,
+    5,
+    6,
+    2,
+    2
+  ],
+  "tourism": {
+    "2": 50,
+    "4": 8
+  },
+  "matches": {
+    "online": true,
+    "base_cost": true,
+    "slots": true,
+    "points": true
+  }
+}

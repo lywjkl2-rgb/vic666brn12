@@ -1,0 +1,420 @@
+{
+  "version": "Frontier Lab 0.31",
+  "rules": {
+    "W": [
+      4,
+      3,
+      5,
+      5,
+      5,
+      2,
+      1
+    ],
+    "D": [
+      5,
+      4,
+      5,
+      5,
+      6,
+      2,
+      2
+    ],
+    "tourism": {
+      "2": 50,
+      "4": 8
+    },
+    "matches": {
+      "online": true,
+      "base_cost": true,
+      "slots": true,
+      "points": true
+    }
+  },
+  "full": true,
+  "threads": 4,
+  "batches": {
+    "anchor": {
+      "runs": {
+        "W": {
+          "games": 2000,
+          "win": 0,
+          "draw": 0,
+          "loss": 2000,
+          "timeout": 0,
+          "win_pct": 0.0,
+          "global_endings": {
+            "science": 1890,
+            "draw": 110
+          },
+          "mean": {
+            "turn": 135.825,
+            "survived": 1,
+            "cities": 6.2955,
+            "battles": 55.385,
+            "treaties": 2.6885,
+            "threats_seen": 0.9475
+          },
+          "engine_seconds": 4.65062,
+          "games_per_second": 430.1,
+          "csv_sha256": "aae0a01aa6bc9ba80d25b493d19b79bfd83da5fa6d35a532ee968a3cc531c0dd",
+          "common_sha256": "7074a38b50c51c8420a271b1e25a2d02d5b47d62738e6e3c1a19661333624f6f",
+          "seed": 2100000
+        },
+        "D": {
+          "games": 2000,
+          "win": 0,
+          "draw": 0,
+          "loss": 2000,
+          "timeout": 0,
+          "win_pct": 0.0,
+          "global_endings": {
+            "science": 1890,
+            "draw": 110
+          },
+          "mean": {
+            "turn": 135.825,
+            "survived": 1,
+            "cities": 6.2955,
+            "battles": 55.385,
+            "treaties": 2.6885,
+            "threats_seen": 0.9475
+          },
+          "engine_seconds": 3.90124,
+          "games_per_second": 512.7,
+          "csv_sha256": "395dbe3e1d90aa3fcf36f3afe079ead841781b75570535b2cb24a983d4480575",
+          "seed": 2100000
+        }
+      },
+      "groups": {
+        "W": {
+          "flow": {
+            "sent": 12587904,
+            "late": 7226628,
+            "never": 22121204,
+            "possible": 41935736,
+            "percent": [
+              30.017129,
+              17.232625,
+              52.750246
+            ],
+            "produced": 6015600
+          },
+          "n": 2000,
+          "first": {
+            "n": 2000,
+            "q1": 24.0,
+            "median": 24.0,
+            "q3": 24.0
+          },
+          "hire": {
+            "n": 2000,
+            "q1": 24.0,
+            "median": 24.0,
+            "q3": 24.0
+          },
+          "occupancy": 90.63583,
+          "slots": 24818,
+          "books": 22494,
+          "means": {
+            "writer_awards": 24.6315,
+            "writer_hired": 6.001,
+            "writer_waiting": 0.334,
+            "books": 11.247,
+            "book_slots": 12.409,
+            "produced_writing": 3007.8,
+            "produced_artifacts": 2058.3195,
+            "produced_coast": 31.566,
+            "foreign0": 13.172,
+            "target0": 90.524
+          },
+          "waiting": 309,
+          "eliminated": 0,
+          "captured_first": 0,
+          "second": {
+            "n": 2000,
+            "q1": 39.0,
+            "median": 40.0,
+            "q3": 41.0
+          }
+        },
+        "D": {
+          "flow": {
+            "sent": 13261016,
+            "late": 7767584,
+            "never": 23438012,
+            "possible": 44466612,
+            "percent": [
+              29.822411,
+              17.468351,
+              52.709237
+            ],
+            "produced": 6378368
+          },
+          "n": 2000,
+          "first": {
+            "n": 2000,
+            "q1": 24.0,
+            "median": 24.0,
+            "q3": 24.0
+          },
+          "hire": {
+            "n": 2000,
+            "q1": 24.0,
+            "median": 24.0,
+            "q3": 24.0
+          },
+          "occupancy": 94.22999,
+          "slots": 24818,
+          "books": 23386,
+          "means": {
+            "writer_awards": 27.7355,
+            "writer_hired": 6.5685,
+            "writer_waiting": 1,
+            "books": 11.693,
+            "book_slots": 12.409,
+            "produced_writing": 3189.184,
+            "produced_artifacts": 2058.3195,
+            "produced_coast": 31.566,
+            "foreign0": 13.602,
+            "target0": 90.3415
+          },
+          "waiting": 764,
+          "eliminated": 0,
+          "captured_first": 0,
+          "second": {
+            "n": 2000,
+            "q1": 34.0,
+            "median": 40.0,
+            "q3": 41.0
+          }
+        }
+      },
+      "paired": {
+        "primary": {
+          "n": 2000,
+          "mean": 181.384,
+          "ci95": [
+            173.400088,
+            189.367912
+          ]
+        },
+        "higher": 1543,
+        "lower": 118,
+        "visitors": {
+          "n": 2000,
+          "mean": 0.43,
+          "ci95": [
+            0.39725,
+            0.46275
+          ]
+        },
+        "same_first": 2000,
+        "earlier_second": 768
+      }
+    },
+    "fresh": {
+      "runs": {
+        "W": {
+          "games": 10000,
+          "win": 0,
+          "draw": 0,
+          "loss": 10000,
+          "timeout": 0,
+          "win_pct": 0.0,
+          "global_endings": {
+            "science": 9442,
+            "draw": 558
+          },
+          "mean": {
+            "turn": 135.7312,
+            "survived": 0.9995,
+            "cities": 6.2917,
+            "battles": 54.9686,
+            "treaties": 2.6864,
+            "threats_seen": 0.9583
+          },
+          "engine_seconds": 18.1018,
+          "games_per_second": 552.4,
+          "csv_sha256": "7fe7d330929e3f5d9594f60e4804cddbd8f66a1c8666ba999193858cb1a6ebe8",
+          "seed": 4700000
+        },
+        "D": {
+          "games": 10000,
+          "win": 0,
+          "draw": 0,
+          "loss": 10000,
+          "timeout": 0,
+          "win_pct": 0.0,
+          "global_endings": {
+            "science": 9442,
+            "draw": 558
+          },
+          "mean": {
+            "turn": 135.7312,
+            "survived": 0.9995,
+            "cities": 6.2917,
+            "battles": 54.9686,
+            "treaties": 2.6864,
+            "threats_seen": 0.9583
+          },
+          "engine_seconds": 16.9611,
+          "games_per_second": 589.6,
+          "csv_sha256": "83725f191e12c2e6105676a40c9f4f0253b43d89c4abc487878dec1aa4b19955",
+          "seed": 4700000
+        }
+      },
+      "groups": {
+        "W": {
+          "flow": {
+            "sent": 62900092,
+            "late": 36384948,
+            "never": 109784440,
+            "possible": 209069480,
+            "percent": [
+              30.085736,
+              17.40328,
+              52.510983
+            ],
+            "produced": 29994668
+          },
+          "n": 10000,
+          "first": {
+            "n": 10000,
+            "q1": 24.0,
+            "median": 24.0,
+            "q3": 24.0
+          },
+          "hire": {
+            "n": 10000,
+            "q1": 24.0,
+            "median": 24.0,
+            "q3": 24.0
+          },
+          "occupancy": 90.2958,
+          "slots": 124070,
+          "books": 112030,
+          "means": {
+            "writer_awards": 24.6271,
+            "writer_hired": 5.9934,
+            "writer_waiting": 0.3298,
+            "books": 11.203,
+            "book_slots": 12.407,
+            "produced_writing": 2999.4668,
+            "produced_artifacts": 2046.6138,
+            "produced_coast": 32.05,
+            "foreign0": 13.1638,
+            "target0": 90.5008
+          },
+          "waiting": 1542,
+          "eliminated": 5,
+          "captured_first": 0,
+          "second": {
+            "n": 9998,
+            "q1": 39.0,
+            "median": 40.0,
+            "q3": 41.0
+          }
+        },
+        "D": {
+          "flow": {
+            "sent": 66067320,
+            "late": 38895228,
+            "never": 115931924,
+            "possible": 220894472,
+            "percent": [
+              29.908997,
+              17.608059,
+              52.482945
+            ],
+            "produced": 31689604
+          },
+          "n": 10000,
+          "first": {
+            "n": 10000,
+            "q1": 24.0,
+            "median": 24.0,
+            "q3": 24.0
+          },
+          "hire": {
+            "n": 10000,
+            "q1": 24.0,
+            "median": 24.0,
+            "q3": 24.0
+          },
+          "occupancy": 93.72129,
+          "slots": 124070,
+          "books": 116280,
+          "means": {
+            "writer_awards": 27.7305,
+            "writer_hired": 6.5523,
+            "writer_waiting": 0.9944,
+            "books": 11.628,
+            "book_slots": 12.407,
+            "produced_writing": 3168.9604,
+            "produced_artifacts": 2046.6138,
+            "produced_coast": 32.05,
+            "foreign0": 13.5663,
+            "target0": 90.3067
+          },
+          "waiting": 3863,
+          "eliminated": 5,
+          "captured_first": 0,
+          "second": {
+            "n": 9999,
+            "q1": 34.0,
+            "median": 40.0,
+            "q3": 41.0
+          }
+        }
+      },
+      "paired": {
+        "primary": {
+          "n": 10000,
+          "mean": 169.4936,
+          "ci95": [
+            166.033428,
+            172.953772
+          ]
+        },
+        "higher": 7654,
+        "lower": 627,
+        "visitors": {
+          "n": 10000,
+          "mean": 0.4025,
+          "ci95": [
+            0.38776,
+            0.41724
+          ]
+        },
+        "same_first": 10000,
+        "earlier_second": 3476
+      }
+    }
+  },
+  "baseline": {
+    "source": "step-20",
+    "arm": "B",
+    "plan": {
+      "declare_at": 5,
+      "recruit_at": 4,
+      "reserve": 19,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 0,
+      "opening": 1
+    },
+    "bonus": 0,
+    "societies": true,
+    "truces": true,
+    "rotation": 0,
+    "limit": 200,
+    "priority": [
+      16,
+      60
+    ],
+    "joint": "all",
+    "culture_pct": 100
+  },
+  "games": 24000,
+  "engine_seconds": 43.61476
+}

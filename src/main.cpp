@@ -120,7 +120,19 @@ int main(int argc,char** argv) try {
     std::string_view mode=argc>1?argv[1]:"";
     int reach=mode.starts_with("reach-")?number(mode.substr(6),1,200):0;
     bool voyage_view=mode=="voyage-view";
-    bool writers=mode=="writers" || mode=="writers-auto";
+    constexpr std::string_view prefix="writer-pool-";
+    bool pool_mode=mode.starts_with(prefix);
+    WriterRace::Pool pool=WriterRace::candidates;
+    if(pool_mode) {
+        auto rest=mode.substr(prefix.size());
+        for(size_t k=0;k<pool.size();++k) {
+            auto comma=rest.find(',');
+            if((comma==rest.npos)!=(k+1==pool.size())) throw std::invalid_argument("expected seven era counts");
+            pool[k]=number(rest.substr(0,comma),0,100);
+            if(comma!=rest.npos) rest.remove_prefix(comma+1);
+        }
+    }
+    bool writers=pool_mode || mode=="writers" || mode=="writers-auto";
     bool audit_tourism=writers || mode=="tourism-log";
     bool trade=audit_tourism || mode=="trade" || mode=="trade-control";
     bool sailing=trade || voyage_view || mode=="voyage";
@@ -146,7 +158,7 @@ int main(int argc,char** argv) try {
     if(campaign) { argc--; argv++; }
     Rules rules;
     rules.reach_from=reach;
-    rules.compete=mode=="writers";
+    rules.compete=pool_mode || mode=="writers";
     if(trade) rules.commerce=mode=="trade-control"?TradeMode::Control:TradeMode::Plus;
     if(tourism) rules.tourism=mute?TourismMode::MuteHome:TourismMode::Normal;
     int view_turn=0;
@@ -289,6 +301,7 @@ int main(int argc,char** argv) try {
                         for(size_t seat=0;seat<plans.size();++seat)
                             match->game.strategies[seat]=plans[seat];
                     }
+                    if(pool_mode) match->tourism.writers.pool=pool;
                     VoyageLog journey;
                     TourismLog ledger;
                     match->game.navigation.enabled=sailing;
@@ -398,6 +411,7 @@ int main(int argc,char** argv) try {
                     if(trade) match->tourism.trade.write(out);
                     if(audit_tourism) ledger.write(out);
                     if(writers) match->tourism.writers.write(out,match->game,rules.compete);
+                    if(pool_mode) out<<','<<match->tourism.writers.second;
                     if(first) {
                         out<<','<<selection.action;
                         for(int v:selection.view) out<<','<<v;
@@ -476,6 +490,7 @@ int main(int argc,char** argv) try {
     if(trade) TradeRoute::header(std::cout);
     if(audit_tourism) TourismLog::header(std::cout);
     if(writers) WriterRace::header(std::cout);
+    if(pool_mode) std::cout<<",writer_second";
     if(first) {
         std::cout<<",first_action";
         for(auto k:expansion_names) std::cout<<",first_obs_"<<k;

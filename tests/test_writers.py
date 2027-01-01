@@ -45,6 +45,7 @@ class WriterTests(unittest.TestCase):
             self.assertEqual(before,path.read_bytes())
             self.assertEqual(facts['base_cost'],{'test':92})
             self.assertEqual(facts['slots'],2)
+            self.assertEqual(facts['tourism_by_era'],{'test':[[2]]})
             self.assertNotIn('sample',str(facts))
 
     def test_pipeline(self):

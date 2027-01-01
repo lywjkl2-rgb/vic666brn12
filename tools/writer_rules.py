@@ -46,13 +46,20 @@ def extract(path):
     works=[r for r in data["GreatWorks"] if r.get("GreatPersonIndividualType") in writers
            and r["GreatWorkObjectType"]=="GREATWORKOBJECT_WRITING"]
     counts=Counter(r["GreatPersonIndividualType"] for r in works)
+    # Link each anonymous pair to its era without exporting names or game text.
+    pairs={era:[] for era in sorted(set(writers.values()))}
+    for writer,era in writers.items():
+        pairs[era].append(sorted(int(r["Tourism"]) for r in works
+                                 if r["GreatPersonIndividualType"]==writer))
+    for items in pairs.values():
+        items.sort()
     points={}
     for kind,items in (("District",("DISTRICT_THEATER",)),("Building",("BUILDING_AMPHITHEATER",
                        "BUILDING_MUSEUM_ARTIFACT","BUILDING_MUSEUM_ART"))):
         for r in data[kind+"_GreatPersonPoints"]:
             if r[kind+"Type"] in items and r["GreatPersonClassType"]=="GREAT_PERSON_CLASS_WRITER":
                 points[r[kind+"Type"]]=int(r["PointsPerTurn"])
-    return dict(source="base_xml" if path.is_dir() else "gameplay_cache",
+    return dict(tourism_by_era=pairs,source="base_xml" if path.is_dir() else "gameplay_cache",
                 points=points,slots=sum(int(r["NumSlots"]) for r in data["Building_GreatWorks"]
                 if r["BuildingType"]=="BUILDING_AMPHITHEATER" and r["GreatWorkSlotType"]=="GREATWORKSLOT_WRITING"),
                 online=next(int(r["CostMultiplier"]) for r in data["GameSpeeds"] if r["GameSpeedType"]=="GAMESPEED_ONLINE"),
