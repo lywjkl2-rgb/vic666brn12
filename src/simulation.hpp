@@ -288,6 +288,8 @@ struct Game {
                 else if(v.id==0 && doctrine!=Doctrine::Baseline)
                     orders[v.id]=field_orders(v,role,doctrine);
                 else orders[v.id]=plan_war(v,role,capitals);
+                if(log && log->declaration && v.id==0 && strategy)
+                    log->declaration->observe(v,*strategy,active,orders[0],round);
                 if(log && v.id==0) log_orders(*log,v,orders[v.id],round);
             }
         }
@@ -299,6 +301,8 @@ struct Game {
             if(log && v.id==0 && !log->first_declaration && v.wars[o.declare_on])
                 log->first_declaration=round;
         }
+        if(log && log->declaration && players[0].first_war==round)
+            log->declaration->opening_army=DeclarationLog::army(players[0]);
         if(log && log->outbreak)
             log->outbreak->record(round,wars_before,players[0].wars,orders);
         for(int j=0;j<majors;j++) {

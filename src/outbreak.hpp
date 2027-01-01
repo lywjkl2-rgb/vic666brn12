@@ -44,4 +44,30 @@ struct OutbreakLog {
                    sent50,received50,failed_out50,failed_in50,starts50,mutual50}) out<<','<<x;
     }
 };
+// The four-city opportunity is checked before any declaration is resolved.
+// No simulated alternate action is executed or sent to the other players.
+struct DeclarationLog {
+    int opportunity=0, troops=0, wars=0, supply=0, range=0;
+    int first_towns=0, opening_army=0;
+
+    static int army(const Player& v) {
+        return int(std::count_if(v.troops.begin(),v.troops.end(),[](auto& u){return u.hp>0;}));
+    }
+    void observe(const Player& v,const auto& plan,Intervention active,const auto& order,int turn) {
+        if(!first_towns && order.declare_on>=0) first_towns=int(v.cities.size());
+        if(opportunity || v.cities.size()!=4) return;
+        auto early=plan;
+        early.declare_at=4;
+        const auto candidate=plan.declare_at==4 ? order : early.orders(v,active);
+        if(candidate.declare_on<0) return;
+        opportunity=turn;
+        troops=army(v);
+        wars=int(v.wars.count());
+        supply=v.supply;
+        range=nearest(v.cities,candidate.objective);
+    }
+    void write(std::ostream& out) const {
+        for(int x:{opportunity,troops,wars,supply,range,first_towns,opening_army}) out<<','<<x;
+    }
+};
 } // namespace lab

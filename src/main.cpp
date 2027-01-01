@@ -110,7 +110,8 @@ int main(int argc,char** argv) try {
     bool field=argc>1 && std::string_view(argv[1])=="field";
     bool search=argc>1 && std::string_view(argv[1])=="search";
     bool first=argc>1 && std::string_view(argv[1])=="first";
-    bool outbreak=argc>1 && std::string_view(argv[1])=="outbreak";
+    bool gates=argc>1 && std::string_view(argv[1])=="gates";
+    bool outbreak=gates || (argc>1 && std::string_view(argv[1])=="outbreak");
     bool mobilize=outbreak || (argc>1 && std::string_view(argv[1])=="mobilize");
     bool recruit=mobilize || (argc>1 && std::string_view(argv[1])=="recruit");
     bool joint=first || recruit || (argc>1 && std::string_view(argv[1])=="joint");
@@ -267,6 +268,8 @@ int main(int argc,char** argv) try {
                     FieldLog log;
                     OutbreakLog declarations;
                     if(outbreak) log.outbreak=&declarations;
+                    DeclarationLog limits;
+                    if(gates) log.declaration=&limits;
                     Result result;
                     Decision decision;
                     Mobilize training;
@@ -328,6 +331,7 @@ int main(int argc,char** argv) try {
                         out<<','<<training.choice;
                         for(int value:training.view) out<<','<<value;
                         if(outbreak) declarations.write(out);
+                        if(gates) limits.write(out);
                     }
                     if(first) {
                         out<<','<<selection.action;
@@ -394,6 +398,7 @@ int main(int argc,char** argv) try {
         for(auto name:mobilize_names) std::cout<<",obs_"<<name;
         if(outbreak) std::cout<<",first_out,first_in,opening,opponents,own,incoming,reciprocal,first_multi,"
                                 "sent50,received50,failed_out50,failed_in50,starts50,mutual50";
+        if(gates) std::cout<<",opportunity,ready_army,ready_wars,ready_supply,ready_range,first_out_towns,opening_army";
     }
     if(first) {
         std::cout<<",first_action";

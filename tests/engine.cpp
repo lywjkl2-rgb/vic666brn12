@@ -659,6 +659,59 @@ void field_finance() {
     CHECK(a.supply==3 && log.paid==4);
 }
 
+void independent_thresholds() {
+    auto v=front_line();
+    v.supply=60;
+    for(int i=1;i<4;i++) v.cities.push_back(v.home+i);
+    for(int train:{4,5}) for(int declare:{4,5}) {
+        Strategy plan{declare,train,19,2,2,0,Policy::Expansion};
+        auto x=v;
+        auto orders=plan.orders(x);
+        CHECK((orders.muster_at>=0)==(train==4));
+        CHECK((orders.declare_on>=0)==(declare==4));
+        DeclarationLog log;
+        log.observe(x,plan,Intervention::None,orders,43);
+        CHECK(log.opportunity==43 && log.troops==1 && log.range==2 && log.wars==0);
+        CHECK(log.first_towns==(declare==4?4:0));
+        x.cities.push_back(x.home+4);
+        orders=plan.orders(x);
+        CHECK(orders.muster_at>=0 && orders.declare_on==1);
+        log.observe(x,plan,Intervention::None,orders,44);
+        CHECK(log.opportunity==43 && log.range==2 && log.first_towns==declare);
+        x.cities.pop_back();
+        x.wars.set(2);
+        orders=plan.orders(x);
+        CHECK(orders.muster_at>=0 && (orders.declare_on>=0)==(declare==4));
+        DeclarationLog later;
+        later.observe(x,plan,Intervention::None,orders,50);
+        CHECK(later.wars==1);
+        x.troops[0]={};
+        DeclarationLog idle;
+        idle.observe(x,plan,Intervention::None,plan.orders(x),51);
+        CHECK(!idle.opportunity);
+    }
+}
+
+void declaration_observation() {
+    auto a=std::make_unique<Campaign>(3300001,Focus::Science,true,0);
+    auto b=std::make_unique<Campaign>(3300001,Focus::Science,true,0);
+    JointRun x(3,60,false),y(3,60,false);
+    ExpansionRun priority;
+    a->game.strategies[0]=b->game.strategies[0]=Strategy{4,4,19,2,2,0,Policy::Expansion};
+    FieldLog log;
+    DeclarationLog limits;
+    log.declaration=&limits;
+    for(int t=1;t<=50;++t) {
+        for(auto* g:{&a->game,&b->game})
+            priority.before(*g,{16,60,ExpansionMode::Fixed},{});
+        a->step(200,&log,&x);
+        b->step(200,nullptr,&y);
+        CHECK(a->game.players==b->game.players);
+    }
+    CHECK(limits.opportunity==43 && limits.opening_army==1 && limits.first_towns==4);
+    CHECK(limits.troops==1 && limits.wars==0);
+}
+
 void outbreak_commands() {
     std::array<Orders,majors> orders{};
     orders[0].declare_on=1;
@@ -1296,6 +1349,8 @@ void supply_control() {
 }
 
 int main() {
+    independent_thresholds();
+    declaration_observation();
     outbreak_commands();
     outbreak_passive();
     mobilize_once();
@@ -1340,5 +1395,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"44 suites passed: declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"46 suites passed: independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

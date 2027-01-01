@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 20 · 평시 훈련과 선전포고</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#18374a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}header,section{background:white;margin:15px 0;padding:24px 32px;border-radius:15px}
+header{background:#123248;color:white}h1,h2,h3,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.6px}h3{font-size:16px}
+.k{color:#057768;letter-spacing:1.1px;font-weight:700;font-size:14px}header .k{color:#91e7cf}
+small{display:block;color:#4b6374;margin-top:12px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+select,input,button{color:#18374a;font:inherit;background:white;border:1px solid #aec3cc;border-radius:7px;padding:6px 8px;max-width:100%}
+button,select{cursor:pointer}button{background:#154663;color:white;border-color:transparent}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 4px;border-bottom:1px solid #d9e3e8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f6f8;color:#3f5868}tbody th{background:none}td b,.win{color:#007564}.win{font-weight:bold}.picked{background:#eaf6f3}
+.track{background:#e5edf1;border-radius:4px;overflow:hidden}.track i{display:block;background:var(--c);height:19px;border-radius:4px}
+.bar{display:grid;grid-template-columns:120px 1fr 85px 80px;align-items:center;gap:10px;margin:9px 0}
+.bar strong,.bar span{text-align:right}.bar strong{color:var(--c);font-size:18px}
+input{width:128px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:#eff4f8;border-radius:10px;padding:14px 16px}
+.card b{display:block;font-size:24px;margin:3px 0}
+.card i{font-size:14px;color:#496376;font-style:normal}
+.on{background:#d9f4eb;color:#07584e}
+button:disabled{opacity:.55;cursor:default}
+.grid{display:grid;grid-template-columns:90px 1fr 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.grid>strong{font-size:15px;text-align:center;align-self:center}
+.grid button{font-size:16px;text-align:left;background:#f1f5f9;color:#274563;border:2px solid transparent;padding:15px}
+.grid button[aria-pressed=true]{border-color:#007863;background:#dbf3ec;color:#005545}
+.grid button b{font-size:25px;display:block}
+.grid button span{display:block;font-size:14px}
+svg{width:100%;display:block;max-width:660px;margin:5px auto}
+td.plus{color:#006558;font-weight:bold}
+#seeds .line{margin-bottom:15px}
+.metrics{display:flex;gap:8px;flex-wrap:wrap}
+.metrics button{background:#e7eef4;color:#224363}
+.metrics button[aria-pressed=true]{background:#154663;color:white}
+@media(max-width:740px){
+main{padding:6px}header,section{padding:16px 10px}h1{font-size:23px}h2{font-size:20px}small,.meta{font-size:13px}
+td,th{font-size:12px;padding:8px 2px}button,input,select{font-size:14px}
+.note{padding:10px}.bar{grid-template-columns:65px 1fr 49px 53px;gap:4px;font-size:12px}
+.bar strong,.bar span{font-size:12px}.cards{grid-template-columns:1fr;gap:6px}
+.card{padding:10px}.card b{font-size:19px}.k{font-size:12px}
+.grid{grid-template-columns:53px 1fr 1fr;gap:5px}.grid>strong{font-size:12px}
+.grid button{font-size:13px;padding:8px 6px}.grid button b{font-size:18px}.grid button span{font-size:12px}
+}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　20　　평시 훈련과 선전포고</div>
+<h1>병력은 일찍 확보하고 선전포고만 늦추면?</h1>
+<p id="intro"></p>
+<p>도시가 몇 개일 때부터 평시 군사 유닛 훈련과 우리 선전포고를 각각 허용할지 비교했습니다. 전쟁 중에는 평시 훈련 제한이 풀리며 추가 선전포고에는 도시 수 기준이 계속 적용됩니다.</p>
+<label>지도 묶음　<select id="batch"><option value="fresh">독립 검증</option><option value="anchor">고정 비교</option></select></label>
+</header>
+<section id="design"><div class="k">01　/　두 가지 결정, 네 전략</div>
+<h2>평시 훈련 기준은 행, 선전포고 기준은 열입니다</h2><p class="meta"></p>
+<div class="grid" id="grid"></div><div class="note" id="inspect"></div>
+<small>각 칸의 숫자는 내 단독 승률입니다. 칸을 선택하면 해당 전략의 초반 행동을 볼 수 있습니다. 최소 도시 수에 도달해도 병력·보급·목표 조건에 따라 명령이 늦어질 수 있습니다.</small>
+</section>
+<section id="primary"><div class="k">02　/　사전에 정한 주 비교</div>
+<h2>4도시부터 훈련을 허용한 A와 B의 승패</h2><p class="meta"></p>
+<div id="result" class="cards"></div><div id="verdict" class="note"></div>
+<small>같은 지도에서 한쪽만 단독 승리한 횟수를 비교합니다. 독립 검증에서 B가 더 많이 이기고 양측 정확 이항검정 p &lt; 0.05일 때 B를 채택합니다. 구간은 지도별 승률 차이의 근사 95% 신뢰구간입니다.</small>
+</section>
+<section id="pace"><div class="k">03　/　50턴까지의 변화</div>
+<h2>훈련과 선전포고가 실제로 일어난 비율</h2><p class="meta"></p>
+<table><thead><tr><th>전략</th><th>평시 훈련</th><th>우리 선전포고 명령</th><th>전쟁 경험</th><th>판당 손실</th><th>평균 도시</th></tr></thead><tbody id="early"></tbody></table>
+<div id="earlyNote" class="note"></div>
+<small>전쟁 경험에는 상대가 먼저 선전포고한 경우와 이후 휴전한 판도 포함합니다. 손실은 문명 간 전투에서 잃은 군사 유닛 수입니다. 각 비율의 분모는 해당 전략 전체 판수입니다.</small>
+</section>
+<section id="interaction"><div class="k">04　/　두 조건의 상호작용</div>
+<h2>훈련 시점에 따라 선전포고를 늦춘 효과가 달라질까?</h2>
+<p class="meta"></p>
+<div class="metrics" id="metrics"><button data-k="war">50턴 전쟁 경험률</button><button data-k="win">단독 승률</button><button data-k="loss">50턴 판당 손실</button></div>
+<svg viewBox="0 0 520 236" id="lines" role="img" aria-label="선전포고 허용 도시 수에 따른 변화"></svg>
+<div id="inter" class="note"></div>
+<small>파란 선은 4도시 훈련, 주황 선은 5도시 훈련입니다. 각 선의 왼쪽에서 오른쪽으로 선전포고를 늦춥니다. 두 변화량의 차이를 같은 지도에서 계산했습니다. 세로축은 각 지표의 변화 범위를 확대합니다.</small>
+</section>
+<section id="comparisons"><div class="k">05　/　한 조건씩 비교</div>
+<h2>어떤 조건을 바꿨을 때 차이가 났을까?</h2><p class="meta"></p>
+<table><thead><tr><th>변경</th><th>전략</th><th>단독 승률</th><th>50턴 전쟁 경험률</th><th>판당 손실</th></tr></thead><tbody id="effects"></tbody></table>
+<small>화살표 뒤 전략에서 앞 전략의 값을 뺍니다. 마지막 행은 두 조건을 함께 늦춘 변화입니다. A → B 이외는 보조 비교입니다.</small>
+</section>
+<section id="defense"><div class="k">06　/　상대가 먼저 선전포고한 판</div>
+<h2>첫 전쟁이 시작될 때 군사 유닛이 있었을까?</h2><p class="meta"></p>
+<table><thead><tr><th>전략</th><th>상대만 선전포고</th><th>그중 병력 보유</th><th>두 문명 이상과 전쟁</th><th>도시 상실</th></tr></thead><tbody id="army"></tbody></table>
+<div id="defNote" class="note"></div>
+<small>50턴까지의 기록입니다. 두 번째 열은 첫 전쟁에서 상대 한 문명만 명령을 낸 판수입니다. 병력은 개전 턴의 훈련과 전투 전 기준입니다. 마지막 두 열은 전체 판에서 동시에 둘 이상과 싸운 판수와 잃은 도시의 누적 횟수입니다.</small>
+</section>
+<section id="seeds"><div class="k">07　/　같은 지도에서 네 전략을 따라가기</div>
+<h2>첫 명령과 결과가 갈린 턴</h2><p class="meta"></p>
+<div class="line"><label>시드 <input id="seed" type="number" step="1"></label>
+<select id="kind" aria-label="비교 사례"><option value="hold">B가 선전포고를 미뤄 50턴까지 평화</option><option value="gain">B만 승리 · A와 비교</option><option value="loss">A만 승리 · B와 비교</option><option value="second">C와 D의 추가 전쟁 차이</option></select>
+<button id="next">다음 사례</button></div>
+<table><thead><tr><th>지표</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody id="record"></tbody></table>
+<small id="hint"></small>
+</section>
+<section><h2>실험 설정</h2>Frontier Lab 0.20 자체 모의실험 · 8문명 · 53번 전략 기반 · 상대 보급 가산 0% · 비밀결사와 휴전 사용 · 최대 200턴. 모든 문명이 개척자 출발과 시설 건설을 함께 시작할 수 있습니다. 시드는 기록 대조용으로만 사용합니다. 실제 문명 VI의 승률은 측정하지 않았습니다.</section>
+</main>
+<script>
+const d=__DATA__;
+const dkeys=['A','B','C','D'],names=['기존','주 후보','훈련 연기','둘 다 연기'];
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('ko-KR');
+const number=(x,places=3)=>x.toLocaleString('ko-KR',{minimumFractionDigits:places,maximumFractionDigits:places});
+const pct=(x,places=2)=>number(100*x/n,places)+'%', sign=x=>(x>0?'+':'')+fmt(x);
+const diff=(v,k)=> (v>0?'+':'')+number(v*(k==='loss'?1:100))+(k==='loss'?'기':'%p');
+const ci=(o,k)=>diff(o.mean-o.half95,k)+' ~ '+diff(o.mean+o.half95,k);
+const row=(label,...values)=>'<tr><th>'+label+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+let g,r,n,start,ids,metric='war',selected='B';
+$('intro').textContent=(d.full?'본 실험':'동작 점검')+' · 지도 '+fmt(d.maps)+'개 · 총 '+fmt(d.games)+'판';
+if(!d.full)Array.from($('batch').options).forEach((o,i)=>o.textContent='동작 점검 '+(2-i));
+function inspect(k){
+ selected=k;
+ dkeys.forEach(id=>$('arm'+id).setAttribute('aria-pressed',k===id));
+ const v=r[k];
+ $('inspect').textContent=k+'　·　훈련 '+v.recruit_at+'도시 / 선전포고 '+v.declare_at+'도시　·　50턴 전쟁 경험 '+pct(v.early)+'　·　군사 유닛 손실 합계 '+fmt(v.losses)+'기';
+}
+function draw(k){
+ metric=k;
+ document.querySelectorAll('[data-k]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.k===k));
+ const vals=dkeys.map(id=>r[id][{win:'win',war:'early',loss:'losses'}[k]]/n);
+ const lo=Math.min(...vals),hi=Math.max(...vals),y=vals.map(v=>hi===lo?122:178-124*(v-lo)/(hi-lo));
+ const label=v=>number(v*(k==='loss'?1:100))+(k==='loss'?'기':'%');
+ let svg='';
+ [54,116,178].forEach(pos=>svg+='<path d="M124 '+pos+' H396" stroke="#d2dce6" stroke-dasharray="4 4"/>');
+ for(const [i,c] of [[0,'#265c85'],[2,'#a45713']]){
+  svg+='<path d="M124 '+y[i]+' L396 '+y[i+1]+'" stroke="'+c+'" fill="none" stroke-width="3.5" '+(i?'stroke-dasharray="8 5"':'')+'/>';
+  for(const j of [i,i+1]){
+   const x=j%2?396:124,close=Math.abs(y[j]-y[j<2?j+2:j-2])<28;
+   const dy=close?(y[j]<y[j<2?j+2:j-2]||(y[j]===y[j<2?j+2:j-2]&&!i)?-10:22):7;
+   svg+='<circle cx="'+x+'" cy="'+y[j]+'" r="'+(i?4:7)+'" fill="'+c+'"/><text x="'+(j%2?408:112)+'" y="'+(y[j]+dy)+'" text-anchor="'+(j%2?'start':'end')+'" font-size="18" font-weight="700" fill="'+c+'">'+dkeys[j]+' '+label(vals[j])+'</text>';
+  }
+ }
+ $('lines').innerHTML=svg+'<g fill="#35516a" font-size="17" text-anchor="middle"><text x="124" y="229">4도시 선전포고</text><text x="396" y="229">5도시 선전포고</text></g>';
+ const e=g.contrasts,inter=e.interaction[k];
+ $('inter').textContent='A → B　'+diff(e.BA[k].mean,k)+'　 /　 C → D　'+diff(e.DC[k].mean,k)+'　 /　 상호작용　'+diff(inter.mean,k)+' (근사 95% 구간 '+ci(inter,k)+')';
+}
+function show(){
+ const i=Math.max(0,Math.min(n-1,Math.trunc(+$('seed').value)-start));
+ $('seed').value=start+i;
+ const t=v=>v?v+'턴':'없음';
+ const fields={'첫 평시 훈련':v=>t(v[0]),'4도시 선전포고 기회':v=>t(v[7]),'우리 첫 선전포고 명령':v=>t(v[1]),'첫 전쟁':v=>t(v[2]),'첫 개전 유형':v=>['없음','우리만','상대만','상호','복수'][v[3]],'개전 직전 병력':v=>v[2]?v[4]+'기':'—','동시에 둘 이상과 전쟁':v=>t(v[9]),'50턴까지 손실':v=>v[5]+'기','단독 승리':v=>v[6]?'승리':'—'};
+ $('record').innerHTML=Object.entries(fields).map(([name,fn])=>row(name,...g.records[i].map(fn))).join('');
+}
+function filter(){
+ const early=t=>t>0&&t<=50;
+ ids=[];
+ g.records.forEach(([a,b,c,z],i)=>{
+  if(({hold:early(a[2])&&!early(b[2]),gain:b[6]&&!a[6],loss:a[6]&&!b[6],second:c[8]>0&&early(c[7])&&early(c[9])&&!early(z[9])})[$('kind').value])ids.push(i);
+ });
+ $('next').disabled=ids.length<2;
+ $('hint').textContent='해당 사례 '+fmt(ids.length)+'개. '+(ids.length?'시드를 직접 입력해 다른 지도도 볼 수 있습니다.':'첫 지도를 표시합니다.')+' 4도시 선전포고 기회는 도시 수가 정확히 4개이고 선전포고 기준만 바꾸면 명령이 처음 달라지는 턴입니다.';
+ $('seed').value=start+(ids[0]??0);show();
+}
+function render(){
+ const name=$('batch').value;
+ g=d.batches[name];r=g.runs;n=r.A.games;start=r.A.seed;
+ document.querySelectorAll('.meta').forEach(el=>el.textContent=$('batch').selectedOptions[0].textContent+' · 전략별 '+fmt(n)+'판 · 시드 '+start+'~'+(start+n-1));
+ $('grid').innerHTML='<strong>훈련 ↓</strong><strong>4도시 선전포고</strong><strong>5도시 선전포고</strong>'+dkeys.map((k,i)=>(i%2?'':'<strong>'+r[k].recruit_at+'도시</strong>')+'<button id="arm'+k+'">'+k+' · '+names[i]+'<b>'+pct(r[k].win,3)+'</b><span>'+fmt(r[k].win)+'승</span></button>').join('');
+ dkeys.forEach(k=>$('arm'+k).onclick=()=>inspect(k));inspect(selected);
+ const v=g.contrasts.BA.win;
+ $('result').innerHTML=['B만 승리','A만 승리','B의 순증감'].map((str,i)=>'<div class="card'+(i===2?' on':'')+'">'+str+'<b>'+[fmt(v.positive),fmt(v.negative),sign(v.positive-v.negative)][i]+'승</b></div>').join('');
+ $('verdict').textContent='B − A　'+diff(v.mean,'win')+'　·　'+ci(v,'win')+'　·　'+(Number(v.p)<.001?'p < 0.001':'p = '+number(Number(v.p),4))+'　·　'+(d.full&&name==='fresh'?(d.selected==='B'?'B 채택':'A 유지'):'참고용');
+ $('early').innerHTML=dkeys.map(k=>row(k,pct(r[k].trained50),pct(r[k].own50),pct(r[k].early),number(r[k].losses/n)+'기',number(r[k].cities50))).join('');
+ $('earlyNote').textContent='B − A　·　50턴까지 전쟁을 겪은 판 '+sign(r.B.early-r.A.early)+'판　·　군사 유닛 손실 '+sign(r.B.losses-r.A.losses)+'기';
+ $('effects').innerHTML=['BA','DC','CA','DB','DA'].map((pair,i)=>row(['선전포고','선전포고','훈련','훈련','둘 다'][i],pair[1]+' → '+pair[0],...['win','war','loss'].map(k=>diff(g.contrasts[pair][k].mean,k)))).join('');
+ $('army').innerHTML=dkeys.map(k=>row(k,fmt(r[k].kinds.other)+'판',fmt(r[k].armed)+'판',fmt(r[k].multi50)+'판',fmt(r[k].ceded50)+'회')).join('');
+ const z=g.openings.BA;
+ $('defNote').textContent='A와 B 모두 상대만 먼저 선전포고한 '+fmt(z.common)+'판 중 개전 당시 병력이 있었던 판은 A '+fmt(z.armed_base)+'판, B '+fmt(z.armed_late)+'판입니다. B에서 이 유형에 새로 들어온 지도 중 '+fmt(z.new_armed)+'판에 병력이 있었습니다.';
+ $('seed').min=start;$('seed').max=start+n-1;filter();draw(metric);
+}
+$('batch').onchange=render;$('seed').onchange=show;$('kind').onchange=filter;
+$('next').onclick=()=>{const i=+$('seed').value-start;$('seed').value=start+(ids.find(j=>j>i)??ids[0]);show()};
+document.querySelectorAll('[data-k]').forEach(el=>el.onclick=()=>draw(el.dataset.k));
+render();
+</script>
+</html>

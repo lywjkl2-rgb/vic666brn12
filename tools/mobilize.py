@@ -35,8 +35,9 @@ def view(row):
     return tuple(row[k] for k in OBS)
 
 
-def simulate(seed, n, key, threads, policy, command="mobilize", extra=()):
-    plan = arena.load_plans()["53"]
+def simulate(seed, n, key, threads, policy, command="mobilize", extra=(), *, plan=None):
+    if plan is None:
+        plan = arena.load_plans()["53"]
     data = expansion.policy_line(policy)+"\n"+" ".join(map(str, astuple(plan)))+"\n"
     binary = ROOT/"build"/("frontier.exe" if os.name == "nt" else "frontier")
     args = (seed, n, threads, 0, 0, 100, 60, 0, 3)

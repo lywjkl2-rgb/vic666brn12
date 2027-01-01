@@ -13,6 +13,7 @@ struct FieldLog {
     int attempts=0, blocked=0, displaced=0, no_bypass=0, diversions=0;
     int first_declaration=0;
     OutbreakLog* outbreak=nullptr;
+    DeclarationLog* declaration=nullptr;
     int first_muster=0, first_peace_muster=0, peace_towns=0, peace_count=0;
     int first_four=0, combined_turn=0, combined_supply=0;
 

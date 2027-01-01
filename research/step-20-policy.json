@@ -1,0 +1,24 @@
+{
+  "source": "step-20",
+  "arm": "B",
+  "plan": {
+    "declare_at": 5,
+    "recruit_at": 4,
+    "reserve": 19,
+    "army_limit": 2,
+    "defense_range": 2,
+    "science_pct": 0,
+    "opening": 1
+  },
+  "bonus": 0,
+  "societies": true,
+  "truces": true,
+  "rotation": 0,
+  "limit": 200,
+  "priority": [
+    16,
+    60
+  ],
+  "joint": "all",
+  "culture_pct": 100
+}
