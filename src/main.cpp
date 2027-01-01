@@ -1,6 +1,7 @@
 #include "study.hpp"
 #include "joint.hpp"
 #include "declare.hpp"
+#include "culture_log.hpp"
 #include <memory>
 #include <atomic>
 #include <charconv>
@@ -111,7 +112,8 @@ int main(int argc,char** argv) try {
     bool search=argc>1 && std::string_view(argv[1])=="search";
     bool first=argc>1 && std::string_view(argv[1])=="first";
     bool once=argc>1 && std::string_view(argv[1])=="once";
-    bool follow=once || (argc>1 && std::string_view(argv[1])=="follow");
+    bool culture_log=argc>1 && std::string_view(argv[1])=="culture";
+    bool follow=culture_log || once || (argc>1 && std::string_view(argv[1])=="follow");
     bool declare=follow || (argc>1 && std::string_view(argv[1])=="declare");
     bool gates=declare || (argc>1 && std::string_view(argv[1])=="gates");
     bool outbreak=gates || (argc>1 && std::string_view(argv[1])=="outbreak");
@@ -270,6 +272,7 @@ int main(int argc,char** argv) try {
                             match->game.strategies[seat]=plans[seat];
                     }
                     CapitalAudit audit;
+                    CultureLog culture;
                     FieldLog log;
                     OutbreakLog declarations;
                     if(outbreak) log.outbreak=&declarations;
@@ -318,6 +321,7 @@ int main(int argc,char** argv) try {
                             if(!v.eliminated)
                                 progress={int(v.cities.size()),v.population,v.improvements,v.supply};
                         }
+                        if(culture_log) culture.sample(*match);
                         if(study) audit.sample(match->game);
                     } while(result.reason==Finish::Running && match->game.round!=view_turn);
                     if(view_turn) {
@@ -352,6 +356,7 @@ int main(int argc,char** argv) try {
                                 out<<','<<value;
                         }
                     }
+                    if(culture_log) culture.write(out);
                     if(first) {
                         out<<','<<selection.action;
                         for(int v:selection.view) out<<','<<v;
@@ -424,6 +429,7 @@ int main(int argc,char** argv) try {
         for(auto name:declare_names) std::cout<<",declare_"<<name;
         if(follow) std::cout<<",first_target,next_four,next_target,next_wars,sent_four,next_sent";
     }
+    if(culture_log) CultureLog::header(std::cout);
     if(first) {
         std::cout<<",first_action";
         for(auto k:expansion_names) std::cout<<",first_obs_"<<k;

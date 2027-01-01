@@ -1,0 +1,3035 @@
+{
+  "version": "Frontier Lab 0.24",
+  "full": true,
+  "threads": 4,
+  "baseline": {
+    "source": "step-20",
+    "arm": "B",
+    "plan": {
+      "declare_at": 5,
+      "recruit_at": 4,
+      "reserve": 19,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 0,
+      "opening": 1
+    },
+    "bonus": 0,
+    "societies": true,
+    "truces": true,
+    "rotation": 0,
+    "limit": 200,
+    "priority": [
+      16,
+      60
+    ],
+    "joint": "all",
+    "culture_pct": 100
+  },
+  "culture_required": 2500,
+  "required": 8,
+  "turns": [
+    25,
+    50,
+    75,
+    100,
+    120
+  ],
+  "maps": 32000,
+  "games": 64000,
+  "engine_seconds": 90.07051,
+  "batches": {
+    "anchor": {
+      "runs": {
+        "off": {
+          "games": 2000,
+          "win": 409,
+          "draw": 82,
+          "loss": 1509,
+          "timeout": 0,
+          "win_pct": 20.45,
+          "global_endings": {
+            "culture": 1092,
+            "science": 734,
+            "draw": 174
+          },
+          "mean": {
+            "turn": 128.7575,
+            "survived": 0.9995,
+            "cities": 6.4185,
+            "battles": 54.9265,
+            "treaties": 2.792,
+            "threats_seen": 1.282
+          },
+          "engine_seconds": 2.76775,
+          "games_per_second": 722.6,
+          "csv_sha256": "26bccead804fe6e705e818c59d3464a78aefbdb77113169ee994d0dc0528bd3b",
+          "seed": 2100000
+        },
+        "on": {
+          "games": 2000,
+          "win": 409,
+          "draw": 82,
+          "loss": 1509,
+          "timeout": 0,
+          "win_pct": 20.45,
+          "global_endings": {
+            "culture": 1092,
+            "science": 734,
+            "draw": 174
+          },
+          "mean": {
+            "turn": 128.7575,
+            "survived": 0.9995,
+            "cities": 6.4185,
+            "battles": 54.9265,
+            "treaties": 2.792,
+            "threats_seen": 1.282
+          },
+          "engine_seconds": 2.47056,
+          "games_per_second": 809.5,
+          "csv_sha256": "c55b32c0ebae9ef3e1c3bb1cb073087e9ec853fecd342d1e9e6b966025778c93",
+          "seed": 2100000
+        }
+      },
+      "groups": {
+        "all": {
+          "n": 2000,
+          "eliminated": 1,
+          "times": {
+            "turn": {
+              "n": 2000,
+              "q1": 125.75,
+              "median": 130.0,
+              "q3": 132.0
+            },
+            "culture_goal": {
+              "n": 1984,
+              "q1": 96.0,
+              "median": 99.0,
+              "q3": 103.0
+            },
+            "festival_start": {
+              "n": 1984,
+              "q1": 96.0,
+              "median": 99.0,
+              "q3": 103.0
+            },
+            "festival_first": {
+              "n": 1950,
+              "q1": 107.0,
+              "median": 110.0,
+              "q3": 113.0
+            },
+            "festival_fourth": {
+              "n": 1858,
+              "q1": 113.0,
+              "median": 116.0,
+              "q3": 119.0
+            },
+            "festival_seventh": {
+              "n": 892,
+              "q1": 123.0,
+              "median": 127.0,
+              "q3": 130.0
+            },
+            "festival_eighth": {
+              "n": 491,
+              "q1": 125.0,
+              "median": 130.0,
+              "q3": 133.0
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 1984,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 1950,
+              "q1": 9.0,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 1858,
+              "q1": 4.0,
+              "median": 6.0,
+              "q3": 8.0
+            },
+            "festival_seventh": {
+              "n": 892,
+              "q1": 8.0,
+              "median": 12.0,
+              "q3": 16.0
+            },
+            "festival_eighth": {
+              "n": 491,
+              "q1": 1.0,
+              "median": 3.0,
+              "q3": 6.0
+            }
+          },
+          "stages": {
+            "below": 16,
+            "idle": 0,
+            "started": 34,
+            "one_three": 92,
+            "four_seven": 1367,
+            "finished": 491
+          },
+          "completed": [
+            50,
+            8,
+            16,
+            68,
+            138,
+            297,
+            531,
+            401,
+            491
+          ],
+          "active": 1984,
+          "active_at_seven": 401,
+          "active_mean": 5.794,
+          "same_turn": 1776,
+          "growth": {
+            "25": {
+              "n": 2000,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.0665,
+              "population": 5.8355,
+              "culture": 117.8455,
+              "base": 31.186,
+              "people": 28.1575,
+              "theatre": 58.502
+            },
+            "50": {
+              "n": 2000,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 4.7505,
+              "population": 17.4435,
+              "culture": 529.039,
+              "base": 118.512,
+              "people": 167.651,
+              "theatre": 242.876
+            },
+            "75": {
+              "n": 2000,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 5.9215,
+              "population": 28.5015,
+              "culture": 1392.165,
+              "base": 257.639,
+              "people": 454.434,
+              "theatre": 680.092
+            },
+            "100": {
+              "n": 1999,
+              "ended": 0,
+              "eliminated": 1,
+              "cities": 6.21661,
+              "population": 37.46923,
+              "culture": 2537.15108,
+              "base": 409.90095,
+              "people": 864.64082,
+              "theatre": 1262.6093
+            },
+            "120": {
+              "n": 1898,
+              "ended": 101,
+              "eliminated": 1,
+              "cities": 6.3156,
+              "population": 43.3393,
+              "culture": 3540.47682,
+              "base": 533.55163,
+              "people": 1261.30032,
+              "theatre": 1745.62487
+            }
+          }
+        },
+        "win": {
+          "n": 409,
+          "eliminated": 0,
+          "times": {
+            "turn": {
+              "n": 409,
+              "q1": 124.0,
+              "median": 129.0,
+              "q3": 132.0
+            },
+            "culture_goal": {
+              "n": 409,
+              "q1": 93.0,
+              "median": 96.0,
+              "q3": 98.0
+            },
+            "festival_start": {
+              "n": 409,
+              "q1": 93.0,
+              "median": 96.0,
+              "q3": 98.0
+            },
+            "festival_first": {
+              "n": 409,
+              "q1": 104.0,
+              "median": 107.0,
+              "q3": 110.0
+            },
+            "festival_fourth": {
+              "n": 409,
+              "q1": 111.0,
+              "median": 114.0,
+              "q3": 116.0
+            },
+            "festival_seventh": {
+              "n": 409,
+              "q1": 120.0,
+              "median": 125.0,
+              "q3": 129.0
+            },
+            "festival_eighth": {
+              "n": 409,
+              "q1": 124.0,
+              "median": 129.0,
+              "q3": 132.0
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 409,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 409,
+              "q1": 9.0,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 409,
+              "q1": 5.0,
+              "median": 7.0,
+              "q3": 9.0
+            },
+            "festival_seventh": {
+              "n": 409,
+              "q1": 6.0,
+              "median": 12.0,
+              "q3": 15.0
+            },
+            "festival_eighth": {
+              "n": 409,
+              "q1": 1.0,
+              "median": 3.0,
+              "q3": 6.0
+            }
+          },
+          "stages": {
+            "below": 0,
+            "idle": 0,
+            "started": 0,
+            "one_three": 0,
+            "four_seven": 0,
+            "finished": 409
+          },
+          "completed": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            409
+          ],
+          "active": 409,
+          "active_at_seven": 0,
+          "active_mean": 5.73105,
+          "same_turn": 380,
+          "growth": {
+            "25": {
+              "n": 409,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.1198,
+              "population": 6.28606,
+              "culture": 121.7555,
+              "base": 32.05379,
+              "people": 29.94621,
+              "theatre": 59.7555
+            },
+            "50": {
+              "n": 409,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 5.07824,
+              "population": 18.8313,
+              "culture": 559.33007,
+              "base": 124.43765,
+              "people": 181.33741,
+              "theatre": 253.55501
+            },
+            "75": {
+              "n": 409,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 6.4132,
+              "population": 31.59658,
+              "culture": 1504.33252,
+              "base": 274.35452,
+              "people": 496.8044,
+              "theatre": 733.17359
+            },
+            "100": {
+              "n": 409,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 6.89242,
+              "population": 42.55257,
+              "culture": 2785.73594,
+              "base": 441.10513,
+              "people": 958.1956,
+              "theatre": 1386.43521
+            },
+            "120": {
+              "n": 376,
+              "ended": 33,
+              "eliminated": 0,
+              "cities": 6.95745,
+              "population": 49.0133,
+              "culture": 3890.90426,
+              "base": 574.19415,
+              "people": 1400.55053,
+              "theatre": 1916.15957
+            }
+          }
+        },
+        "opponent": {
+          "n": 1417,
+          "eliminated": 1,
+          "times": {
+            "turn": {
+              "n": 1417,
+              "q1": 125.0,
+              "median": 129.0,
+              "q3": 132.0
+            },
+            "culture_goal": {
+              "n": 1404,
+              "q1": 97.75,
+              "median": 100.0,
+              "q3": 104.0
+            },
+            "festival_start": {
+              "n": 1404,
+              "q1": 98.0,
+              "median": 101.0,
+              "q3": 104.0
+            },
+            "festival_first": {
+              "n": 1370,
+              "q1": 109.0,
+              "median": 111.0,
+              "q3": 114.0
+            },
+            "festival_fourth": {
+              "n": 1284,
+              "q1": 114.0,
+              "median": 117.0,
+              "q3": 119.0
+            },
+            "festival_seventh": {
+              "n": 374,
+              "q1": 124.0,
+              "median": 128.0,
+              "q3": 131.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 1404,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 1370,
+              "q1": 8.0,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 1284,
+              "q1": 4.0,
+              "median": 5.0,
+              "q3": 8.0
+            },
+            "festival_seventh": {
+              "n": 374,
+              "q1": 9.0,
+              "median": 12.0,
+              "q3": 15.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "stages": {
+            "below": 13,
+            "idle": 0,
+            "started": 34,
+            "one_three": 86,
+            "four_seven": 1284,
+            "finished": 0
+          },
+          "completed": [
+            47,
+            7,
+            16,
+            63,
+            131,
+            282,
+            497,
+            374,
+            0
+          ],
+          "active": 1404,
+          "active_at_seven": 374,
+          "active_mean": 5.84192,
+          "same_turn": 1245,
+          "growth": {
+            "25": {
+              "n": 1417,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.05011,
+              "population": 5.68948,
+              "culture": 116.70642,
+              "base": 30.9379,
+              "people": 27.53282,
+              "theatre": 58.23571
+            },
+            "50": {
+              "n": 1417,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 4.65773,
+              "population": 17.03811,
+              "culture": 520.43331,
+              "base": 116.85392,
+              "people": 163.506,
+              "theatre": 240.07339
+            },
+            "75": {
+              "n": 1417,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 5.78546,
+              "population": 27.60409,
+              "culture": 1360.25335,
+              "base": 252.95483,
+              "people": 442.05363,
+              "theatre": 665.24488
+            },
+            "100": {
+              "n": 1416,
+              "ended": 0,
+              "eliminated": 1,
+              "cities": 6.03602,
+              "population": 36.04661,
+              "culture": 2467.26977,
+              "base": 401.30862,
+              "people": 837.79167,
+              "theatre": 1228.16949
+            },
+            "120": {
+              "n": 1349,
+              "ended": 67,
+              "eliminated": 1,
+              "cities": 6.14159,
+              "population": 41.745,
+              "culture": 3444.79244,
+              "base": 522.72128,
+              "people": 1222.49222,
+              "theatre": 1699.57895
+            }
+          }
+        },
+        "shared": {
+          "n": 82,
+          "eliminated": 0,
+          "times": {
+            "turn": {
+              "n": 82,
+              "q1": 130.0,
+              "median": 132.0,
+              "q3": 135.0
+            },
+            "culture_goal": {
+              "n": 82,
+              "q1": 95.25,
+              "median": 98.0,
+              "q3": 99.0
+            },
+            "festival_start": {
+              "n": 82,
+              "q1": 96.0,
+              "median": 98.0,
+              "q3": 99.0
+            },
+            "festival_first": {
+              "n": 82,
+              "q1": 107.0,
+              "median": 109.0,
+              "q3": 110.0
+            },
+            "festival_fourth": {
+              "n": 82,
+              "q1": 113.0,
+              "median": 115.0,
+              "q3": 117.75
+            },
+            "festival_seventh": {
+              "n": 82,
+              "q1": 126.0,
+              "median": 128.5,
+              "q3": 131.0
+            },
+            "festival_eighth": {
+              "n": 82,
+              "q1": 130.0,
+              "median": 132.0,
+              "q3": 135.0
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 82,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 82,
+              "q1": 9.25,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 82,
+              "q1": 5.0,
+              "median": 6.0,
+              "q3": 8.0
+            },
+            "festival_seventh": {
+              "n": 82,
+              "q1": 10.0,
+              "median": 14.5,
+              "q3": 17.0
+            },
+            "festival_eighth": {
+              "n": 82,
+              "q1": 1.0,
+              "median": 3.0,
+              "q3": 6.0
+            }
+          },
+          "stages": {
+            "below": 0,
+            "idle": 0,
+            "started": 0,
+            "one_three": 0,
+            "four_seven": 0,
+            "finished": 82
+          },
+          "completed": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            82
+          ],
+          "active": 82,
+          "active_at_seven": 0,
+          "active_mean": 5.23171,
+          "same_turn": 72,
+          "growth": {
+            "25": {
+              "n": 82,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.06098,
+              "population": 6.0122,
+              "culture": 119.31707,
+              "base": 31.35366,
+              "people": 29.32927,
+              "theatre": 58.63415
+            },
+            "50": {
+              "n": 82,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 5.02439,
+              "population": 18.18293,
+              "culture": 541.85366,
+              "base": 122.10976,
+              "people": 173.9878,
+              "theatre": 245.7561
+            },
+            "75": {
+              "n": 82,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 6.29268,
+              "population": 30.39024,
+              "culture": 1459,
+              "base": 269.91463,
+              "people": 476.30488,
+              "theatre": 712.78049
+            },
+            "100": {
+              "n": 82,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 6.40244,
+              "population": 39.4878,
+              "culture": 2676.19512,
+              "base": 429.03659,
+              "people": 911.40244,
+              "theatre": 1335.7561
+            },
+            "120": {
+              "n": 81,
+              "ended": 1,
+              "eliminated": 0,
+              "cities": 6.55556,
+              "population": 46.1358,
+              "culture": 3739.60494,
+              "base": 557.66667,
+              "people": 1334.87654,
+              "theatre": 1847.06173
+            }
+          }
+        },
+        "others_tied": {
+          "n": 92,
+          "eliminated": 0,
+          "times": {
+            "turn": {
+              "n": 92,
+              "q1": 131.0,
+              "median": 133.0,
+              "q3": 135.0
+            },
+            "culture_goal": {
+              "n": 89,
+              "q1": 98.0,
+              "median": 102.0,
+              "q3": 105.0
+            },
+            "festival_start": {
+              "n": 89,
+              "q1": 98.0,
+              "median": 102.0,
+              "q3": 105.0
+            },
+            "festival_first": {
+              "n": 89,
+              "q1": 110.0,
+              "median": 113.0,
+              "q3": 117.0
+            },
+            "festival_fourth": {
+              "n": 83,
+              "q1": 115.0,
+              "median": 118.0,
+              "q3": 121.5
+            },
+            "festival_seventh": {
+              "n": 27,
+              "q1": 127.0,
+              "median": 130.0,
+              "q3": 131.5
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 89,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 89,
+              "q1": 8.0,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 83,
+              "q1": 4.0,
+              "median": 5.0,
+              "q3": 7.0
+            },
+            "festival_seventh": {
+              "n": 27,
+              "q1": 11.5,
+              "median": 12.0,
+              "q3": 16.5
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "stages": {
+            "below": 3,
+            "idle": 0,
+            "started": 0,
+            "one_three": 6,
+            "four_seven": 83,
+            "finished": 0
+          },
+          "completed": [
+            3,
+            1,
+            0,
+            5,
+            7,
+            15,
+            34,
+            27,
+            0
+          ],
+          "active": 89,
+          "active_at_seven": 27,
+          "active_mean": 5.83696,
+          "same_turn": 79,
+          "growth": {
+            "25": {
+              "n": 92,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.08696,
+              "population": 5.92391,
+              "culture": 116.69565,
+              "base": 31,
+              "people": 28.78261,
+              "theatre": 56.91304
+            },
+            "50": {
+              "n": 92,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 4.47826,
+              "population": 16.8587,
+              "culture": 515.5,
+              "base": 114.5,
+              "people": 165,
+              "theatre": 236
+            },
+            "75": {
+              "n": 92,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 5.5,
+              "population": 26.88043,
+              "culture": 1325.44565,
+              "base": 244.53261,
+              "people": 437.26087,
+              "theatre": 643.65217
+            },
+            "100": {
+              "n": 92,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 5.82609,
+              "population": 34.96739,
+              "culture": 2383.66304,
+              "base": 386.36957,
+              "people": 820.29348,
+              "theatre": 1177
+            },
+            "120": {
+              "n": 92,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 6.03261,
+              "population": 41.06522,
+              "culture": 3336,
+              "base": 505.02174,
+              "people": 1196.45652,
+              "theatre": 1634.52174
+            }
+          }
+        },
+        "timeout": {
+          "n": 0,
+          "eliminated": 0,
+          "times": {
+            "turn": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "culture_goal": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_start": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_first": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_fourth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_seventh": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_first": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_fourth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_seventh": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "stages": {
+            "below": 0,
+            "idle": 0,
+            "started": 0,
+            "one_three": 0,
+            "four_seven": 0,
+            "finished": 0
+          },
+          "completed": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "active": 0,
+          "active_at_seven": 0,
+          "active_mean": null,
+          "same_turn": 0,
+          "growth": {
+            "25": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "50": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "75": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "100": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "120": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            }
+          }
+        },
+        "science": {
+          "n": 734,
+          "eliminated": 1,
+          "times": {
+            "turn": {
+              "n": 734,
+              "q1": 125.0,
+              "median": 129.0,
+              "q3": 132.0
+            },
+            "culture_goal": {
+              "n": 730,
+              "q1": 98.0,
+              "median": 101.0,
+              "q3": 104.0
+            },
+            "festival_start": {
+              "n": 730,
+              "q1": 98.0,
+              "median": 101.0,
+              "q3": 104.0
+            },
+            "festival_first": {
+              "n": 715,
+              "q1": 109.0,
+              "median": 111.0,
+              "q3": 115.0
+            },
+            "festival_fourth": {
+              "n": 672,
+              "q1": 114.0,
+              "median": 117.0,
+              "q3": 119.0
+            },
+            "festival_seventh": {
+              "n": 181,
+              "q1": 124.0,
+              "median": 128.0,
+              "q3": 131.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 730,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 715,
+              "q1": 8.0,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 672,
+              "q1": 4.0,
+              "median": 5.0,
+              "q3": 7.0
+            },
+            "festival_seventh": {
+              "n": 181,
+              "q1": 8.0,
+              "median": 11.0,
+              "q3": 16.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "stages": {
+            "below": 4,
+            "idle": 0,
+            "started": 15,
+            "one_three": 43,
+            "four_seven": 672,
+            "finished": 0
+          },
+          "completed": [
+            19,
+            5,
+            8,
+            30,
+            70,
+            161,
+            260,
+            181,
+            0
+          ],
+          "active": 730,
+          "active_at_seven": 181,
+          "active_mean": 5.88011,
+          "same_turn": 643,
+          "growth": {
+            "25": {
+              "n": 734,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.04223,
+              "population": 5.64986,
+              "culture": 116.43188,
+              "base": 30.92916,
+              "people": 27.34469,
+              "theatre": 58.15804
+            },
+            "50": {
+              "n": 734,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 4.64169,
+              "population": 16.90599,
+              "culture": 518.82561,
+              "base": 116.69891,
+              "people": 162.39373,
+              "theatre": 239.73297
+            },
+            "75": {
+              "n": 734,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 5.79292,
+              "population": 27.52725,
+              "culture": 1358.14169,
+              "base": 252.97956,
+              "people": 439.91417,
+              "theatre": 665.24796
+            },
+            "100": {
+              "n": 733,
+              "ended": 0,
+              "eliminated": 1,
+              "cities": 6.06139,
+              "population": 36.08868,
+              "culture": 2465.2292,
+              "base": 401.57708,
+              "people": 834.59891,
+              "theatre": 1229.05321
+            },
+            "120": {
+              "n": 705,
+              "ended": 28,
+              "eliminated": 1,
+              "cities": 6.15745,
+              "population": 41.73475,
+              "culture": 3445.55035,
+              "base": 523.35887,
+              "people": 1219.7234,
+              "theatre": 1702.46809
+            }
+          }
+        },
+        "culture": {
+          "n": 683,
+          "eliminated": 0,
+          "times": {
+            "turn": {
+              "n": 683,
+              "q1": 126.0,
+              "median": 130.0,
+              "q3": 132.0
+            },
+            "culture_goal": {
+              "n": 674,
+              "q1": 97.0,
+              "median": 100.0,
+              "q3": 104.0
+            },
+            "festival_start": {
+              "n": 674,
+              "q1": 97.0,
+              "median": 100.0,
+              "q3": 104.0
+            },
+            "festival_first": {
+              "n": 655,
+              "q1": 108.0,
+              "median": 111.0,
+              "q3": 114.0
+            },
+            "festival_fourth": {
+              "n": 612,
+              "q1": 114.0,
+              "median": 117.0,
+              "q3": 119.0
+            },
+            "festival_seventh": {
+              "n": 193,
+              "q1": 124.0,
+              "median": 128.0,
+              "q3": 131.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 674,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 655,
+              "q1": 9.0,
+              "median": 10.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 612,
+              "q1": 4.0,
+              "median": 5.0,
+              "q3": 8.0
+            },
+            "festival_seventh": {
+              "n": 193,
+              "q1": 10.0,
+              "median": 13.0,
+              "q3": 15.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "stages": {
+            "below": 9,
+            "idle": 0,
+            "started": 19,
+            "one_three": 43,
+            "four_seven": 612,
+            "finished": 0
+          },
+          "completed": [
+            28,
+            2,
+            8,
+            33,
+            61,
+            121,
+            237,
+            193,
+            0
+          ],
+          "active": 674,
+          "active_at_seven": 193,
+          "active_mean": 5.80088,
+          "same_turn": 602,
+          "growth": {
+            "25": {
+              "n": 683,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.05857,
+              "population": 5.73206,
+              "culture": 117.00146,
+              "base": 30.94729,
+              "people": 27.73499,
+              "theatre": 58.31918
+            },
+            "50": {
+              "n": 683,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 4.67496,
+              "population": 17.18009,
+              "culture": 522.16105,
+              "base": 117.0205,
+              "people": 164.70132,
+              "theatre": 240.43924
+            },
+            "75": {
+              "n": 683,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 5.77745,
+              "population": 27.68668,
+              "culture": 1362.52269,
+              "base": 252.92826,
+              "people": 444.35286,
+              "theatre": 665.24158
+            },
+            "100": {
+              "n": 683,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 6.00878,
+              "population": 36.00146,
+              "culture": 2469.45974,
+              "base": 401.0205,
+              "people": 841.21816,
+              "theatre": 1227.22108
+            },
+            "120": {
+              "n": 644,
+              "ended": 39,
+              "eliminated": 0,
+              "cities": 6.12422,
+              "population": 41.75621,
+              "culture": 3443.96273,
+              "base": 522.02329,
+              "people": 1225.52329,
+              "theatre": 1696.41615
+            }
+          }
+        },
+        "region": {
+          "n": 0,
+          "eliminated": 0,
+          "times": {
+            "turn": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "culture_goal": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_start": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_first": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_fourth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_seventh": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_first": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_fourth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_seventh": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "stages": {
+            "below": 0,
+            "idle": 0,
+            "started": 0,
+            "one_three": 0,
+            "four_seven": 0,
+            "finished": 0
+          },
+          "completed": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "active": 0,
+          "active_at_seven": 0,
+          "active_mean": null,
+          "same_turn": 0,
+          "growth": {
+            "25": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "50": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "75": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "100": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "120": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            }
+          }
+        }
+      }
+    },
+    "fresh": {
+      "runs": {
+        "off": {
+          "games": 30000,
+          "win": 6635,
+          "draw": 1138,
+          "loss": 22227,
+          "timeout": 0,
+          "win_pct": 22.1167,
+          "global_endings": {
+            "culture": 17366,
+            "science": 10030,
+            "draw": 2604
+          },
+          "mean": {
+            "turn": 128.6182,
+            "survived": 0.9993,
+            "cities": 6.4172,
+            "battles": 55.1288,
+            "treaties": 2.7806,
+            "threats_seen": 1.2633
+          },
+          "engine_seconds": 39.7899,
+          "games_per_second": 754.0,
+          "csv_sha256": "bd9586e874f8fef610dde0e96c64ca20183b03fd63b52a8f81ba19ba131eb677",
+          "seed": 4000000
+        },
+        "on": {
+          "games": 30000,
+          "win": 6635,
+          "draw": 1138,
+          "loss": 22227,
+          "timeout": 0,
+          "win_pct": 22.1167,
+          "global_endings": {
+            "culture": 17366,
+            "science": 10030,
+            "draw": 2604
+          },
+          "mean": {
+            "turn": 128.6182,
+            "survived": 0.9993,
+            "cities": 6.4172,
+            "battles": 55.1288,
+            "treaties": 2.7806,
+            "threats_seen": 1.2633
+          },
+          "engine_seconds": 45.0423,
+          "games_per_second": 666.0,
+          "csv_sha256": "d9d44f24052c2c861563d20718e58389a87224c0b4fa39938e7aec4e5b2b377f",
+          "seed": 4000000
+        }
+      },
+      "groups": {
+        "all": {
+          "n": 30000,
+          "eliminated": 21,
+          "times": {
+            "turn": {
+              "n": 30000,
+              "q1": 125.0,
+              "median": 129.0,
+              "q3": 132.0
+            },
+            "culture_goal": {
+              "n": 29671,
+              "q1": 96.0,
+              "median": 99.0,
+              "q3": 103.0
+            },
+            "festival_start": {
+              "n": 29665,
+              "q1": 96.0,
+              "median": 99.0,
+              "q3": 103.0
+            },
+            "festival_first": {
+              "n": 29292,
+              "q1": 107.0,
+              "median": 110.0,
+              "q3": 113.0
+            },
+            "festival_fourth": {
+              "n": 28095,
+              "q1": 113.0,
+              "median": 116.0,
+              "q3": 119.0
+            },
+            "festival_seventh": {
+              "n": 13274,
+              "q1": 122.0,
+              "median": 127.0,
+              "q3": 130.0
+            },
+            "festival_eighth": {
+              "n": 7773,
+              "q1": 126.0,
+              "median": 130.0,
+              "q3": 133.0
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 29665,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 29292,
+              "q1": 9.0,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 28095,
+              "q1": 4.0,
+              "median": 6.0,
+              "q3": 8.0
+            },
+            "festival_seventh": {
+              "n": 13274,
+              "q1": 8.0,
+              "median": 12.0,
+              "q3": 16.0
+            },
+            "festival_eighth": {
+              "n": 7773,
+              "q1": 1.0,
+              "median": 3.0,
+              "q3": 6.0
+            }
+          },
+          "stages": {
+            "below": 329,
+            "idle": 6,
+            "started": 373,
+            "one_three": 1197,
+            "four_seven": 20322,
+            "finished": 7773
+          },
+          "completed": [
+            708,
+            148,
+            200,
+            849,
+            2329,
+            4981,
+            7511,
+            5501,
+            7773
+          ],
+          "active": 29662,
+          "active_at_seven": 5501,
+          "active_mean": 5.78453,
+          "same_turn": 26525,
+          "growth": {
+            "25": {
+              "n": 30000,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.06487,
+              "population": 5.79957,
+              "culture": 117.67757,
+              "base": 31.22007,
+              "people": 28.03643,
+              "theatre": 58.42107
+            },
+            "50": {
+              "n": 30000,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 4.7491,
+              "population": 17.41633,
+              "culture": 528.72537,
+              "base": 118.5846,
+              "people": 167.1505,
+              "theatre": 242.99027
+            },
+            "75": {
+              "n": 29988,
+              "ended": 0,
+              "eliminated": 12,
+              "cities": 5.94671,
+              "population": 28.54899,
+              "culture": 1393.64432,
+              "base": 258.12612,
+              "people": 454.18754,
+              "theatre": 681.33067
+            },
+            "100": {
+              "n": 29982,
+              "ended": 0,
+              "eliminated": 18,
+              "cities": 6.20646,
+              "population": 37.37786,
+              "culture": 2538.20506,
+              "base": 410.40858,
+              "people": 863.59783,
+              "theatre": 1264.19865
+            },
+            "120": {
+              "n": 28473,
+              "ended": 1511,
+              "eliminated": 16,
+              "cities": 6.32814,
+              "population": 43.40487,
+              "culture": 3544.38805,
+              "base": 534.3955,
+              "people": 1261.03783,
+              "theatre": 1748.95473
+            }
+          }
+        },
+        "win": {
+          "n": 6635,
+          "eliminated": 0,
+          "times": {
+            "turn": {
+              "n": 6635,
+              "q1": 125.0,
+              "median": 129.0,
+              "q3": 132.0
+            },
+            "culture_goal": {
+              "n": 6635,
+              "q1": 93.0,
+              "median": 95.0,
+              "q3": 98.0
+            },
+            "festival_start": {
+              "n": 6635,
+              "q1": 93.0,
+              "median": 96.0,
+              "q3": 98.0
+            },
+            "festival_first": {
+              "n": 6635,
+              "q1": 104.0,
+              "median": 107.0,
+              "q3": 109.0
+            },
+            "festival_fourth": {
+              "n": 6635,
+              "q1": 111.0,
+              "median": 114.0,
+              "q3": 116.0
+            },
+            "festival_seventh": {
+              "n": 6635,
+              "q1": 120.0,
+              "median": 125.0,
+              "q3": 129.0
+            },
+            "festival_eighth": {
+              "n": 6635,
+              "q1": 125.0,
+              "median": 129.0,
+              "q3": 132.0
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 6635,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 6635,
+              "q1": 10.0,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 6635,
+              "q1": 5.0,
+              "median": 6.0,
+              "q3": 9.0
+            },
+            "festival_seventh": {
+              "n": 6635,
+              "q1": 6.0,
+              "median": 11.0,
+              "q3": 15.0
+            },
+            "festival_eighth": {
+              "n": 6635,
+              "q1": 1.0,
+              "median": 3.0,
+              "q3": 6.0
+            }
+          },
+          "stages": {
+            "below": 0,
+            "idle": 0,
+            "started": 0,
+            "one_three": 0,
+            "four_seven": 0,
+            "finished": 6635
+          },
+          "completed": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6635
+          ],
+          "active": 6635,
+          "active_at_seven": 0,
+          "active_mean": 5.79819,
+          "same_turn": 6140,
+          "growth": {
+            "25": {
+              "n": 6635,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.13278,
+              "population": 6.1792,
+              "culture": 121.25998,
+              "base": 31.99472,
+              "people": 29.72404,
+              "theatre": 59.54122
+            },
+            "50": {
+              "n": 6635,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 5.04341,
+              "population": 18.63331,
+              "culture": 555.91349,
+              "base": 124.05049,
+              "people": 179.02743,
+              "theatre": 252.83557
+            },
+            "75": {
+              "n": 6635,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 6.46014,
+              "population": 31.65742,
+              "culture": 1502.69435,
+              "base": 274.74936,
+              "people": 493.69148,
+              "theatre": 734.2535
+            },
+            "100": {
+              "n": 6635,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 6.88636,
+              "population": 42.41191,
+              "culture": 2785.07265,
+              "base": 442.00633,
+              "people": 954.44597,
+              "theatre": 1388.62035
+            },
+            "120": {
+              "n": 6134,
+              "ended": 501,
+              "eliminated": 0,
+              "cities": 6.98451,
+              "population": 49.06863,
+              "culture": 3896.53603,
+              "base": 575.99511,
+              "people": 1397.89599,
+              "theatre": 1922.64493
+            }
+          }
+        },
+        "opponent": {
+          "n": 20761,
+          "eliminated": 21,
+          "times": {
+            "turn": {
+              "n": 20761,
+              "q1": 125.0,
+              "median": 129.0,
+              "q3": 132.0
+            },
+            "culture_goal": {
+              "n": 20448,
+              "q1": 98.0,
+              "median": 100.0,
+              "q3": 104.0
+            },
+            "festival_start": {
+              "n": 20442,
+              "q1": 98.0,
+              "median": 100.0,
+              "q3": 104.0
+            },
+            "festival_first": {
+              "n": 20088,
+              "q1": 109.0,
+              "median": 111.0,
+              "q3": 114.0
+            },
+            "festival_fourth": {
+              "n": 18928,
+              "q1": 114.0,
+              "median": 117.0,
+              "q3": 120.0
+            },
+            "festival_seventh": {
+              "n": 5000,
+              "q1": 125.0,
+              "median": 128.0,
+              "q3": 131.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 20442,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 20088,
+              "q1": 8.0,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 18928,
+              "q1": 4.0,
+              "median": 5.0,
+              "q3": 8.0
+            },
+            "festival_seventh": {
+              "n": 5000,
+              "q1": 9.0,
+              "median": 12.0,
+              "q3": 15.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "stages": {
+            "below": 313,
+            "idle": 6,
+            "started": 354,
+            "one_three": 1160,
+            "four_seven": 18928,
+            "finished": 0
+          },
+          "completed": [
+            673,
+            147,
+            196,
+            817,
+            2213,
+            4731,
+            6984,
+            5000,
+            0
+          ],
+          "active": 20439,
+          "active_at_seven": 5000,
+          "active_mean": 5.81196,
+          "same_turn": 18084,
+          "growth": {
+            "25": {
+              "n": 20761,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.04378,
+              "population": 5.67916,
+              "culture": 116.57386,
+              "base": 30.98189,
+              "people": 27.51057,
+              "theatre": 58.0814
+            },
+            "50": {
+              "n": 20761,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 4.65854,
+              "population": 17.03598,
+              "culture": 520.26978,
+              "base": 116.89071,
+              "people": 163.42878,
+              "theatre": 239.95029
+            },
+            "75": {
+              "n": 20749,
+              "ended": 0,
+              "eliminated": 12,
+              "cities": 5.78992,
+              "population": 27.58658,
+              "culture": 1359.86954,
+              "base": 253.0241,
+              "people": 441.88905,
+              "theatre": 664.95638
+            },
+            "100": {
+              "n": 20743,
+              "ended": 0,
+              "eliminated": 18,
+              "cities": 6.00058,
+              "population": 35.81941,
+              "culture": 2461.97406,
+              "base": 400.75929,
+              "people": 835.40983,
+              "theatre": 1225.80495
+            },
+            "120": {
+              "n": 19738,
+              "ended": 1007,
+              "eliminated": 16,
+              "cities": 6.13299,
+              "population": 41.67134,
+              "culture": 3437.89781,
+              "base": 521.9806,
+              "people": 1219.40308,
+              "theatre": 1696.51414
+            }
+          }
+        },
+        "shared": {
+          "n": 1138,
+          "eliminated": 0,
+          "times": {
+            "turn": {
+              "n": 1138,
+              "q1": 131.0,
+              "median": 133.0,
+              "q3": 135.0
+            },
+            "culture_goal": {
+              "n": 1138,
+              "q1": 95.0,
+              "median": 97.0,
+              "q3": 100.0
+            },
+            "festival_start": {
+              "n": 1138,
+              "q1": 95.0,
+              "median": 98.0,
+              "q3": 100.0
+            },
+            "festival_first": {
+              "n": 1138,
+              "q1": 106.0,
+              "median": 109.0,
+              "q3": 111.0
+            },
+            "festival_fourth": {
+              "n": 1138,
+              "q1": 112.0,
+              "median": 115.0,
+              "q3": 117.0
+            },
+            "festival_seventh": {
+              "n": 1138,
+              "q1": 125.0,
+              "median": 129.0,
+              "q3": 132.0
+            },
+            "festival_eighth": {
+              "n": 1138,
+              "q1": 131.0,
+              "median": 133.0,
+              "q3": 135.0
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 1138,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 1138,
+              "q1": 9.0,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 1138,
+              "q1": 4.0,
+              "median": 6.0,
+              "q3": 8.0
+            },
+            "festival_seventh": {
+              "n": 1138,
+              "q1": 11.0,
+              "median": 15.0,
+              "q3": 18.0
+            },
+            "festival_eighth": {
+              "n": 1138,
+              "q1": 1.0,
+              "median": 3.0,
+              "q3": 7.0
+            }
+          },
+          "stages": {
+            "below": 0,
+            "idle": 0,
+            "started": 0,
+            "one_three": 0,
+            "four_seven": 0,
+            "finished": 1138
+          },
+          "completed": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1138
+          ],
+          "active": 1138,
+          "active_at_seven": 0,
+          "active_mean": 5.20826,
+          "same_turn": 1016,
+          "growth": {
+            "25": {
+              "n": 1138,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.10808,
+              "population": 6.1406,
+              "culture": 119.95694,
+              "base": 31.6652,
+              "people": 29.43761,
+              "theatre": 58.85413
+            },
+            "50": {
+              "n": 1138,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 4.92443,
+              "population": 18.29438,
+              "culture": 547.14938,
+              "base": 122.07996,
+              "people": 176.46837,
+              "theatre": 248.60105
+            },
+            "75": {
+              "n": 1138,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 6.14587,
+              "population": 30.07118,
+              "culture": 1454.16872,
+              "base": 266.8717,
+              "people": 478.79438,
+              "theatre": 708.50264
+            },
+            "100": {
+              "n": 1138,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 6.36467,
+              "population": 39.43058,
+              "culture": 2654.2891,
+              "base": 423.65729,
+              "people": 910.88489,
+              "theatre": 1319.74692
+            },
+            "120": {
+              "n": 1137,
+              "ended": 1,
+              "eliminated": 0,
+              "cities": 6.51363,
+              "population": 46.20493,
+              "culture": 3719.9015,
+              "base": 552.40985,
+              "people": 1336.04749,
+              "theatre": 1831.44415
+            }
+          }
+        },
+        "others_tied": {
+          "n": 1466,
+          "eliminated": 0,
+          "times": {
+            "turn": {
+              "n": 1466,
+              "q1": 130.0,
+              "median": 133.0,
+              "q3": 134.75
+            },
+            "culture_goal": {
+              "n": 1450,
+              "q1": 99.0,
+              "median": 101.0,
+              "q3": 105.0
+            },
+            "festival_start": {
+              "n": 1450,
+              "q1": 99.0,
+              "median": 101.0,
+              "q3": 105.0
+            },
+            "festival_first": {
+              "n": 1431,
+              "q1": 110.0,
+              "median": 113.0,
+              "q3": 115.0
+            },
+            "festival_fourth": {
+              "n": 1394,
+              "q1": 115.0,
+              "median": 118.0,
+              "q3": 121.0
+            },
+            "festival_seventh": {
+              "n": 501,
+              "q1": 127.0,
+              "median": 130.0,
+              "q3": 133.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 1450,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 1431,
+              "q1": 8.0,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 1394,
+              "q1": 4.0,
+              "median": 5.0,
+              "q3": 8.0
+            },
+            "festival_seventh": {
+              "n": 501,
+              "q1": 11.0,
+              "median": 14.0,
+              "q3": 17.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "stages": {
+            "below": 16,
+            "idle": 0,
+            "started": 19,
+            "one_three": 37,
+            "four_seven": 1394,
+            "finished": 0
+          },
+          "completed": [
+            35,
+            1,
+            4,
+            32,
+            116,
+            250,
+            527,
+            501,
+            0
+          ],
+          "active": 1450,
+          "active_at_seven": 501,
+          "active_mean": 5.78172,
+          "same_turn": 1285,
+          "growth": {
+            "25": {
+              "n": 1466,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.02251,
+              "population": 5.52183,
+              "culture": 115.32469,
+              "base": 30.74147,
+              "people": 26.75784,
+              "theatre": 57.82538
+            },
+            "50": {
+              "n": 1466,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 4.56344,
+              "population": 16.61323,
+              "culture": 511.11733,
+              "base": 115.12142,
+              "people": 158.86903,
+              "theatre": 237.12688
+            },
+            "75": {
+              "n": 1466,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 5.68759,
+              "population": 26.92019,
+              "culture": 1331.14052,
+              "base": 248.3131,
+              "people": 430.36085,
+              "theatre": 652.46658
+            },
+            "100": {
+              "n": 1466,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 5.91951,
+              "population": 35.05184,
+              "culture": 2409.41201,
+              "base": 393.64666,
+              "people": 814.56207,
+              "theatre": 1201.20327
+            },
+            "120": {
+              "n": 1464,
+              "ended": 2,
+              "eliminated": 0,
+              "cities": 6.06489,
+              "population": 40.87158,
+              "culture": 3368.3429,
+              "base": 513.4877,
+              "people": 1190.69126,
+              "theatre": 1664.16393
+            }
+          }
+        },
+        "timeout": {
+          "n": 0,
+          "eliminated": 0,
+          "times": {
+            "turn": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "culture_goal": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_start": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_first": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_fourth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_seventh": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_first": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_fourth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_seventh": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "stages": {
+            "below": 0,
+            "idle": 0,
+            "started": 0,
+            "one_three": 0,
+            "four_seven": 0,
+            "finished": 0
+          },
+          "completed": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "active": 0,
+          "active_at_seven": 0,
+          "active_mean": null,
+          "same_turn": 0,
+          "growth": {
+            "25": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "50": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "75": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "100": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "120": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            }
+          }
+        },
+        "science": {
+          "n": 10030,
+          "eliminated": 10,
+          "times": {
+            "turn": {
+              "n": 10030,
+              "q1": 125.0,
+              "median": 128.0,
+              "q3": 131.0
+            },
+            "culture_goal": {
+              "n": 9882,
+              "q1": 98.0,
+              "median": 100.0,
+              "q3": 104.0
+            },
+            "festival_start": {
+              "n": 9878,
+              "q1": 98.0,
+              "median": 100.0,
+              "q3": 104.0
+            },
+            "festival_first": {
+              "n": 9696,
+              "q1": 109.0,
+              "median": 111.0,
+              "q3": 114.0
+            },
+            "festival_fourth": {
+              "n": 9094,
+              "q1": 114.0,
+              "median": 117.0,
+              "q3": 120.0
+            },
+            "festival_seventh": {
+              "n": 2247,
+              "q1": 124.0,
+              "median": 128.0,
+              "q3": 130.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 9878,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 9696,
+              "q1": 9.0,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 9094,
+              "q1": 4.0,
+              "median": 5.0,
+              "q3": 8.0
+            },
+            "festival_seventh": {
+              "n": 2247,
+              "q1": 9.0,
+              "median": 12.0,
+              "q3": 15.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "stages": {
+            "below": 148,
+            "idle": 4,
+            "started": 182,
+            "one_three": 602,
+            "four_seven": 9094,
+            "finished": 0
+          },
+          "completed": [
+            334,
+            63,
+            112,
+            427,
+            1116,
+            2395,
+            3336,
+            2247,
+            0
+          ],
+          "active": 9878,
+          "active_at_seven": 2247,
+          "active_mean": 5.80578,
+          "same_turn": 8752,
+          "growth": {
+            "25": {
+              "n": 10030,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.04397,
+              "population": 5.67926,
+              "culture": 116.56072,
+              "base": 30.97956,
+              "people": 27.50897,
+              "theatre": 58.07218
+            },
+            "50": {
+              "n": 10030,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 4.6665,
+              "population": 17.06181,
+              "culture": 520.45872,
+              "base": 116.94277,
+              "people": 163.55823,
+              "theatre": 239.95773
+            },
+            "75": {
+              "n": 10025,
+              "ended": 0,
+              "eliminated": 5,
+              "cities": 5.78913,
+              "population": 27.5984,
+              "culture": 1361.41845,
+              "base": 253.27282,
+              "people": 442.42234,
+              "theatre": 665.72329
+            },
+            "100": {
+              "n": 10021,
+              "ended": 0,
+              "eliminated": 9,
+              "cities": 5.9999,
+              "population": 35.81229,
+              "culture": 2463.72548,
+              "base": 401.03902,
+              "people": 836.08392,
+              "theatre": 1226.60253
+            },
+            "120": {
+              "n": 9560,
+              "ended": 461,
+              "eliminated": 9,
+              "cities": 6.13013,
+              "population": 41.64069,
+              "culture": 3438.9569,
+              "base": 522.19916,
+              "people": 1219.88703,
+              "theatre": 1696.87071
+            }
+          }
+        },
+        "culture": {
+          "n": 10731,
+          "eliminated": 11,
+          "times": {
+            "turn": {
+              "n": 10731,
+              "q1": 126.0,
+              "median": 129.0,
+              "q3": 132.0
+            },
+            "culture_goal": {
+              "n": 10566,
+              "q1": 98.0,
+              "median": 100.0,
+              "q3": 104.0
+            },
+            "festival_start": {
+              "n": 10564,
+              "q1": 98.0,
+              "median": 100.0,
+              "q3": 104.0
+            },
+            "festival_first": {
+              "n": 10392,
+              "q1": 109.0,
+              "median": 111.0,
+              "q3": 114.0
+            },
+            "festival_fourth": {
+              "n": 9834,
+              "q1": 114.0,
+              "median": 117.0,
+              "q3": 120.0
+            },
+            "festival_seventh": {
+              "n": 2753,
+              "q1": 125.0,
+              "median": 128.0,
+              "q3": 131.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 10564,
+              "q1": 0.0,
+              "median": 0.0,
+              "q3": 0.0
+            },
+            "festival_first": {
+              "n": 10392,
+              "q1": 8.0,
+              "median": 11.0,
+              "q3": 13.0
+            },
+            "festival_fourth": {
+              "n": 9834,
+              "q1": 4.0,
+              "median": 5.0,
+              "q3": 8.0
+            },
+            "festival_seventh": {
+              "n": 2753,
+              "q1": 9.0,
+              "median": 12.0,
+              "q3": 15.0
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "stages": {
+            "below": 165,
+            "idle": 2,
+            "started": 172,
+            "one_three": 558,
+            "four_seven": 9834,
+            "finished": 0
+          },
+          "completed": [
+            339,
+            84,
+            84,
+            390,
+            1097,
+            2336,
+            3648,
+            2753,
+            0
+          ],
+          "active": 10561,
+          "active_at_seven": 2753,
+          "active_mean": 5.81772,
+          "same_turn": 9332,
+          "growth": {
+            "25": {
+              "n": 10731,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 2.04361,
+              "population": 5.67906,
+              "culture": 116.58615,
+              "base": 30.98406,
+              "people": 27.51207,
+              "theatre": 58.09002
+            },
+            "50": {
+              "n": 10731,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": 4.6511,
+              "population": 17.01183,
+              "culture": 520.09319,
+              "base": 116.84205,
+              "people": 163.3078,
+              "theatre": 239.94334
+            },
+            "75": {
+              "n": 10724,
+              "ended": 0,
+              "eliminated": 7,
+              "cities": 5.79066,
+              "population": 27.57553,
+              "culture": 1358.42158,
+              "base": 252.79159,
+              "people": 441.39053,
+              "theatre": 664.23946
+            },
+            "100": {
+              "n": 10722,
+              "ended": 0,
+              "eliminated": 9,
+              "cities": 6.00121,
+              "population": 35.82606,
+              "culture": 2460.33716,
+              "base": 400.49785,
+              "people": 834.7798,
+              "theatre": 1225.0595
+            },
+            "120": {
+              "n": 10178,
+              "ended": 546,
+              "eliminated": 7,
+              "cities": 6.13568,
+              "population": 41.70014,
+              "culture": 3436.90303,
+              "base": 521.7753,
+              "people": 1218.94852,
+              "theatre": 1696.17921
+            }
+          }
+        },
+        "region": {
+          "n": 0,
+          "eliminated": 0,
+          "times": {
+            "turn": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "culture_goal": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_start": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_first": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_fourth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_seventh": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "spans": {
+            "festival_start": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_first": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_fourth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_seventh": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            },
+            "festival_eighth": {
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null
+            }
+          },
+          "stages": {
+            "below": 0,
+            "idle": 0,
+            "started": 0,
+            "one_three": 0,
+            "four_seven": 0,
+            "finished": 0
+          },
+          "completed": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "active": 0,
+          "active_at_seven": 0,
+          "active_mean": null,
+          "same_turn": 0,
+          "growth": {
+            "25": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "50": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "75": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "100": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            },
+            "120": {
+              "n": 0,
+              "ended": 0,
+              "eliminated": 0,
+              "cities": null,
+              "population": null,
+              "culture": null,
+              "base": null,
+              "people": null,
+              "theatre": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

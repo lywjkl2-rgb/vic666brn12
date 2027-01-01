@@ -1,6 +1,7 @@
 #include "study.hpp"
 #include "joint.hpp"
 #include "declare.hpp"
+#include "culture_log.hpp"
 #include <iostream>
 #include <memory>
 #include <set>
@@ -307,6 +308,62 @@ void replay_and_population() {
         }
     }
     CHECK(orders.size()==5);
+}
+
+void culture_milestones() {
+    Campaign sim(12,Focus::Culture,true,0);
+    auto& g=sim.game;
+    auto& v=g.players[0];
+    auto& city=g.conflict.industry[v.home];
+    CultureLog log;
+    CHECK(sim.rules.culture_required()==2500 && final_projects==8);
+    v.culture=2500;
+    g.round=95;
+    log.sample(sim);
+    CHECK(log.goal==95 && !log.start && !log.first);
+    city.project=Project::Festival;
+    ++g.round;
+    log.sample(sim);
+    CHECK(log.start==96 && log.active==1 && !log.first);
+    city.project=Project::Idle;
+    ++g.round;
+    v.festivals=2;
+    log.sample(sim);
+    CHECK(!log.active && log.first==97 && !log.fourth);
+    v.festivals=6;
+    ++g.round;
+    log.sample(sim);
+    CHECK(log.fourth==98 && !log.seventh);
+    v.festivals=9;
+    ++g.round;
+    log.sample(sim);
+    CHECK(log.first==97 && log.seventh==99 && log.eighth==99);
+    CultureLog instant;
+    instant.sample(sim);
+    CHECK(instant.start==99 && instant.first==99);
+    v.eliminated=100;
+    ++g.round;
+    log.sample(sim);
+    CHECK(log.history[3].cities==0 && log.goal==95 && log.eighth==99);
+}
+
+void culture_passive() {
+    auto a=std::make_unique<Campaign>(2100000,Focus::Culture,true,0);
+    auto b=std::make_unique<Campaign>(2100000,Focus::Culture,true,0);
+    CultureLog log;
+    Result result;
+    do {
+        result=a->step(200);
+        log.sample(*a);
+        CHECK(result==b->step(200));
+        CHECK(a->game.players==b->game.players);
+        CHECK(a->game.conflict.industry==b->game.conflict.industry);
+        const auto& v=a->game.players[0];
+        CHECK(log.people+log.base<=v.culture);
+        CHECK((v.culture-log.people-log.base)%4==0);
+    } while(result.reason==Finish::Running);
+    CHECK(log.history[0].cities && log.history[1].cities);
+    CHECK(log.history[1].culture>=log.history[0].culture);
 }
 
 void industry_and_capture() {
@@ -1500,6 +1557,8 @@ int main() {
     rotation_and_audit();
     study_fog();
     study_controls();
+    culture_milestones();
+    culture_passive();
     industry_and_capture();
     campaign_visibility();
     technology_and_diplomacy();
@@ -1513,5 +1572,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"50 suites passed: single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"52 suites passed: culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

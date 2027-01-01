@@ -4,6 +4,16 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 24 · 상대가 이겼을 때 우리는 어디까지 갔을까?
+
+**상대가 단독 승리한 20,761판 중 18,928판(91.17%)에서 우리는 문화 최종 프로젝트를 4~7회 완료했습니다.** 자체 시뮬레이터에서는 문화 2,500에 도달한 뒤 프로젝트를 총 8회 완료하면 문화 승리 조건을 충족합니다.
+
+![새 지도에서 상대 단독 승리 시 우리 완료 횟수별 판수. 6회가 6,984판으로 가장 많았습니다.](research/step-24-progress.png)
+
+기존 전략 B로 새 지도 30,000개에서 6,635승(22.12%)을 기록했습니다. 문화 2,500 도달 시점의 중앙값은 우리가 이긴 판에서 95턴, 상대가 이긴 판에서 100턴이었습니다. 이번에는 전략과 규칙을 고정하고 진행 과정을 기록했습니다. 실제 문명 VI 승률은 미측정입니다.
+
+[연구일지와 그림 6장](research/step-24.md) · [시드별 보고서](research/step-24.html) · [집계](research/step-24.json) · [실험 도구](tools/culture.py)
+
 ## Step 23 · 4도시에서 한 번만 선전포고하면?
 
 **새 지도 30,000개에서 첫 기회에만 선전포고한 C는 6,518승, 5도시까지 기다린 B는 6,590승이었습니다.** C의 승률 차이는 −0.240%p로, 개선을 확인하지 못해 B를 유지합니다.
@@ -222,14 +232,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make once
+make culture
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/once.py
+py -3 tools/culture.py
 ```
 
-기본 실행은 CPU 1스레드에서 지도 50개에서 세 전략을 한 번씩 비교하는 150판을 진행합니다. 결과는 `out/once/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 23 연구일지](research/step-23.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-23.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 22부터 순서대로 `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드로 지도 50개에서 기록을 켜고 끄며 총 100판을 진행합니다. 결과는 `out/culture/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 24 연구일지](research/step-24.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-24.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 23부터 순서대로 `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
