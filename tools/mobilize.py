@@ -35,17 +35,15 @@ def view(row):
     return tuple(row[k] for k in OBS)
 
 
-def run(folder, name, key, threads, full, learned=None):
-    seed, n = (BATCHES if full else QUICK)[name]
-    policy = FIXED.get(key, learned)
+def simulate(seed, n, key, threads, policy, command="mobilize", extra=()):
     plan = arena.load_plans()["53"]
     data = expansion.policy_line(policy)+"\n"+" ".join(map(str, astuple(plan)))+"\n"
     binary = ROOT/"build"/("frontier.exe" if os.name == "nt" else "frontier")
     args = (seed, n, threads, 0, 0, 100, 60, 0, 3)
-    result = subprocess.run([binary, "mobilize", *map(str, args)], input=data, text=True, capture_output=True)
+    result = subprocess.run([binary, command, *map(str, args)], input=data, text=True, capture_output=True)
     if result.returncode:
         raise ValueError(result.stderr.strip())
-    rows, seconds, raw = campaign.parse_run(result, seed, n, 200, extra=EXTRA)
+    rows, seconds, raw = campaign.parse_run(result, seed, n, 200, extra=EXTRA+extra)
     recruit.check(rows, 5 if key == "5" else 4)
     for r in rows:
         x, a = view(r), r["threshold"]
@@ -56,6 +54,13 @@ def run(folder, name, key, threads, full, learned=None):
                   and a == 4+learn.predict(policy, x) and r["first_four"] < x[0]
                   and (a != 4 or 0 < r["first_peace_muster"] <= x[0])):
             raise ValueError(f"Invalid decision on map {r['seed']}")
+    return rows, seconds, raw
+
+
+def run(folder, name, key, threads, full, learned=None):
+    seed, n = (BATCHES if full else QUICK)[name]
+    policy = FIXED.get(key, learned)
+    rows, seconds, raw = simulate(seed, n, key, threads, policy)
     stats = campaign.aggregate(rows, seconds, raw)
     counts = Counter(r["threshold"] for r in rows)
     stats.update(seed=seed, now=counts[4], wait=counts[5], no_choice=counts[0])

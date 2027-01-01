@@ -291,6 +291,7 @@ struct Game {
                 if(log && v.id==0) log_orders(*log,v,orders[v.id],round);
             }
         }
+        const auto wars_before=players[0].wars;
         for(auto& v:players) {
             auto& o=orders[v.id];
             if(o.declare_on<0) continue;
@@ -298,6 +299,8 @@ struct Game {
             if(log && v.id==0 && !log->first_declaration && v.wars[o.declare_on])
                 log->first_declaration=round;
         }
+        if(log && log->outbreak)
+            log->outbreak->record(round,wars_before,players[0].wars,orders);
         for(int j=0;j<majors;j++) {
             int i=(round+j)%majors;
             if(players[i].eliminated) continue;

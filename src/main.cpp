@@ -110,7 +110,8 @@ int main(int argc,char** argv) try {
     bool field=argc>1 && std::string_view(argv[1])=="field";
     bool search=argc>1 && std::string_view(argv[1])=="search";
     bool first=argc>1 && std::string_view(argv[1])=="first";
-    bool mobilize=argc>1 && std::string_view(argv[1])=="mobilize";
+    bool outbreak=argc>1 && std::string_view(argv[1])=="outbreak";
+    bool mobilize=outbreak || (argc>1 && std::string_view(argv[1])=="mobilize");
     bool recruit=mobilize || (argc>1 && std::string_view(argv[1])=="recruit");
     bool joint=first || recruit || (argc>1 && std::string_view(argv[1])=="joint");
     bool opportunity=argc>1 && std::string_view(argv[1])=="opportunity";
@@ -264,6 +265,8 @@ int main(int argc,char** argv) try {
                     }
                     CapitalAudit audit;
                     FieldLog log;
+                    OutbreakLog declarations;
+                    if(outbreak) log.outbreak=&declarations;
                     Result result;
                     Decision decision;
                     Mobilize training;
@@ -324,6 +327,7 @@ int main(int argc,char** argv) try {
                     if(mobilize) {
                         out<<','<<training.choice;
                         for(int value:training.view) out<<','<<value;
+                        if(outbreak) declarations.write(out);
                     }
                     if(first) {
                         out<<','<<selection.action;
@@ -388,6 +392,8 @@ int main(int argc,char** argv) try {
     if(mobilize) {
         std::cout<<",threshold";
         for(auto name:mobilize_names) std::cout<<",obs_"<<name;
+        if(outbreak) std::cout<<",first_out,first_in,opening,opponents,own,incoming,reciprocal,first_multi,"
+                                "sent50,received50,failed_out50,failed_in50,starts50,mutual50";
     }
     if(first) {
         std::cout<<",first_action";

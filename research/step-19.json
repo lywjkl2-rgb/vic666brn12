@@ -1,0 +1,514 @@
+{
+  "version": "Frontier Lab 0.19",
+  "full": true,
+  "threads": 4,
+  "batches": {
+    "anchor": {
+      "runs": {
+        "4": {
+          "games": 2000,
+          "win": 424,
+          "draw": 82,
+          "loss": 1494,
+          "timeout": 0,
+          "win_pct": 21.2,
+          "global_endings": {
+            "culture": 1103,
+            "draw": 174,
+            "science": 723
+          },
+          "mean": {
+            "turn": 128.7855,
+            "survived": 0.9995,
+            "cities": 6.409,
+            "battles": 54.9115,
+            "treaties": 2.9065,
+            "threats_seen": 1.2765
+          },
+          "engine_seconds": 3.22777,
+          "games_per_second": 619.6,
+          "csv_sha256": "c0d794a6984fd205901c55c701b197195cc2427598b18e262b58ad92c32c44b7",
+          "seed": 2100000,
+          "early": 1184,
+          "kinds": {
+            "none": 816,
+            "own": 560,
+            "other": 599,
+            "both": 13,
+            "multi": 12
+          },
+          "ever": {
+            "own": 977,
+            "other": 864,
+            "none": 127,
+            "both": 16,
+            "multi": 16
+          },
+          "no_war": 127,
+          "multi50": 145,
+          "losses": 1031,
+          "own50": 644,
+          "other50": 659,
+          "totals": {
+            "sent50": 652,
+            "received50": 768,
+            "failed_out50": 0,
+            "failed_in50": 0,
+            "starts50": 1399,
+            "mutual50": 21
+          },
+          "common18_sha256": "8573a6aaefb1e61db6fb75df0417e168e88517542f5fba5a4ee96a6e4fe96101",
+          "common17_sha256": "95ae3c8c6e1c86889d57045390b5b6d5ffd67617122db439d392c2d4543f2ecb"
+        },
+        "5": {
+          "games": 2000,
+          "win": 422,
+          "draw": 90,
+          "loss": 1488,
+          "timeout": 0,
+          "win_pct": 21.1,
+          "global_endings": {
+            "culture": 1109,
+            "science": 707,
+            "draw": 184
+          },
+          "mean": {
+            "turn": 128.784,
+            "survived": 0.9995,
+            "cities": 6.437,
+            "battles": 54.4975,
+            "treaties": 2.8005,
+            "threats_seen": 1.266
+          },
+          "engine_seconds": 2.87997,
+          "games_per_second": 694.5,
+          "csv_sha256": "d0c12b2d3933e2403d63dfc445ae6bbafe64cce57e844d40f477b930cfcdeb19",
+          "seed": 2100000,
+          "early": 1014,
+          "kinds": {
+            "none": 986,
+            "own": 313,
+            "other": 686,
+            "both": 4,
+            "multi": 11
+          },
+          "ever": {
+            "own": 868,
+            "other": 974,
+            "none": 128,
+            "multi": 19,
+            "both": 11
+          },
+          "no_war": 128,
+          "multi50": 138,
+          "losses": 737,
+          "own50": 407,
+          "other50": 710,
+          "totals": {
+            "sent50": 408,
+            "received50": 823,
+            "failed_out50": 0,
+            "failed_in50": 0,
+            "starts50": 1218,
+            "mutual50": 13
+          },
+          "common18_sha256": "815aab69a021b70dd48c97660fdb4a1f96a347521f83e56431b2e19935da0e91",
+          "common17_sha256": "fe86a4db396e80f01dbee5c0910a1be9425f2dc9b4d062c7a30f84dd82f6583b"
+        }
+      },
+      "pair": {
+        "choices": 653,
+        "cells": {
+          "none_none": {
+            "maps": 816,
+            "losses4": 0,
+            "losses5": 0,
+            "wins4": 150,
+            "wins5": 155,
+            "late4": 689,
+            "late5": 689
+          },
+          "own_none": {
+            "maps": 170,
+            "losses4": 107,
+            "losses5": 0,
+            "wins4": 47,
+            "wins5": 47,
+            "late4": 0,
+            "late5": 169
+          },
+          "own_own": {
+            "maps": 313,
+            "losses4": 189,
+            "losses5": 64,
+            "wins4": 138,
+            "wins5": 138,
+            "late4": 0,
+            "late5": 0
+          },
+          "other_other": {
+            "maps": 599,
+            "losses4": 585,
+            "losses5": 579,
+            "wins4": 63,
+            "wins5": 62,
+            "late4": 0,
+            "late5": 0
+          },
+          "own_other": {
+            "maps": 69,
+            "losses4": 108,
+            "losses5": 67,
+            "wins4": 19,
+            "wins5": 14,
+            "late4": 0,
+            "late5": 0
+          },
+          "both_other": {
+            "maps": 13,
+            "losses4": 25,
+            "losses5": 12,
+            "wins4": 1,
+            "wins5": 1,
+            "late4": 0,
+            "late5": 0
+          },
+          "own_multi": {
+            "maps": 4,
+            "losses4": 0,
+            "losses5": 0,
+            "wins4": 1,
+            "wins5": 2,
+            "late4": 0,
+            "late5": 0
+          },
+          "multi_other": {
+            "maps": 5,
+            "losses4": 2,
+            "losses5": 4,
+            "wins4": 0,
+            "wins5": 0,
+            "late4": 0,
+            "late5": 0
+          },
+          "multi_multi": {
+            "maps": 7,
+            "losses4": 10,
+            "losses5": 9,
+            "wins4": 2,
+            "wins5": 2,
+            "late4": 0,
+            "late5": 0
+          },
+          "own_both": {
+            "maps": 4,
+            "losses4": 5,
+            "losses5": 2,
+            "wins4": 3,
+            "wins5": 1,
+            "late4": 0,
+            "late5": 0
+          }
+        },
+        "timing": {
+          "immediate": 168,
+          "lag": 10,
+          "after50": 169,
+          "by60": 146,
+          "median": 54,
+          "both": 1014,
+          "later": 344,
+          "earlier": 0
+        },
+        "war": {
+          "mean": -0.085,
+          "half95": 0.012225585976804471,
+          "positive": 0,
+          "negative": 170,
+          "p": "1.336382355046097823070268234E-51"
+        },
+        "losses": {
+          "mean": -0.147,
+          "half95": 0.0281857881232025,
+          "positive": 25,
+          "negative": 169
+        },
+        "wins": {
+          "win_difference_pp": -0.1,
+          "approx_95_half_width_pp": 1.0648,
+          "only_first": 58,
+          "only_second": 60,
+          "p": 0.9267042229477814
+        }
+      }
+    },
+    "fresh": {
+      "runs": {
+        "4": {
+          "games": 16000,
+          "win": 3549,
+          "draw": 604,
+          "loss": 11847,
+          "timeout": 0,
+          "win_pct": 22.1812,
+          "global_endings": {
+            "science": 5365,
+            "culture": 9268,
+            "draw": 1367
+          },
+          "mean": {
+            "turn": 128.6231,
+            "survived": 0.9994,
+            "cities": 6.4137,
+            "battles": 55.1763,
+            "treaties": 2.9011,
+            "threats_seen": 1.2711
+          },
+          "engine_seconds": 21.1322,
+          "games_per_second": 757.1,
+          "csv_sha256": "30a53f4e014ff1eba0bc3af1552d56035ea512b735a94228b8d31548ff2f0a15",
+          "seed": 3300000,
+          "early": 9517,
+          "kinds": {
+            "none": 6483,
+            "own": 4506,
+            "other": 4784,
+            "both": 151,
+            "multi": 76
+          },
+          "ever": {
+            "own": 7854,
+            "other": 6910,
+            "none": 929,
+            "multi": 118,
+            "both": 189
+          },
+          "no_war": 929,
+          "multi50": 1288,
+          "losses": 8009,
+          "own50": 5270,
+          "other50": 5308,
+          "totals": {
+            "sent50": 5393,
+            "received50": 6284,
+            "failed_out50": 3,
+            "failed_in50": 9,
+            "starts50": 11440,
+            "mutual50": 225
+          }
+        },
+        "5": {
+          "games": 16000,
+          "win": 3576,
+          "draw": 615,
+          "loss": 11809,
+          "timeout": 0,
+          "win_pct": 22.35,
+          "global_endings": {
+            "science": 5310,
+            "culture": 9297,
+            "draw": 1393
+          },
+          "mean": {
+            "turn": 128.6056,
+            "survived": 0.9993,
+            "cities": 6.4192,
+            "battles": 54.6385,
+            "treaties": 2.7845,
+            "threats_seen": 1.2759
+          },
+          "engine_seconds": 22.9517,
+          "games_per_second": 697.1,
+          "csv_sha256": "3032d16b618d4762fa555eb789ac3a978f11569e9e75952dc7c196663cbff756",
+          "seed": 3300000,
+          "early": 8151,
+          "kinds": {
+            "none": 7849,
+            "own": 2383,
+            "other": 5621,
+            "both": 87,
+            "multi": 60
+          },
+          "ever": {
+            "own": 6800,
+            "other": 7966,
+            "none": 946,
+            "both": 161,
+            "multi": 127
+          },
+          "no_war": 946,
+          "multi50": 1206,
+          "losses": 5631,
+          "own50": 3263,
+          "other50": 5822,
+          "totals": {
+            "sent50": 3292,
+            "received50": 6832,
+            "failed_out50": 3,
+            "failed_in50": 9,
+            "starts50": 9950,
+            "mutual50": 162
+          }
+        }
+      },
+      "pair": {
+        "choices": 5095,
+        "cells": {
+          "none_none": {
+            "maps": 6483,
+            "losses4": 0,
+            "losses5": 0,
+            "wins4": 1415,
+            "wins5": 1408,
+            "late4": 5554,
+            "late5": 5549
+          },
+          "own_none": {
+            "maps": 1366,
+            "losses4": 877,
+            "losses5": 0,
+            "wins4": 308,
+            "wins5": 296,
+            "late4": 0,
+            "late5": 1354
+          },
+          "own_own": {
+            "maps": 2383,
+            "losses4": 1424,
+            "losses5": 468,
+            "wins4": 1077,
+            "wins5": 1119,
+            "late4": 0,
+            "late5": 0
+          },
+          "other_other": {
+            "maps": 4784,
+            "losses4": 4257,
+            "losses5": 4245,
+            "wins4": 555,
+            "wins5": 544,
+            "late4": 0,
+            "late5": 0
+          },
+          "own_other": {
+            "maps": 656,
+            "losses4": 998,
+            "losses5": 543,
+            "wins4": 133,
+            "wins5": 147,
+            "late4": 0,
+            "late5": 0
+          },
+          "multi_other": {
+            "maps": 44,
+            "losses4": 45,
+            "losses5": 34,
+            "wins4": 4,
+            "wins5": 6,
+            "late4": 0,
+            "late5": 0
+          },
+          "both_other": {
+            "maps": 137,
+            "losses4": 282,
+            "losses5": 247,
+            "wins4": 21,
+            "wins5": 22,
+            "late4": 0,
+            "late5": 0
+          },
+          "own_both": {
+            "maps": 73,
+            "losses4": 66,
+            "losses5": 41,
+            "wins4": 22,
+            "wins5": 22,
+            "late4": 0,
+            "late5": 0
+          },
+          "own_multi": {
+            "maps": 28,
+            "losses4": 25,
+            "losses5": 17,
+            "wins4": 7,
+            "wins5": 5,
+            "late4": 0,
+            "late5": 0
+          },
+          "multi_multi": {
+            "maps": 32,
+            "losses4": 22,
+            "losses5": 23,
+            "wins4": 2,
+            "wins5": 2,
+            "late4": 0,
+            "late5": 0
+          },
+          "both_both": {
+            "maps": 14,
+            "losses4": 13,
+            "losses5": 13,
+            "wins4": 5,
+            "wins5": 5,
+            "late4": 0,
+            "late5": 0
+          }
+        },
+        "timing": {
+          "immediate": 1356,
+          "lag": 9.0,
+          "after50": 1354,
+          "by60": 1133,
+          "median": 54.0,
+          "both": 8151,
+          "later": 2715,
+          "earlier": 0
+        },
+        "war": {
+          "mean": -0.085375,
+          "half95": 0.004330086224760094,
+          "positive": 0,
+          "negative": 1366,
+          "p": "1.241812189914810521195713750E-411"
+        },
+        "losses": {
+          "mean": -0.148625,
+          "half95": 0.010248358483882353,
+          "positive": 212,
+          "negative": 1337
+        },
+        "wins": {
+          "win_difference_pp": 0.1688,
+          "approx_95_half_width_pp": 0.3734,
+          "only_first": 478,
+          "only_second": 451,
+          "p": 0.39365299632318845
+        }
+      }
+    }
+  },
+  "maps": 18000,
+  "games": 36000,
+  "engine_seconds": 50.19164,
+  "decrease": true,
+  "opening": {
+    "declare_at": 4,
+    "recruit_at": 4,
+    "reserve": 19,
+    "army_limit": 2,
+    "defense_range": 2,
+    "science_pct": 0,
+    "opening": 1
+  },
+  "bonus": 0,
+  "societies": true,
+  "truces": true,
+  "rotation": 0,
+  "limit": 200,
+  "priority": [
+    16,
+    60
+  ],
+  "joint": "all",
+  "culture_pct": 100
+}

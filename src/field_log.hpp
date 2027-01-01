@@ -1,5 +1,6 @@
 #pragma once
 #include "transit.hpp"
+#include "outbreak.hpp"
 #include <ostream>
 
 namespace lab {
@@ -11,6 +12,7 @@ struct FieldLog {
     int group_turns=0, retreat_turns=0, hold_turns=0, reserve_turns=0;
     int attempts=0, blocked=0, displaced=0, no_bypass=0, diversions=0;
     int first_declaration=0;
+    OutbreakLog* outbreak=nullptr;
     int first_muster=0, first_peace_muster=0, peace_towns=0, peace_count=0;
     int first_four=0, combined_turn=0, combined_supply=0;
 

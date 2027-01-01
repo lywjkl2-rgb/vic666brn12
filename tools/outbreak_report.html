@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 19 · 첫 전쟁과 선전포고</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#18374a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}header,section{background:white;margin:15px 0;padding:24px 32px;border-radius:15px}
+header{background:#123248;color:white}h1,h2,h3,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.6px}h3{font-size:16px}
+.k{color:#057768;letter-spacing:1.1px;font-weight:700;font-size:14px}header .k{color:#91e7cf}
+small{display:block;color:#4b6374;margin-top:12px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+select,input,button{color:#18374a;font:inherit;background:white;border:1px solid #aec3cc;border-radius:7px;padding:6px 8px;max-width:100%}
+button,select{cursor:pointer}button{background:#154663;color:white;border-color:transparent}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 4px;border-bottom:1px solid #d9e3e8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f6f8;color:#3f5868}tbody th{background:none}td b,.win{color:#007564}.win{font-weight:bold}.picked{background:#eaf6f3}
+.track{background:#e5edf1;border-radius:4px;overflow:hidden}.track i{display:block;background:var(--c);height:19px;border-radius:4px}
+.bar{display:grid;grid-template-columns:120px 1fr 85px 80px;align-items:center;gap:10px;margin:9px 0}
+.bar strong,.bar span{text-align:right}.bar strong{color:var(--c);font-size:18px}
+input{width:128px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:#eff4f8;border-radius:10px;padding:14px 16px}
+.card b{display:block;font-size:24px;margin:3px 0}
+.card i{font-size:14px;color:#496376;font-style:normal}
+.on{background:#d9f4eb;color:#07584e}
+.split{display:flex;height:18px;gap:3px;margin:15px 0}
+#horizon{width:300px;accent-color:#007563}
+.bar{grid-template-columns:65px 1fr 90px 82px}
+#matrix{table-layout:fixed}
+#matrix td{padding:2px}
+#matrix td button{display:block;width:100%;border:0;padding:10px 3px;background:#eff5f7;color:#18374a;font-weight:700}
+#matrix td button:disabled{background:#fff;color:#8195a0;cursor:default}
+#matrix button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #d48927}
+#matrix button:hover:enabled{outline:2px solid #dd9443}
+button:disabled{opacity:.65;cursor:default}
+#bridge{display:flex;gap:3px;margin:16px 0 4px}
+#bridge i{height:16px;border-radius:4px}
+#example .line{margin-bottom:14px}
+@media(max-width:740px){
+main{padding:6px}header,section{padding:16px 10px}h1{font-size:23px}h2{font-size:20px}small,.meta{font-size:13px}
+td,th{font-size:12px;padding:8px 2px}button,input,select{font-size:14px}
+.note{padding:10px}.bar{grid-template-columns:47px 1fr 63px 55px;gap:4px;font-size:12px}
+.bar strong,.bar span{font-size:13px}.cards{grid-template-columns:1fr;gap:6px}
+.card{padding:10px}.card b{font-size:19px}.k{font-size:12px}
+#matrix td button{font-size:11px;padding:10px 0}#matrix th{font-size:11px}
+}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　19　　평시 훈련과 첫 전쟁</div>
+<h1>전쟁을 피했을까, 시작이 늦어졌을까?</h1>
+<p id="intro"></p>
+<p>평시 군사 유닛 훈련을 허용하는 최소 도시 수만 4개에서 5개로 바꿨습니다. 같은 지도에서 두 기준을 한 번씩 실행했습니다. 선전포고 명령은 두 기준 모두 도시가 4개 이상일 때 허용합니다.</p>
+<label>지도 묶음　<select id="batch"><option value="fresh">독립 검증</option><option value="anchor">고정 비교</option></select></label>
+</header>
+<section id="risk"><div class="k">01　/　첫 전쟁 시점</div>
+<h2>언제까지 전쟁을 경험했을까?</h2><p class="meta"></p>
+<div class="line"><label for="horizon"><b id="turn"></b>까지 한 번 이상 전쟁을 겪은 비율</label><input type="range" id="horizon" min="1" max="200" value="50"></div>
+<div id="bars"></div><div class="line"><b id="gap"></b><button id="reset">50턴으로</button></div>
+<div id="test" class="note"></div>
+<small>막대의 전체 길이는 100%입니다. 슬라이더는 이 그림만 바꿉니다. 200턴은 일찍 끝난 판도 포함한 경기 종료 기준입니다. 야만인의 습격은 문명 간 전쟁에 포함하지 않습니다.</small>
+</section>
+<section id="who"><div class="k">02　/　첫 전쟁을 시작한 쪽</div>
+<h2>50턴까지의 첫 개전 유형</h2><p class="meta"></p>
+<table><thead><tr><th>첫 개전 턴의 명령</th><th>4도시</th><th>5도시</th><th>판수 차이</th></tr></thead><tbody id="kinds"></tbody></table>
+<div class="note" id="attr"></div>
+<small>실제로 전쟁에 들어간 상대만 셉니다. 한 상대와 서로 선전포고하면 ‘상호’, 같은 턴에 둘 이상과 개전하면 ‘복수 상대’입니다. 개전 이후 추가된 상대는 이 분류에 영향을 주지 않습니다.</small>
+</section>
+<section id="transition"><div class="k">03　/　같은 지도끼리 대조</div>
+<h2>4도시에서 5도시로 바꾸면</h2><p class="meta"></p>
+<p>행은 4도시, 열은 5도시의 첫 개전 유형입니다. 숫자를 누르면 아래 사례도 바뀝니다.</p>
+<table id="matrix"></table><div id="cell" class="note"></div>
+<small>각 칸은 지도 수입니다. ‘없음’은 50턴까지 전쟁을 한 번도 경험하지 않은 경우입니다. 음영이 진할수록 해당 지도가 많습니다.</small>
+</section>
+<section id="example"><div class="k">04　/　시드별 대국 비교</div>
+<h2>명령과 실제 개전 시점</h2><p class="meta"></p>
+<div class="line"><label>시드 <input type="number" step="1" id="seed"></label><button id="next">선택한 칸의 다음 사례</button></div>
+<table><thead><tr><th>처음 일어난 턴</th><th>4도시</th><th>5도시</th></tr></thead><tbody id="record"></tbody></table>
+<small>시드를 직접 입력하면 모든 지도를 볼 수 있습니다. 명령에는 성립하지 않은 시도도 들어갑니다. ‘상대 명령’은 우리를 향한 명령이며 대국이 끝난 뒤 검산에만 사용합니다.</small>
+</section>
+<section id="delay"><div class="k">05　/　50턴 이후 추적</div>
+<h2>4도시에서만 초반에 전쟁을 겪은 지도</h2><p class="meta"></p>
+<p id="sub"></p><div id="bridge"></div><div class="cards" id="later"></div>
+<div id="follow" class="note"></div>
+<small>세 집단 모두 4도시 기준에서는 50턴까지 전쟁이 시작됐습니다. 5도시에서 나중에 맞은 첫 전쟁은 상대가 다를 수도 있습니다.</small>
+</section>
+<section id="loss"><div class="k">06　/　군사 유닛 손실과 단독 승리</div>
+<h2>50턴까지의 손실은 얼마나 줄었을까?</h2><p class="meta"></p>
+<table><thead><tr><th>초반 전쟁 경험</th><th>지도 수</th><th>4도시 손실</th><th>5도시 손실</th><th>차이</th></tr></thead><tbody id="losses"></tbody></table>
+<div class="note" id="lossInfo"></div><p id="wins"></p>
+<small>손실은 문명 간 전투에서 잃은 군사 유닛 수의 합입니다. 보조 지표와 사후 분류만으로 승패의 원인을 단정할 수 없습니다.</small>
+</section>
+<section id="audit"><div class="k">07　/　기록 검산</div>
+<h2>명령 수와 개전 건수가 다른 이유</h2><p class="meta"></p>
+<table><thead><tr><th>50턴까지 누적</th><th>4도시</th><th>5도시</th></tr></thead><tbody id="orders"></tbody></table>
+<small>두 방향의 명령을 더하고, 성립하지 않은 명령과 같은 상대에 대한 상호 명령의 중복을 빼면 실제 개전 건수입니다. 첫 전쟁 이후에 새 상대와 개전하거나 휴전 후 다시 개전하는 경우도 포함합니다.</small>
+</section>
+<section><h2>실험 설정</h2>Frontier Lab 0.19 자체 모의실험 · 8문명 · 53번 전략 · 상대 보급 가산 0% · 비밀결사와 휴전 사용 · 최대 200턴. 평시 병력 상한 2기입니다. 실제 문명 VI의 전쟁 빈도와 승률은 측정하지 않았습니다.</section>
+</main>
+<script>
+const d=__DATA__;
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('ko-KR'),signed=x=>(x>0?'+':'')+x;
+const pct=(x,n)=>n?(Math.round(10000*x/n)/100).toFixed(2)+'%':'—';
+const keys=['none','own','other','both','multi'],labels=['없음','우리만','상대만','상호','복수 상대'];
+const row=(label,...values)=>'<tr><th>'+label+'</th>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const when=x=>x?x+'턴':'없음';
+let g,a,b,p,n,start,ids;
+$('intro').textContent=(d.full?'본 실험':'소규모 동작 점검')+' · 지도 '+fmt(d.maps)+'개 · 총 '+fmt(d.games)+'판';
+if(!d.full)Array.from($('batch').options).forEach((o,i)=>o.textContent='동작 점검 '+(2-i));
+function bars(){
+ const t=+$('horizon').value;
+ $('turn').textContent=t+'턴';
+ const nums=[0,1].map(i=>g.records.reduce((s,r)=>s+(r[i][1]>0 && r[i][1]<=t),0));
+ $('bars').innerHTML=nums.map((v,i)=>'<div class="bar" style="--c:'+(i?'#007563':'#265c85')+'"><b>'+(4+i)+'도시</b><div class="track"><i style="width:'+pct(v,n)+'"></i></div><span>'+fmt(v)+'판</span><strong>'+pct(v,n)+'</strong></div>').join('');
+ $('gap').textContent='5도시 − 4도시　'+((nums[1]>nums[0]?'+':'')+fmt(nums[1]-nums[0]))+'판　·　'+signed((100*(nums[1]-nums[0])/n).toFixed(2))+'%p';
+}
+function show(){
+ const i=Math.max(0,Math.min(n-1,Math.trunc(+$('seed').value)-start));
+ $('seed').value=start+i;
+ const cases=g.records[i];
+ const fields={'평시 군사 유닛 훈련':r=>when(r[8]),'우리 선전포고 명령':r=>when(r[3]),'상대 선전포고 명령':r=>when(r[4]),'실제 첫 전쟁':r=>when(r[1]),'첫 개전 유형':r=>labels[r[2]]+(r[9]>1?' ('+r[9]+'곳)':''),'동시에 둘 이상과 전쟁':r=>when(r[5]),'50턴까지 군사 유닛 손실':r=>r[6]+'기','단독 승리':r=>r[7]?'승리':'—'};
+ $('record').innerHTML=Object.entries(fields).map(([k,fn])=>row(k,...cases.map(fn))).join('');
+}
+function select(i,j){
+ const v=p.cells[keys[i]+'_'+keys[j]];
+ ids=[];g.records.forEach(([x,y],idx)=>{if(x[0]===i&&y[0]===j)ids.push(idx)});
+ document.querySelectorAll('#matrix button').forEach(btn=>btn.setAttribute('aria-pressed',btn.id==='m'+i+j));
+ $('cell').textContent=labels[i]+' → '+labels[j]+'　·　'+fmt(v.maps)+'개 지도　·　50턴 누적 손실 '+fmt(v.losses4)+'기 → '+fmt(v.losses5)+'기';
+ $('seed').value=start+ids[0];$('next').disabled=ids.length<2;show();
+}
+function render(){
+ const name=$('batch').value;
+ g=d.batches[name];a=g.runs[4];b=g.runs[5];p=g.pair;n=a.games;start=a.seed;
+ const title=$('batch').selectedOptions[0].textContent+' · 조건별 '+fmt(n)+'판 · 시드 '+start+'~'+(start+n-1);
+ document.querySelectorAll('.meta').forEach(el=>el.textContent=title);
+ $('horizon').value=50;bars();
+ const q=p.war,ci=(v,f,u)=>((v.mean-v.half95)*f).toFixed(3)+' ~ '+((v.mean+v.half95)*f).toFixed(3)+u;
+ $('test').textContent='50턴 전쟁 경험률 차이의 근사 95% 구간　'+ci(q,100,'%p')+'　·　'+(Number(q.p)<.001?'p < 0.001':'p = '+Number(q.p).toFixed(4))+(name==='fresh'&&d.full?(d.decrease?'　·　감소 재현':'　·　감소 미확인'):'　·　참고용');
+ $('kinds').innerHTML=[1,2,3,4,0].map(i=>{const x=a.kinds[keys[i]],y=b.kinds[keys[i]];return row(labels[i],fmt(x),fmt(y),signed(y-x))}).join('');
+ $('attr').textContent='50턴까지 두 문명 이상과 동시에 전쟁을 겪은 지도　'+fmt(a.multi50)+'개 → '+fmt(b.multi50)+'개. 첫 전쟁이 시작된 뒤 다른 문명과도 싸운 경우를 포함합니다.';
+ $('matrix').innerHTML='<thead><tr><th>4↓ 5→</th>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+keys.map((k,i)=>'<tr><th>'+labels[i]+'</th>'+keys.map((l,j)=>{
+  const count=p.cells[k+'_'+l]?.maps||0;
+  return '<td><button id="m'+i+j+'" aria-label="'+labels[i]+'에서 '+labels[j]+' '+count+'개" '+(count?'style="background:rgba(0,145,119,'+(.07+.46*Math.sqrt(count/n))+')"':'disabled')+'>'+fmt(count)+'</button></td>';
+ }).join('')+'</tr>').join('')+'</tbody>';
+ keys.forEach((_,i)=>keys.forEach((_,j)=>$('m'+i+j).onclick=()=>select(i,j)));
+ $('seed').min=start;$('seed').max=start+n-1;
+ if(p.cells.own_none)select(1,0);else select(g.records[0][0][0],g.records[0][1][0]);
+ const t=p.timing,nums=[t.by60,t.after50-t.by60,q.negative-t.after50];
+ $('sub').textContent=fmt(q.negative)+'판 중 '+fmt(t.immediate)+'판은 4도시에서 병력이 없는 상태로 평시 첫 군사 유닛을 훈련하고 바로 다음 턴에 우리가 선전포고했습니다. 아래는 '+fmt(q.negative)+'판 전체를 5도시 기준으로 다시 본 결과입니다.';
+ $('bridge').innerHTML=nums.map((v,i)=>'<i style="flex:'+v+';background:'+['#265c85','#12957d','#b46b16'][i]+'"></i>').join('');
+ $('later').innerHTML=nums.map((v,i)=>'<div class="card">'+['51~60턴','61턴부터 종료까지','끝까지 전쟁 없음'][i]+'<b>'+fmt(v)+'판</b><i>'+pct(v,q.negative)+'</i></div>').join('');
+ $('follow').textContent='5도시에서 50턴 뒤 첫 전쟁을 겪은 '+fmt(t.after50)+'판'+(t.median?'의 중앙값은 '+t.median+'턴입니다. 같은 지도에서 늦어진 턴 수의 중앙값은 '+t.lag+'턴입니다.':'입니다.')+' 전체 지도에서 종료까지 전쟁이 없던 판은 '+fmt(a.no_war)+'판에서 '+fmt(b.no_war)+'판으로 바뀌었습니다.';
+ const groups=Array.from({length:4},()=>[0,0,0]);
+ for(const [k,v] of Object.entries(p.cells)){
+  const [x,y]=k.split('_'),z=groups[(x!=='none'?1:0)+(y!=='none'?2:0)];
+  z[0]+=v.maps;z[1]+=v.losses4;z[2]+=v.losses5;
+ }
+ $('losses').innerHTML=[3,1,2,0].map(i=>{const [c,x,y]=groups[i];return row(['둘 다 없음','4도시만','5도시만','둘 다 경험'][i],fmt(c),fmt(x),fmt(y),signed(y-x))}).join('')+row('전체',fmt(n),fmt(a.losses),fmt(b.losses),signed(b.losses-a.losses));
+ $('lossInfo').textContent='판당 평균 손실　'+(a.losses/n).toFixed(3)+'기 → '+(b.losses/n).toFixed(3)+'기　·　차이의 근사 95% 구간 '+ci(p.losses,1,'기');
+ $('wins').textContent='단독 승리　4도시 '+fmt(a.win)+'승 ('+pct(a.win,n)+')　·　5도시 '+fmt(b.win)+'승 ('+pct(b.win,n)+')　·　p = '+p.wins.p.toFixed(4);
+ $('orders').innerHTML=Object.entries({'우리 명령':'sent50','우리를 향한 상대 명령':'received50','미성립 · 우리':'failed_out50','미성립 · 상대':'failed_in50','상호 명령 중복':'mutual50','실제 개전 건수':'starts50'}).map(([label,k])=>row(label,fmt(a.totals[k]),fmt(b.totals[k]))).join('');
+}
+$('batch').onchange=render;$('seed').onchange=show;
+$('next').onclick=()=>{const i=+$('seed').value-start;$('seed').value=start+(ids.find(j=>j>i)??ids[0]);show()};
+$('horizon').oninput=bars;$('reset').onclick=()=>{$('horizon').value=50;bars()};
+render();
+</script>
+</html>

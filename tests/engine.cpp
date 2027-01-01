@@ -659,6 +659,54 @@ void field_finance() {
     CHECK(a.supply==3 && log.paid==4);
 }
 
+void outbreak_commands() {
+    std::array<Orders,majors> orders{};
+    orders[0].declare_on=1;
+    orders[1].declare_on=0;
+    OutbreakLog log;
+    // Neither command took effect. The second attempt opens just one war.
+    log.record(40,0,0,orders);
+    CHECK(!log.opening && log.failed_out50==1 && log.failed_in50==1);
+    log.record(50,0,2,orders);
+    CHECK(log.first_out==40 && log.first_in==40 && log.opening==50);
+    CHECK(log.own==1 && log.incoming==1 && log.reciprocal==1 && log.opponents==1);
+    CHECK(log.starts50==1 && log.mutual50==1 && !log.first_multi);
+    orders={};
+    orders[2].declare_on=0;
+    log.record(51,2,6,orders);
+    CHECK(log.first_multi==51 && log.opponents==1 && log.starts50==1 && log.received50==2);
+
+    OutbreakLog multi;
+    orders[0].declare_on=1;
+    multi.record(20,0,6,orders);
+    CHECK(multi.opponents==2 && !multi.reciprocal && multi.first_multi==20);
+    CHECK(multi.own==1 && multi.incoming==1 && multi.starts50==2);
+    OutbreakLog mixed;
+    orders[1].declare_on=0;
+    mixed.record(25,0,6,orders);
+    CHECK(mixed.reciprocal==1 && mixed.opponents==2 && mixed.incoming==2);
+    OutbreakLog blocked;
+    mixed.record(26,6,6,orders);
+    blocked.record(30,0,4,orders);
+    CHECK(blocked.own==0 && blocked.incoming==1 && blocked.opponents==1);
+    CHECK(blocked.failed_out50==1 && blocked.failed_in50==1);
+}
+
+void outbreak_passive() {
+    auto a=std::make_unique<Campaign>(2100000,Focus::Science,true,0);
+    auto b=std::make_unique<Campaign>(2100000,Focus::Science,true,0);
+    FieldLog log;
+    OutbreakLog events;
+    log.outbreak=&events;
+    for(int t=1;t<=80;t++) {
+        a->step(200,&log);
+        b->step(200);
+        CHECK(a->game.players==b->game.players);
+        CHECK(events.opening==a->game.players[0].first_war);
+    }
+    CHECK(events.opening>0);
+}
+
 void mobilize_once() {
     Strategy plan{4,4,19,2,2,0,Policy::Expansion};
     Mobilize m;
@@ -1248,6 +1296,8 @@ void supply_control() {
 }
 
 int main() {
+    outbreak_commands();
+    outbreak_passive();
     mobilize_once();
     mobilize_visibility();
     peacetime_training();
@@ -1290,5 +1340,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"42 suites passed: mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"44 suites passed: declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

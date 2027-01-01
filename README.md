@@ -4,6 +4,16 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 19 · 첫 전쟁과 선전포고
+
+**평시 군사 유닛 훈련을 5도시까지 늦추자 50턴까지 전쟁을 겪은 판이 1,366판 줄었습니다.** 그중 1,354판은 51턴 이후 첫 전쟁이 시작됐습니다. 이 지도들에서 첫 전쟁이 늦어진 턴 수의 중앙값은 9턴이었습니다.
+
+![같은 새 지도 16000개에서 50턴까지 전쟁을 겪은 비율은 4도시 59.48%, 5도시 50.94%](research/step-19-risk.png)
+
+새 지도 16,000개에서 4도시 3,549승, 5도시 3,576승이었습니다. 단독 승률 개선 근거가 부족해 기본값은 4도시로 유지합니다. 본 실험 36,000판은 자체 시뮬레이터 결과입니다. 실제 문명 VI 승률은 측정하지 않았습니다.
+
+[Step 19 연구일지](research/step-19.md) · [시드별 보고서](research/step-19.html) · [집계](research/step-19.json) · [직접 실행](#직접-실행)
+
 ## Step 18 · 군사 유닛 훈련 시점 학습
 
 **독립 검증에서 학습 모델은 3,460승, 고정 4도시는 3,425승, 고정 5도시는 3,445승이었습니다.** 같은 새 지도 16,000개에서 두 차이 모두 교체 기준에 미치지 못해 평시 훈련은 기존대로 4도시부터 허용합니다.
@@ -172,14 +182,14 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make mobilize
+make outbreak
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/mobilize.py
+py -3 tools/outbreak.py
 ```
 
-기본 실행은 CPU 1스레드에서 소규모 비교 실험 350판을 진행합니다. 결과는 `out/mobilize/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 18 연구일지](research/step-18.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-18.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 17부터 순서대로 `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드에서 소규모 비교 실험 100판을 진행합니다. 결과는 `out/outbreak/report.html`에 저장됩니다. 전체 실험과 재현 방법은 [Step 19 연구일지](research/step-19.md)를 참고하세요. 빌드 없이 확인하려면 [완성된 HTML 보고서](research/step-19.html)를 내려받아 브라우저로 여세요. 이전 실험은 Step 18부터 순서대로 `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
