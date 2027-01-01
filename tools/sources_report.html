@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 29 · 관광의 생산과 전달</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;color:#18374a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}
+header,section{background:white;margin:15px 0;padding:24px 32px;border-radius:15px}
+header{background:#123248;color:white}
+h1,h2,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.6px}
+.k{color:#057768;letter-spacing:1px;font-weight:700;font-size:14px}header .k{color:#91e7cf}
+small{display:block;color:#4b6374;margin-top:12px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+select,input,button{color:#18374a;font:inherit;background:white;border:1px solid #aec3cc;border-radius:7px;padding:6px 8px;max-width:100%}
+button,select{cursor:pointer}button{background:#154663;color:white;border-color:transparent}button:disabled{opacity:.55;cursor:default}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 4px;border-bottom:1px solid #d9e3e8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f6f8;color:#3f5868}tbody th{background:none}
+input{width:128px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:#eff4f8;border-radius:10px;padding:14px 16px}
+.card b{display:block;font-size:24px;margin:3px 0}
+.card:last-child{background:#d9f4eb;color:#07584e}
+
+@media(max-width:740px){
+main{padding:6px}header,section{padding:16px 10px}h1{font-size:23px}h2{font-size:20px}small,.meta{font-size:13px}
+td,th{font-size:12px;padding:8px 2px}button,input,select{font-size:14px}
+.note{padding:10px}.cards{grid-template-columns:1fr;gap:6px}
+.card{padding:10px}.card b{font-size:19px}.k{font-size:12px}
+
+}
+.bar{background:#edf2f6;display:flex;overflow:hidden;border-radius:6px;height:15px;margin:6px 0 12px}
+.bar i{background:var(--c,#147b73)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;margin-top:14px}
+.legend b:before{content:'';display:inline-block;background:var(--c);height:11px;width:11px;border-radius:3px;margin-right:6px}
+#flow .bar{height:32px;margin-top:18px}
+#flow .card{background:#f0f4f7;border-top:4px solid var(--c);color:inherit}
+#summary{color:#a6eedf}
+#example .line{margin-top:15px}
+#routes tr:last-child td{font-weight:bold;background:#e5f5ef}
+#labels{color:#456275;margin-bottom:18px}
+header .line{margin-top:16px}
+@media(max-width:540px){td,th{word-break:normal;font-size:12px;padding:8px 2px}.line,.legend{font-size:14px}#seed{width:100px}.legend{gap:3px 10px}.card b{font-size:18px}}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　29</div>
+<h1>관광은 언제 생기고 어디까지 전달될까?</h1>
+<p id="summary"></p>
+<div class="line"><span>해상 탐험 · 국제 교역로 한 개 · 상대별 관광 +25%</span>
+<select id="batch" aria-label="지도 묶음"><option value="fresh">새 지도</option><option value="anchor">고정 지도</option></select></div>
+<p id="config"></p></header>
+<section id="flow"><div class="k">01　/　상대별 기본 관광</div><h2>접촉 시점에 따라 달라진 전달량</h2>
+<div class="line"><span class="maps"></span><select id="source" aria-label="관광원"><option value="total">관광원 전체</option><option value="writing">저서</option><option value="artifacts">유물</option><option value="coast">해안 시설</option></select></div>
+<div id="stack"></div><div id="segments" class="cards"></div>
+<div class="note" id="ratio"></div>
+<small>우리 관광이 10이고 생존한 상대 7곳 중 3곳과 만났다면 그 턴에는 70 중 30이 전달됩니다. 모든 지도와 턴을 합해 비율을 구했습니다. 교역 추가분은 제외합니다.</small></section>
+<section id="production"><div class="k">02　/　우리 문명의 산출</div><h2>누적 관광의 구성</h2>
+<p class="maps"></p><div id="output"></div>
+<table><thead><tr><th>관광원</th><th>산출한 판</th><th>첫 산출 중앙값</th><th>판당 평균</th></tr></thead><tbody id="sources"></tbody></table>
+<small>상대 수를 곱하기 전의 기본 관광입니다. 판당 평균에는 산출하지 못한 판도 포함하고, 첫 산출 시점은 도달한 판만 셉니다. 세 관광원의 획득과 산출은 자체 모형의 가정입니다.</small></section>
+<section id="clock"><div class="k">03　/　상대 과학 단독 승리</div><h2>첫 산출 이후 남은 시간</h2>
+<p id="science"></p>
+<div id="delays"></div>
+<small>각 판의 종료 턴에서 해당 사건의 첫 발생 턴을 뺀 뒤 중앙값을 표시했습니다. 같은 턴이면 0턴입니다. 사건이 없었던 판은 오른쪽의 미도달 수에만 포함됩니다. 이 기록은 대국이 끝난 뒤에만 계산합니다.</small></section>
+<section id="diagnosis"><div class="k">04　/　종료 장부로 다시 계산</div>
+<h2>모든 상대에게 처음부터 전달했다면?</h2><p id="sample"></p>
+<div id="estimate"></div><div class="note" id="fixed"></div>
+<small>상대별로 기본 관광을 더한 후 800당 1명씩 다시 셌습니다. 실제 종료 턴과 교역 추가분, 상대의 국내 관광객 수는 고정했습니다. 접촉에 따라 다른 행동이나 목표가 바뀔 수 있어 이 계산으로 승률을 예측할 수 없습니다.</small></section>
+<section id="example"><div class="k">05　/　시드별 검산</div><h2>어느 상대에게 얼마나 전달했을까?</h2>
+<p class="maps"></p>
+<div class="line"><label>시드 <input type="number" id="seed"></label>
+<select id="kind" aria-label="사례 조건"><option value="all">모든 판</option><option value="sea">해안 시설 관광 발생</option><option value="four">네 번째 접촉 미도달</option><option value="none">관광객 유치 실패</option></select>
+<button id="next">다음 사례</button></div>
+<div id="labels"></div><div id="detail"></div>
+<small>상대 번호는 대국 후 검산용입니다. 접촉 전에는 미접촉 상대의 몫도 포함됩니다. 전달은 기본 관광이며 추가는 교역 효과입니다. 종료 시 우리나 상대가 탈락했다면 해당 관광객은 합계에서 빠집니다.</small></section>
+</main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>x==null?'—':x.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}), n=x=>fmt(x,0);
+const keys=['writing','artifacts','coast'],names=['저서','유물','해안 시설'],colors=['#117e75','#d98b31','#547394'];
+const row=values=>'<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const band=(width,color)=>'<i style="--c:'+color+';width:'+width+'%"></i>';
+function measure(name,text,ratio,color){
+ return '<div class="line"><b>'+name+'</b><span>'+text+'</span></div><div class="bar">'+band(Math.min(100,ratio),color)+'</div>'
+}
+let b,rows,start,count;
+$('summary').textContent=(data.full?'본 실험':'소규모 점검')+' · 자체 시뮬레이터 '+n(data.games)+'판 · '+data.threads+'스레드 · 엔진 '+fmt(data.engine_seconds)+'초';
+function flow(){
+ const key=$('source').value,f=key==='total'?b.total:b.sources[key];
+ $('stack').innerHTML='<div class="bar">'+f.percent.map((v,i)=>band(v||0,colors[i])).join('')+'</div>';
+ $('segments').innerHTML=['전달 완료','나중에 만난 상대의 접촉 전 몫','끝까지 미접촉'].map((name,i)=>
+  '<div class="card" style="--c:'+colors[i]+'">'+name+'<b>'+fmt(f.percent[i])+'%</b>'+n([f.sent,f.late,f.never][i])+'</div>').join('');
+ $('ratio').textContent='전달된 기본 관광 '+n(f.sent)+' / 전달 가능 합계 '+n(f.possible)+(key==='total'?'　·　교역으로 추가된 관광 '+n(f.bonus):'');
+}
+function render(){
+ const k=$('batch').value;b=data.batches[k];rows=data.records[k];start=b.runs.P.seed;count=rows.length;
+ const title=$('batch').selectedOptions[0].text+' '+n(count)+'개 · 시드 '+start+'~'+(start+count-1);
+ document.querySelectorAll('.maps').forEach(el=>el.textContent=title);
+ $('config').textContent='지도당 기록 끔·켬 각 한 판'+(b.runs.C?'과 보정 없는 대조군 한 판':'')+' · P의 우리 단독 승리 '+n(b.runs.P.win)+' / '+n(count)+'판';
+ flow();
+ const pct=keys.map(s=>100*b.sources[s].produced/(b.total.produced||1));
+ $('output').innerHTML='<div class="bar">'+pct.map((v,i)=>band(v,colors[i])).join('')+'</div><div class="legend">'+names.map((name,i)=>'<b style="--c:'+colors[i]+'">'+name+' '+fmt(pct[i])+'%</b>').join('')+'</div><p>판당 누적 관광 평균 '+fmt(b.total.produced/count)+'</p>';
+ $('sources').innerHTML=keys.map((s,i)=>{
+  const f=b.events['first_'+s].first;
+  return row([names[i],n(f.n)+'판',f.n?n(f.median)+'턴':'—',fmt(b.sources[s].produced/count)]);
+ }).join('');
+ $('science').textContent=$('batch').selectedOptions[0].text+' 중 '+n(b.science.n)+'판 · 종료 중앙값 '+n(b.science.median)+'턴';
+ $('delays').innerHTML=[['first_writing','저서'],['first_artifacts','유물'],['first_visitor','첫 외국인 관광객'],['fourth','네 번째 문명 접촉'],['first_coast','해안 시설']].map(([k,label])=>{
+  const e=b.events[k];
+  return measure(label,e.remaining.n?fmt(e.remaining.median,1)+'턴 남음　·　미도달 '+n(e.missing)+'판':'미도달 '+n(e.missing)+'판',100*e.remaining.median/(b.science.median||1),'#347592');
+ }).join('');
+ const a=b.audit;
+ $('sample').textContent='종료 시 우리와 상대가 남은 '+n(a.n)+'판 · 판당 평균 외국인 관광객';
+ $('estimate').innerHTML=['실제 관측','만난 상대에게 접촉 전 몫도 합산','미접촉 상대의 몫까지 모두 합산','실제 필요 인원'].map((label,i)=>
+   measure(label,fmt(a.means[i])+'명',100*a.means[i]/Math.max(1,...a.means),['#117e75','#347592','#547394','#d98b31'][i])).join('');
+ $('fixed').textContent='전부 합산한 뒤 실제 필요 인원에 도달한 판은 '+n(a.at_target[2])+' / '+n(a.n)+'판입니다.';
+ $('kind').value='all';$('seed').value=b.example;$('next').disabled=false;show();
+}
+function show(){
+ const r=rows[Number($('seed').value)-start];
+ $('detail').innerHTML='';
+ if(!r){$('labels').textContent='선택한 지도 묶음의 시드를 입력하세요.';return}
+ const [end,reason,winner,out,events,values,a,links]=r;
+ const result=reason==='draw'?'동시 달성':reason==='timeout'?'시간 초과':(winner===0?'우리 ':'상대 ')+({science:'과학',culture:'문화',region:'정복'}[reason]||'')+' 승리';
+ $('labels').textContent=end+'턴 종료 · '+result+' · '+names.map((v,i)=>v+' '+n(values[i])).join(' / ');
+ let sums=[0,0,0,0];
+ const sum=arr=>arr.reduce((x,y)=>x+y,0);
+ const lines=links.map(([turn,alive,bonus,...v],i)=>{
+  const pre=sum(v.slice(0,3)),sent=sum(v.slice(3)),num=alive&&!out?Math.floor((sent+bonus)/data.visitor):0;
+  const line=[pre,sent,bonus,num];line.forEach((x,j)=>sums[j]+=x);
+  return row([i+1,turn?turn+'턴':'없음',n(pre),n(sent),n(bonus),alive&&!out?n(num):'탈락']);
+ }).join('');
+ $('detail').innerHTML='<table><thead><tr><th>상대</th><th>접촉</th><th>접촉 전</th><th>전달</th><th>추가</th><th>관광객</th></tr></thead><tbody id="routes">'+lines+row(['합계','',...sums.map(n)])+'</tbody></table><div class="note">'+(a?'실제 '+a[0]+'명 · 접촉 전 포함 '+a[1]+'명 · 미접촉까지 포함 '+a[2]+'명 · 필요 '+a[3]+'명':'종료 시 우리 또는 상대가 없어 진단 제외')+'</div>';
+}
+function next(first){
+ const kind=$('kind').value;
+ let i=Number($('seed').value)-start;
+ if(first||!Number.isInteger(i)||i<0||i>=count)i=-1;
+ for(let step=1;step<=count;step++){
+  const j=(i+step)%count,e=rows[j][4];
+  if(kind==='all'||(kind==='sea'&&e[2])||(kind==='four'&&!e[4])||(kind==='none'&&!e[3])){
+   $('next').disabled=false;$('seed').value=start+j;show();return
+  }
+ }
+ $('next').disabled=true;$('seed').value='';$('labels').textContent='이 조건의 지도가 없습니다.';$('detail').innerHTML='';
+}
+$('batch').onchange=render;$('source').onchange=flow;$('kind').onchange=()=>next(true);
+$('next').onclick=()=>next(false);$('seed').oninput=()=>{$('kind').value='all';$('next').disabled=false;show()};
+render();
+</script></html>

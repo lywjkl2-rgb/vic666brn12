@@ -3,6 +3,7 @@
 #include "declare.hpp"
 #include "culture_log.hpp"
 #include "voyage_log.hpp"
+#include "tourism_log.hpp"
 #include <memory>
 #include <atomic>
 #include <charconv>
@@ -119,7 +120,8 @@ int main(int argc,char** argv) try {
     std::string_view mode=argc>1?argv[1]:"";
     int reach=mode.starts_with("reach-")?number(mode.substr(6),1,200):0;
     bool voyage_view=mode=="voyage-view";
-    bool trade=mode=="trade" || mode=="trade-control";
+    bool audit_tourism=mode=="tourism-log";
+    bool trade=audit_tourism || mode=="trade" || mode=="trade-control";
     bool sailing=trade || voyage_view || mode=="voyage";
     bool voyage=sailing || mode=="voyage-land";
     bool tourism=voyage || reach || mute || (argc>1 && std::string_view(argv[1])=="tourism");
@@ -143,7 +145,7 @@ int main(int argc,char** argv) try {
     if(campaign) { argc--; argv++; }
     Rules rules;
     rules.reach_from=reach;
-    if(trade) rules.commerce=mode=="trade"?TradeMode::Plus:TradeMode::Control;
+    if(trade) rules.commerce=mode=="trade-control"?TradeMode::Control:TradeMode::Plus;
     if(tourism) rules.tourism=mute?TourismMode::MuteHome:TourismMode::Normal;
     int view_turn=0;
     Window window;
@@ -286,6 +288,7 @@ int main(int argc,char** argv) try {
                             match->game.strategies[seat]=plans[seat];
                     }
                     VoyageLog journey;
+                    TourismLog ledger;
                     match->game.navigation.enabled=sailing;
                     if(voyage_view) {
                         out<<'[';
@@ -342,6 +345,7 @@ int main(int argc,char** argv) try {
                                 progress={int(v.cities.size()),v.population,v.improvements,v.supply};
                         }
                         if(voyage) journey.sample(*match);
+                        if(audit_tourism) ledger.sample(match->tourism,match->game.round);
                         if(voyage_view) {
                             out<<',';
                             journey.frame(out,*match);
@@ -390,6 +394,7 @@ int main(int argc,char** argv) try {
                     if(tourism) match->tourism.write(out,match->game);
                     if(voyage) journey.write(out,match->game.navigation);
                     if(trade) match->tourism.trade.write(out);
+                    if(audit_tourism) ledger.write(out);
                     if(first) {
                         out<<','<<selection.action;
                         for(int v:selection.view) out<<','<<v;
@@ -466,6 +471,7 @@ int main(int argc,char** argv) try {
     if(tourism) Tourism::header(std::cout);
     if(voyage) VoyageLog::header(std::cout);
     if(trade) TradeRoute::header(std::cout);
+    if(audit_tourism) TourismLog::header(std::cout);
     if(first) {
         std::cout<<",first_action";
         for(auto k:expansion_names) std::cout<<",first_obs_"<<k;

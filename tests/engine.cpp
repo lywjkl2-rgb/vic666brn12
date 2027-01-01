@@ -3,6 +3,7 @@
 #include "declare.hpp"
 #include "culture_log.hpp"
 #include "voyage_log.hpp"
+#include "tourism_log.hpp"
 #include <iostream>
 #include <memory>
 #include <set>
@@ -1910,7 +1911,79 @@ void trade_campaign() {
     CHECK(links>0);
 }
 
+void source_timing() {
+    Tourism t;
+    TourismLog log;
+    t.alive.set(0).set(1).set(2);
+    t.sources[0]={4,0,0};
+    log.sample(t,1);
+    t.met[0].set(1);
+    t.sources[0]={6,3,0};
+    log.sample(t,2);
+    t.sources[0]={8,3,4};
+    t.foreign[0]=1;
+    log.sample(t,3);
+    CHECK((log.first==TourismLog::Totals{1,2,3}));
+    CHECK(log.first_visitor==3);
+    CHECK((log.produced==TourismLog::Totals{18,6,4}));
+    CHECK(log.links[1].contact==2 && !log.links[2].contact);
+    CHECK((log.links[1].before==TourismLog::Totals{4,0,0}));
+    CHECK((log.links[1].sent==TourismLog::Totals{14,6,4}));
+    CHECK(log.links[2].before==log.produced);
+}
+
+void source_elimination() {
+    Tourism t;
+    TourismLog log;
+    t.alive.set(0).set(1).set(2);
+    t.met[0].set(1);
+    t.sources[0]={8,3,4};
+    log.sample(t,1);
+    t.alive.reset(1);
+    t.met[0].set(2);
+    log.sample(t,2);
+    t.alive.reset(0);
+    log.sample(t,3);
+    CHECK((log.produced==TourismLog::Totals{16,6,8}));
+    CHECK(log.links[1].sent==log.links[2].sent);
+    CHECK(log.links[1].sent==log.links[2].before);
+    CHECK(!log.links[1].before[0] && !log.first_visitor);
+    CHECK(log.links[1].sent[1]==3);
+}
+
+void source_passive() {
+    Rules r;
+    r.commerce=TradeMode::Plus;
+    r.tourism=TourismMode::Normal;
+    for(int seed=4450000;seed<4450025;++seed) {
+        auto a=std::make_unique<Campaign>(seed,Focus::Culture,true,0,r);
+        auto b=std::make_unique<Campaign>(seed,Focus::Culture,true,0,r);
+        a->game.navigation.enabled=b->game.navigation.enabled=true;
+        TourismLog log;
+        for(int turn=1;turn<=200;++turn) {
+            auto x=a->step(200),y=b->step(200);
+            const auto& t=b->tourism;
+            log.sample(t,turn);
+            CHECK(x.reason==y.reason && a->game.players==b->game.players);
+            CHECK(a->tourism.pressure==t.pressure && a->tourism.met==t.met);
+            for(int j=1;j<majors;++j) {
+                const auto& link=log.links[j];
+                int sum=t.trade.extra[j];
+                for(int k=0;k<3;++k) {
+                    sum+=link.sent[k];
+                    if(t.alive[j]) CHECK(link.before[k]+link.sent[k]==log.produced[k]);
+                }
+                CHECK(sum==t.pressure[0][j]);
+            }
+            if(x.reason!=Finish::Running) break;
+        }
+    }
+}
+
 int main() {
+    source_timing();
+    source_elimination();
+    source_passive();
     trade_paths();
     trade_fog();
     trade_settlement();
@@ -1978,5 +2051,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"67 suites passed: trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"70 suites passed: source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }
