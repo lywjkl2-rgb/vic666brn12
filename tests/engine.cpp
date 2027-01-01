@@ -1789,7 +1789,132 @@ void supply_control() {
     }
 }
 
+Player corridor(int length) {
+    Player v;
+    v.knowledge=180;
+    for(int x=0;x<=length;++x) {
+        int p=tile(x,10);
+        v.known.set(p);
+        v.visible.set(p);
+        v.discovered.push_back(p);
+        v.memory[p]={Plain,Empty,-1};
+    }
+    v.cities={v.discovered.front()};
+    v.memory[v.cities.front()]={Plain,Capital,0};
+    v.memory[v.discovered.back()]={Plain,Town,1};
+    return v;
+}
+
+void trade_paths() {
+    auto v=corridor(15);
+    CHECK(choose_route(v).length==15);
+    CHECK(choose_route(corridor(16)).partner==-1);
+    v.knowledge=179;
+    CHECK(choose_route(v).partner==-1);
+    v.knowledge=180;
+    v.memory[tile(1,10)].land=Sea;
+    CHECK(choose_route(v).length==15);
+    v.memory[tile(2,10)].land=v.memory[tile(3,10)].land=Sea;
+    CHECK(choose_route(v).partner==-1);
+    v.knowledge=900;
+    CHECK(choose_route(v).length==15);
+    v.cities.push_back(tile(8,10));
+    CHECK(choose_route(v).length==7);
+    v.wars.set(1);
+    CHECK(choose_route(v).partner==-1);
+}
+
+void trade_fog() {
+    auto v=corridor(6);
+    int p=v.discovered.back();
+    v.visible.reset(p);
+    CHECK(choose_route(v).partner==-1);
+    v.visible.set(p);
+    v.known.reset(tile(2,10));
+    CHECK(choose_route(v).partner==-1);
+    v.known.set(tile(2,10));
+    auto a=choose_route(v);
+    CHECK(a.partner==1);
+    for(int q=0;q<cells;++q) if(!v.known[q]) v.memory[q]={Plain,Capital,3};
+    CHECK(choose_route(v)==a);
+    v.memory[p].feature=League;
+    CHECK(choose_route(v).partner==-1);
+}
+
+void trade_settlement() {
+    auto game=std::make_unique<Game>(56);
+    auto& g=*game;
+    auto& v=g.players[0];
+    v=corridor(6);
+    int dest=v.discovered.back();
+    for(int p:v.discovered) g.world.tiles[p]=v.memory[p];
+    TradeRoute c,b;
+    Tourism::Counts control{},plus{};
+    auto step=[&](int output) {
+        ++g.round;
+        c.advance(g,TradeMode::Control,output,control);
+        b.advance(g,TradeMode::Plus,output,plus);
+        CHECK(c.route==b.route && c.base==b.base && c.duration==b.duration);
+    };
+    step(3);
+    CHECK(b.first==1 && b.starts==1 && !plus[1]);
+    v.visible.reset(dest);
+    step(2);
+    CHECK(plus[1]==1 && !control[1]);
+    g.world.tiles[dest].owner=2;
+    step(20);
+    CHECK(b.turns==2 && b.route.partner==-1 && v.memory[dest].owner==1);
+    v.visible.set(dest);
+    v.memory[dest]=g.world.tiles[dest];
+    step(3);
+    CHECK(plus[2]==0 && b.starts==2);
+    v.wars.set(2);
+    step(20);
+    CHECK(b.turns==3 && b.route.partner==-1);
+    v.wars.reset(2);
+    step(1);
+    CHECK(plus[2]==1 && plus[1]==1 && b.starts==3);
+    v.eliminated=g.round;
+    step(100);
+    CHECK(b.turns==4 && !control[2]);
+}
+
+void trade_campaign() {
+    Rules r;
+    r.tourism=TourismMode::Normal;
+    r.commerce=TradeMode::Control;
+    int links=0;
+    for(int seed=4350000;seed<4350025;++seed) {
+        auto make=[&](TradeMode mode) {
+            r.commerce=mode;
+            auto c=std::make_unique<Campaign>(seed,Focus::Culture,true,0,r);
+            c->game.navigation.enabled=true;
+            return c;
+        };
+        auto a=make(TradeMode::Control),b=make(TradeMode::Plus);
+        for(int t=1;t<=200;++t) {
+            auto x=a->step(200),y=b->step(200);
+            const auto& u=a->tourism;
+            const auto& v=b->tourism;
+            CHECK(u.trade.route==v.trade.route && u.met==v.met && u.sources==v.sources);
+            CHECK(a->game.players==b->game.players);
+            for(int i=0;i<majors;++i) for(int j=0;j<majors;++j)
+                CHECK(v.pressure[i][j]-u.pressure[i][j]==(i==0?v.trade.base[j]/4:0));
+            if(v.trade.route.partner>=0) {
+                CHECK(v.met[0][v.trade.route.partner]);
+                ++links;
+            }
+            if(x.reason!=Finish::Running || y.reason!=Finish::Running) break;
+        }
+    }
+    CHECK(links>0);
+}
+
 int main() {
+    trade_paths();
+    trade_fog();
+    trade_settlement();
+    trade_campaign();
     single_declaration();
     repeat_observation();
     declaration_choice();
@@ -1853,5 +1978,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"63 suites passed: sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"67 suites passed: trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

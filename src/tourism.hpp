@@ -1,5 +1,5 @@
 #pragma once
-#include "simulation.hpp"
+#include "trade.hpp"
 #include <ostream>
 
 namespace lab {
@@ -44,6 +44,7 @@ struct Tourism {
     std::array<Counts,majors> pressure{};
     std::array<std::bitset<majors>,majors> met{};
     std::array<Attractions,majors> sources{};
+    TradeRoute trade;
     Counts domestic{}, foreign{}, target{};
     std::bitset<majors> alive;
     std::array<int,8> hundred{};
@@ -87,7 +88,7 @@ struct Tourism {
 
     bool won(int i) const { return alive[i] && target[i]>0 && foreign[i]>=target[i]; }
 
-    void advance(Game& g,TourismMode mode,int reach_from=0) {
+    void advance(Game& g,TourismMode mode,int reach_from=0,TradeMode commerce=TradeMode::Off) {
         Counts culture{};
         alive.reset();
         sources.fill({});
@@ -100,6 +101,8 @@ struct Tourism {
             for(int p:v.cities) collect(g.conflict.industry[p],v.knowledge,a);
             a.coast=coastal_tourism(v);
         }
+        if(commerce!=TradeMode::Off && mode==TourismMode::Normal)
+            trade.advance(g,commerce,sources[0].total(),pressure[0]);
         resolve(culture,mode,reach_from>0 && g.round>=reach_from);
         if(g.round==100 && alive[0])
             hundred={culture[0],sources[0].writing,sources[0].artifacts,sources[0].coast,

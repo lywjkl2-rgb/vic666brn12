@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Lab 28 · 국제 교역로와 개발 진척</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;color:#18374a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:18px}
+header,section{background:white;margin:15px 0;padding:24px 32px;border-radius:15px}
+header{background:#123248;color:white}
+h1,h2,p{margin:5px 0 12px}h1{font-size:30px}h2{font-size:24px;letter-spacing:-.6px}
+.k{color:#057768;letter-spacing:1px;font-weight:700;font-size:14px}header .k{color:#91e7cf}
+small{display:block;color:#4b6374;margin-top:12px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+select,input,button{color:#18374a;font:inherit;background:white;border:1px solid #aec3cc;border-radius:7px;padding:6px 8px;max-width:100%}
+button,select{cursor:pointer}button{background:#154663;color:white;border-color:transparent}button:disabled{opacity:.55;cursor:default}
+.note{background:#e5f5ef;color:#154e48;border-radius:9px;padding:12px 16px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 4px;border-bottom:1px solid #d9e3e8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f6f8;color:#3f5868}tbody th{background:none}
+input{width:128px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:#eff4f8;border-radius:10px;padding:14px 16px}
+.card b{display:block;font-size:24px;margin:3px 0}
+.card:last-child{background:#d9f4eb;color:#07584e}
+
+@media(max-width:740px){
+main{padding:6px}header,section{padding:16px 10px}h1{font-size:23px}h2{font-size:20px}small,.meta{font-size:13px}
+td,th{font-size:12px;padding:8px 2px}button,input,select{font-size:14px}
+.note{padding:10px}.cards{grid-template-columns:1fr;gap:6px}
+.card{padding:10px}.card b{font-size:19px}.k{font-size:12px}
+
+}
+.track{height:16px;background:#edf2f6;border-radius:5px;overflow:hidden;margin:4px 0 12px}
+.track i{height:100%;background:#117f74;display:block}
+.track i.land{background:#37749b}
+h2 strong{color:#087668;font-size:32px}
+.grade{display:grid;grid-template-columns:200px 1fr 60px;align-items:center;gap:10px;margin:16px 0 4px}
+.grade .track{margin:0}.grade b{text-align:right}
+.evidence{color:#496273;font-size:14px}
+#scale{display:flex;border-radius:7px;overflow:hidden;height:23px;margin:20px 0 10px}
+#scale i{background:#117f74}
+#scale i:nth-child(2){background:#6488a0}
+#scale i:nth-child(3){background:#d8e3ea}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c77818}
+@media(max-width:580px){.grade{grid-template-columns:1fr 55px;gap:3px}.grade .track{grid-row:2;grid-column:1/3}.evidence{font-size:13px}td,th{word-break:normal}#seed{width:98px}}
+</style>
+<main>
+<header><div class="k">FRONTIER LAB　/　28</div>
+<h1>교역로 한 개로 외국인 관광객이 얼마나 늘어날까?</h1>
+<p id="intro"></p><p>독립 4X 모의실험 · 해상 탐험 유지 · 미접촉 상대에게 관광 전달 없음</p></header>
+<section id="project"><div class="k">01　/　최초 연구 계획 A~E</div>
+<h2>최종 목표까지의 진척도　<strong></strong></h2>
+<p>플레이어에게 공개된 정보로 문명 VI 신 난이도에서 꾸준히 이기는 AI를 목표로 합니다.</p>
+<div class="scores"></div>
+<small>Step 28 시점의 개발자 추정입니다. 다섯 단계에 20점씩 배분했습니다. 초기 제안의 최종 평가 목표는 100판 중 70승 이상과 95% 윌슨 하한 60% 초과입니다.</small></section>
+<section id="simulator"><div class="k">02　/　연구용 환경</div>
+<h2>시뮬레이터 구현 완성도　<strong></strong></h2>
+<p>반복 학습에 쓸 수 있고 실제 전략 비교에도 도움이 되는 환경을 기준으로 삼았습니다.</p>
+<div class="scores"></div>
+<small>영역별 10점입니다. 0점은 증거 없음, 2점은 대체 규칙, 4점은 일부 기능, 6점은 여러 기능의 연동, 8점은 반복 검증, 10점은 목표 환경에서 검증까지 마친 상태입니다. 실제 게임과의 일치율은 아직 측정하지 못했습니다.</small></section>
+<section><div class="line"><b>아래 실험의 지도 묶음</b><select id="batch" aria-label="지도 묶음"><option value="fresh">새 지도</option><option value="anchor">회귀 점검 지도</option></select></div>
+<p>양쪽 모두 한 번에 국제 교역로 한 개를 운영합니다. 연결된 상대에게 보내는 관광만 0% 또는 +25%로 조정했습니다. 금과 국경 개방 효과는 추가하지 않았습니다.</p>
+<small id="design"></small></section>
+<section id="routes"><div class="k">03　/　연결과 유치</div><h2>교역이 관광객 증가로 이어진 판</h2>
+<p class="maps"></p><div id="counts"></div><div id="scale"></div><div id="legend"></div>
+<div class="note" id="reason"></div>
+<small>연결 시점과 누적 유지 턴의 중앙값은 한 번이라도 연결한 판에서 계산했습니다. 관광객이 늘어난 판의 비율은 전체 지도 기준입니다.</small></section>
+<section id="impact"><div class="k">04　/　같은 지도끼리 비교</div>
+<h2>종료 시 외국인 관광객 변화</h2><p class="maps"></p><div id="overall"></div>
+<div id="interval"></div>
+<div class="line" style="margin-top:20px"><select id="moment" aria-label="관측 시점"><option value="end">종료 시점</option><option value="at100">100턴</option></select><b id="survivors"></b></div>
+<table><thead><tr><th>생존한 판의 평균</th><th>보정 없음</th><th>+25%</th><th>차이</th></tr></thead><tbody id="metrics"></tbody></table>
+<div class="note" id="outcome"></div>
+<small>위 카드와 승수에는 탈락·미연결도 포함합니다. 표는 두 조건 모두 우리와 상대가 남아 있는 지도만 사용합니다. 진척률은 지도별 외국인 관광객 수를 필요 인원으로 나눈 뒤 평균합니다.</small></section>
+<section id="seeds"><div class="k">05　/　상대별 누적 관광</div><h2>관광 800마다 한 명씩</h2><p class="maps"></p>
+<div class="line"><label>시드 <input id="seed" type="number"></label><select id="kind" aria-label="사례 조건"><option value="gain">관광객 증가</option><option value="flat">연결 후 인원 동일</option><option value="none">미연결</option><option value="all">전체</option></select><button id="next">다음 사례</button></div>
+<div id="case"></div>
+<small>교역한 상대만 표시합니다. 번호는 사후 검산용입니다. 기본 관광은 해당 상대에게 보낸 대국 전체 누적량입니다. 추가 관광은 교역 중 누적량의 25%로 상대별 소수점 이월 후 정수만 적용됩니다. 탈락한 문명과의 관광객은 종료 합계에서 빠집니다.</small>
+</section></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), n=x=>x.toLocaleString('ko-KR'), fmt=(x,k=2)=>x==null?'—':x.toFixed(k), signed=(x,k=2)=>(x>0?'+':'')+fmt(x,k);
+const cards=items=>'<div class="cards">'+items.map(([label,v])=>'<div class="card">'+label+'<b>'+v+'</b></div>').join('')+'</div>';
+const row=items=>'<tr>'+items.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+for(const key of ['project','simulator']){
+ const box=$(key), items=data.progress[key], max=100/items.length;
+ box.querySelector('strong').textContent='약 '+items.reduce((a,r)=>a+r[1],0)+'%';
+ box.querySelector('.scores').innerHTML=items.map(([label,score,why])=>
+   '<div class="grade"><span>'+label+'</span><div class="track"><i class="'+(key==='project'?'':'land')+'" style="width:'+100*score/max+'%"></i></div><b>'+score+' / '+max+'</b></div><div class="evidence">'+why+'</div>').join('');
+}
+$('intro').textContent=(data.full?'본 실험':'소규모 점검')+' · 총 '+n(data.games)+'판 · '+data.threads+'스레드 · 엔진 '+fmt(data.engine_seconds)+'초';
+let batch,records,start;
+function render(){
+ const key=$('batch').value;
+ batch=data.batches[key];records=data.records[key];start=batch.runs.C.seed;
+ const m=batch.paired, total=records.length, linked=m.first.n;
+ const label=$('batch').selectedOptions[0].text+' '+n(total)+'개 · 시드 '+start+'~'+(start+total-1);
+ document.querySelectorAll('.maps').forEach(p=>p.textContent=label);
+ $('design').textContent=label+' · 조건별 한 판'+(batch.runs.T?' · 기존 육지 정찰도 한 판씩 실행':'');
+ $('counts').innerHTML=cards([['교역로 연결',n(linked)+'판'],['첫 연결 중앙값',(m.first.median??'—')+'턴'],['유지 중앙값',(m.duration.median??'—')+'턴']]);
+ const parts=[m.gained,linked-m.gained,total-linked];
+ $('scale').innerHTML=parts.map(v=>'<i style="width:'+100*v/total+'%"></i>').join('');
+ $('legend').textContent=parts.map((v,i)=>['증가 ','연결 후 동일 ','미연결 '][i]+n(v)+'판').join('　/　');
+ $('reason').textContent='전체의 '+fmt(100*m.gained/total)+'%에서 관광객이 늘었습니다. '+n(m.reasons.below)+'판은 추가 관광이 있어도 다음 800 단위에 도달하지 못했습니다. 연결 후 우리 탈락 또는 추가 관광을 받은 상대가 남지 않은 경우는 '+n(m.reasons.eliminated+m.reasons.no_partner)+'판입니다.';
+ $('overall').innerHTML=cards([['보정 없음',fmt(m.means[0],4)+'명'],['보정 +25%',fmt(m.means[1],4)+'명'],['평균 차이',signed(m.primary.mean,4)+'명']]);
+ $('interval').textContent='지도별 차이의 근사 95% 구간 '+m.primary.ci95.map(x=>signed(x,4)).join(' ~ ')+'명';
+ $('outcome').textContent='우리 단독 승리　보정 없음 '+n(batch.runs.C.win)+' / '+n(total)+'판　·　보정 +25% '+n(batch.runs.P.win)+' / '+n(total)+'판';
+ compare(); pick(true);
+}
+function compare(){
+ const s=batch.paired[$('moment').value];
+ $('survivors').textContent='양쪽 생존 '+n(s.n)+'쌍';
+ $('metrics').innerHTML=[['외국인 관광객','visitors'],['필요 인원','target'],['문화 승리 진척률','percent']].map(([label,key])=>{
+  const u=key==='percent'?'%':'명';
+  return row([label,fmt(s.baseline[key])+u,fmt(s.expanded[key])+u,signed(s.difference[key])+(u==='%'?'%p':u)]);
+ }).join('');
+}
+function show(){
+ const r=records[Number($('seed').value)-start];
+ if(!r){$('case').textContent='선택한 지도 묶음의 시드를 입력하세요.';return}
+ const [first,turns,starts,length,c,p,tc,tp,end,ledger]=r;
+ const detail=ledger.length?'<p>첫 연결 '+first+'턴 · 첫 경로 '+length+'칸 · 총 '+starts+'회 연결 · 누적 '+turns+'턴</p><table><thead><tr><th>상대</th><th>유지 턴</th><th>기본 관광</th><th>추가</th><th>관광객</th></tr></thead><tbody>'+ledger.map(([j,t,v,x,alive])=>row([j,t,n(v),'+'+n(x),alive&&tc?Math.floor(v/800)+' → '+Math.floor((v+x)/800):'탈락'])).join('')+'</tbody></table>':'<p>교역로를 연결하지 못했습니다.</p>';
+ $('case').innerHTML=detail+'<div class="note">'+end+'턴 종료 · 전체 외국인 관광객 '+c+' → '+p+'명 · '+(tc?'필요 인원 '+tc+' → '+tp+'명':'우리 탈락 또는 상대 없음')+'</div>';
+}
+function pick(first){
+ const k=$('kind').value;
+ let i=first?-1:Number($('seed').value)-start;
+ if(!Number.isInteger(i)||i<0||i>=records.length)i=-1;
+ for(let j=1;j<=records.length;j++){
+  const idx=(i+j)%records.length, r=records[idx];
+  if(k==='all'||(k==='none'&&!r[0])||(k==='gain'&&r[5]>r[4])||(k==='flat'&&r[0]&&r[4]===r[5])){
+   $('next').disabled=false;$('seed').value=start+idx;show();return
+  }
+ }
+ $('next').disabled=true;$('seed').value='';$('case').textContent='이 조건에 해당하는 지도가 없습니다.';
+}
+$('batch').onchange=render;$('moment').onchange=compare;$('kind').onchange=()=>pick(true);
+$('next').onclick=()=>pick(false);$('seed').oninput=()=>{$('kind').value='all';$('next').disabled=false;show()};
+render();
+</script></html>

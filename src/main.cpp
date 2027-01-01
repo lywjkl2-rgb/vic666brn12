@@ -119,7 +119,8 @@ int main(int argc,char** argv) try {
     std::string_view mode=argc>1?argv[1]:"";
     int reach=mode.starts_with("reach-")?number(mode.substr(6),1,200):0;
     bool voyage_view=mode=="voyage-view";
-    bool sailing=voyage_view || mode=="voyage";
+    bool trade=mode=="trade" || mode=="trade-control";
+    bool sailing=trade || voyage_view || mode=="voyage";
     bool voyage=sailing || mode=="voyage-land";
     bool tourism=voyage || reach || mute || (argc>1 && std::string_view(argv[1])=="tourism");
     bool follow=tourism || culture_log || once || (argc>1 && std::string_view(argv[1])=="follow");
@@ -142,6 +143,7 @@ int main(int argc,char** argv) try {
     if(campaign) { argc--; argv++; }
     Rules rules;
     rules.reach_from=reach;
+    if(trade) rules.commerce=mode=="trade"?TradeMode::Plus:TradeMode::Control;
     if(tourism) rules.tourism=mute?TourismMode::MuteHome:TourismMode::Normal;
     int view_turn=0;
     Window window;
@@ -387,6 +389,7 @@ int main(int argc,char** argv) try {
                     if(culture_log) culture.write(out);
                     if(tourism) match->tourism.write(out,match->game);
                     if(voyage) journey.write(out,match->game.navigation);
+                    if(trade) match->tourism.trade.write(out);
                     if(first) {
                         out<<','<<selection.action;
                         for(int v:selection.view) out<<','<<v;
@@ -462,6 +465,7 @@ int main(int argc,char** argv) try {
     if(culture_log) CultureLog::header(std::cout);
     if(tourism) Tourism::header(std::cout);
     if(voyage) VoyageLog::header(std::cout);
+    if(trade) TradeRoute::header(std::cout);
     if(first) {
         std::cout<<",first_action";
         for(auto k:expansion_names) std::cout<<",first_obs_"<<k;
