@@ -1,3 +1,4 @@
+#include "resort_clock.hpp"
 #include "study.hpp"
 #include "joint.hpp"
 #include "declare.hpp"
@@ -470,6 +471,74 @@ void reach_visibility() {
         if(a.reason!=Finish::Running || b.reason!=Finish::Running) break;
     }
     CHECK(r->tourism.foreign[0]>t->tourism.foreign[0]);
+}
+
+void resort_clock_events() {
+    auto match=std::make_unique<Campaign>(200,Focus::Science,true);
+    Game& g=match->game;
+    auto& v=g.players[0];
+    v=Player{};
+    int c=tile(10,10), p=c+1;
+    v.cities={c};
+    v.memory[c]={Plain,Capital,0};
+    v.memory[p]={Plain};
+    v.known.set(c).set(p);
+    ResortClock log;
+    auto& r=log.records[0];
+    log.before(g);
+    CHECK(!r.land); // unseen tiles that default to Sea cannot create a site
+    for(int q:geometry.adjacent[p]) v.known.set(q);
+    g.round=1;
+    log.before(g);
+    CHECK(r.land==2 && !r.ready);
+    v.improved.set(p);
+    v.knowledge=resort_science;
+    g.round=2;
+    log.after(*match);
+    log.before(g);
+    CHECK(r.radio==2 && r.shore==3 && r.flat==3 && r.appeal==3 && !r.ready); // site was taken before unlock
+    int other=tile(40,40);
+    v.cities.push_back(other);
+    v.memory[other]={Plain,Town,0};
+    v.memory[other+1]={Plain};
+    v.known.set(other+1);
+    for(int q:geometry.adjacent[other+1]) v.known.set(q);
+    log.before(g);
+    CHECK(r.ready==3 && r.land==2);
+    g.round=3;
+    v.resort_starts=1;
+    g.conflict.industry[c].project=Project::Launch;
+    log.after(*match);
+    CHECK(r.start==3 && r.project==3 && !r.launch);
+    g.round=5;
+    v.resort_completions=2;
+    match->tourism.sources[0].coast=9;
+    log.after(*match);
+    CHECK(r.built==5 && r.output==5 && r.producing==1);
+    g.round=6;
+    match->tourism.sources[0].coast=0;
+    v.launches=1;
+    log.after(*match);
+    CHECK(r.project==3 && r.launch==6 && r.producing==1);
+    g.round=v.eliminated=7;
+    log.after(*match);
+    CHECK(r.lost==7 && r.producing==1 && r.built==5);
+}
+
+void resort_clock_passive() {
+    auto a=std::make_unique<Campaign>(5750000,Focus::Science,true,0,Rules{.tourism=TourismMode::Normal});
+    a->game.coast_mode=CoastMode::BuiltAppeal;
+    auto b=std::make_unique<Campaign>(*a);
+    ResortClock log;
+    for(int turn=1;turn<=200;++turn) {
+        log.before(a->game);
+        auto x=a->step(200), y=b->step(200);
+        log.after(*a);
+        CHECK(x==y && a->game.players==b->game.players);
+        CHECK(a->game.conflict.industry==b->game.conflict.industry);
+        CHECK(a->tourism.sources==b->tourism.sources && a->tourism.pressure==b->tourism.pressure);
+        if(x.reason!=Finish::Running) break;
+    }
 }
 
 void resort_sites() {
@@ -2253,6 +2322,8 @@ int main() {
     tourism_links();
     tourism_onset();
     reach_visibility();
+    resort_clock_events();
+    resort_clock_passive();
     resort_sites();
     resort_builder();
     tourism_scales();
@@ -2275,5 +2346,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"78 suites passed: resort sites, resort builder, tourism scales, seat visibility, seat access, writer roster, writer pool, writer slots, source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"80 suites passed: resort clock events, resort clock passive, resort sites, resort builder, tourism scales, seat visibility, seat access, writer roster, writer pool, writer slots, source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

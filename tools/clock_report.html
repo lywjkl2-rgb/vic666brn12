@@ -1,0 +1,95 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step 40 · 해변 리조트에 남은 시간</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f3;color:#153447;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:910px;margin:auto;padding:16px}header,section{border-radius:18px;background:#fff;margin:14px 0;padding:clamp(14px,3vw,30px)}
+header{background:#133b51;color:white}b{color:#006f60}header b{color:#9ce4d4}h1,h2{margin:6px 0 16px;line-height:1.35}
+p{margin:12px 0}small{display:block;color:#506878;margin-top:13px}strong{color:#006f60}
+table{width:100%;border-collapse:collapse;margin:12px 0}tr{border-bottom:1px solid #dbe6e8}
+th,td{text-align:right;padding:6px 4px}th{color:#47677c}td:first-child,th:first-child{text-align:left}
+select{max-width:100%;font:inherit;color:inherit;border:1px solid #a2b8bd;border-radius:8px;padding:5px 10px;background:white}
+.line{display:grid;grid-template-columns:100px 1fr 82px;gap:10px;align-items:center;margin:13px 0}
+.line div,.track{position:relative;background:#eaf0f4;border-radius:6px;height:24px}
+.line i,.track i{display:block;background:#078372;height:100%;border-radius:5px}
+.line:last-child i{background:#3b729b}.line span:last-child{text-align:right;font-weight:700}
+.note{background:#eaf7f3;padding:12px;border-radius:9px;margin-top:15px}
+#sites tr.pick{background:#fff2d7;color:#824615;font-weight:bold}
+#sites td:not(:first-child){background:linear-gradient(90deg,#cdebe5 var(--w),transparent var(--w))}
+.timeline{display:grid;grid-template-columns:82px 1fr;gap:9px;align-items:center;margin:10px 0}
+.track i{position:absolute}.track .science{background:#3b729b}.track .research{background:#e7b453}
+.scale{margin-left:91px;display:flex;justify-content:space-between;font-size:13px;color:#496177}
+.legend{font-size:14px}.legend span{display:inline-block;margin-right:14px}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;background:var(--c);border-radius:3px;margin-right:5px}
+@media(max-width:560px){body{font-size:14px}main{padding:5px}h1{font-size:24px}h2{font-size:19px}.line{grid-template-columns:65px 1fr 58px;gap:5px}.line div{height:19px}
+th,td{font-size:12px;padding:6px 2px}.timeline{grid-template-columns:58px 1fr;gap:6px}.scale{margin-left:64px}.legend{font-size:12px}}
+</style>
+<main><header><b>FRONTIER LAB　/　STEP 40</b><h1>해변 리조트에 남은 시간</h1>
+<div id="intro"></div><p>Step 39의 직접 건설 규칙을 유지하고 각 문명이 기술을 얻고 입지를 확보해 관광을 생산하는 시점을 기록했다. 실전 관측은 아직 없다.</p></header>
+<section id="days"><b>01　/　생산 기간</b><h2>한 판에 몇 턴이나 관광을 냈을까?</h2>
+<div id="bars"></div><div id="means"></div><p>막대는 한 번도 생산하지 못한 판을 0턴으로 포함한다. 리조트가 여러 곳이어도 같은 턴은 한 번만 센다.</p>
+<div class="note" id="paired"></div><small class="source"></small></section>
+<section id="funnel"><b>02　/　입지 조건별 판수</b><h2>기술을 얻고도 짓지 못한 이유</h2>
+<p>단계를 통과한 판만 다음 줄에 남는다. 배경 막대는 전체 대국에서 차지한 비율이다.</p><div id="sites"></div><div class="note" id="siteNote"></div>
+<small>사후 분석 · 과학 3,200은 라디오 대용이다. 도시 바로 옆의 알려진 지형만 쓰고, 건설자가 쉴 때 보급 10을 지불한다. 기술에 도달한 다음 턴부터 입지를 다시 본다.</small><small class="source"></small></section>
+<section id="milestones"><b>03　/　전략별 기록</b><h2>처음 도달한 턴과 도달하지 못한 판</h2>
+<label>전략　<select id="policy"></select></label><div id="events"></div>
+<p id="duration"></p><div id="bins"></div><small>도달한 판만 평균과 중앙값을 계산한다. 입지는 기술 도달 전에도 기록하며, 기술과 입지가 동시에 갖춰진 최초 턴은 별도로 센다. 탈락한 판도 표본에 남긴다.</small><small class="source"></small></section>
+<section id="science"><b>04　/　과학 단독 승리 대국</b><h2>승자의 최종 프로젝트와 비교</h2>
+<div id="race"></div><p>아래 표는 최종 승자가 첫 과학 승리 프로젝트에 착수한 턴과 비교한다.</p>
+<label>비교 시점　<select id="compare"><option value="radio">모의 라디오 도달</option><option value="complete">첫 리조트 완공</option></select></label>
+<div id="sequence"></div><small id="subset"></small></section>
+<section id="example"><b>05　/　같은 판의 시간표</b><h2>입지부터 완공까지</h2>
+<label>사례　<select id="case"></select></label><p id="caption"></p><div class="legend"><span style="--c:#3b729b">승자의 프로젝트 진행 기간</span><span style="--c:#e7b453">기술 도달</span><span style="--c:#078372">완공부터 종료까지</span></div>
+<div id="tracks"></div><div id="detail"></div><small>사례별 첫 일치 대국 · 초록 막대는 완공 턴을 포함한 남은 기간이다. ‘생산’은 실제 해안 관광이 나온 턴 수다. 대시는 미도달이다.</small></section>
+<section id="wins"><b>06　/　대국 결과</b><h2>단독 승수와 종료 유형</h2><div id="results"></div><p id="totals"></p><small class="source"></small></section></main>
+<script>
+const d=__DATA__, el=id=>document.getElementById(id), policies=d.policies, focus=['B','G','D'];
+const fmt=x=>x==null?'—':x.toLocaleString('ko-KR',{maximumFractionDigits:2}),pct=(x,n)=>n?fmt(100*x/n)+'%':'—';
+const sub='독립 시뮬레이션 · 지도 '+fmt(d.maps)+'개 × 16배정 · '+fmt(d.games)+'판 · 시드 '+d.first+'~'+(d.first+d.maps-1);
+el('intro').textContent=sub; document.querySelectorAll('.source').forEach(x=>x.textContent=sub);
+function table(id,cols,rows){
+ const t=document.createElement('table');
+ [cols,...rows].forEach((row,i)=>{const tr=t.insertRow();row.forEach(v=>{const td=document.createElement(i?'td':'th');td.textContent=v;tr.append(td)})});
+ el(id).replaceChildren(t);return t
+}
+const topValue=Math.max(.01,...focus.map(p=>policies[p].producing.avg));
+el('bars').innerHTML=focus.map(p=>'<div class="line"><span>'+(p==='D'?'과학 ':'문화 ')+p+'</span><div><i style="width:'+policies[p].producing.avg/topValue*100+'%"></i></div><span>'+fmt(policies[p].producing.avg)+'턴</span></div>').join('');
+table('means',['전략','생산한 판','생산 비율','생산한 판의 평균'],focus.map(p=>{const x=policies[p].positive;return [p,fmt(x.n),pct(x.n,d.games),x.n?fmt(x.avg)+'턴':'—']}));
+el('paired').textContent='같은 판의 D 대비 차이와 근사 95% 구간　'+['B','G'].map(p=>{const m=d.paired[p];return p+' '+fmt(m.delta)+'턴 ('+fmt(m.low)+' ~ '+fmt(m.high)+')'}).join('　');
+const steps={radio:'기술 도달',shore:'인접 해안 육지',flat:'해안 평지',appeal:'매력도 4 이상',ready:'빈 입지 확보',start:'착공',complete:'완공',output:'관광 생산'};
+const pass=(p,k)=>policies[p].milestones[k].n;
+const sites=table('sites',['통과 조건',...focus],Object.entries(steps).map(([k,title])=>[title,...focus.map(p=>fmt(pass(p,k)))]));
+Object.keys(steps).forEach((k,i)=>{const tr=sites.rows[i+1];if(k==='appeal')tr.className='pick';focus.forEach((p,j)=>tr.cells[j+1].style.setProperty('--w',100*pass(p,k)/d.games+'%'))});
+el('siteNote').textContent='해안 평지까지 찾았지만 매력도 4 이상인 칸이 없던 대국　'+focus.map(p=>p+' '+fmt(policies[p].sites.no_appeal||0)+'판').join(' · ');
+for(const p of Object.keys(policies))el('policy').add(new Option(p,p));
+function milestones(){
+ const x=policies[el('policy').value],m=x.milestones;
+ const labels={land:'첫 빈 입지',radio:'기술 도달',ready:'기술과 빈 입지',start:'착공',complete:'완공',output:'첫 생산',project:'과학 프로젝트',launch:'첫 과학 프로젝트 완수'};
+ table('events',['사건','도달','미도달','평균 턴','중앙값'],Object.entries(labels).map(([k,title])=>[title,fmt(m[k].n),fmt(d.games-m[k].n),fmt(m[k].avg),fmt(m[k].median)]));
+ el('duration').textContent='탈락 '+fmt(m.lost.n)+'판 · 완공한 판에서 종료까지 평균 '+fmt(x.window.avg)+'턴 (완공 턴 포함) · 입지와 기술을 갖추자마자 착공한 판 '+fmt(x.immediate)+'/'+fmt(m.start.n)+'판';
+ table('bins',['생산 턴','0','1~5','6~10','11~20','21 이상'],[['판수',...x.bins.map(fmt)]])
+}
+el('policy').value='B';el('policy').onchange=milestones;milestones();
+const race=d.race;
+table('race',['승자 기준','평균','중앙값'],[['project','첫 착수 턴'],['launch','첫 완수 턴'],['turn','과학 승리 턴'],['duration','착수부터 승리까지 (턴)']].map(([k,label])=>[label,fmt(race[k].avg),fmt(race[k].median)]));
+function compare(){
+ table('sequence',['전략','이전','같은 턴','이후','미도달'],focus.map(p=>[p,...['before','same','after','missing'].map(k=>fmt(race.comparisons[p][el('compare').value][k]||0))]));
+}
+el('compare').onchange=compare;compare();
+el('subset').textContent='과학 단독 승리 '+fmt(race.turn.n)+'판 · 여덟 개의 모의 프로젝트를 완료하면 승리한다. 진행 기간은 시작과 종료 턴을 모두 센다.';
+const notes={both:'B와 D 모두 관광 생산',occupied:'G의 입지에 기존 시설',no_land:'B가 빈 입지를 못 찾음',no_radio:'G가 기술에 미도달'};
+for(const k of Object.keys(d.examples))el('case').add(new Option(notes[k],k));
+function sample(){
+ const x=d.examples[el('case').value]; if(!x){el('caption').textContent='해당 사례 없음';return}
+ const end=x.players.B.end, start=Math.min(x.project,...focus.map(p=>x.players[p].radio||end))-2;
+ el('caption').textContent='시드 '+x.seed+' · 배정 '+x.rotation+' · 전략 '+x.winner+'의 첫 착수 '+x.project+'턴, 승리 '+end+'턴';
+ const pos=n=>100*(n-start)/(end-start+1);
+ const mark=(from,to,style)=>from?'<i class="'+style+'" style="left:'+pos(from)+'%;width:'+(pos(to+1)-pos(from))+'%"></i>':'';
+ const lane=(s,b)=>'<div class="timeline"><span>'+s+'</span><div class="track">'+b+'</div></div>';
+ el('tracks').innerHTML='<div class="scale"><span>'+start+'턴</span><span>'+end+'턴</span></div>'+lane('승자 '+x.winner,mark(x.project,end,'science'))+focus.map(p=>{const v=x.players[p];return lane('전략 '+p,mark(v.radio,v.radio,'research')+mark(v.complete,end,''))}).join('');
+ table('detail',['전략','입지','기술','착공','완공','생산'],focus.map(p=>[p,...['land','radio','start','complete'].map(k=>x.players[p][k]||'—'),x.players[p].producing+'턴']))
+}
+el('case').onchange=sample;sample();
+table('results',['전략','단독 승수','승률'],Object.keys(policies).map(p=>[p,fmt(d.wins[p]||0),pct(d.wins[p]||0,d.games)]));
+el('totals').textContent='과학 승리 '+fmt(d.endings.science||0)+'판 · 문화 승리 '+fmt(d.endings.culture||0)+'판 · 무승부 '+fmt(d.endings.draw||0)+'판';
+</script></html>

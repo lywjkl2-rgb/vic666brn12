@@ -1,4 +1,5 @@
 #include "gap.hpp"
+#include "resort_clock.hpp"
 #include "study.hpp"
 #include "joint.hpp"
 #include "declare.hpp"
@@ -155,7 +156,8 @@ int main(int argc,char** argv) try {
     int decision_turn=choice_turn;
     Intervention intervention=Intervention::Route;
     int scales=mode.starts_with("scale-")?number(mode.substr(6),0,3):-1;
-    int coast=mode.starts_with("resort-")?number(mode.substr(7),1,4):0;
+    bool clocked=mode=="resort-clock";
+    int coast=clocked?int(CoastMode::BuiltAppeal):mode.starts_with("resort-")?number(mode.substr(7),1,4):0;
     bool gap=mode=="gap" || scales>=0 || coast;
     int parity=gap?3:mode.starts_with("parity-")?number(mode.substr(7),0,3):-1;
     bool arena=parity>=0 || joint || opportunity || expansion || choice || (argc>1 && std::string_view(argv[1])=="arena");
@@ -317,6 +319,7 @@ int main(int argc,char** argv) try {
                     VoyageLog journey;
                     TourismLog ledger;
                     GapLog gaps;
+                    ResortClock clock;
                     match->game.coast_mode=CoastMode(coast);
                     match->game.navigation.enabled=sailing;
                     if(scales>=0) {
@@ -375,6 +378,7 @@ int main(int argc,char** argv) try {
                         if(expansion || opportunity || joint) trial.before(match->game,window,event.rules);
                         if(choice && match->game.round==decision_turn)
                             decision.apply(*match,policies[policies.size()==1?0:i],decision_turn,intervention);
+                        if(clocked) clock.before(match->game);
                         result=match->step(rounds,(field || search || recruit)?&log:nullptr,policy_hook,
                                            hook);
                         if(audit50 && match->game.round==50) {
@@ -384,6 +388,7 @@ int main(int argc,char** argv) try {
                                 progress={int(v.cities.size()),v.population,v.improvements,v.supply};
                         }
                         if(voyage) journey.sample(*match);
+                        if(clocked) clock.after(*match);
                         if(gap) gaps.sample(match->tourism,match->game.round);
                         if(audit_tourism) ledger.sample(match->tourism,match->game.round);
                         if(voyage_view) {
@@ -445,6 +450,7 @@ int main(int argc,char** argv) try {
                     if(coast) for(const auto& player:match->game.players)
                         out<<','<<player.resort_starts<<','<<player.resort_completions
                            <<','<<match->tourism.site_turns[player.id];
+                    if(clocked) clock.write(out);
                     if(pool_mode) out<<','<<match->tourism.writers.second;
                     if(first) {
                         out<<','<<selection.action;
@@ -529,6 +535,7 @@ int main(int argc,char** argv) try {
     if(gap) GapLog::header(std::cout);
     if(coast) for(int j=0;j<majors;++j)
         std::cout<<",starts"<<j<<",built"<<j<<",active"<<j;
+    if(clocked) ResortClock::header(std::cout);
     if(pool_mode) std::cout<<",writer_second";
     if(first) {
         std::cout<<",first_action";

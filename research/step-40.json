@@ -1,0 +1,1366 @@
+{
+  "csv_sha256": {
+    "anchor_D": "395dbe3e1d90aa3fcf36f3afe079ead841781b75570535b2cb24a983d4480575",
+    "oldL00": "f1abf058f74c7145452e90b451a0e2c87c25efa3b22acec142949167cffba134",
+    "oldL01": "8d89c2b43e08b28130f74dd8f96bab445f3f90f33e431c65b6053a24eb849ce5",
+    "oldL02": "864164ee10270144c92d60540822ed8239b448f6e7b056b7c495d58edc5320b7",
+    "oldL03": "3e1e469da13de9edc83a0fd1af43829baca10055d0afcc8d2fc8366d13dd4528",
+    "oldL04": "7ad5721c655225c26a191845f73757f3da74fc5ac744874f7ff73a511c9922da",
+    "oldL05": "76de405f2cbe176c144676a589ef8f025fc9c6c736e4a163e0c531e4c090f337",
+    "oldL06": "367544405bb2da455bd622d0ca25fcff83391acc813fcf2ab4fa46045243b3ff",
+    "oldL07": "30cfc8dd19e5ac3825727e3aecc43cb73c0e3adf3724d95acad7e1875dd05d76",
+    "oldL10": "1a86591b616d2af09f4e66a24c3a864c4ba70d30c521c4887d0ae0957a6c5d64",
+    "oldL11": "5f6b9c1c4b80f5066a61864d30cf47770ea9aee0c3a65e42d249ccc43249ae55",
+    "oldL12": "f7aa1c98a1ba5e49e8f3ab741e0561afae1f3f6e7ef8c5e150ce8a1deca484ea",
+    "oldL13": "feb83c339b311750b79143fa867b835f4d3e826d90c6b732baf3b811ddb176ad",
+    "oldL14": "019389d4be6a9abb05a9b93893fa035239bd002c859057039daa320555144a9b",
+    "oldL15": "38e30c65cabf3e16127779537370143fd41f7a7445bcf65fbec0840d48a672a5",
+    "oldL16": "0bf42ad3067dfe15e25d5514af214122a5e9c1d8ed3ac3c2c52343c5307d3190",
+    "oldL17": "4505d2f748c3132702b932c4b9a4effcffb78f064062a647e9e31ad363ba54f7",
+    "baseL00": "8c1148c357f6888be90dd456474f3c40db0e5cf6f757e17659d44c8e198f9e21",
+    "baseL01": "a8af4057bf12c79916c7e2daa4ba07c7ac239fdbc90543198b9e0d0badb79776",
+    "baseL02": "fdfd3b9e6b770391d9ae27faaa3b2e03df8dbf0aab6d14c1c3f4c91e75b76590",
+    "baseL03": "34bf40ceafdb4eb9e78d896942f343c3a063778e9166b8fd72e4c5b5a8e2f12d",
+    "baseL04": "24277e6f284d4f5d730380bbfcb10f2822dcfb27290c7e17461f02cd7b30f654",
+    "baseL05": "1cd0d0c27ce5b4ac11f368fe5d49e4ea370dc1ccf6f9a89b6a0e1d9e5c121c33",
+    "baseL06": "5358e73f0e3ad6719272064a16353ee16d75e780836507141666b8b5ec772865",
+    "baseL07": "aad696c7d9d86485a6fc10deb0c06b4ce2a2a55cab0f1739ff8be81079ec89c1",
+    "baseL10": "e79554c9fe1fb5684e4dd87770c1b4ca7937e180ab994043638160ed59c1818e",
+    "baseL11": "29b286c76292c194635c741752a94718a268237d5f875e8315ff22d60fbf3883",
+    "baseL12": "83f1e8e9fa75c0ddf077d970550f4ec8b3987be9773b0ad824cda9745e16af35",
+    "baseL13": "36c1116389e88fb890d740418313804c7c5abc3c6c55f22e4611652807cea47c",
+    "baseL14": "199ab3e3b7d616bcddf13e7c0cf0494783314dbc391e99daeeee73b1fdc37d54",
+    "baseL15": "4d4eba8c5ca4d701e67d3a57194e910e108610fe428d668f93a858e501dfb862",
+    "baseL16": "94d97bd6278f83f6665d8dcef6becf4979f82b6158e94e3508fc987516a3d393",
+    "baseL17": "c4e73d61eb12b7ac942aeae02d724e033baeefd33a69989ecdc9db93e3e8a320",
+    "newL00": "520f93ef55d781e26feb4e04be0ee06ac4062c1677e2813a6b86fd6183b56032",
+    "newL01": "955b497b34f536e6e0bd1da1556ec7bbdb6ed6a60cc5eed4ed76229ac5773078",
+    "newL02": "01370d5d14a09d517f368e6eaece3e733629fc4d0e856d71d5b7235c482c69b8",
+    "newL03": "9b862c4ed9b30315364d09c060a6d086d3d7ef4fed3cac2c0a4855bc32afbafc",
+    "newL04": "725f7b667a5b60b4946f2b4a403f9f584c2aa5d6df8ef55b8bccd0162bdac35e",
+    "newL05": "7af0a634b9460e81e8b5cd3ad0839646689c4422f3d1a67c073da0cbf9c6699b",
+    "newL06": "70a9a3099853c330a24dbe952756d617535eb1a526de4524f9e17e5efd21455e",
+    "newL07": "c4d6a45cbcb85f4d7af61c7a128af00af6b11b54a7513ce06b8d95b7932b1bc8",
+    "newL10": "1da44d3897b87419b076d40f2274ebdbb1593bb66fb6b091e149da6bcfb38a66",
+    "newL11": "353b0f5ce5dc389c4d286210e58c5b16f266bc30c6785e1ecc7ffad7bb2b651d",
+    "newL12": "75e7c3e29152e4c0bdff6d22ca199e7387f1f91e955d865873856a1f3dcba853",
+    "newL13": "8cf838491270bf54176c786b0a163ea3cd18ee0581b4c950aff34d4983ca0a82",
+    "newL14": "91e747aaeaf1193baa5c66936bd1e78252f0e2935beb2d73de9846c28f410504",
+    "newL15": "9a0ceee5c96eb399951f26606f97ef547ff996e32ac647973324412234b7d167",
+    "newL16": "ae5600ae15d13ecf6e277d488b7d2664d9ab15b8458702afe52805b363206cf7",
+    "newL17": "a811acb03f491380ffcfa723b9b34ac0d081d2f7932f9e6edd2e862e70afbeb3"
+  },
+  "engine_seconds": {
+    "old": 8.535884,
+    "base": 8.52749,
+    "new": 11.131038
+  },
+  "threads": 4,
+  "first": 5800000,
+  "maps": 256,
+  "games": 4096,
+  "wins": {
+    "A": 943,
+    "D": 1148,
+    "F": 361,
+    "H": 324,
+    "C": 842,
+    "E": 138
+  },
+  "endings": {
+    "science": 3756,
+    "draw": 340
+  },
+  "policies": {
+    "A": {
+      "sites": {
+        "ready": 1363,
+        "no_appeal": 1597,
+        "no_ready": 240,
+        "no_shore": 565,
+        "no_flat": 273,
+        "no_turn": 58
+      },
+      "stages": {
+        "produced": 1349,
+        "no_land": 2354,
+        "no_overlap": 321,
+        "no_start": 10,
+        "no_radio": 53,
+        "last_turn": 5,
+        "no_complete": 4
+      },
+      "milestones": {
+        "radio": {
+          "n": 4043,
+          "avg": 107.57111,
+          "median": 108
+        },
+        "land": {
+          "n": 1710,
+          "avg": 42.19415,
+          "median": 45.0
+        },
+        "ready": {
+          "n": 1363,
+          "avg": 108.75128,
+          "median": 109
+        },
+        "start": {
+          "n": 1353,
+          "avg": 109.48854,
+          "median": 110
+        },
+        "complete": {
+          "n": 1349,
+          "avg": 111.4166,
+          "median": 111
+        },
+        "output": {
+          "n": 1349,
+          "avg": 111.4166,
+          "median": 111
+        },
+        "project": {
+          "n": 4038,
+          "avg": 108.55027,
+          "median": 109.0
+        },
+        "launch": {
+          "n": 3971,
+          "avg": 118.26114,
+          "median": 118
+        },
+        "lost": {
+          "n": 9,
+          "avg": 78.88889,
+          "median": 63
+        },
+        "shore": {
+          "n": 3473,
+          "avg": 108.463,
+          "median": 108
+        },
+        "flat": {
+          "n": 3200,
+          "avg": 108.44563,
+          "median": 108.0
+        },
+        "appeal": {
+          "n": 1603,
+          "avg": 108.59389,
+          "median": 109
+        }
+      },
+      "producing": {
+        "n": 4096,
+        "avg": 8.76929,
+        "median": 0.0
+      },
+      "positive": {
+        "n": 1349,
+        "avg": 26.62639,
+        "median": 28
+      },
+      "window": {
+        "n": 1349,
+        "avg": 26.69385,
+        "median": 28
+      },
+      "wait": {
+        "n": 1353,
+        "avg": 0.84775,
+        "median": 0
+      },
+      "immediate": 1000,
+      "construction": {
+        "n": 1349,
+        "avg": 2,
+        "median": 2
+      },
+      "coast": {
+        "n": 4096,
+        "avg": 47.17627,
+        "median": 0.0
+      },
+      "early_site": 1653,
+      "radio_and_site": 1687,
+      "bins": [
+        2747,
+        23,
+        48,
+        191,
+        1087
+      ]
+    },
+    "B": {
+      "sites": {
+        "ready": 1102,
+        "no_appeal": 1647,
+        "no_flat": 287,
+        "no_shore": 550,
+        "no_ready": 253,
+        "no_turn": 257
+      },
+      "stages": {
+        "produced": 1060,
+        "no_land": 2425,
+        "no_overlap": 312,
+        "no_radio": 231,
+        "no_complete": 32,
+        "last_turn": 26,
+        "no_start": 9,
+        "no_output": 1
+      },
+      "milestones": {
+        "radio": {
+          "n": 3865,
+          "avg": 118.93661,
+          "median": 120
+        },
+        "land": {
+          "n": 1505,
+          "avg": 40.34817,
+          "median": 40
+        },
+        "ready": {
+          "n": 1102,
+          "avg": 119.85481,
+          "median": 121.0
+        },
+        "start": {
+          "n": 1093,
+          "avg": 120.31656,
+          "median": 121
+        },
+        "complete": {
+          "n": 1061,
+          "avg": 121.99811,
+          "median": 123
+        },
+        "output": {
+          "n": 1060,
+          "avg": 121.99528,
+          "median": 123.0
+        },
+        "project": {
+          "n": 0,
+          "avg": null,
+          "median": null
+        },
+        "launch": {
+          "n": 0,
+          "avg": null,
+          "median": null
+        },
+        "lost": {
+          "n": 12,
+          "avg": 82.41667,
+          "median": 77.0
+        },
+        "shore": {
+          "n": 3289,
+          "avg": 119.71876,
+          "median": 120
+        },
+        "flat": {
+          "n": 3002,
+          "avg": 119.68488,
+          "median": 120.0
+        },
+        "appeal": {
+          "n": 1355,
+          "avg": 119.83911,
+          "median": 121
+        }
+      },
+      "producing": {
+        "n": 4096,
+        "avg": 4.26855,
+        "median": 0.0
+      },
+      "positive": {
+        "n": 1060,
+        "avg": 16.49434,
+        "median": 16.0
+      },
+      "window": {
+        "n": 1061,
+        "avg": 16.50424,
+        "median": 16
+      },
+      "wait": {
+        "n": 1093,
+        "avg": 0.57823,
+        "median": 0
+      },
+      "immediate": 883,
+      "construction": {
+        "n": 1061,
+        "avg": 2,
+        "median": 2
+      },
+      "coast": {
+        "n": 4096,
+        "avg": 22.25952,
+        "median": 0.0
+      },
+      "early_site": 1405,
+      "radio_and_site": 1422,
+      "bins": [
+        3036,
+        105,
+        174,
+        439,
+        342
+      ]
+    },
+    "C": {
+      "sites": {
+        "no_appeal": 1540,
+        "ready": 1335,
+        "no_shore": 540,
+        "no_flat": 282,
+        "no_turn": 157,
+        "no_ready": 242
+      },
+      "stages": {
+        "no_overlap": 310,
+        "produced": 1313,
+        "no_land": 2294,
+        "no_radio": 150,
+        "no_start": 12,
+        "last_turn": 7,
+        "no_complete": 10
+      },
+      "milestones": {
+        "radio": {
+          "n": 3946,
+          "avg": 108.31272,
+          "median": 108.0
+        },
+        "land": {
+          "n": 1683,
+          "avg": 42.06952,
+          "median": 45
+        },
+        "ready": {
+          "n": 1335,
+          "avg": 108.9206,
+          "median": 109
+        },
+        "start": {
+          "n": 1323,
+          "avg": 109.66213,
+          "median": 110
+        },
+        "complete": {
+          "n": 1313,
+          "avg": 111.48363,
+          "median": 111
+        },
+        "output": {
+          "n": 1313,
+          "avg": 111.48363,
+          "median": 111
+        },
+        "project": {
+          "n": 3939,
+          "avg": 109.26606,
+          "median": 109
+        },
+        "launch": {
+          "n": 3838,
+          "avg": 118.63549,
+          "median": 119.0
+        },
+        "lost": {
+          "n": 29,
+          "avg": 88.51724,
+          "median": 90
+        },
+        "shore": {
+          "n": 3399,
+          "avg": 109.24831,
+          "median": 109
+        },
+        "flat": {
+          "n": 3117,
+          "avg": 109.10138,
+          "median": 109
+        },
+        "appeal": {
+          "n": 1577,
+          "avg": 108.87635,
+          "median": 109
+        }
+      },
+      "producing": {
+        "n": 4096,
+        "avg": 8.49902,
+        "median": 0.0
+      },
+      "positive": {
+        "n": 1313,
+        "avg": 26.51333,
+        "median": 27
+      },
+      "window": {
+        "n": 1313,
+        "avg": 26.63747,
+        "median": 28
+      },
+      "wait": {
+        "n": 1323,
+        "avg": 0.84051,
+        "median": 0
+      },
+      "immediate": 973,
+      "construction": {
+        "n": 1313,
+        "avg": 2.00381,
+        "median": 2
+      },
+      "coast": {
+        "n": 4096,
+        "avg": 45.59326,
+        "median": 0.0
+      },
+      "early_site": 1612,
+      "radio_and_site": 1646,
+      "bins": [
+        2783,
+        25,
+        45,
+        197,
+        1046
+      ]
+    },
+    "D": {
+      "sites": {
+        "ready": 1343,
+        "no_flat": 269,
+        "no_shore": 521,
+        "no_appeal": 1661,
+        "no_ready": 260,
+        "no_turn": 42
+      },
+      "stages": {
+        "produced": 1326,
+        "no_land": 2381,
+        "no_overlap": 330,
+        "no_radio": 40,
+        "no_start": 12,
+        "no_complete": 3,
+        "last_turn": 2,
+        "no_output": 2
+      },
+      "milestones": {
+        "radio": {
+          "n": 4056,
+          "avg": 107.43466,
+          "median": 108.0
+        },
+        "land": {
+          "n": 1693,
+          "avg": 40.29297,
+          "median": 43
+        },
+        "ready": {
+          "n": 1343,
+          "avg": 108.63515,
+          "median": 109
+        },
+        "start": {
+          "n": 1331,
+          "avg": 109.26446,
+          "median": 109
+        },
+        "complete": {
+          "n": 1328,
+          "avg": 111.22139,
+          "median": 111.0
+        },
+        "output": {
+          "n": 1326,
+          "avg": 111.21192,
+          "median": 111.0
+        },
+        "project": {
+          "n": 4054,
+          "avg": 108.41959,
+          "median": 109.0
+        },
+        "launch": {
+          "n": 4015,
+          "avg": 118.12777,
+          "median": 118
+        },
+        "lost": {
+          "n": 3,
+          "avg": 81.33333,
+          "median": 91
+        },
+        "shore": {
+          "n": 3533,
+          "avg": 108.51995,
+          "median": 109
+        },
+        "flat": {
+          "n": 3264,
+          "avg": 108.51991,
+          "median": 109.0
+        },
+        "appeal": {
+          "n": 1603,
+          "avg": 108.60387,
+          "median": 109
+        }
+      },
+      "producing": {
+        "n": 4096,
+        "avg": 8.63208,
+        "median": 0.0
+      },
+      "positive": {
+        "n": 1326,
+        "avg": 26.6644,
+        "median": 28.0
+      },
+      "window": {
+        "n": 1328,
+        "avg": 26.83584,
+        "median": 28.0
+      },
+      "wait": {
+        "n": 1331,
+        "avg": 0.76784,
+        "median": 0
+      },
+      "immediate": 997,
+      "construction": {
+        "n": 1328,
+        "avg": 2,
+        "median": 2.0
+      },
+      "coast": {
+        "n": 4096,
+        "avg": 46.3772,
+        "median": 0.0
+      },
+      "early_site": 1645,
+      "radio_and_site": 1674,
+      "bins": [
+        2770,
+        14,
+        42,
+        212,
+        1058
+      ]
+    },
+    "E": {
+      "sites": {
+        "no_appeal": 1633,
+        "no_shore": 594,
+        "no_ready": 259,
+        "no_flat": 301,
+        "ready": 1106,
+        "no_turn": 203
+      },
+      "stages": {
+        "no_land": 2463,
+        "no_overlap": 324,
+        "produced": 1073,
+        "no_radio": 170,
+        "no_start": 15,
+        "no_complete": 18,
+        "last_turn": 33
+      },
+      "milestones": {
+        "radio": {
+          "n": 3926,
+          "avg": 117.97886,
+          "median": 119.0
+        },
+        "land": {
+          "n": 1504,
+          "avg": 44.15691,
+          "median": 45.0
+        },
+        "ready": {
+          "n": 1106,
+          "avg": 119.08861,
+          "median": 119.0
+        },
+        "start": {
+          "n": 1091,
+          "avg": 119.46838,
+          "median": 120
+        },
+        "complete": {
+          "n": 1073,
+          "avg": 121.24138,
+          "median": 122
+        },
+        "output": {
+          "n": 1073,
+          "avg": 121.24138,
+          "median": 122
+        },
+        "project": {
+          "n": 3893,
+          "avg": 118.85872,
+          "median": 119
+        },
+        "launch": {
+          "n": 3474,
+          "avg": 126.59701,
+          "median": 127.0
+        },
+        "lost": {
+          "n": 16,
+          "avg": 79.9375,
+          "median": 76.5
+        },
+        "shore": {
+          "n": 3299,
+          "avg": 118.75447,
+          "median": 119
+        },
+        "flat": {
+          "n": 2998,
+          "avg": 118.68479,
+          "median": 119.0
+        },
+        "appeal": {
+          "n": 1365,
+          "avg": 118.90842,
+          "median": 119
+        }
+      },
+      "producing": {
+        "n": 4096,
+        "avg": 4.51685,
+        "median": 0.0
+      },
+      "positive": {
+        "n": 1073,
+        "avg": 17.24231,
+        "median": 17
+      },
+      "window": {
+        "n": 1073,
+        "avg": 17.26934,
+        "median": 17
+      },
+      "wait": {
+        "n": 1091,
+        "avg": 0.53437,
+        "median": 0
+      },
+      "immediate": 888,
+      "construction": {
+        "n": 1073,
+        "avg": 2,
+        "median": 2
+      },
+      "coast": {
+        "n": 4096,
+        "avg": 22.68384,
+        "median": 0.0
+      },
+      "early_site": 1425,
+      "radio_and_site": 1447,
+      "bins": [
+        3023,
+        102,
+        142,
+        449,
+        380
+      ]
+    },
+    "F": {
+      "sites": {
+        "no_appeal": 1660,
+        "ready": 1320,
+        "no_shore": 532,
+        "no_flat": 259,
+        "no_turn": 76,
+        "no_ready": 249
+      },
+      "stages": {
+        "no_land": 2388,
+        "produced": 1288,
+        "no_start": 17,
+        "no_radio": 66,
+        "no_overlap": 312,
+        "no_complete": 15,
+        "last_turn": 10
+      },
+      "milestones": {
+        "radio": {
+          "n": 4030,
+          "avg": 113.55533,
+          "median": 114.0
+        },
+        "land": {
+          "n": 1673,
+          "avg": 40.48237,
+          "median": 43
+        },
+        "ready": {
+          "n": 1320,
+          "avg": 114.69015,
+          "median": 115.0
+        },
+        "start": {
+          "n": 1303,
+          "avg": 115.2878,
+          "median": 115
+        },
+        "complete": {
+          "n": 1288,
+          "avg": 117.09394,
+          "median": 117.0
+        },
+        "output": {
+          "n": 1288,
+          "avg": 117.10792,
+          "median": 117.0
+        },
+        "project": {
+          "n": 4020,
+          "avg": 114.52562,
+          "median": 115.0
+        },
+        "launch": {
+          "n": 3823,
+          "avg": 122.84306,
+          "median": 123
+        },
+        "lost": {
+          "n": 5,
+          "avg": 88,
+          "median": 94
+        },
+        "shore": {
+          "n": 3488,
+          "avg": 114.55763,
+          "median": 115.0
+        },
+        "flat": {
+          "n": 3229,
+          "avg": 114.57758,
+          "median": 115
+        },
+        "appeal": {
+          "n": 1569,
+          "avg": 114.67623,
+          "median": 115
+        }
+      },
+      "producing": {
+        "n": 4096,
+        "avg": 6.71216,
+        "median": 0.0
+      },
+      "positive": {
+        "n": 1288,
+        "avg": 21.3455,
+        "median": 22.0
+      },
+      "window": {
+        "n": 1288,
+        "avg": 21.40994,
+        "median": 22.0
+      },
+      "wait": {
+        "n": 1303,
+        "avg": 0.76209,
+        "median": 0
+      },
+      "immediate": 991,
+      "construction": {
+        "n": 1288,
+        "avg": 2,
+        "median": 2.0
+      },
+      "coast": {
+        "n": 4096,
+        "avg": 35.87769,
+        "median": 0.0
+      },
+      "early_site": 1612,
+      "radio_and_site": 1636,
+      "bins": [
+        2808,
+        53,
+        87,
+        438,
+        710
+      ]
+    },
+    "G": {
+      "sites": {
+        "ready": 1117,
+        "no_shore": 549,
+        "no_appeal": 1660,
+        "no_ready": 253,
+        "no_flat": 284,
+        "no_turn": 233
+      },
+      "stages": {
+        "produced": 1055,
+        "no_land": 2431,
+        "no_overlap": 315,
+        "no_radio": 211,
+        "no_start": 25,
+        "no_complete": 37,
+        "last_turn": 22
+      },
+      "milestones": {
+        "radio": {
+          "n": 3885,
+          "avg": 119.04813,
+          "median": 120
+        },
+        "land": {
+          "n": 1538,
+          "avg": 39.38622,
+          "median": 39.0
+        },
+        "ready": {
+          "n": 1117,
+          "avg": 119.79141,
+          "median": 121
+        },
+        "start": {
+          "n": 1092,
+          "avg": 120.18956,
+          "median": 121.0
+        },
+        "complete": {
+          "n": 1055,
+          "avg": 121.79336,
+          "median": 123
+        },
+        "output": {
+          "n": 1055,
+          "avg": 121.79336,
+          "median": 123
+        },
+        "project": {
+          "n": 0,
+          "avg": null,
+          "median": null
+        },
+        "launch": {
+          "n": 0,
+          "avg": null,
+          "median": null
+        },
+        "lost": {
+          "n": 1,
+          "avg": 84,
+          "median": 84
+        },
+        "shore": {
+          "n": 3314,
+          "avg": 119.99819,
+          "median": 121.0
+        },
+        "flat": {
+          "n": 3030,
+          "avg": 119.91683,
+          "median": 121.0
+        },
+        "appeal": {
+          "n": 1370,
+          "avg": 119.82044,
+          "median": 121.0
+        }
+      },
+      "producing": {
+        "n": 4096,
+        "avg": 4.3208,
+        "median": 0.0
+      },
+      "positive": {
+        "n": 1055,
+        "avg": 16.77536,
+        "median": 16
+      },
+      "window": {
+        "n": 1055,
+        "avg": 16.82938,
+        "median": 16
+      },
+      "wait": {
+        "n": 1092,
+        "avg": 0.62088,
+        "median": 0.0
+      },
+      "immediate": 868,
+      "construction": {
+        "n": 1055,
+        "avg": 2,
+        "median": 2
+      },
+      "coast": {
+        "n": 4096,
+        "avg": 22.0542,
+        "median": 0.0
+      },
+      "early_site": 1425,
+      "radio_and_site": 1445,
+      "bins": [
+        3041,
+        103,
+        175,
+        423,
+        354
+      ]
+    },
+    "H": {
+      "sites": {
+        "ready": 1374,
+        "no_appeal": 1575,
+        "no_shore": 540,
+        "no_flat": 267,
+        "no_ready": 247,
+        "no_turn": 93
+      },
+      "stages": {
+        "produced": 1354,
+        "no_land": 2315,
+        "no_overlap": 314,
+        "no_radio": 80,
+        "last_turn": 13,
+        "no_start": 13,
+        "no_complete": 7
+      },
+      "milestones": {
+        "radio": {
+          "n": 4016,
+          "avg": 113.063,
+          "median": 114.0
+        },
+        "land": {
+          "n": 1721,
+          "avg": 41.79082,
+          "median": 45
+        },
+        "ready": {
+          "n": 1374,
+          "avg": 114.04949,
+          "median": 115.0
+        },
+        "start": {
+          "n": 1361,
+          "avg": 114.66495,
+          "median": 115
+        },
+        "complete": {
+          "n": 1354,
+          "avg": 116.59084,
+          "median": 117.0
+        },
+        "output": {
+          "n": 1354,
+          "avg": 116.59084,
+          "median": 117.0
+        },
+        "project": {
+          "n": 4003,
+          "avg": 114.00575,
+          "median": 114
+        },
+        "launch": {
+          "n": 3830,
+          "avg": 122.40679,
+          "median": 123.0
+        },
+        "lost": {
+          "n": 8,
+          "avg": 89.75,
+          "median": 93.0
+        },
+        "shore": {
+          "n": 3463,
+          "avg": 113.95553,
+          "median": 114
+        },
+        "flat": {
+          "n": 3196,
+          "avg": 113.93523,
+          "median": 114.5
+        },
+        "appeal": {
+          "n": 1621,
+          "avg": 114.00308,
+          "median": 115
+        }
+      },
+      "producing": {
+        "n": 4096,
+        "avg": 7.12939,
+        "median": 0.0
+      },
+      "positive": {
+        "n": 1354,
+        "avg": 21.56721,
+        "median": 22.0
+      },
+      "window": {
+        "n": 1354,
+        "avg": 21.64845,
+        "median": 22.0
+      },
+      "wait": {
+        "n": 1361,
+        "avg": 0.72373,
+        "median": 0
+      },
+      "immediate": 1025,
+      "construction": {
+        "n": 1354,
+        "avg": 2,
+        "median": 2.0
+      },
+      "coast": {
+        "n": 4096,
+        "avg": 37.94092,
+        "median": 0.0
+      },
+      "early_site": 1675,
+      "radio_and_site": 1694,
+      "bins": [
+        2742,
+        57,
+        85,
+        465,
+        747
+      ]
+    }
+  },
+  "paired": {
+    "B": {
+      "delta": -4.36353,
+      "low": -4.79311,
+      "high": -3.93394,
+      "higher": 759,
+      "lower": 1263
+    },
+    "G": {
+      "delta": -4.31128,
+      "low": -4.67768,
+      "high": -3.94488,
+      "higher": 776,
+      "lower": 1260
+    }
+  },
+  "race": {
+    "turn": {
+      "n": 3756,
+      "avg": 136.82055,
+      "median": 137.0
+    },
+    "project": {
+      "n": 3756,
+      "avg": 103.66001,
+      "median": 103.0
+    },
+    "duration": {
+      "n": 3756,
+      "avg": 34.16054,
+      "median": 35.0
+    },
+    "launch": {
+      "n": 3756,
+      "avg": 113.71991,
+      "median": 114.0
+    },
+    "comparisons": {
+      "B": {
+        "radio": {
+          "after": 3279,
+          "same": 36,
+          "before": 213,
+          "missing": 228
+        },
+        "complete": {
+          "after": 940,
+          "missing": 2785,
+          "before": 24,
+          "same": 7
+        }
+      },
+      "G": {
+        "radio": {
+          "after": 3314,
+          "before": 194,
+          "same": 39,
+          "missing": 209
+        },
+        "complete": {
+          "after": 914,
+          "missing": 2808,
+          "before": 25,
+          "same": 9
+        }
+      },
+      "D": {
+        "radio": {
+          "after": 1870,
+          "before": 1742,
+          "same": 107,
+          "missing": 37
+        },
+        "complete": {
+          "after": 1103,
+          "missing": 2529,
+          "same": 24,
+          "before": 100
+        }
+      }
+    }
+  },
+  "examples": {
+    "both": {
+      "seed": 5800000,
+      "rotation": "L00",
+      "winner": "A",
+      "players": {
+        "B": {
+          "radio": 111,
+          "land": 61,
+          "ready": 112,
+          "start": 112,
+          "complete": 114,
+          "output": 114,
+          "producing": 14,
+          "project": 0,
+          "launch": 0,
+          "lost": 0,
+          "shore": 112,
+          "flat": 112,
+          "appeal": 112,
+          "end": 127,
+          "coast": 56
+        },
+        "G": {
+          "radio": 120,
+          "land": 52,
+          "ready": 121,
+          "start": 121,
+          "complete": 123,
+          "output": 123,
+          "producing": 5,
+          "project": 0,
+          "launch": 0,
+          "lost": 0,
+          "shore": 121,
+          "flat": 121,
+          "appeal": 121,
+          "end": 127,
+          "coast": 25
+        },
+        "D": {
+          "radio": 109,
+          "land": 75,
+          "ready": 110,
+          "start": 110,
+          "complete": 112,
+          "output": 112,
+          "producing": 16,
+          "project": 110,
+          "launch": 118,
+          "lost": 0,
+          "shore": 110,
+          "flat": 110,
+          "appeal": 110,
+          "end": 127,
+          "coast": 64
+        }
+      },
+      "project": 97
+    },
+    "no_land": {
+      "seed": 5800002,
+      "rotation": "L00",
+      "winner": "A",
+      "players": {
+        "B": {
+          "radio": 116,
+          "land": 0,
+          "ready": 0,
+          "start": 0,
+          "complete": 0,
+          "output": 0,
+          "producing": 0,
+          "project": 0,
+          "launch": 0,
+          "lost": 0,
+          "shore": 117,
+          "flat": 0,
+          "appeal": 0,
+          "end": 131,
+          "coast": 0
+        },
+        "G": {
+          "radio": 128,
+          "land": 0,
+          "ready": 0,
+          "start": 0,
+          "complete": 0,
+          "output": 0,
+          "producing": 0,
+          "project": 0,
+          "launch": 0,
+          "lost": 0,
+          "shore": 0,
+          "flat": 0,
+          "appeal": 0,
+          "end": 131,
+          "coast": 0
+        },
+        "D": {
+          "radio": 110,
+          "land": 0,
+          "ready": 0,
+          "start": 0,
+          "complete": 0,
+          "output": 0,
+          "producing": 0,
+          "project": 111,
+          "launch": 118,
+          "lost": 0,
+          "shore": 0,
+          "flat": 0,
+          "appeal": 0,
+          "end": 131,
+          "coast": 0
+        }
+      },
+      "project": 95
+    },
+    "occupied": {
+      "seed": 5800004,
+      "rotation": "L00",
+      "winner": "D",
+      "players": {
+        "B": {
+          "radio": 121,
+          "land": 0,
+          "ready": 0,
+          "start": 0,
+          "complete": 0,
+          "output": 0,
+          "producing": 0,
+          "project": 0,
+          "launch": 0,
+          "lost": 0,
+          "shore": 122,
+          "flat": 122,
+          "appeal": 0,
+          "end": 138,
+          "coast": 0
+        },
+        "G": {
+          "radio": 120,
+          "land": 1,
+          "ready": 0,
+          "start": 0,
+          "complete": 0,
+          "output": 0,
+          "producing": 0,
+          "project": 0,
+          "launch": 0,
+          "lost": 0,
+          "shore": 121,
+          "flat": 121,
+          "appeal": 121,
+          "end": 138,
+          "coast": 0
+        },
+        "D": {
+          "radio": 100,
+          "land": 45,
+          "ready": 101,
+          "start": 101,
+          "complete": 103,
+          "output": 103,
+          "producing": 36,
+          "project": 101,
+          "launch": 112,
+          "lost": 0,
+          "shore": 101,
+          "flat": 101,
+          "appeal": 101,
+          "end": 138,
+          "coast": 144
+        }
+      },
+      "project": 101
+    },
+    "no_radio": {
+      "seed": 5800018,
+      "rotation": "L00",
+      "winner": "D",
+      "players": {
+        "B": {
+          "radio": 115,
+          "land": 1,
+          "ready": 0,
+          "start": 0,
+          "complete": 0,
+          "output": 0,
+          "producing": 0,
+          "project": 0,
+          "launch": 0,
+          "lost": 0,
+          "shore": 116,
+          "flat": 116,
+          "appeal": 116,
+          "end": 128,
+          "coast": 0
+        },
+        "G": {
+          "radio": 0,
+          "land": 0,
+          "ready": 0,
+          "start": 0,
+          "complete": 0,
+          "output": 0,
+          "producing": 0,
+          "project": 0,
+          "launch": 0,
+          "lost": 0,
+          "shore": 0,
+          "flat": 0,
+          "appeal": 0,
+          "end": 128,
+          "coast": 0
+        },
+        "D": {
+          "radio": 99,
+          "land": 0,
+          "ready": 0,
+          "start": 0,
+          "complete": 0,
+          "output": 0,
+          "producing": 0,
+          "project": 100,
+          "launch": 112,
+          "lost": 0,
+          "shore": 100,
+          "flat": 100,
+          "appeal": 0,
+          "end": 128,
+          "coast": 0
+        }
+      },
+      "project": 100
+    }
+  }
+}
