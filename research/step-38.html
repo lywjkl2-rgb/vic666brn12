@@ -1,0 +1,135 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step 38 · 관광객 환산 검증</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebf1f4;color:#172f43;font:16px/1.6 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:16px}header,section{background:white;border-radius:18px;margin:14px 0;padding:clamp(14px,4vw,32px)}
+header{background:#153751;color:white}header b{color:#8be3c6}h1,h2{margin:5px 0 12px;line-height:1.35}b{color:#006951}
+p{margin:10px 0}small{display:block;color:#476073;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #e1e9eb;padding:7px 3px}
+th:first-child,td:first-child{text-align:left}th{color:#486375}summary{cursor:pointer;color:#245578;padding:10px 0}
+.cards,.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cards div,#status{background:#e7f6f0;padding:14px;border-radius:10px}
+strong{display:block;font-size:26px;color:#116048}.bars{display:flex;height:18px;border-radius:4px;overflow:hidden;margin:6px 0}
+.bars i{background:#1c7483}.bars i+i{background:#d6983a}
+label{display:block;margin:6px 0}input,select,button{font:inherit;color:inherit;max-width:100%;padding:7px;border:1px solid #a3b7bd;background:white;border-radius:7px}
+input:not([type=checkbox]),select{display:block;width:100%}button{cursor:pointer;background:#174965;color:white;margin:6px 0}
+button:disabled{opacity:.45;cursor:default}#status{margin:12px 0;font-weight:bold}#status.wait{background:#fff1d9;color:#674512}
+#help{background:#f0f5fa;padding:12px;border-radius:10px}
+@media(max-width:540px){main{padding:6px}body{font-size:14px}h1{font-size:24px}h2{font-size:19px}table{font-size:12px}.cards div{padding:9px}strong{font-size:21px}.pair{gap:6px}}
+</style>
+<main><header><b>FRONTIER LAB　 /　 STEP 38</b><h1>관광객 한 명에 얼마나 필요할까?</h1>
+몰려드는 폭풍 · 온라인 · 8문명 · 비밀결사<br>설치본 수치와 모의 대국을 확인했다. 실전 턴 관측은 아직 0건이다.</header>
+<section id="cache"><b>01　/　설치본과 공개 자료</b><h2 id="headline"></h2>
+<div class="cards"><div>국내 관광객 기본값<strong id="home"></strong>문화 기준</div><div>외국인 관광객 기본값<strong id="away"></strong>문명 수 적용 전</div></div>
+<div id="primary"></div><details><summary>나머지 항목 펼치기</summary><div id="rest"></div></details>
+<p>온라인 비용 배율 50만으로 관광객 기준도 절반이 되는지는 알 수 없다. 외국인 기준 1,600은 200에 주요 문명 8개를 곱한 가정이다.</p>
+<small>출처　게임 캐시 집계와 Step 37 공개 XML 비교 · 각 열은 게임 데이터에 저장된 설정값</small></section>
+<section id="books"><b>02　/　걸작의 관광</b><h2>두 번의 저서 집계는 범위가 다르다</h2>
+<div id="distributions"></div>
+<p>위대한 작가와 연결된 저서만 센 기록과 저서 유형 전체를 센 기록이다. 차이가 생긴 작품의 정체와 실전 등장 여부는 확인되지 않았다.</p>
+<details><summary>걸작 유형별 관광 수치 보기</summary><div id="works"></div></details>
+<small>출처　Step 31 작가 집계와 선택한 게임 캐시 · 막대 길이는 등록된 작품 수에 비례한다. 실제 보유량은 미측정이다.</small></section>
+<section id="replay"><b>03　/　모의 대국 역산</b><h2>결과 기록에서 되찾은 환산 기준</h2>
+<div id="recovered"></div><p>상대별 누적 관광을 각각 나눠 소수점을 버리고 합쳤다. 그 합이 모의 대국 기록과 일치하는 정수 기준을 찾고, 다른 문명으로 이동한 인원을 복원해 국내 기준을 구했다.</p>
+<small>Step 37 재현 · 조건당 256개 지도 × 16배정 · 8문명이 모두 생존한 판의 0번 자리만 사용했다. 국내 관광객 0명인 판은 국내 계산에서 제외했다. 네 조건은 모두 시뮬레이터 설정이다.</small></section>
+<section id="examples"><b>04　/　두 가정을 구분하는 구간</b><h2>첫 관광객이 생기는 시점</h2>
+<p>누적량이 0에서 시작하고 관광객 유출이나 다른 보정이 없을 때의 계산 예시다.</p>
+<div id="windows"></div><small>가정별 예상 인원 · 정수 누적량을 사용한 예시이며 실제 플레이 기록은 없다. 외국인 관광객은 상대 한 곳만 센다.</small></section>
+<section id="observe"><b>05　/　실전 관측 도구</b><h2>두 턴 사이의 변화 비교</h2>
+<p>같은 대국에서 내 행동을 마친 직후 두 번 기록한다. 시작 전에 쌓인 양을 몰라도 비교할 수 있다. 보이는 정보만 사용한다.</p>
+<form id="form" autocomplete="off">
+<label>관측 항목<select id="kind"><option value="home">국내 관광객</option><option value="away">외국인 관광객 · 한 상대</option></select></label>
+<div id="help"></div>
+<label>시작 시 누적량<select id="initial"><option value="unknown">이미 쌓인 양을 모름</option><option value="zero">처음부터 누적량 0 확인</option></select></label>
+<div class="pair">
+<label>시작 턴<input id="start" type="number" min="0" required></label>
+<label>종료 턴<input id="end" type="number" min="1" required></label>
+<label>시작 관광객 수<input id="before" type="number" min="0" required></label>
+<label>종료 관광객 수<input id="after" type="number" min="0" required></label>
+</div>
+<p id="amount"></p>
+<div class="pair"><label>최솟값<input id="low" type="number" min="0" required></label>
+<label>최댓값<input id="high" type="number" min="0" required></label></div>
+<small>정확하면 같은 값을 두 번 쓴다. 소수는 범위가 넓어지도록 내림·올림한다. 범위도 모르면 비워 둔다.</small>
+<label><input type="checkbox" id="setup"> 온라인·8문명·몰려드는 폭풍·비밀결사, 외부 모드 없음, 탈락 없음</label>
+<label><input type="checkbox" id="clean"> <span id="condition"></span></label>
+<div id="status" role="status" class="wait"></div><div id="predictions"></div>
+<label>게임 빌드 번호 (저장 시 필요)<input id="version" type="text" maxlength="28" placeholder="화면에 표시된 숫자와 점"></label>
+<button type="button" id="save" disabled>관측 1건 JSON 저장</button> <button type="reset">입력 초기화</button>
+<small>한 구간의 결과는 후보를 좁히는 데만 쓴다. 파일은 직접 저장해야 하며 입력 내용은 전송되지 않는다.</small>
+</form></section></main>
+<script>
+const data={"comparison": {"fields": [{"section": "parameters", "name": "BASE_FROM_WONDER", "public": 2, "cache": 2, "status": "match"}, {"section": "parameters", "name": "CONFLICTING_GOVERNMENT_MULTIPLIER", "public": 1, "cache": 1, "status": "match"}, {"section": "parameters", "name": "CULTURE_PER_CITIZEN", "public": 100, "cache": 100, "status": "match"}, {"section": "parameters", "name": "DIFFERENT_RELIGION_REDUCTION", "public": 50, "cache": 50, "status": "match"}, {"section": "parameters", "name": "FROM_HOLY_CITY", "public": 8, "cache": 8, "status": "match"}, {"section": "parameters", "name": "OPEN_BORDERS_BONUS", "public": 25, "cache": 25, "status": "match"}, {"section": "parameters", "name": "TOURISM_TO_MOVE_CITIZEN", "public": 200, "cache": 200, "status": "match"}, {"section": "parameters", "name": "TRADE_ROUTE_BONUS", "public": 25, "cache": 25, "status": "match"}, {"section": "cost", "name": "ONLINE", "public": 50, "cache": 50, "status": "match"}, {"section": "cost", "name": "STANDARD", "public": 100, "cache": 100, "status": "match"}, {"section": "other_online_scales", "name": "HALF", "public": 66, "cache": 66, "status": "match"}, {"section": "other_online_scales", "name": "SLIGHT", "public": 80, "cache": 80, "status": "match"}, {"section": "appeal_scaling", "name": "BEACH_RESORT", "public": 100, "cache": 100, "status": "match"}, {"section": "appeal_scaling", "name": "SKI_RESORT", "public": 100, "cache": 100, "status": "match"}], "counts": {"match": 14}, "works": {"WRITING": {"2": 51, "4": 8}, "ARTIFACT": {"3": 25}, "RELIC": {"12": 24, "8": 24}, "MUSIC": {"4": 38}, "LANDSCAPE": {"2": 18, "4": 7}, "PORTRAIT": {"2": 16, "4": 2}, "RELIGIOUS": {"2": 12}, "SCULPTURE": {"2": 14}}, "writer_linked": {"2": 50, "4": 8}}, "replay": {"files": 81, "games_per_case": 4096, "recovered": {"A": {"foreign": 800, "domestic": 50, "foreign_rows": 4011, "domestic_rows": 4011}, "B": {"foreign": 800, "domestic": 100, "foreign_rows": 4011, "domestic_rows": 4010}, "C": {"foreign": 1600, "domestic": 50, "foreign_rows": 4011, "domestic_rows": 4011}, "D": {"foreign": 1600, "domestic": 100, "foreign_rows": 4011, "domestic_rows": 4011}}}, "cases": {"A": [50, 800], "B": [100, 800], "C": [50, 1600], "D": [100, 1600]}, "observed_games": 0}, $=id=>document.getElementById(id), cmp=data.comparison;
+function table(id,headers,rows){
+ const t=document.createElement("table");
+ [headers,...rows].forEach((row,i)=>{
+  const tr=t.insertRow();
+  row.forEach(x=>{const cell=document.createElement(i?'td':'th');cell.textContent=x;tr.append(cell)})
+ });
+ $(id).replaceChildren(t)
+}
+const labels={CULTURE_PER_CITIZEN:'국내 관광객',TOURISM_TO_MOVE_CITIZEN:'외국인 관광객',TRADE_ROUTE_BONUS:'교역로 보너스 (%)',OPEN_BORDERS_BONUS:'국경 개방 보너스 (%)',ONLINE:'온라인 비용 배율',STANDARD:'표준 비용 배율',BASE_FROM_WONDER:'불가사의 기본 관광',FROM_HOLY_CITY:'성도 관광',CONFLICTING_GOVERNMENT_MULTIPLIER:'정부 차이 계수',DIFFERENT_RELIGION_REDUCTION:'다른 종교 감소율 (%)',HALF:'온라인 별도 배율 HALF',SLIGHT:'온라인 별도 배율 SLIGHT',BEACH_RESORT:'해변 리조트 매력도 계수',SKI_RESORT:'스키 리조트 매력도 계수'};
+const fields=cmp.fields,lookup=n=>fields.find(x=>x.name===n).cache??'미측정';
+$('headline').textContent=fields.length+'개 항목 중 '+(cmp.counts.match||0)+'개 일치';
+$('home').textContent=lookup('CULTURE_PER_CITIZEN');$('away').textContent=lookup('TOURISM_TO_MOVE_CITIZEN');
+for(const id of ['primary','rest']){
+ const list=fields.filter(x=>['TRADE_ROUTE_BONUS','OPEN_BORDERS_BONUS','ONLINE','STANDARD'].includes(x.name)===(id==='primary'));
+ table(id,['설정','공개 자료','설치본'],list.map(x=>[labels[x.name],x.public,x.cache??'미측정']))
+}
+const names={WRITING:'저서',RELIC:'성유물',MUSIC:'음악',LANDSCAPE:'풍경화',PORTRAIT:'초상화',RELIGIOUS:'종교화',SCULPTURE:'조각품',ARTIFACT:'유물'};
+const total=values=>Object.values(values).reduce((a,b)=>a+b,0);
+const dist=values=>Object.entries(values).map(([k,n])=>'관광 '+k+' → '+n+'점').join('　');
+const books=[['Step 31 · 작가 연결',cmp.writer_linked],['이번 캐시 · 저서 전체',cmp.works.WRITING||{}]];
+const max=Math.max(1,...books.map(([,v])=>total(v)));
+for(const [title,values] of books){
+ const line=document.createElement('p');line.textContent=title+'　'+(Object.keys(values).length?total(values)+'점':'미측정');
+ const bar=document.createElement('div');bar.className='bars';
+ Object.values(values).forEach(n=>{const piece=document.createElement('i');piece.style.width=n/max*100+'%';bar.append(piece)});
+ $('distributions').append(line,bar,dist(values))
+}
+table('works',['유형','관광 수치별 작품 수'],Object.entries(cmp.works).map(([k,v])=>[names[k],dist(v)||'0점']));
+table('recovered',['조건','국내 기준','외국인 기준','검산 판수 (국내 / 외국인)'],Object.entries(data.replay.recovered).map(([k,r])=>[k,r.domestic,r.foreign,r.domestic_rows+' / '+r.foreign_rows]));
+table('windows',['누적량','50 / 800 가정','100 / 1,600 가정'],[['문화 50~99','1명','0명'],['문화 100','2명','1명'],['상대별 관광 800~1,599','1명','0명'],['상대별 관광 1,600','2명','1명']]);
+function estimate(lo,hi,gain,zero,d){
+ const min=Math.floor(lo/d),max=zero?Math.floor(hi/d):Math.ceil(hi/d);
+ return {d,min,max,possible:min<=gain&&gain<=max}
+}
+function update(){
+ const domestic=$('kind').value==='home',zero=$('initial').value==='zero';
+ $('help').textContent=domestic?'세계 순위의 문화 승리 화면에서 내 국내 관광객을 확인한다. 사회 제도에 실제로 반영된 문화만 센다. 초반에 영감·초과 문화·관광객 유출의 영향을 배제할 수 있는 구간이 좋다.':'같은 상대 한 곳에서 온 관광객과 그 상대에게 전달한 보정 후 누적 관광을 확인한다. 전체 관광객이나 상단의 턴당 관광은 쓸 수 없다. 상대별 수치가 보이지 않으면 미측정으로 둔다.';
+ $('condition').textContent=domestic?'영감·초과 문화의 영향을 구분했고 해외로 빠진 관광객이 없음':'동일한 상대이며 접촉과 보너스를 반영했고 유치 가능한 인원이 충분함';
+ $('amount').textContent=domestic?'두 턴 사이 사회 제도에 반영된 문화 증가량':'상대 한 곳에 전달된 보정 후 관광 증가량';
+ const status=$('status');status.className='wait';$('predictions').replaceChildren();$('save').disabled=true;
+ const keys=['start','end','before','after','low','high'];
+ const values=keys.map(k=>$(k).valueAsNumber);
+ const [a,b,start,end,lo,hi]=values;
+ if(!values.every(x=>Number.isSafeInteger(x)&&x>=0)){status.textContent='미측정 · 빈칸을 남기면 판정을 보류한다.';return}
+ if(a>=b||lo>hi||start>end||(zero&&start!==0)){status.textContent='판정 보류 · 턴 순서, 증가량 범위, 시작 인원과 감소 여부를 확인한다.';return}
+ if(!$('setup').checked||!$('clean').checked){status.textContent='판정 보류 · 두 조건을 모두 확인해야 한다.';return}
+ const results=(domestic?[50,100]:[800,1600]).map(d=>estimate(lo,hi,end-start,zero,d));
+ const match=results.filter(x=>x.possible);
+ status.textContent=match.length===1?'두 후보 중 '+match[0].d+'만 관측과 일치한다.':match.length?'두 후보 모두 가능하다.':'두 후보 모두 맞지 않는다. 관측 시점과 가정을 다시 확인한다.';
+ if(match.length===1)status.className='';
+ table('predictions',['기준','예상 증가','관측 증가','일치'],results.map(r=>[r.d,(r.min===r.max?r.min:r.min+'~'+r.max)+'명',end-start+'명',r.possible?'예':'아니요']));
+ const build=$('version').value.trim();
+ if(!/^[0-9]+([.][0-9]+)*$/.test(build))return;
+ $('save').disabled=false;
+ return {profile:'gs-online-standard-societies-v1',build,kind:$('kind').value,initial:$('initial').value,conditions_confirmed:true,...Object.fromEntries(keys.map((k,i)=>[k,values[i]])),results}
+}
+$('form').oninput=e=>{
+ if(e.target.id==='kind'){
+  for(const k of ['before','after','low','high'])$(k).value='';
+  $('clean').checked=false;$('initial').value='unknown'
+ }
+ update()
+};
+$('form').onreset=()=>setTimeout(update,0);
+$('form').onsubmit=e=>e.preventDefault();
+$('save').onclick=()=>{
+ const record=update();if(!record)return;
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+ link.download='visitors-'+record.kind+'-'+record.start+'-'+record.end+'.json';
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+update();
+</script></html>

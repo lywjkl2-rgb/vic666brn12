@@ -1,11 +1,13 @@
 """Read a narrow set of numeric tourism facts. No network or game content export."""
 import argparse
 from collections import Counter
+from datetime import datetime
 import hashlib
 import json
 import os
 from pathlib import Path
 import sqlite3
+import sys
 import xml.etree.ElementTree as ET
 
 PARAMS = ("CULTURE_PER_CITIZEN", "TOURISM_TO_MOVE_CITIZEN", "TRADE_ROUTE_BONUS",
@@ -14,16 +16,27 @@ PARAMS = ("CULTURE_PER_CITIZEN", "TOURISM_TO_MOVE_CITIZEN", "TRADE_ROUTE_BONUS",
 WORKS = "WRITING ARTIFACT RELIC MUSIC LANDSCAPE PORTRAIT RELIGIOUS SCULPTURE".split()
 
 
-def locate():
+def locate(interactive=False):
     home = Path.home()
     local = Path(os.environ.get("LOCALAPPDATA", home/"AppData/Local"))
     roots = (local/"Firaxis Games", home/"Documents/My Games",
              Path(os.environ.get("OneDrive", home/"OneDrive"))/"Documents/My Games")
     paths = {p.resolve() for root in roots
              for p in root.glob("*Civilization VI/Cache/DebugGameplay.sqlite") if p.is_file()}
-    if len(paths) != 1:
-        raise ValueError("캐시가 없거나 여러 개입니다. DebugGameplay.sqlite 경로를 직접 지정하세요.")
-    return paths.pop()
+    if not paths:
+        raise ValueError("캐시를 찾지 못했습니다. 게임을 불러온 뒤 DebugGameplay.sqlite 경로를 직접 지정하세요.")
+    if len(paths) == 1:
+        return paths.pop()
+    choices = sorted(paths, key=lambda p: (-p.stat().st_mtime, str(p)))
+    print("캐시가 여러 개입니다. 원하는 대국을 불러온 시간과 수정 시각을 비교하세요.", file=sys.stderr)
+    for index, path in enumerate(choices, 1):
+        stamp = datetime.fromtimestamp(path.stat().st_mtime)
+        print(f"[{index}] {stamp:%Y-%m-%d %H:%M:%S}  {path}", file=sys.stderr)
+    if interactive:
+        choice = input("사용할 파일 번호 (Enter로 취소) > ").strip()
+        if choice in {str(i) for i in range(1, len(choices)+1)}:
+            return choices[int(choice)-1]
+    raise ValueError("선택된 캐시가 없습니다. 번호를 선택하거나 파일 경로를 직접 지정하세요.")
 
 
 def selected(rows, prefix, names):
@@ -117,7 +130,7 @@ def main():
             parser.error("Specify the XML repository root")
         if args.out.suffix.lower() != ".json":
             parser.error("Output must have a .json extension")
-        result = public(args.path) if args.public else extract(args.path or locate())
+        result = public(args.path) if args.public else extract(args.path or locate(interactive=sys.stdin.isatty()))
         with args.out.open("x",encoding="utf-8") as f:
             json.dump(result,f,indent=2,sort_keys=True)
             f.write("\n")

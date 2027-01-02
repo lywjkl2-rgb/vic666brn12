@@ -1,0 +1,30 @@
+{
+  "files": 81,
+  "games_per_case": 4096,
+  "recovered": {
+    "A": {
+      "foreign": 800,
+      "domestic": 50,
+      "foreign_rows": 4011,
+      "domestic_rows": 4011
+    },
+    "B": {
+      "foreign": 800,
+      "domestic": 100,
+      "foreign_rows": 4011,
+      "domestic_rows": 4010
+    },
+    "C": {
+      "foreign": 1600,
+      "domestic": 50,
+      "foreign_rows": 4011,
+      "domestic_rows": 4011
+    },
+    "D": {
+      "foreign": 1600,
+      "domestic": 100,
+      "foreign_rows": 4011,
+      "domestic_rows": 4011
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "comparison": {
+    "fields": [
+      {
+        "section": "parameters",
+        "name": "BASE_FROM_WONDER",
+        "public": 2,
+        "cache": 2,
+        "status": "match"
+      },
+      {
+        "section": "parameters",
+        "name": "CONFLICTING_GOVERNMENT_MULTIPLIER",
+        "public": 1,
+        "cache": 1,
+        "status": "match"
+      },
+      {
+        "section": "parameters",
+        "name": "CULTURE_PER_CITIZEN",
+        "public": 100,
+        "cache": 100,
+        "status": "match"
+      },
+      {
+        "section": "parameters",
+        "name": "DIFFERENT_RELIGION_REDUCTION",
+        "public": 50,
+        "cache": 50,
+        "status": "match"
+      },
+      {
+        "section": "parameters",
+        "name": "FROM_HOLY_CITY",
+        "public": 8,
+        "cache": 8,
+        "status": "match"
+      },
+      {
+        "section": "parameters",
+        "name": "OPEN_BORDERS_BONUS",
+        "public": 25,
+        "cache": 25,
+        "status": "match"
+      },
+      {
+        "section": "parameters",
+        "name": "TOURISM_TO_MOVE_CITIZEN",
+        "public": 200,
+        "cache": 200,
+        "status": "match"
+      },
+      {
+        "section": "parameters",
+        "name": "TRADE_ROUTE_BONUS",
+        "public": 25,
+        "cache": 25,
+        "status": "match"
+      },
+      {
+        "section": "cost",
+        "name": "ONLINE",
+        "public": 50,
+        "cache": 50,
+        "status": "match"
+      },
+      {
+        "section": "cost",
+        "name": "STANDARD",
+        "public": 100,
+        "cache": 100,
+        "status": "match"
+      },
+      {
+        "section": "other_online_scales",
+        "name": "HALF",
+        "public": 66,
+        "cache": 66,
+        "status": "match"
+      },
+      {
+        "section": "other_online_scales",
+        "name": "SLIGHT",
+        "public": 80,
+        "cache": 80,
+        "status": "match"
+      },
+      {
+        "section": "appeal_scaling",
+        "name": "BEACH_RESORT",
+        "public": 100,
+        "cache": 100,
+        "status": "match"
+      },
+      {
+        "section": "appeal_scaling",
+        "name": "SKI_RESORT",
+        "public": 100,
+        "cache": 100,
+        "status": "match"
+      }
+    ],
+    "counts": {
+      "match": 14
+    },
+    "works": {
+      "WRITING": {
+        "2": 51,
+        "4": 8
+      },
+      "ARTIFACT": {
+        "3": 25
+      },
+      "RELIC": {
+        "12": 24,
+        "8": 24
+      },
+      "MUSIC": {
+        "4": 38
+      },
+      "LANDSCAPE": {
+        "2": 18,
+        "4": 7
+      },
+      "PORTRAIT": {
+        "2": 16,
+        "4": 2
+      },
+      "RELIGIOUS": {
+        "2": 12
+      },
+      "SCULPTURE": {
+        "2": 14
+      }
+    },
+    "writer_linked": {
+      "2": 50,
+      "4": 8
+    }
+  },
+  "replay": {
+    "files": 81,
+    "games_per_case": 4096,
+    "recovered": {
+      "A": {
+        "foreign": 800,
+        "domestic": 50,
+        "foreign_rows": 4011,
+        "domestic_rows": 4011
+      },
+      "B": {
+        "foreign": 800,
+        "domestic": 100,
+        "foreign_rows": 4011,
+        "domestic_rows": 4010
+      },
+      "C": {
+        "foreign": 1600,
+        "domestic": 50,
+        "foreign_rows": 4011,
+        "domestic_rows": 4011
+      },
+      "D": {
+        "foreign": 1600,
+        "domestic": 100,
+        "foreign_rows": 4011,
+        "domestic_rows": 4011
+      }
+    }
+  },
+  "cases": {
+    "A": [
+      50,
+      800
+    ],
+    "B": [
+      100,
+      800
+    ],
+    "C": [
+      50,
+      1600
+    ],
+    "D": [
+      100,
+      1600
+    ]
+  },
+  "observed_games": 0
+}

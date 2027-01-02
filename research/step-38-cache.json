@@ -1,0 +1,55 @@
+{
+  "appeal_scaling": {
+    "BEACH_RESORT": 100,
+    "SKI_RESORT": 100
+  },
+  "cost": {
+    "ONLINE": 50,
+    "STANDARD": 100
+  },
+  "other_online_scales": {
+    "HALF": 66,
+    "SLIGHT": 80
+  },
+  "parameters": {
+    "BASE_FROM_WONDER": 2,
+    "CONFLICTING_GOVERNMENT_MULTIPLIER": 1,
+    "CULTURE_PER_CITIZEN": 100,
+    "DIFFERENT_RELIGION_REDUCTION": 50,
+    "FROM_HOLY_CITY": 8,
+    "OPEN_BORDERS_BONUS": 25,
+    "TOURISM_TO_MOVE_CITIZEN": 200,
+    "TRADE_ROUTE_BONUS": 25
+  },
+  "source": "gameplay_cache",
+  "work_counts_by_tourism": {
+    "ARTIFACT": {
+      "3": 25
+    },
+    "LANDSCAPE": {
+      "2": 18,
+      "4": 7
+    },
+    "MUSIC": {
+      "4": 38
+    },
+    "PORTRAIT": {
+      "2": 16,
+      "4": 2
+    },
+    "RELIC": {
+      "12": 24,
+      "8": 24
+    },
+    "RELIGIOUS": {
+      "2": 12
+    },
+    "SCULPTURE": {
+      "2": 14
+    },
+    "WRITING": {
+      "2": 51,
+      "4": 8
+    }
+  }
+}
