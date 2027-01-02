@@ -4,6 +4,14 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 35 · 네 세대의 자동 진화
+
+네 세대에서 12개 후보를 탐색했습니다. 독립 검증 8,192판에서 2세대 대표 G2가 기존 D보다 25승 더 거뒀습니다. 승률 차이의 근사 95% 구간이 0을 포함해 D를 유지했습니다.
+
+![독립 지도에서 G2와 기존 D의 승률 비교](research/step-35-validation.png)
+
+[Step 35 연구일지](research/step-35.md) · [지도별 보고서](research/step-35.html) · [세대 기록](research/step-35-generation.json) · [집계](research/step-35.json) · [직접 실행](#직접-실행)
+
 ## Step 34 · 첫 세대 선발과 독립 검증
 
 확장 후 과학 전략 D에서 설정을 하나씩 바꾼 후보 10개를 만들었습니다. 선발 1위 M02와 D는 새 지도에서 각각 8,192판 중 2,174승을 거뒀습니다. 부모 전략 D를 유지했습니다.
@@ -322,14 +330,16 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make evolve
+make generations
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/evolve.py
+py -3 tools/generations.py
 ```
 
-기본 실행은 CPU 1스레드로 선발과 검증에 지도 2개씩을 사용해 총 416판을 진행합니다. 결과는 `out/evolve/report.html`에 저장됩니다. [Step 34 연구일지](research/step-34.md)와 [완성된 보고서](research/step-34.html)를 참고하세요. 이전 실험은 Step 33부터 순서대로 `make league`, `make parity`, `make roster`, `make writers`, `make sources`, `make trade`, `make voyage`, `make reach`, `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+Windows에서 노트북용 5,376판을 실행하려면 빌드 후 `py -3 tools/generations.py --laptop --threads 1`을 사용합니다. 결과는 `out/generations-laptop/report.html`에 저장됩니다.
+
+기본 실행은 CPU 1스레드로 총 736판을 진행합니다. 결과는 `out/generations/report.html`에 저장됩니다. [Step 35 연구일지](research/step-35.md)와 [완성된 보고서](research/step-35.html)를 참고하세요. 이전 실험은 Step 34부터 순서대로 `make evolve`, `make league`, `make parity`, `make roster`, `make writers`, `make sources`, `make trade`, `make voyage`, `make reach`, `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.

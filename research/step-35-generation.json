@@ -1,0 +1,597 @@
+{
+  "archive": {
+    "A": [
+      1,
+      1,
+      38,
+      3,
+      138,
+      100,
+      0
+    ],
+    "B": [
+      1,
+      1,
+      38,
+      3,
+      138,
+      0,
+      0
+    ],
+    "C": [
+      1,
+      1,
+      0,
+      3,
+      138,
+      100,
+      0
+    ],
+    "D": [
+      5,
+      4,
+      57,
+      2,
+      2,
+      100,
+      1
+    ],
+    "E": [
+      5,
+      3,
+      57,
+      1,
+      138,
+      25,
+      2
+    ],
+    "F": [
+      3,
+      2,
+      19,
+      2,
+      2,
+      50,
+      1
+    ],
+    "G": [
+      4,
+      4,
+      19,
+      2,
+      2,
+      0,
+      1
+    ],
+    "H": [
+      3,
+      2,
+      19,
+      2,
+      2,
+      50,
+      0
+    ]
+  },
+  "active": "D",
+  "policy": {
+    "declare_at": 5,
+    "recruit_at": 4,
+    "reserve": 57,
+    "army_limit": 2,
+    "defense_range": 2,
+    "science_pct": 100,
+    "opening": 1
+  },
+  "history": [
+    {
+      "label": "G1",
+      "source": "D",
+      "axes": [
+        "reserve",
+        "defense_range"
+      ],
+      "chosen": "X",
+      "plans": {
+        "P": {
+          "declare_at": 5,
+          "recruit_at": 4,
+          "reserve": 57,
+          "army_limit": 2,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 1
+        },
+        "X": {
+          "declare_at": 5,
+          "recruit_at": 4,
+          "reserve": 114,
+          "army_limit": 2,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 1
+        },
+        "Y": {
+          "declare_at": 5,
+          "recruit_at": 4,
+          "reserve": 57,
+          "army_limit": 2,
+          "defense_range": 3,
+          "science_pct": 100,
+          "opening": 1
+        },
+        "XY": {
+          "declare_at": 5,
+          "recruit_at": 4,
+          "reserve": 114,
+          "army_limit": 2,
+          "defense_range": 3,
+          "science_pct": 100,
+          "opening": 1
+        }
+      },
+      "stats": {
+        "P": {
+          "wins": 304,
+          "blocks": [
+            146,
+            158
+          ],
+          "endings": {
+            "science": 938,
+            "draw": 86
+          }
+        },
+        "X": {
+          "wins": 307,
+          "blocks": [
+            147,
+            160
+          ],
+          "endings": {
+            "science": 933,
+            "draw": 91
+          }
+        },
+        "Y": {
+          "wins": 301,
+          "blocks": [
+            146,
+            155
+          ],
+          "endings": {
+            "science": 945,
+            "draw": 79
+          }
+        },
+        "XY": {
+          "wins": 305,
+          "blocks": [
+            148,
+            157
+          ],
+          "endings": {
+            "science": 938,
+            "draw": 86
+          }
+        }
+      },
+      "effects_pp": {
+        "X": 0.29296875,
+        "Y": -0.29296875,
+        "XY": 0.09765625,
+        "X_given_Y": 0.390625,
+        "Y_given_X": -0.1953125,
+        "interaction": 0.09765625
+      }
+    },
+    {
+      "label": "G2",
+      "source": "G1",
+      "axes": [
+        "declare_at",
+        "army_limit"
+      ],
+      "chosen": "Y",
+      "plans": {
+        "P": {
+          "declare_at": 5,
+          "recruit_at": 4,
+          "reserve": 114,
+          "army_limit": 2,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 1
+        },
+        "X": {
+          "declare_at": 4,
+          "recruit_at": 4,
+          "reserve": 114,
+          "army_limit": 2,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 1
+        },
+        "Y": {
+          "declare_at": 5,
+          "recruit_at": 4,
+          "reserve": 114,
+          "army_limit": 3,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 1
+        },
+        "XY": {
+          "declare_at": 4,
+          "recruit_at": 4,
+          "reserve": 114,
+          "army_limit": 3,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 1
+        }
+      },
+      "stats": {
+        "P": {
+          "wins": 259,
+          "blocks": [
+            135,
+            124
+          ],
+          "endings": {
+            "science": 921,
+            "draw": 103
+          }
+        },
+        "X": {
+          "wins": 254,
+          "blocks": [
+            133,
+            121
+          ],
+          "endings": {
+            "science": 931,
+            "draw": 93
+          }
+        },
+        "Y": {
+          "wins": 266,
+          "blocks": [
+            138,
+            128
+          ],
+          "endings": {
+            "science": 926,
+            "draw": 98
+          }
+        },
+        "XY": {
+          "wins": 257,
+          "blocks": [
+            133,
+            124
+          ],
+          "endings": {
+            "science": 935,
+            "draw": 89
+          }
+        }
+      },
+      "effects_pp": {
+        "X": -0.48828125,
+        "Y": 0.68359375,
+        "XY": -0.1953125,
+        "X_given_Y": -0.87890625,
+        "Y_given_X": 0.29296875,
+        "interaction": -0.390625
+      }
+    },
+    {
+      "label": "G3",
+      "source": "G2",
+      "axes": [
+        "recruit_at",
+        "opening"
+      ],
+      "chosen": "X",
+      "plans": {
+        "P": {
+          "declare_at": 5,
+          "recruit_at": 4,
+          "reserve": 114,
+          "army_limit": 3,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 1
+        },
+        "X": {
+          "declare_at": 5,
+          "recruit_at": 2,
+          "reserve": 114,
+          "army_limit": 3,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 1
+        },
+        "Y": {
+          "declare_at": 5,
+          "recruit_at": 4,
+          "reserve": 114,
+          "army_limit": 3,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 2
+        },
+        "XY": {
+          "declare_at": 5,
+          "recruit_at": 2,
+          "reserve": 114,
+          "army_limit": 3,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 2
+        }
+      },
+      "stats": {
+        "P": {
+          "wins": 278,
+          "blocks": [
+            127,
+            151
+          ],
+          "endings": {
+            "science": 948,
+            "draw": 76
+          }
+        },
+        "X": {
+          "wins": 264,
+          "blocks": [
+            121,
+            143
+          ],
+          "endings": {
+            "science": 951,
+            "draw": 73
+          }
+        },
+        "Y": {
+          "wins": 177,
+          "blocks": [
+            82,
+            95
+          ],
+          "endings": {
+            "science": 927,
+            "draw": 97
+          }
+        },
+        "XY": {
+          "wins": 174,
+          "blocks": [
+            76,
+            98
+          ],
+          "endings": {
+            "science": 928,
+            "draw": 96
+          }
+        }
+      },
+      "effects_pp": {
+        "X": -1.3671875,
+        "Y": -9.86328125,
+        "XY": -10.15625,
+        "X_given_Y": -0.29296875,
+        "Y_given_X": -8.7890625,
+        "interaction": 1.07421875
+      }
+    },
+    {
+      "label": "G4",
+      "source": "G3",
+      "axes": [
+        "reserve",
+        "opening"
+      ],
+      "chosen": "X",
+      "plans": {
+        "P": {
+          "declare_at": 5,
+          "recruit_at": 2,
+          "reserve": 114,
+          "army_limit": 3,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 1
+        },
+        "X": {
+          "declare_at": 5,
+          "recruit_at": 2,
+          "reserve": 57,
+          "army_limit": 3,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 1
+        },
+        "Y": {
+          "declare_at": 5,
+          "recruit_at": 2,
+          "reserve": 114,
+          "army_limit": 3,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 0
+        },
+        "XY": {
+          "declare_at": 5,
+          "recruit_at": 2,
+          "reserve": 57,
+          "army_limit": 3,
+          "defense_range": 2,
+          "science_pct": 100,
+          "opening": 0
+        }
+      },
+      "stats": {
+        "P": {
+          "wins": 298,
+          "blocks": [
+            145,
+            153
+          ],
+          "endings": {
+            "science": 949,
+            "draw": 75
+          }
+        },
+        "X": {
+          "wins": 295,
+          "blocks": [
+            145,
+            150
+          ],
+          "endings": {
+            "science": 949,
+            "draw": 75
+          }
+        },
+        "Y": {
+          "wins": 267,
+          "blocks": [
+            125,
+            142
+          ],
+          "endings": {
+            "science": 945,
+            "draw": 79
+          }
+        },
+        "XY": {
+          "wins": 262,
+          "blocks": [
+            122,
+            140
+          ],
+          "endings": {
+            "science": 948,
+            "draw": 76
+          }
+        }
+      },
+      "effects_pp": {
+        "X": -0.29296875,
+        "Y": -3.02734375,
+        "XY": -3.515625,
+        "X_given_Y": -0.48828125,
+        "Y_given_X": -3.22265625,
+        "interaction": -0.1953125
+      }
+    }
+  ],
+  "screening": {
+    "D": {
+      "wins": 574,
+      "blocks": [
+        280,
+        294
+      ],
+      "endings": {
+        "science": 1896,
+        "draw": 152
+      }
+    },
+    "G1": {
+      "wins": 580,
+      "blocks": [
+        283,
+        297
+      ],
+      "endings": {
+        "science": 1898,
+        "draw": 150
+      }
+    },
+    "G2": {
+      "wins": 584,
+      "blocks": [
+        296,
+        288
+      ],
+      "endings": {
+        "science": 1893,
+        "draw": 155
+      }
+    },
+    "G3": {
+      "wins": 557,
+      "blocks": [
+        285,
+        272
+      ],
+      "endings": {
+        "science": 1893,
+        "draw": 155
+      }
+    },
+    "G4": {
+      "wins": 560,
+      "blocks": [
+        287,
+        273
+      ],
+      "endings": {
+        "science": 1893,
+        "draw": 155
+      }
+    }
+  },
+  "selected": "G2",
+  "finalists": {
+    "D": {
+      "declare_at": 5,
+      "recruit_at": 4,
+      "reserve": 57,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 100,
+      "opening": 1
+    },
+    "G1": {
+      "declare_at": 5,
+      "recruit_at": 4,
+      "reserve": 114,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 100,
+      "opening": 1
+    },
+    "G2": {
+      "declare_at": 5,
+      "recruit_at": 4,
+      "reserve": 114,
+      "army_limit": 3,
+      "defense_range": 2,
+      "science_pct": 100,
+      "opening": 1
+    },
+    "G3": {
+      "declare_at": 5,
+      "recruit_at": 2,
+      "reserve": 114,
+      "army_limit": 3,
+      "defense_range": 2,
+      "science_pct": 100,
+      "opening": 1
+    },
+    "G4": {
+      "declare_at": 5,
+      "recruit_at": 2,
+      "reserve": 57,
+      "army_limit": 3,
+      "defense_range": 2,
+      "science_pct": 100,
+      "opening": 1
+    }
+  }
+}
