@@ -1,0 +1,49 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 36 · 문화 승리 격차</title>
+<style>
+*{box-sizing:border-box}body{background:#eff4f7;color:#183550;font:16px/1.65 system-ui,sans-serif;margin:0}main{max-width:900px;margin:auto;padding:14px}
+section{background:white;margin:18px 0;border-radius:16px;padding:clamp(12px,3vw,32px)}h1,h2{line-height:1.35;margin:10px 0}b{color:#067967}p,small{color:#455e70}p{margin:12px 0 0}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #e0e9ee}th:first-child,td:first-child{text-align:left}
+td.bar{background:linear-gradient(to right,#c2eee4 var(--n),transparent var(--n))}button,input{font:inherit;border-radius:8px;border:1px solid #9fb6bf;padding:5px 9px}button{background:#125977;color:white;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;text-align:center;margin-top:14px}.grid span{padding:6px 0;border-radius:4px;background:#e1f1f5}.grid .draw{background:#ffebcf}
+@media(max-width:560px){main{padding:6px}table,.grid{font-size:12px}td,th{padding:5px 1px}h2{font-size:20px}input{max-width:125px}button{padding:4px}.grid{gap:2px}}
+tr.pick{background:#d7f5eb;color:#075948;font-weight:bold}
+tr.base{background:#edf3fc;font-weight:bold}
+.meter{background:#edf3f7;border-radius:6px;height:14px;margin:4px 0 12px;overflow:hidden}
+.meter i{display:block;height:100%;background:#167d70}
+#rates div:first-child i{background:#446995}
+.note{background:#f0f6fb;padding:12px;border-radius:8px}
+.grid span.win{background:#106f65;color:white}
+select{font:inherit;max-width:100%}
+.meter{height:20px;background:#e0e8f1}
+</style>
+<main><b>FRONTIER LAB　/　36</b><h1>과학 승리 턴에 관광객은 얼마나 부족했을까?</h1>
+<p id="intro"></p>
+<section id="gap"><b>01　/　모의 대국에서 관측한 결과</b><h2>문화 승리에 필요한 외국인 관광객</h2>
+<div id="rates"></div><p>막대 전체는 판당 평균 목표, 색칠한 부분은 평균 외국인 관광객이다. 단독 과학 승리 때 살아남은 각 전략만 집계했다.</p><small></small></section>
+<section id="reach"><b>02　/　대국 종료 후 가정 계산</b><h2>모든 상대에게 처음부터 전달했다면?</h2>
+<div id="calc"></div><p>생산과 교역 보너스를 그대로 두고 생존한 모든 상대에게 첫 턴부터 관광이 전달된 것으로 계산했다. 추가로 유치한 수만큼 상대 국내 관광객도 차감했다. 목표에 도달한 경우도 실제 승리로 세지 않는다.</p><small></small></section>
+<section id="links"><b>03　/　관광이 전달된 과정</b><h2>상대별 누적 관광과 관광객</h2>
+<label>문화 전략 <select id="pick"><option>B</option><option>G</option></select></label>
+<p id="flow" class="note"></p><div id="pairs"></div>
+<p>양쪽 모두 생존한 과학 승리 대국의 평균이다. 모형에서는 상대별로 누적 관광 800마다 관광객 한 명으로 계산한다. 미접촉 상대는 전달량이 0이다.</p><small></small></section></main>
+<script>
+const d=__DATA__, el=k=>document.getElementById(k), keys=['B','G'], fmt=x=>x==null?'–':x.toLocaleString('ko-KR',{maximumFractionDigits:2});
+function table(cols,rows){return '<table><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+el('intro').textContent=fmt(d.games)+'판 중 과학 승리 '+fmt(d.outcomes.science)+'판 · 평균 '+fmt(d.science_turn)+'턴 · 문화 전략 B와 G는 같은 대국에 참가했다.';
+document.querySelectorAll('small').forEach(x=>x.textContent='Frontier Lab 독립 시뮬레이션 · 시드 '+d.first+'~'+(d.first+d.maps-1)+' · 지도당 16판');
+el('rates').innerHTML=keys.map(k=>{
+ const g=d.groups[k],a=g.means;
+ return '<div><strong>'+k+'　'+fmt(a.visitors)+'명 / 목표 '+fmt(a.target)+'명</strong>　평균 '+fmt(a.gap)+'명 부족<div class="meter"><i style="width:'+100*a.visitors/a.target+'%"></i></div></div>';
+}).join('');
+el('calc').innerHTML=table(['전략','관광객','조정 목표','도달 / 생존 판수'],keys.map(k=>{
+ const g=d.groups[k],a=g.means;
+ return [k,fmt(a.full)+'명',fmt(a.adjusted)+'명',fmt(g.n-g.short)+' / '+fmt(g.n)];
+}));
+function show(){
+ const g=d.groups[el('pick').value], a=g.means;
+ el('flow').textContent='판당 누적 생산 '+fmt(a.produced)+' (저서 '+fmt(a.writing)+' · 유물 '+fmt(a.artifacts)+' · 해안 '+fmt(a.coast)+') · 접촉한 생존 상대 평균 '+fmt(a.contacts)+'개 · 교역 보너스를 포함한 전달 합계 '+fmt(a.sent);
+ el('pairs').innerHTML=table(['상대','대국 수','전달 관광','관광객'],Object.entries(g.links).map(([k,l])=>[k,fmt(l.n),fmt(l.sent),fmt(l.visitors)]));
+}
+el('pick').onchange=show;show();
+</script></html>

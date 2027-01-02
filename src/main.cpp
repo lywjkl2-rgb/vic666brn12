@@ -1,3 +1,4 @@
+#include "gap.hpp"
 #include "study.hpp"
 #include "joint.hpp"
 #include "declare.hpp"
@@ -153,7 +154,8 @@ int main(int argc,char** argv) try {
     int features=timing?int(std::size(feature_names)):choice_features;
     int decision_turn=choice_turn;
     Intervention intervention=Intervention::Route;
-    int parity=mode.starts_with("parity-")?number(mode.substr(7),0,3):-1;
+    bool gap=mode=="gap";
+    int parity=gap?3:mode.starts_with("parity-")?number(mode.substr(7),0,3):-1;
     bool arena=parity>=0 || joint || opportunity || expansion || choice || (argc>1 && std::string_view(argv[1])=="arena");
     bool campaign=arena || search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
     if(campaign) { argc--; argv++; }
@@ -312,6 +314,7 @@ int main(int argc,char** argv) try {
                     if(pool_mode) match->tourism.writers.pool=pool;
                     VoyageLog journey;
                     TourismLog ledger;
+                    GapLog gaps;
                     match->game.navigation.enabled=sailing;
                     if(parity>=0) {
                         match->tourism.writers.pool={5,4,5,5,6,2,2};
@@ -374,6 +377,7 @@ int main(int argc,char** argv) try {
                                 progress={int(v.cities.size()),v.population,v.improvements,v.supply};
                         }
                         if(voyage) journey.sample(*match);
+                        if(gap) gaps.sample(match->tourism,match->game.round);
                         if(audit_tourism) ledger.sample(match->tourism,match->game.round);
                         if(voyage_view) {
                             out<<',';
@@ -430,6 +434,7 @@ int main(int argc,char** argv) try {
                         out<<','<<g.world.starts[j]<<','<<g.navigator(j).embark
                            <<','<<match->tourism.merchant(j).first<<','<<g.players[j].known.count();
                     }
+                    if(gap) gaps.write(out,match->tourism);
                     if(pool_mode) out<<','<<match->tourism.writers.second;
                     if(first) {
                         out<<','<<selection.action;
@@ -511,6 +516,7 @@ int main(int argc,char** argv) try {
     if(writers) WriterRace::header(std::cout);
     if(parity>=0) for(int j=0;j<majors;++j)
         for(auto key:{"spawn","embark","route","known"}) std::cout<<','<<key<<j;
+    if(gap) GapLog::header(std::cout);
     if(pool_mode) std::cout<<",writer_second";
     if(first) {
         std::cout<<",first_action";
