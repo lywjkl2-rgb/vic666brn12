@@ -60,7 +60,7 @@ inline void negotiate(Player& a,Player& b,int turn) {
 
 inline void produce(Player& v,City& city,int p,Focus focus,const Rules& rules={},bool allow_final=true) {
     v.knowledge+=city.lab?3:0;
-    v.culture+=1+4*city.theatre;
+    v.culture+=local_culture(city);
     v.gold+=1+2*city.market;
     city.project=choose_project(v,city,focus,rules,allow_final);
     if(city.project==Project::Idle) return;

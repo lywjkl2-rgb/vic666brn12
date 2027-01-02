@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 41 · 도시의 영토와 해변 리조트</title>
+<style>
+:root{--ink:#192f3b;--sub:#476270;--sea:#007768;--sand:#bf6821;--edge:#d9e3e2}
+*{box-sizing:border-box}
+body{background:#eff4f2;color:var(--ink);margin:0;font:16px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:22px}
+header,section{border-radius:18px;padding:27px 32px;margin-bottom:18px}
+section{background:white;border:1px solid var(--edge)}
+header{color:#fff;background:#153944}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.04em}h2{font-size:clamp(20px,3vw,25px);letter-spacing:-.03em;line-height:1.32}
+.tag{display:block;font-size:13px;font-weight:bold;color:var(--sea);letter-spacing:.08em;margin-bottom:8px}
+header .tag{color:#8ee5d5}header p{color:#d4e9eb}
+p:last-child{margin-bottom:0}.sub,figcaption{font-size:14px;color:var(--sub)}
+.cards,.maps,.split,.chips{display:grid;gap:12px;margin:18px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards article,.chips div{background:#f3f7f6;padding:15px;border-radius:12px}
+.cards h3{font-size:17px}.bars{display:grid;grid-template-columns:auto 1fr 48px;gap:7px;align-items:center;font-size:14px}
+.bars b{text-align:right}.track{height:13px;border-radius:3px;background:#dde7e6;overflow:hidden}.track i{display:block;height:100%}
+strong{color:var(--sea)}.cards strong,.chips b{display:block;font-size:22px;margin:10px 0 0}
+.foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--edge);color:var(--sub);font-size:14px}
+.maps,.split{grid-template-columns:repeat(2,minmax(0,1fr))}figure{margin:0;padding:12px;border:1px solid var(--edge);border-radius:12px;text-align:center}
+svg{display:block;width:100%;max-height:285px;margin:4px auto}
+.key,.row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.key{font-size:14px;color:var(--sub)}
+.key i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.row{justify-content:space-between;margin-bottom:8px}.row h2{margin:0}
+select{font:inherit;color:var(--ink);padding:5px 8px;border:1px solid #a0b6ba;border-radius:7px;background:white}
+table{font-size:15px;width:100%;border-collapse:collapse;margin:12px 0 16px}
+th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--edge)}
+th:first-child,td:first-child{text-align:left}th{font-size:14px;color:var(--sub);background:#f0f5f3}
+tr.focus{color:#006859;background:#e7f7f3;font-weight:bold}
+.chips b{margin:0 0 4px}.chips div{color:var(--sub);font-size:14px}
+.pair{margin:14px 0}.pair .track{margin-top:6px;height:16px}.pair .track i{background:var(--sea)}
+.pair b{color:var(--sea)}
+summary{cursor:pointer;font-weight:700}details p{margin-top:12px}
+@media(max-width:740px){.cards,.split,.maps{grid-template-columns:1fr}main{padding:10px}section,header{padding:19px 14px}table{font-size:13px}th,td{padding:7px 3px}th{font-size:12px}.chips{gap:5px}.chips div{padding:9px;font-size:12px}.chips b{font-size:17px}body{font-size:15px}.cards article{padding:12px}.cards strong{display:inline-block;margin-right:10px;font-size:19px}}
+@media(max-width:440px){.wide{display:none}.chips{grid-template-columns:1fr}.chips b{display:inline-block;margin-right:9px}table{table-layout:fixed}td,th{word-break:normal}}
+</style>
+<main>
+<header>
+<span class="tag">FRONTIER LAB　 /　 41　 도시와 영토</span>
+<h1>해변 리조트를 어디까지 지을 수 있을까?</h1>
+<p id="intro"></p>
+</header>
+<section id="duration">
+<span class="tag">01　관광 생산 기간</span>
+<h2>도심에서 한 칸, 두 칸, 세 칸까지 허용하면</h2>
+<p class="sub">영토가 확장되는 규칙은 같다. 내 도시 소속 타일 중 해변 리조트를 지을 수 있는 최대 거리만 바꿨다.</p>
+<div id="bars" class="cards"></div>
+<p id="effect"></p>
+<div class="foot" id="sample"></div>
+</section>
+<section id="map">
+<span class="tag">02　플레이어의 관측 지도</span>
+<div class="row"><h2>시작 도시 주변의 변화</h2><label>비교 시점　<select id="turn"></select></label></div>
+<p class="sub" id="where"></p>
+<div class="maps" id="frames"></div>
+<div class="key" id="legend"></div>
+<p class="foot">★는 시작 도시, ●는 다른 내 도시다. 색은 각 타일이 소속된 도시에서의 거리를 나타낸다. 내 영토라도 4~5칸 떨어져 있으면 이번 리조트 후보에서 빠진다. 점선은 마지막 관측, ≈는 바다다. 지형과 입지 조건은 별도로 판정한다.</p>
+</section>
+<section id="sites">
+<span class="tag">03　공개 정보로 확인한 입지</span>
+<div class="row"><h2>같은 땅에서 범위만 바꾸기</h2><label>전략　<select id="policy"></select></label></div>
+<p>1칸만 허용한 대국의 매 턴 행동 직전으로 돌아가, 범위를 넓히면 빈 입지가 생기는지 세었다. 한 판에 여러 번 찾아도 한 번만 센다.</p>
+<div id="available"></div>
+<p id="gain"></p>
+<div class="foot">모의 라디오에 도달한 다음 턴부터, 이미 탐색했고 내 영토인 해안 평지 중 매력도 4 이상이며 시설이 없는 타일을 찾는다. 이 집계는 건설자와 보급 여유를 따지기 전의 가능성이다.</div>
+</section>
+<section id="path">
+<span class="tag">04　조건별 대국 결과</span>
+<div class="row"><h2 id="pathTitle"></h2><label>전략　<select id="strategy"></select></label></div>
+<p class="sub">아래 결과에는 달라진 건설 행동과 이후의 대국 변화까지 포함했다. 입지 확보·완공·생산은 각각 한 번 이상 달성한 판수다.</p>
+<table><thead><tr><th>조건</th><th>입지<br>확보</th><th>완공</th><th>생산</th><th>평균<br>생산 턴</th><th class="wide">단독 승리</th></tr></thead><tbody id="progress"></tbody></table>
+<p id="rings"></p>
+<div class="split">
+<div><h3>판당 생산 턴의 변화</h3><table><thead><tr><th>비교</th><th>평균 차이</th><th>95% 구간</th></tr></thead><tbody id="diff"></tbody></table></div>
+<div><h3>1칸과 3칸의 대국별 차이</h3><div id="cases"></div></div>
+</div>
+<p class="foot" id="explain"></p>
+</section>
+<section id="victory">
+<span class="tag">05　문화 승리까지 남은 관광객</span>
+<div class="row"><h2>관광이 늘면 승자도 바뀔까?</h2><label>조건　<select id="arm"></select></label></div>
+<p class="sub">문화 승리에는 가장 많은 국내 관광객을 가진 상대보다 최소 한 명 많은 외국인 관광객이 필요하다.</p>
+<div class="chips" id="chips"></div>
+<div id="visitor"></div>
+<p id="change"></p>
+<div class="foot">리조트 비중은 전체 대국에서 생산한 관광 합계 중 해변 리조트의 몫이다. 외국인 관광객과 승리 목표는 종료 시 생존한 판만 평균했다. 실전 관광객 환산은 검증 중이다.</div>
+</section>
+<section id="method">
+<span class="tag">06　실험 기록</span>
+<h2>영토와 관측을 어떻게 처리했을까?</h2>
+<p>도심과 주위의 주인 없는 일반 타일에서 시작한다. 도시별 문화가 쌓이면 이어진 영토를 최대 5칸까지 넓힌다. 점령하면 그 도시에 속한 영토만 넘어간다. 시야 밖의 다른 문명 영토는 다시 볼 때까지 마지막으로 관측한 상태로 기억한다.</p>
+<div class="chips" id="land"></div>
+<details open><summary>모의 규칙과 한계</summary>
+<p>공개 설정의 첫 비용 10, 계수 6, 지수 1.3을 참고했다. 이미 문화로 얻은 타일 수를 n이라 할 때 (10 + 6 × n<sup>1.3</sup>) × 0.5를 올림한다. 도시마다 턴당 문화 1, 극장 역할의 건물이 있으면 5를 적립한다. 실제 배율·반올림·타일 선택과 점령 처리는 미검증이다.</p>
+<p>같은 턴의 경합에서는 비용을 내고 남을 문화가 많은 도시를 우선하고, 동률이면 턴마다 우선순위를 돌린다. 도심과 가까운 타일을 우선하며 같은 거리라면 육지를 선호한다. 금 구매, 도시 간 타일 교환, 자원·산·특수지구의 효과는 생략했다.</p>
+<p>같은 지도와 배정끼리 차이를 구하고 지도마다 16개 차이를 평균했다. 구간은 지도별 차이 평균 ± 1.96 × 표준오차다. 모든 전략의 후보 범위가 함께 바뀌므로 특정 전략 하나만 바꿨을 때의 효과와 다를 수 있다.</p>
+</details>
+<p class="foot" id="source"></p>
+</section>
+</main>
+<script>
+const d=__DATA__
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ko-KR'), fix=n=>n.toFixed(2), signed=n=>(n>0?'+':'')+(Math.abs(n)>0&&Math.abs(n)<0.005?n.toFixed(3):fix(n))
+const names={L:'기존 1칸',O:'고정 영토 1칸',C:'확장 1칸',W:'확장 2칸',X:'확장 3칸'}
+const title=p=>({B:'문화 B',G:'문화 G',D:'과학 D'}[p]||'전략 '+p)
+const pol=(k,p)=>d.arms[k].policies[p], diff=(k,p)=>d.paired[k].producing[p]
+const row=(xs,focus=false)=>'<tr'+(focus?' class="focus"':'')+'>'+xs.map((x,i)=>'<td'+(i===5?' class="wide"':'')+'>'+x+'</td>').join('')+'</tr>'
+const opts=(keys,label)=>keys.map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('')
+const cards=list=>list.map(([v,s])=>'<div><b>'+v+'</b>'+s+'</div>').join('')
+const pct=x=>(100*x).toFixed(1)+'%'
+const series=['C','W','X'], main=['B','G','D'], colors=['#8197a3','#3aa89b','#006c62']
+const max=Math.max(1,...main.flatMap(p=>series.map(k=>pol(k,p).producing.avg)))
+el('intro').textContent='자체 시뮬레이션 · '+fmt(d.maps)+'개 지도 × 16배정 × 5조건 · '+fmt(d.games*5)+'판'+(d.maps===4?' · 실행 점검용 소표본':'')
+el('bars').innerHTML=main.map(p=>{
+ const x=diff('CX',p)
+ return '<article><h3>'+title(p)+'</h3><div class="bars">'+series.map((k,i)=>{
+  const y=pol(k,p).producing.avg
+  return '<span>'+(i+1)+'칸</span><div class="track"><i style="width:'+(100*y/max)+'%;background:'+colors[i]+'"></i></div><b>'+fix(y)+'</b>'
+ }).join('')+'</div><strong>'+signed(x.delta)+'턴</strong><span class="sub">95% 구간 '+fix(x.low)+' ~ '+fix(x.high)+'</span></article>'
+}).join('')
+el('effect').textContent='1칸에서 2칸으로 넓혔을 때 문화 B는 '+signed(diff('CW','B').delta)+'턴, G는 '+signed(diff('CW','G').delta)+'턴 변했다. 3칸째의 추가 효과는 각각 '+signed(diff('WX','B').delta)+'턴과 '+signed(diff('WX','G').delta)+'턴이다.'
+el('sample').textContent='Step 41 모의 대국 · 조건당 '+fmt(d.games)+'판의 평균. 관광을 한 번도 생산하지 못한 판도 0턴으로 포함했다. 굵은 수치는 3칸과 1칸의 차이다. 구간은 같은 지도에서 구한 차이로 계산했다.'
+const frames=d.view.frames
+el('where').textContent='확장 3칸 · 문화 B · 시드 '+d.view.seed+' · 배정 '+d.view.rotation+' · 시작 도시 반경 5칸, 같은 위치'
+el('turn').innerHTML=opts(frames.map((_,i)=>i),i=>frames[i].turn+'턴')
+el('turn').selectedIndex=Math.min(4,frames.length-1)
+const shades=['#084c4a','#148276','#5bbaa0','#b1dbb8','#e6ba68','#e6ba68']
+el('legend').innerHTML=[['#084c4a','도심'],[shades[1],'1칸'],[shades[2],'2칸'],[shades[3],'3칸'],[shades[4],'4~5칸'],['#beccda','주인 없음'],['#bd9393','다른 문명'],['#e9eeef','미탐색']].map(([c,s])=>'<span><i style="background:'+c+'"></i>'+s+'</span>').join('')
+function map(f){
+ const data=new Map(f.tiles.map(t=>[t[0],t])), y0=Math.floor(f.home/84)
+ const hex=Array.from({length:6},(_,i)=>[16.5*Math.sin(i*Math.PI/3),16.5*Math.cos(i*Math.PI/3)].join(',')).join(' ')
+ let svg='', held=0
+ for(let y=y0-5;y<=y0+5;y++)for(let j=-5;j<=5;j++){
+  const dx=2*j+y%2-y0%2,dy=y-y0
+  if(y<0||y>=54||Math.abs(dx)+Math.abs(dy)>10)continue
+  const p=y*84+((f.home%84+j+84)%84), t=data.get(p)
+  const [,land,,visible,owner,ring]=t||[]
+  const color=!t?'#e9eeef':owner===0?shades[ring]:owner>=0?'#bd9393':'#beccda'
+  held+=+(owner===0)
+  const symbol=p===f.home?'★':ring===0?'●':t&&land===0?'≈':''
+  const label=!t?'미탐색':(owner===0?'내 영토 '+ring+'칸':owner>=0?'다른 문명':'주인 없음')+' · '+['바다','평지','숲','언덕'][land]+(visible?'':' · 마지막 관측')
+  svg+='<g transform="translate('+(170+15*dx)+' '+(150+26*dy)+')"><title>'+label+'</title><polygon points="'+hex+'" fill="'+color+'" stroke="'+(t&&!visible?'#90a3b5':'white')+'" stroke-width="1.4" '+(t&&!visible?'stroke-dasharray="3 3"':'')+'/>'
+  if(symbol)svg+='<text text-anchor="middle" y="5" fill="'+(owner===0&&ring<=1?'white':'#254763')+'" font-size="16">'+symbol+'</text>'
+  svg+='</g>'
+ }
+ return '<figure><b>'+f.turn+'턴</b><svg role="img" aria-label="'+f.turn+'턴 표시 범위의 내 영토 '+held+'칸" viewBox="0 0 340 300">'+svg+'</svg><figcaption>화면 안 내 영토 '+held+'칸 · 전체 '+f.owned+'칸<br>보유 도시 '+f.cities+'곳</figcaption></figure>'
+}
+function draw(){el('frames').innerHTML=map(frames[0])+map(frames[el('turn').value])}
+el('turn').onchange=draw
+draw()
+const keys=Object.keys(names)
+for(const id of ['policy','strategy'])el(id).innerHTML=opts([...'BGDACEFH'],title)
+el('arm').innerHTML=opts(keys,k=>k+' · '+names[k])
+el('arm').value='X'
+function pair(label,number,portion){
+ return '<div class="pair"><div class="row"><span>'+label+'</span><b>'+number+'</b></div><div class="track"><i style="width:'+Math.min(100,100*portion)+'%"></i></div></div>'
+}
+function select(p){
+ el('policy').value=el('strategy').value=p
+ const c=pol('C',p).totals, x=pol('X',p).totals
+ el('available').innerHTML=[1,2,3].map(i=>{
+  const n=c['within'+i]
+  return pair(i+'칸 이내',fmt(n)+' / '+fmt(d.games)+'판　'+pct(n/d.games),n/d.games)
+ }).join('')
+ el('gain').textContent='추가로 입지를 확보하는 판은 두 칸째 '+fmt(c.within2-c.within1)+'판, 세 칸째 '+fmt(c.within3-c.within2)+'판이다.'
+ el('pathTitle').textContent=title(p)+'의 입지부터 생산까지'
+ el('progress').innerHTML=keys.map(k=>{
+  const r=pol(k,p),e=r.events
+  return row([k+' · '+names[k],fmt(e.ready.n),fmt(e.complete.n),fmt(e.output.n),fix(r.producing.avg),fmt(d.arms[k].wins[p]||0)+' / '+fmt(d.games)],k==='X')
+ }).join('')
+ el('rings').textContent='X에서 완공한 리조트는 총 '+fmt(x.built)+'개다. 소속 도심에서 한 칸 떨어진 곳에 '+fmt(x.ring1)+'개, 두 칸에 '+fmt(x.ring2)+'개, 세 칸에 '+fmt(x.ring3)+'개를 지었다.'
+ el('diff').innerHTML=Object.keys(d.paired).map(k=>{
+  const z=diff(k,p)
+  return row([k[0]+' → '+k[1],signed(z.delta),fix(z.low)+' ~ '+fix(z.high)],k==='CX')
+ }).join('')
+ const z=diff('CX',p)
+ el('cases').innerHTML=[['늘어난 판',z.higher],['같은 판',d.games-z.higher-z.lower],['줄어든 판',z.lower]].map(([label,n])=>pair(label,fmt(n)+'판',n/d.games)).join('')
+ el('explain').textContent='L은 기존 방식, O는 소유권만 적용, C부터는 문화로 영토가 확장된다. C→X는 반경 1칸과 3칸의 비교다. 행동이 달라지면 이후 영토·입지까지 변할 수 있다. '+title(p)+'의 X 단독 승리는 '+fmt(d.arms.X.wins[p]||0)+' / '+fmt(d.games)+'판이다.'
+}
+el('policy').onchange=el('strategy').onchange=e=>select(e.target.value)
+select('B')
+function outcome(){
+ const k=el('arm').value, a=d.arms[k],end=a.endings
+ el('chips').innerHTML=cards([['과학 승리','science'],['문화 승리','culture'],['무승부','draw']].map(([s,id])=>[fmt(end[id]||0)+'판',s+' / '+fmt(d.games)+'판']))
+ el('visitor').innerHTML=main.map(p=>{
+  const x=pol(k,p).totals, share=x.coast/(x.coast+x.writing+x.artifacts||1)
+  return pair(title(p)+'　리조트 비중 '+fix(share*100)+'%',x.alive?fix(x.foreign/x.alive)+'명 / 목표 '+fix(x.target/x.alive)+'명':'생존 없음',x.target?x.foreign/x.target:0)+'<div class="sub">종료 시 생존 '+fmt(x.alive)+'판 · 단독 승리 '+fmt(a.wins[p]||0)+' / '+fmt(d.games)+'판</div>'
+ }).join('')
+ const change=d.paired.CX, example=change.examples[0]
+ el('change').textContent='1칸과 3칸을 비교한 C→X에서 승자가 달라진 대국은 '+fmt(change.changed)+' / '+fmt(d.games)+'판이다.'+(example?' 첫 사례는 시드 '+example.seed+' · '+example.rotation+'에서 '+example.before[0]+'('+example.before[1]+'턴) → '+example.after[0]+'('+example.after[1]+'턴)다.':'')
+}
+el('arm').onchange=outcome
+outcome()
+const t=d.arms.X.territory
+el('land').innerHTML=cards([[fmt(t.foreign_disputes),'다른 문명과 경합한 타일 수'],[fmt(t.captures),'도시 점령 횟수'],[fmt(t.transferred),'점령으로 넘어간 타일 수']])
+el('source').textContent='X의 '+fmt(d.games)+'판 합계 · 시드 '+d.first+'~'+(d.first+d.maps-1)+' · Step 35의 8전략과 16배정 · 과학 3,200 · 200턴 상한 · 국내 50, 외국인 800 환산 가정 · '+d.threads+'스레드에서 X 초당 '+fix(d.games/d.engine_seconds.X)+'판. '+(d.maps===256?'고정 2,000판 및 Step 40의 4,096판 회귀 포함. ':'')+'집계와 원자료 검증값은 Step 41 JSON에 담았다.'
+</script>
+</html>

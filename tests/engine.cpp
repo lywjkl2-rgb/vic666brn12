@@ -1,4 +1,4 @@
-#include "resort_clock.hpp"
+#include "border_log.hpp"
 #include "study.hpp"
 #include "joint.hpp"
 #include "declare.hpp"
@@ -471,6 +471,205 @@ void reach_visibility() {
         if(a.reason!=Finish::Running || b.reason!=Finish::Running) break;
     }
     CHECK(r->tourism.foreign[0]>t->tourism.foreign[0]);
+}
+
+void border_growth() {
+    CHECK(plot_cost(0)==5 && plot_cost(1)==8 && plot_cost(2)==13);
+    auto match=std::make_unique<Campaign>(7,Focus::Culture,true);
+    Game& g=match->game;
+    g.enable_borders(2);
+    auto& t=g.conflict.territory;
+    auto& v=g.players[0];
+    auto& city=g.conflict.industry[v.home];
+    city.theatre=true;
+    int before=v.owned.size();
+    match->step(200);
+    CHECK(t.cities[0].paid==1 && t.cities[0].credit==0);
+    CHECK(v.culture==v.population/2+5 && int(v.owned.size())==before+1);
+    int q=v.owned.back();
+    CHECK(v.visible[q] && v.borders[q].ring==2 && t.parent[q]==v.home);
+    CHECK(g.world.tiles[q].owner==-1 && !g.clear_site(q));
+    match->step(200);
+    CHECK(t.cities[0].credit==5 && t.cities[0].paid==1);
+    match->step(200);
+    CHECK(t.cities[0].credit==2 && t.cities[0].paid==2);
+    CHECK(t.cities[1].paid==0);
+}
+
+void border_race() {
+    auto g=std::make_unique<Game>(17);
+    int left=tile(82,12), right=tile(2,12), mid=tile(0,12);
+    for(int surplus:{0,1}) {
+        auto& w=g->world;
+        w.tiles.fill({Plain,Camp});
+        w.tiles[left]={Plain,Capital,0};
+        w.tiles[right]={Plain,Capital,1};
+        for(int x=-1;x<=1;++x) w.tiles[tile(x,12)]={Plain};
+        for(auto& v:g->players) {
+            v.cities.clear(); v.owned.clear(); v.borders.clear();
+        }
+        g->players[0].cities={left};
+        g->players[1].cities={right};
+        Territory t;
+        t.enable(w,g->players,1);
+        t.expand(w,g->players,1,[&](int p){ return 5+surplus*(p==left); });
+        int winner=surplus?0:1;
+        CHECK(t.owner(w,mid)==winner && t.foreign_disputes==1 && t.disputes==1);
+        CHECK(t.cities[winner].credit==surplus && t.cities[1-winner].credit==5);
+        CHECK(t.cities[1-winner].paid==0 && t.gains[2]==1);
+        CHECK(g->players[1-winner].borders[mid].owner==-1);
+        // A closed border must not consume credit.
+        t.expand(w,g->players,2,[](int){return 5;});
+        CHECK(t.gains[2]==1 && t.cities[1-winner].credit==10);
+    }
+}
+
+void border_capture() {
+    auto g=std::make_unique<Game>(700);
+    g->enable_borders(3);
+    auto& t=g->conflict.territory;
+    auto& a=g->players[0];
+    auto& b=g->players[1];
+    for(int i=1;i<=4;++i)
+        t.expand(g->world,g->players,i,[](int){return 20;});
+    int center=a.home, distant=a.owned.back();
+    CHECK(a.borders[distant].ring==2);
+    int count=int(a.owned.size());
+    int other=tile(0,10);
+    g->world.tiles[other]={Plain,Town,0};
+    a.cities.push_back(other);
+    t.found(g->world,a,other);
+    int keep=a.owned.back();
+    a.resorts.set(distant);
+    a.improved.set(a.owned[1]).set(keep);
+    a.improvements=2;
+    a.builder=a.owned[2];
+    a.work_left=2;
+    a.building_resort=true;
+    g->conflict.transfer(g->world,center,a,b,7);
+    CHECK(t.captures==1 && t.transferred==count && t.owner(g->world,distant)==1);
+    CHECK(t.owner(g->world,keep)==0 && a.improvements==1 && a.improved[keep]);
+    CHECK(!a.resorts.any() && !b.resorts.any() && !a.building_resort && !a.work_left && a.builder==-1);
+    CHECK(a.borders[distant].ring==-1 && a.borders[distant].owner==1);
+    CHECK(b.borders[distant].ring==2 && t.cities[0].paid==4);
+    g->conflict.transfer(g->world,other,a,b,8);
+    CHECK(a.owned.empty() && a.eliminated && !a.improved.any());
+}
+
+void border_fog() {
+    auto game=std::make_unique<Game>(46);
+    game->enable_borders(3);
+    auto& v=game->players[0];
+    auto& t=game->conflict.territory;
+    int p=game->players[1].owned.back();
+    v.scout=p;
+    game->observe(v);
+    CHECK(v.visible[p] && v.borders[p].owner==1 && v.borders[p].ring==-1);
+    v.scout=v.home;
+    game->observe(v);
+    CHECK(!v.visible[p]);
+    auto old=v;
+    game->conflict.transfer(game->world,game->players[1].home,game->players[1],game->players[2],1);
+    game->world.tiles[p].land=Ridge;
+    game->observe(v);
+    CHECK(t.owner(game->world,p)==2 && v==old);
+    CHECK(decide(v,Policy::Adaptive)==decide(old,Policy::Adaptive));
+    CHECK(choose_resort(v,{})==choose_resort(old,{}));
+    v.scout=p;
+    game->observe(v);
+    CHECK(v.visible[p] && v.borders[p].owner==2 && v.memory[p].land==Ridge);
+}
+
+void border_settlement() {
+    auto base=std::make_unique<Game>(31);
+    auto& g=*base;
+    // Two cities approach the same patch from opposite sides. The settler
+    // already explored it and left before the other border advanced.
+    int a=tile(10,20), b=a+8, patch=a+5;
+    for(auto& v:g.players) v=Player{};
+    g.world.tiles.fill({Plain});
+    for(int i=0;i<majors;++i) {
+        auto& v=g.players[i];
+        v.id=i;
+        int c=i>=2?tile(40+i*5,10):(i?b:a);
+        g.world.tiles[c]={Plain,Capital,i};
+        v.cities={c};
+        v.home=v.scout=c;
+    }
+    g.enable_borders(3);
+    auto& v=g.players[0];
+    v.scout=patch;
+    g.observe(v);
+    v.scout=a;
+    g.observe(v);
+    CHECK(!v.visible[patch] && v.known[patch] && site_score(v,patch)>0);
+    auto claimed=std::make_unique<Game>(g);
+    auto& rival=claimed->players[1];
+    auto& t=claimed->conflict.territory;
+    t.claim(t.cities[1],rival,patch+1);
+    t.claim(t.cities[1],rival,patch);
+    auto& other=claimed->players[0];
+    claimed->observe(other);
+    CHECK(v==other && site_score(v,patch)==site_score(other,patch));
+    v.settler.pos=other.settler.pos=patch;
+    g.advance_settler(v);
+    claimed->advance_settler(other);
+    CHECK(v.cities.back()==patch && g.conflict.territory.parent[patch]==patch);
+    CHECK(other.failed_sites==1 && t.owner(claimed->world,patch)==1);
+    CHECK(other.unclaimed(patch)); // collision does not reveal the hidden owner
+}
+
+void border_sites() {
+    auto g=std::make_unique<Game>(95);
+    g->coast_mode=CoastMode::BuiltAppeal;
+    auto& v=g->players[0];
+    v=Player{};
+    int center=tile(10,10), p=center+3;
+    v.cities={center};
+    v.known.set(p);
+    v.memory[p]={Plain};
+    for(int q:geometry.adjacent[p]) v.known.set(q);
+    v.borders.resize(cells);
+    v.knowledge=resort_science;
+    v.supply=builder_cost;
+    v.resort_radius=3;
+    CHECK(!vacant_beach(v,p) && choose_resort(v,{})==-1);
+    Territory::publish(v,center,p);
+    v.resort_radius=2;
+    CHECK(!vacant_beach(v,p) && choose_resort(v,{})==-1);
+    g->advance_builder(v,p,true);
+    CHECK(v.builder==-1 && v.supply==builder_cost);
+    BorderLog alt;
+    auto before=v;
+    alt.before(*g);
+    CHECK(v==before && !alt.ready[0][1] && alt.ready[0][2]==1);
+    v.resort_radius=3;
+    CHECK(vacant_beach(v,p) && choose_resort(v,{})==p);
+    g->advance_builder(v,p); // ordinary improvements still require one ring
+    CHECK(v.builder==-1);
+    g->advance_builder(v,p,true);
+    CHECK(v.builder==p && v.supply==0);
+    g->advance_builder(v,-1);
+    g->advance_builder(v,-1);
+    CHECK(v.resorts[p]);
+}
+
+void border_invariants() {
+    for(int mode=0;mode<=3;++mode) {
+        auto g=std::make_unique<Game>(1234);
+        g->enable_borders(mode);
+        auto& t=g->conflict.territory;
+        for(int k=1;k<=100;++k)
+            t.expand(g->world,g->players,k,[](int){return 2000;});
+        for(auto& v:g->players) {
+            g->observe(v);
+            for(int p:v.owned) {
+                CHECK(v.known[p] && v.visible[p] && t.owner(g->world,p)==v.id);
+                CHECK(distance(t.parent[p],p)<=(mode?5:1));
+            }
+        }
+        CHECK((t.gains[5]>0)==bool(mode));
+    }
 }
 
 void resort_clock_events() {
@@ -2322,6 +2521,13 @@ int main() {
     tourism_links();
     tourism_onset();
     reach_visibility();
+    border_growth();
+    border_race();
+    border_capture();
+    border_fog();
+    border_settlement();
+    border_sites();
+    border_invariants();
     resort_clock_events();
     resort_clock_passive();
     resort_sites();
@@ -2346,5 +2552,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"80 suites passed: resort clock events, resort clock passive, resort sites, resort builder, tourism scales, seat visibility, seat access, writer roster, writer pool, writer slots, source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"87 suites passed: border growth, disputes, conquest, fog, settlement, resort ranges, ownership, resort clock events, resort clock passive, resort sites, resort builder, tourism scales, seat visibility, seat access, writer roster, writer pool, writer slots, source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

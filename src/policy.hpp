@@ -49,6 +49,21 @@ struct Player {
     int raids=0, losses=0, breaches=0, cleared=0, second_city=0;
     Order order=Unaffiliated;
     std::vector<int> cities;
+    // Foreign ownership is last seen. Only our own holdings have a distance.
+    struct Border {
+        int8_t owner=-1, ring=-1;
+        bool operator==(const Border&) const = default;
+    };
+    std::vector<Border> borders;
+    std::vector<int> owned;
+    int resort_radius=1;
+    bool unclaimed(int p) const { return borders.empty() || borders[p].owner<0; }
+    bool local(int p) const { return borders.empty() || borders[p].ring==1; }
+    void lose_plot(int p) {
+        resorts.reset(p);
+        if(improved[p]) { improved.reset(p); --improvements; }
+        if(builder==p) { builder=-1; work_left=0; building_resort=false; }
+    }
     // Own recent conquests only. Empty when the garrison policy is disabled.
     std::vector<int> occupied_until;
     std::bitset<cells> known, visible, blocked;
@@ -74,7 +89,7 @@ inline int nearest(const std::vector<int>& towns,int p) {
 
 inline int site_score(const Player& v,int p) {
     const auto& t=v.memory[p];
-    if(!v.known[p] || t.land==Sea || t.feature!=Empty || v.blocked[p]) return -1;
+    if(!v.known[p] || t.land==Sea || t.feature!=Empty || v.blocked[p] || !v.unclaimed(p)) return -1;
     int d=nearest(v.cities,p);
     if(d<4 || d>7) return -1;
     int value=10-d+(t.land==Grove?3:t.land==Plain?2:1);
@@ -126,7 +141,7 @@ inline Action decide(const Player& v, Policy style, Intervention change=Interven
               v.supply>=builder_cost && (v.cities.size()>1 || style!=Policy::Expansion)) {
         for(int c:v.cities) {
             for(int q:geometry.adjacent[c]) {
-                if(q>=0 && v.known[q] && v.memory[q].land!=Sea &&
+                if(q>=0 && v.local(q) && v.known[q] && v.memory[q].land!=Sea &&
                    v.memory[q].feature==Empty && !v.improved[q] && !v.resorts[q]) {
                     a.work=q;
                     return a;

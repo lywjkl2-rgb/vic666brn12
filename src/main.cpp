@@ -1,5 +1,5 @@
 #include "gap.hpp"
-#include "resort_clock.hpp"
+#include "border_log.hpp"
 #include "study.hpp"
 #include "joint.hpp"
 #include "declare.hpp"
@@ -156,7 +156,9 @@ int main(int argc,char** argv) try {
     int decision_turn=choice_turn;
     Intervention intervention=Intervention::Route;
     int scales=mode.starts_with("scale-")?number(mode.substr(6),0,3):-1;
-    bool clocked=mode=="resort-clock";
+    bool border_view=mode=="border-view";
+    int border=border_view?3:mode.starts_with("border-")?number(mode.substr(7),0,3):-1;
+    bool clocked=mode=="resort-clock" || border>=0;
     int coast=clocked?int(CoastMode::BuiltAppeal):mode.starts_with("resort-")?number(mode.substr(7),1,4):0;
     bool gap=mode=="gap" || scales>=0 || coast;
     int parity=gap?3:mode.starts_with("parity-")?number(mode.substr(7),0,3):-1;
@@ -243,6 +245,7 @@ int main(int argc,char** argv) try {
     if(!campaign && argc!=9 && argc!=10) throw std::invalid_argument(
         "usage: frontier FIRST_SEED GAMES ROUNDS THREADS SOCIETIES POLICY TRACE RIVAL_BONUS [WAR]");
     int seed=number(argv[1],0,2000000000), count=number(argv[2],1,1000000);
+    if(border_view && count!=1) throw std::invalid_argument("border-view requires one map");
     if(voyage_view && count!=1) throw std::invalid_argument("voyage-view requires one map");
     int maps=count;
     std::vector<Strategy> plans;
@@ -320,6 +323,12 @@ int main(int argc,char** argv) try {
                     TourismLog ledger;
                     GapLog gaps;
                     ResortClock clock;
+                    BorderLog plots;
+                    if(border>=0) match->game.enable_borders(border);
+                    if(border_view) {
+                        out<<'[';
+                        BorderLog::frame(out,match->game.players[0]);
+                    }
                     match->game.coast_mode=CoastMode(coast);
                     match->game.navigation.enabled=sailing;
                     if(scales>=0) {
@@ -378,6 +387,7 @@ int main(int argc,char** argv) try {
                         if(expansion || opportunity || joint) trial.before(match->game,window,event.rules);
                         if(choice && match->game.round==decision_turn)
                             decision.apply(*match,policies[policies.size()==1?0:i],decision_turn,intervention);
+                        if(border>=0) plots.before(match->game);
                         if(clocked) clock.before(match->game);
                         result=match->step(rounds,(field || search || recruit)?&log:nullptr,policy_hook,
                                            hook);
@@ -389,6 +399,10 @@ int main(int argc,char** argv) try {
                         }
                         if(voyage) journey.sample(*match);
                         if(clocked) clock.after(*match);
+                        if(border_view && (match->game.round%25==0 || result.reason!=Finish::Running)) {
+                            out<<',';
+                            BorderLog::frame(out,match->game.players[0]);
+                        }
                         if(gap) gaps.sample(match->tourism,match->game.round);
                         if(audit_tourism) ledger.sample(match->tourism,match->game.round);
                         if(voyage_view) {
@@ -398,7 +412,7 @@ int main(int argc,char** argv) try {
                         if(culture_log) culture.sample(*match);
                         if(study) audit.sample(match->game);
                     } while(result.reason==Finish::Running && match->game.round!=view_turn);
-                    if(voyage_view) {
+                    if(voyage_view || border_view) {
                         out<<']';
                         rows[i]=out.str();
                         continue;
@@ -451,6 +465,7 @@ int main(int argc,char** argv) try {
                         out<<','<<player.resort_starts<<','<<player.resort_completions
                            <<','<<match->tourism.site_turns[player.id];
                     if(clocked) clock.write(out);
+                    if(border>=0) plots.write(out,match->game);
                     if(pool_mode) out<<','<<match->tourism.writers.second;
                     if(first) {
                         out<<','<<selection.action;
@@ -485,7 +500,7 @@ int main(int argc,char** argv) try {
         for(int j=0;j<std::min(threads,count);j++) pool.emplace_back(worker);
     }
     if(error) std::rethrow_exception(error);
-    if(view_turn || voyage_view) {
+    if(view_turn || voyage_view || border_view) {
         std::cout<<rows.front();
         return 0;
     }
@@ -536,6 +551,7 @@ int main(int argc,char** argv) try {
     if(coast) for(int j=0;j<majors;++j)
         std::cout<<",starts"<<j<<",built"<<j<<",active"<<j;
     if(clocked) ResortClock::header(std::cout);
+    if(border>=0) BorderLog::header(std::cout);
     if(pool_mode) std::cout<<",writer_second";
     if(first) {
         std::cout<<",first_action";

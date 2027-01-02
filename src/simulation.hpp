@@ -54,6 +54,11 @@ struct Game {
         }
     }
 
+    void enable_borders(int mode) {
+        conflict.territory.enable(world,players,mode);
+        for(auto& v:players) observe(v);
+    }
+
     void invite(Player& v, Order o) const {
         if(societies && v.order==Unaffiliated) v.invitations|=1<<o;
     }
@@ -62,29 +67,34 @@ struct Game {
         v.visible.reset();
         v.rivals.clear();
         if(v.eliminated) return;
-        auto reveal=[&](int center){
-            for(int p:geometry.sight[center]) {
-                if(v.visible[p] || !sightline(world,center,p)) continue;
-                v.visible.set(p);
-                const Tile& tile=world.tiles[p];
-                if(tile.feature!=v.memory[p].feature &&
-                   (tile.feature==Town || tile.feature==Capital || tile.feature==League))
-                    for(int q:geometry.sight[p]) v.blocked.set(q);
-                v.memory[p]=tile;
-                if(v.known[p]) continue;
-                v.known.set(p);
-                v.discovered.push_back(p);
-                if(v.memory[p].feature==League) {
-                    v.contacts++;
-                    invite(v,Trade);
-                }
-                if(v.memory[p].feature==Spring) invite(v,Inquiry);
+        const auto& territory=conflict.territory;
+        auto see=[&](int p) {
+            if(territory.active()) v.borders[p].owner=int8_t(territory.owner(world,p));
+            v.visible.set(p);
+            const Tile& tile=world.tiles[p];
+            if(tile.feature!=v.memory[p].feature &&
+               (tile.feature==Town || tile.feature==Capital || tile.feature==League))
+                for(int q:geometry.sight[p]) v.blocked.set(q);
+            v.memory[p]=tile;
+            if(v.known[p]) return;
+            v.known.set(p);
+            v.discovered.push_back(p);
+            if(v.memory[p].feature==League) {
+                v.contacts++;
+                invite(v,Trade);
             }
+            if(v.memory[p].feature==Spring) invite(v,Inquiry);
+        };
+        auto reveal=[&](int center){
+            for(int p:geometry.sight[center])
+                if(!v.visible[p] && sightline(world,center,p)) see(p);
         };
         reveal(v.scout);
         for(int c:v.cities) reveal(c);
         if(v.settler.pos>=0) reveal(v.settler.pos);
         for(auto& u:v.troops) if(u.hp) reveal(u.pos);
+        // An owned plot reveals itself, never an extra ring of neighbours.
+        for(int p:v.owned) if(!v.visible[p]) see(p);
         for(const auto& rival:players) if(rival.id!=v.id) {
             for(auto& u:rival.troops)
                 if(u.hp && v.visible[u.pos]) v.rivals.push_back({u.pos,rival.id,u.hp});
@@ -100,7 +110,7 @@ struct Game {
     }
 
     bool clear_site(int p) const {
-        if(world.tiles[p].land==Sea || world.tiles[p].feature!=Empty) return false;
+        if(!conflict.territory.free(p) || world.tiles[p].land==Sea || world.tiles[p].feature!=Empty) return false;
         for(int q:geometry.sight[p]) {
             Feature f=world.tiles[q].feature;
             if(f==Town || f==Capital || f==League) return false;
@@ -126,6 +136,7 @@ struct Game {
             world.tiles[p].feature=Town;
             world.tiles[p].owner=v.id;
             v.cities.push_back(p);
+            if(conflict.territory.active()) conflict.territory.found(world,v,p);
             if(v.cities.size()==2 && !v.second_city) v.second_city=round;
             v.population++;
         } else {
@@ -143,6 +154,8 @@ struct Game {
                     if(vacant_beach(v,v.builder)) {
                         v.resorts.set(v.builder);
                         ++v.resort_completions;
+                        if(conflict.territory.active())
+                            ++conflict.territory.completed[v.id][v.borders[v.builder].ring-1];
                     }
                     v.building_resort=false;
                 } else {
@@ -152,7 +165,8 @@ struct Game {
                 v.builder=-1;
             }
         } else if(work>=0 && work<cells && v.supply>=builder_cost &&
-                  v.known[work] && !v.improved[work] && !v.resorts[work] && nearest(v.cities,work)==1 &&
+                  v.known[work] && !v.improved[work] && !v.resorts[work] &&
+                  (resort || (v.local(work) && nearest(v.cities,work)==1)) &&
                   v.memory[work].feature==Empty && v.memory[work].land!=Sea) {
             if(resort) {
                 if(!builds_resorts(coast_mode) || v.knowledge<resort_science || !vacant_beach(v,work)) return;
@@ -181,7 +195,7 @@ struct Game {
         } else if(a.site>=0 && a.site<cells && v.known[a.site] &&
                   v.settler.pos<0 && v.supply>=settlement_cost && v.cities.size()<max_cities) {
             int d=nearest(v.cities,a.site);
-            if(d>=4 && d<=7 && v.memory[a.site].feature==Empty) {
+            if(d>=4 && d<=7 && v.unclaimed(a.site) && v.memory[a.site].feature==Empty) {
                 v.settler=dispatch(v,a.site);
                 if(v.settler.pos>=0) v.supply-=settlement_cost;
                 else v.blocked.set(a.site);
@@ -375,6 +389,9 @@ struct Game {
             }
         }
         advance_patrols();
+        conflict.territory.expand(world,players,round,[&](int c) {
+            return conflict.industry.empty()?1:local_culture(conflict.industry[c]);
+        });
         for(auto& v:players) {
             if(!v.eliminated) grow(v,log);
             if(log && v.id==0 && !log->first_four && v.cities.size()>=4) log->first_four=round;

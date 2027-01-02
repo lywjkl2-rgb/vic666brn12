@@ -17,29 +17,24 @@ struct ResortClock {
             if(v.eliminated || r.ready || (r.land && v.knowledge<resort_science)) continue;
             // A site alone can exist long before research. Recheck after
             // unlock: it might be occupied by a regular improvement by then.
-            bool found=false;
-            for(int c:v.cities) {
-                for(int p:geometry.adjacent[c]) {
-                    if(p<0 || !v.known[p] || v.memory[p].land==Sea) continue;
-                    if(v.knowledge>=resort_science) {
-                        if(!r.shore) {
-                            const auto& ring=geometry.adjacent[p];
-                            if(std::any_of(ring.begin(),ring.end(),[&](int q) {
-                                return q>=0 && v.known[q] && v.memory[q].land==Sea;
-                            })) r.shore=game.round+1;
-                        }
-                        const auto site=beach(v,p);
-                        if(site.coastal && !r.flat) r.flat=game.round+1;
-                        if(site.eligible() && !r.appeal) r.appeal=game.round+1;
-                        if(!site.eligible() || v.improved[p] || v.resorts[p]) continue;
-                    } else if(!vacant_beach(v,p)) continue;
-                    found=true;
-                    if(!r.land) r.land=game.round+1;
-                    if(v.knowledge>=resort_science) r.ready=game.round+1;
-                    break;
-                }
-                if(found) break;
-            }
+            resort_sites(v,v.resort_radius,[&](int p) {
+                if(!v.known[p] || v.memory[p].land==Sea) return false;
+                if(v.knowledge>=resort_science) {
+                    if(!r.shore) {
+                        const auto& ring=geometry.adjacent[p];
+                        if(std::any_of(ring.begin(),ring.end(),[&](int q) {
+                            return q>=0 && v.known[q] && v.memory[q].land==Sea;
+                        })) r.shore=game.round+1;
+                    }
+                    const auto site=beach(v,p);
+                    if(site.coastal && !r.flat) r.flat=game.round+1;
+                    if(site.eligible() && !r.appeal) r.appeal=game.round+1;
+                    if(!site.eligible() || v.improved[p] || v.resorts[p]) return false;
+                } else if(!vacant_beach(v,p)) return false;
+                if(!r.land) r.land=game.round+1;
+                if(v.knowledge>=resort_science) r.ready=game.round+1;
+                return true;
+            });
         }
     }
 

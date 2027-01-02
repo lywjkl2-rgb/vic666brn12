@@ -33,9 +33,24 @@ inline Beach beach(const Player& v,int p) {
     return site;
 }
 
+// Keep the same order for adjacent plots. Additional plots are ordered by
+// acquisition, and distance is measured from the owning city.
+template<class Visit>
+inline bool resort_sites(const Player& v,int radius,Visit visit) {
+    for(int c:v.cities) for(int p:geometry.adjacent[c])
+        if(p>=0 && v.local(p) && visit(p)) return true;
+    if(radius>1) for(int p:v.owned) {
+        int d=v.borders[p].ring;
+        if(d>=2 && d<=radius && visit(p)) return true;
+    }
+    return false;
+}
+
 inline bool vacant_beach(const Player& v,int p) {
     return p>=0 && p<cells && !v.improved[p] && !v.resorts[p] &&
-           nearest(v.cities,p)==1 && beach(v,p).eligible();
+           (v.borders.empty()?nearest(v.cities,p)==1:
+            (v.borders[p].ring>=1 && v.borders[p].ring<=v.resort_radius)) &&
+           beach(v,p).eligible();
 }
 
 // Only use an idle builder and leave pending civilian orders alone.
@@ -43,14 +58,15 @@ inline int choose_resort(const Player& v,const Action& order) {
     if(v.eliminated || v.knowledge<resort_science || v.builder>=0 ||
        v.supply<builder_cost || order.work>=0 || order.recruit || order.site>=0) return -1;
     int best=resort_min-1, choice=-1;
-    for(int city:v.cities) for(int p:geometry.adjacent[city]) {
-        if(p<0 || v.improved[p] || v.resorts[p]) continue;
+    resort_sites(v,v.resort_radius,[&](int p) {
+        if(v.improved[p] || v.resorts[p]) return false;
         const auto site=beach(v,p);
         if(site.coastal && site.appeal>best) {
             best=site.appeal;
             choice=p;
         }
-    }
+        return false;
+    });
     return choice;
 }
 } // namespace lab

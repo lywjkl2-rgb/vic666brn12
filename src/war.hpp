@@ -1,5 +1,6 @@
 #pragma once
 #include "field_log.hpp"
+#include "territory.hpp"
 
 namespace lab {
 constexpr int muster_cost=32;
@@ -93,7 +94,10 @@ struct City {
     bool operator==(const City&) const = default;
 };
 
+inline int local_culture(const City& c) { return 1+4*c.theatre; }
+
 struct Conflict {
+    Territory territory;
     std::vector<City> industry; // Allocated only for long campaigns.
     std::array<int,cells> damage{};
     std::array<int,cells> last_hit{};
@@ -146,15 +150,8 @@ struct Conflict {
         // A transfer is public to both participants even if the defender
         // loses its only source of vision there.
         from.memory[p]=to.memory[p]=w.tiles[p];
-        for(int q:geometry.adjacent[p]) {
-            if(q<0) continue;
-            from.resorts.reset(q);
-            if(from.improved[q]) {
-                from.improved.reset(q);
-                from.improvements--;
-            }
-            if(from.builder==q) { from.builder=-1; from.work_left=0; from.building_resort=false; }
-        }
+        if(territory.active()) territory.transfer(p,from,to);
+        else for(int q:geometry.adjacent[p]) if(q>=0) from.lose_plot(q);
         if(from.cities.empty()) {
             from.eliminated=turn;
             from.scout=-1;
