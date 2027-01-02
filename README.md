@@ -4,6 +4,14 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 39 · 해변 리조트와 매력도
+
+건설자가 해안 평지에서 매력도 4 이상인 땅을 골라 해변 리조트를 짓습니다. 같은 지도 256개에서 다섯 조건을 비교했습니다. 기존 방식보다 판당 누적 해안 관광이 24.38% 줄었고 승자는 같았습니다. 보고서에서 육각형 칸을 눌러 입지 조건을 바꿔 볼 수 있습니다.
+
+![주변 숲 두 칸과 해안 두 칸으로 매력도 4가 되는 모의 입지](research/step-39-site.png)
+
+[Step 39 연구일지](research/step-39.md) · [입지 실험과 보고서](research/step-39.html) · [집계](research/step-39.json) · [직접 실행](#직접-실행)
+
 ## Step 38 · 설치본의 관광 수치와 실전 관측
 
 설치본에서 추출한 14개 수치가 공개 자료와 일치했습니다. 온라인 속도에서 관광객 한 명에 필요한 누적량은 실제 턴 기록으로 확인해야 합니다. 아래 표는 누적량 0에서 시작할 때의 계산 예시입니다. 오프라인 보고서에서 두 턴 사이의 변화를 직접 비교할 수 있습니다.
@@ -352,22 +360,22 @@ AI는 첫 기회에 한 번 선택합니다. 훈련 지도 세 묶음에서 배�
 
 Step 38 보고서는 [HTML 파일](research/step-38.html)을 내려받아 브라우저에서 열면 됩니다. Python 3.10 이상으로 `python3 tools/visitor_audit.py` 또는 Windows에서 `py -3 tools/visitor_audit.py`를 실행해도 됩니다. 저장된 검산 결과를 사용하며 `out/visitors/report.html`을 생성합니다.
 
-### 시뮬레이터와 Step 37 실험
+### 시뮬레이터와 Step 39 실험
 
 Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make scales
+make resorts
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/scales.py
+py -3 tools/resorts.py
 ```
 
 Step 35의 노트북용 5,376판을 실행하려면 빌드 후 `py -3 tools/generations.py --laptop --threads 1`을 사용합니다. 결과는 `out/generations-laptop/report.html`에 저장됩니다.
 
-기본 실행은 CPU 1스레드로 총 256판을 진행합니다. 결과는 `out/scales/report.html`에 저장됩니다. [Step 37 연구일지](research/step-37.md)와 [완성된 보고서](research/step-37.html)를 참고하세요. 이전 실험은 Step 36부터 순서대로 `make gap`, `make generations`, `make evolve`, `make league`, `make parity`, `make roster`, `make writers`, `make sources`, `make trade`, `make voyage`, `make reach`, `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드로 총 320판을 진행합니다. 결과는 `out/resorts/report.html`에 저장됩니다. [Step 39 연구일지](research/step-39.md)와 [완성된 보고서](research/step-39.html)를 참고하세요. 이전 실험은 Step 37부터 순서대로 `make scales`, `make gap`, `make generations`, `make evolve`, `make league`, `make parity`, `make roster`, `make writers`, `make sources`, `make trade`, `make voyage`, `make reach`, `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.

@@ -24,7 +24,7 @@ inline void collect(City& c, int knowledge, Attractions& a,bool compete=false) {
 }
 
 inline int coastal_tourism(const Player& v) {
-    if(v.knowledge<3200) return 0;
+    if(v.knowledge<resort_science) return 0;
     int sum=0;
     for(int p:v.discovered) {
         if(!v.improved[p] || v.memory[p].land!=Plain || v.memory[p].feature!=Empty) continue;
@@ -34,6 +34,22 @@ inline int coastal_tourism(const Player& v) {
                 break;
             }
         }
+    }
+    return sum;
+}
+
+// Automatic arms use the legacy facilities. Paid arms keep a completed
+// resort even if appeal later drops below its construction threshold.
+inline int resort_tourism(const Player& v,CoastMode mode,int& site_turns) {
+    if(v.knowledge<resort_science) return 0;
+    const bool paid=builds_resorts(mode);
+    int sum=0;
+    for(int p:v.discovered) {
+        if(!(paid?v.resorts[p]:v.improved[p])) continue;
+        auto site=beach(v,p);
+        if(!site.coastal || (!paid && !site.eligible())) continue;
+        ++site_turns;
+        sum+=mode==CoastMode::Threshold || mode==CoastMode::BuiltFixed ? 4 : std::max(0,site.appeal);
     }
     return sum;
 }
@@ -54,7 +70,7 @@ struct Tourism {
         return seat ? other_trade[seat-1] : trade;
     }
     WriterRace writers;
-    Counts domestic{}, foreign{}, target{};
+    Counts domestic{}, foreign{}, target{}, site_turns{};
     std::bitset<majors> alive;
     std::array<int,8> hundred{};
 
@@ -109,7 +125,8 @@ struct Tourism {
             discover(v);
             auto& a=sources[i];
             for(int p:v.cities) collect(g.conflict.industry[p],v.knowledge,a,compete);
-            a.coast=coastal_tourism(v);
+            a.coast=g.coast_mode==CoastMode::Legacy ? coastal_tourism(v)
+                    : resort_tourism(v,g.coast_mode,site_turns[i]);
         }
         if(commerce!=TradeMode::Off && mode==TourismMode::Normal)
             for(int i=0;i<(all_trade?majors:1);++i)

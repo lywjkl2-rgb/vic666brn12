@@ -472,6 +472,89 @@ void reach_visibility() {
     CHECK(r->tourism.foreign[0]>t->tourism.foreign[0]);
 }
 
+void resort_sites() {
+    Player v;
+    const int p=tile(0,10);
+    const auto& ring=geometry.adjacent[p];
+    v.memory[p].land=Plain;
+    v.known.set(p);
+    for(int q:ring) {
+        v.known.set(q);
+        v.memory[q].land=Plain;
+    }
+    for(int i=0;i<4;i++) v.memory[ring[i]].land=Grove;
+    CHECK(!beach(v,p).eligible()); // inland forest
+    v.memory[ring[3]].land=Sea; // across the map seam
+    CHECK(beach(v,p).eligible() && beach(v,p).appeal==4);
+    v.known.reset(ring[0]);
+    CHECK(!beach(v,p).eligible());
+    auto other=v;
+    other.memory[ring[0]]={Sea,Camp};
+    CHECK(beach(v,p).appeal==beach(other,p).appeal);
+    v.known.set(ring[0]);
+    v.memory[ring[4]].land=Ridge;
+    v.improved.set(ring[4]);
+    CHECK(beach(v,p).appeal==3);
+    v.improved.reset(ring[4]);
+    v.memory[ring[4]].feature=Camp;
+    CHECK(beach(v,p).appeal==3);
+    v.memory[ring[4]]={Sea};
+    v.knowledge=resort_science;
+    v.improved.set(p);
+    v.discovered={p};
+    int count=0;
+    CHECK(resort_tourism(v,CoastMode::Threshold,count)==4);
+    CHECK(resort_tourism(v,CoastMode::Appeal,count)==5);
+    CHECK(resort_tourism(v,CoastMode::BuiltAppeal,count)==0 && count==2);
+    v.memory[p].land=Ridge;
+    CHECK(!beach(v,p).eligible());
+    v.memory[p]={Plain,Town};
+    CHECK(!beach(v,p).eligible());
+}
+
+void resort_builder() {
+    auto game=std::make_unique<Game>(100);
+    auto& g=*game;
+    g.coast_mode=CoastMode::BuiltAppeal;
+    auto& v=g.players[0];
+    v=Player{};
+    int city=tile(20,20), p=tile(21,20), better=tile(19,20);
+    v.scout=city;
+    v.cities={city};
+    v.discovered=geometry.sight[city];
+    for(int q:v.discovered) v.known.set(q); // default sea
+    v.memory[city]={Plain,Capital,0};
+    v.memory[p]=v.memory[better]={Plain};
+    v.memory[tile(22,20)]={Plain};
+    CHECK(beach(v,p).appeal==4 && beach(v,better).appeal==5);
+    v.supply=builder_cost;
+    v.knowledge=resort_science-1;
+    CHECK(choose_resort(v,{})==-1);
+    v.knowledge++;
+    CHECK(choose_resort(v,{})==better);
+    CHECK(choose_resort(v,Action{.work=p})==-1);
+    v.supply--;
+    CHECK(choose_resort(v,{})==-1);
+    v.supply++;
+    g.execute(v,{});
+    CHECK(v.supply==0 && v.builder==better && v.building_resort && v.resort_starts==1);
+    g.execute(v,{});
+    CHECK(!v.resorts.any());
+    g.execute(v,{});
+    CHECK(v.resorts[better] && !v.improved[better] && !v.improvements && v.resort_completions==1);
+    int count=0;
+    CHECK(resort_tourism(v,g.coast_mode,count)==5 && count==1);
+    v.supply=builder_cost;
+    g.advance_builder(v,better);
+    CHECK(v.builder==-1 && v.supply==builder_cost);
+    g.execute(v,{});
+    CHECK(v.builder==p);
+    v.cities.push_back(tile(40,40));
+    g.conflict.transfer(g.world,city,v,g.players[1],1);
+    CHECK(!v.resorts.any() && v.builder==-1 && !v.building_resort);
+    CHECK(v.resort_starts==2 && v.resort_completions==1);
+}
+
 void tourism_scales() {
     for(int k=0;k<4;++k) {
         Tourism t;
@@ -2170,6 +2253,8 @@ int main() {
     tourism_links();
     tourism_onset();
     reach_visibility();
+    resort_sites();
+    resort_builder();
     tourism_scales();
     tourist_race();
     tourist_visibility();
@@ -2190,5 +2275,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"76 suites passed: tourism scales, seat visibility, seat access, writer roster, writer pool, writer slots, source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"78 suites passed: resort sites, resort builder, tourism scales, seat visibility, seat access, writer roster, writer pool, writer slots, source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }

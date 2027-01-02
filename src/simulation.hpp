@@ -2,6 +2,7 @@
 #include "tactics.hpp"
 #include "strategy.hpp"
 #include "navigation.hpp"
+#include "resort.hpp"
 
 namespace lab {
 // The optional policy sees only its own observation and the supply remaining
@@ -28,6 +29,7 @@ struct Game {
     std::array<Player,majors> players{};
     std::array<Patrol,camps> patrols{};
     Conflict conflict;
+    CoastMode coast_mode=CoastMode::Legacy;
     bool societies, warfare;
     int rival_bonus;
     std::array<std::optional<Strategy>,majors> strategies{};
@@ -134,16 +136,29 @@ struct Game {
         trip={};
     }
 
-    void advance_builder(Player& v,int work) {
+    void advance_builder(Player& v,int work,bool resort=false) {
         if(v.builder>=0) {
             if(--v.work_left==0) {
-                v.improved.set(v.builder);
-                v.improvements++;
+                if(v.building_resort) {
+                    if(vacant_beach(v,v.builder)) {
+                        v.resorts.set(v.builder);
+                        ++v.resort_completions;
+                    }
+                    v.building_resort=false;
+                } else {
+                    v.improved.set(v.builder);
+                    v.improvements++;
+                }
                 v.builder=-1;
             }
         } else if(work>=0 && work<cells && v.supply>=builder_cost &&
-                  v.known[work] && !v.improved[work] && nearest(v.cities,work)==1 &&
+                  v.known[work] && !v.improved[work] && !v.resorts[work] && nearest(v.cities,work)==1 &&
                   v.memory[work].feature==Empty && v.memory[work].land!=Sea) {
+            if(resort) {
+                if(!builds_resorts(coast_mode) || v.knowledge<resort_science || !vacant_beach(v,work)) return;
+                v.building_resort=true;
+                ++v.resort_starts;
+            }
             v.supply-=builder_cost;
             v.builder=work;
             v.work_left=1+travel_time(v.memory[work].land);
@@ -157,8 +172,9 @@ struct Game {
             v.joined_turn=round;
             v.invitations=0;
         }
+        int site=builds_resorts(coast_mode)?choose_resort(v,a):-1;
         advance_settler(v);
-        advance_builder(v,a.work);
+        advance_builder(v,site>=0?site:a.work,site>=0);
         if(a.recruit && v.supply>=guard_cost) {
             v.supply-=guard_cost;
             v.guards++;

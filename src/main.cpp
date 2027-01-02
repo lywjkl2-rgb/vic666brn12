@@ -155,7 +155,8 @@ int main(int argc,char** argv) try {
     int decision_turn=choice_turn;
     Intervention intervention=Intervention::Route;
     int scales=mode.starts_with("scale-")?number(mode.substr(6),0,3):-1;
-    bool gap=mode=="gap" || scales>=0;
+    int coast=mode.starts_with("resort-")?number(mode.substr(7),1,4):0;
+    bool gap=mode=="gap" || scales>=0 || coast;
     int parity=gap?3:mode.starts_with("parity-")?number(mode.substr(7),0,3):-1;
     bool arena=parity>=0 || joint || opportunity || expansion || choice || (argc>1 && std::string_view(argv[1])=="arena");
     bool campaign=arena || search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
@@ -316,6 +317,7 @@ int main(int argc,char** argv) try {
                     VoyageLog journey;
                     TourismLog ledger;
                     GapLog gaps;
+                    match->game.coast_mode=CoastMode(coast);
                     match->game.navigation.enabled=sailing;
                     if(scales>=0) {
                         match->tourism.unscaled_home=scales&1;
@@ -440,6 +442,9 @@ int main(int argc,char** argv) try {
                            <<','<<match->tourism.merchant(j).first<<','<<g.players[j].known.count();
                     }
                     if(gap) gaps.write(out,match->tourism);
+                    if(coast) for(const auto& player:match->game.players)
+                        out<<','<<player.resort_starts<<','<<player.resort_completions
+                           <<','<<match->tourism.site_turns[player.id];
                     if(pool_mode) out<<','<<match->tourism.writers.second;
                     if(first) {
                         out<<','<<selection.action;
@@ -522,6 +527,8 @@ int main(int argc,char** argv) try {
     if(parity>=0) for(int j=0;j<majors;++j)
         for(auto key:{"spawn","embark","route","known"}) std::cout<<','<<key<<j;
     if(gap) GapLog::header(std::cout);
+    if(coast) for(int j=0;j<majors;++j)
+        std::cout<<",starts"<<j<<",built"<<j<<",active"<<j;
     if(pool_mode) std::cout<<",writer_second";
     if(first) {
         std::cout<<",first_action";

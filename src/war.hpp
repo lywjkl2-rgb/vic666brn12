@@ -148,11 +148,12 @@ struct Conflict {
         from.memory[p]=to.memory[p]=w.tiles[p];
         for(int q:geometry.adjacent[p]) {
             if(q<0) continue;
+            from.resorts.reset(q);
             if(from.improved[q]) {
                 from.improved.reset(q);
                 from.improvements--;
             }
-            if(from.builder==q) { from.builder=-1; from.work_left=0; }
+            if(from.builder==q) { from.builder=-1; from.work_left=0; from.building_resort=false; }
         }
         if(from.cities.empty()) {
             from.eliminated=turn;
@@ -161,6 +162,8 @@ struct Conflict {
             from.troops={};
             from.guards=from.food=from.supply=from.improvements=0;
             from.improved.reset();
+            from.resorts.reset();
+            from.building_resort=false;
             from.builder=-1;
             from.work_left=0;
             from.visible.reset();

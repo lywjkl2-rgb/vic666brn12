@@ -40,7 +40,9 @@ struct Player {
     int interceptions=0, failed_sites=0, first_warning=0, first_raid=0, joined_turn=0;
     int bonus_credit=0;
     std::vector<int> threats;
-    std::bitset<cells> improved;
+    std::bitset<cells> improved, resorts;
+    bool building_resort=false;
+    int resort_starts=0, resort_completions=0;
     int id=0, scout=0, heading=0, round=0;
     int population=1, food=0, supply=0, guards=1, knowledge=0;
     int contacts=0, invitations=0, warnings=0;
@@ -125,7 +127,7 @@ inline Action decide(const Player& v, Policy style, Intervention change=Interven
         for(int c:v.cities) {
             for(int q:geometry.adjacent[c]) {
                 if(q>=0 && v.known[q] && v.memory[q].land!=Sea &&
-                   v.memory[q].feature==Empty && !v.improved[q]) {
+                   v.memory[q].feature==Empty && !v.improved[q] && !v.resorts[q]) {
                     a.work=q;
                     return a;
                 }

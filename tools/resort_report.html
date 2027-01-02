@@ -1,0 +1,101 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step 39 · 해변 리조트와 매력도</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8f0ef;color:#153245;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:900px;margin:auto;padding:14px}header,section{background:#fff;padding:clamp(14px,3.4vw,30px);border-radius:18px;margin:14px 0}
+header{background:#133d4f;color:#fff}header b{color:#95e3ca}b{color:#00735e}h1,h2{margin:7px 0 14px;line-height:1.3}
+p{margin:10px 0}small{display:block;color:#516574;margin-top:14px}strong{font-size:25px;color:#0a6556}
+.split{display:grid;grid-template-columns:43% auto;align-items:center;gap:20px}
+svg{max-height:295px;width:100%;font:bold 13px system-ui,sans-serif;fill:#193042}g[role]{cursor:pointer}
+g[role]:hover polygon,g[role]:focus polygon{stroke:#185275;stroke-width:3}
+button,select{font:inherit;color:inherit;background:#fff;padding:5px 10px;max-width:100%;border:1px solid #96afaf;border-radius:8px}
+button{cursor:pointer}select{background:#f4f8f8}.line{display:grid;grid-template-columns:210px auto 72px;align-items:center;gap:8px;margin:14px 0}
+.line div{background:#eef2f3;border-radius:6px}.line i{display:block;background:#457799;height:22px;border-radius:6px}.line:last-child i{background:#008570}
+.line span:last-child{text-align:right;font-weight:bold}.result{background:#edf7f4;padding:12px;border-radius:10px;margin:12px 0}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #dce8ea;text-align:right;padding:6px 3px}td:first-child,th:first-child{text-align:left}th{color:#455d70}tr:last-child td{font-weight:bold;color:#016550}
+@media(max-width:600px){main{padding:5px}body{font-size:14px}h1{font-size:24px}h2{font-size:19px}.split{display:block}svg{max-height:230px}.line{grid-template-columns:127px auto 48px;gap:4px;font-size:12px}.line i{height:16px}td,th{font-size:12px;padding:6px 1px}}
+</style>
+<main><header><b>FRONTIER LAB　/　STEP 39</b><h1>해변 리조트는 어디에 지을까?</h1>
+<div id="intro"></div></header>
+<section id="site"><b>01　/　건설 후보지</b><h2>해안 평지의 매력도 계산</h2>
+<div class="split"><svg viewBox="0 0 294 300" id="hex" aria-label="예시 지도. 도시를 제외한 주변 다섯 칸을 눌러 지형을 바꿀 수 있다."></svg>
+<div><div id="decision" aria-live="polite"></div>
+<p>주변 칸을 눌러 바꿔 보세요. 해안과 숲은 칸마다 +1, 광산과 야만인 전초기지는 −1, 미탐색과 평지는 0입니다.</p>
+<button id="reset">예시 복원</button></div></div>
+<small>모의 계산 예시 · 중심은 도시 옆의 빈 평지다. 과학 3,200을 달성하고 건설자가 쉴 때 보급 10으로 착공한다. 해안에 접하고 매력도가 4 이상이어야 한다. 설치본에서 확인한 매력도 계수는 100이다.</small></section>
+<section id="out"><b>02　/　같은 지도와 자리 배정</b><h2>한 판에서 나온 누적 해안 관광</h2>
+<div id="bars"></div><div class="result" id="primary"></div>
+<p>L·T·Y는 기존 시설을 이용한다. T와 Y는 매력도 4 이상만 인정한다. F·R은 건설자가 새로 완공한 해변 리조트만 센다.</p><small class="source"></small></section>
+<section id="diff"><b>03　/　조건별 차이</b><h2>입지 조건과 관광 산출 방식 분리하기</h2>
+<label>비교 선택　<select id="pair"><option value="LT">L → T　매력도 4 이상만</option><option value="TY">T → Y　기존 시설의 산출 변경</option><option value="FR" selected>F → R　리조트의 산출 변경</option><option value="YR">Y → R　대상·건설 과정 변경</option><option value="LR">L → R　전체 변경</option></select></label>
+<div id="interval" class="result"></div><div id="counts"></div>
+<small>후자에서 전자를 뺀 값이다. 같은 지도에서 16개 차이를 먼저 평균하고, 지도 간 표준오차로 근사 95% 구간을 계산했다. 실전과의 오차는 포함하지 않는다.</small></section>
+<section id="build"><b>04　/　건설 결과</b><h2>입지를 고른 뒤 실제로 완공한 수</h2><p id="paid"></p>
+<div id="totals"></div><small>‘시설당’은 시설 하나가 한 턴에 생산한 해안 관광의 가중 평균이다. ‘방문객’은 종료 시 여덟 문명의 외국인 관광객 합을 판당 평균한 값이다. 과학·문화는 각 승리로 끝난 판수다.</small><small class="source"></small></section>
+<section id="policy"><b>05　/　전략별 결과</b><h2>여덟 전략의 해안 관광과 단독 승수</h2>
+<label>전략　<select id="strategy"></select></label><div id="stats"></div><small>전략 문자와 조건 문자는 별개다. 해안 관광·외국인 관광객·완공 수는 해당 전략의 판당 평균이다. 승수는 단독 승리만 센다.</small><small class="source"></small></section>
+<section id="sample"><b>06　/　배정별 예시</b><h2>같은 판을 다섯 조건으로 비교</h2>
+<label>사례　<select id="event"></select></label><p id="context"></p><div id="example"></div>
+<small>각 유형에서 실행 순서상 첫 사례다. 해안 관광은 접촉한 상대에게 전달하기 전의 누적 생산량이다. 다른 관광원, 접촉 시점, 상대별 환산 잔량에 따라 외국인 관광객의 변화 방향이 달라질 수 있다.</small></section></main>
+<script>
+const d=__DATA__, el=id=>document.getElementById(id), keys=Object.keys(d.cases), count=d.games_per_case;
+const fmt=x=>x==null?'—':x.toLocaleString('ko-KR',{maximumFractionDigits:2}), signed=x=>(x>0?'+':'')+fmt(x);
+const names=['L　기존 시설 고정 4','T　입지 제한 고정 4','Y　입지 제한 매력도','F　직접 건설 고정 4','R　직접 건설 매력도'];
+const total=k=>d.cases[k].sums, avg=k=>d.cases[k].means, result=k=>d.cases[k].endings;
+const source='독립 시뮬레이션 · 지도 '+d.maps+'개 × 16배정 · 조건당 '+fmt(count)+'판';
+el('intro').textContent=source+' · 총 '+fmt(count*keys.length)+'판';
+document.querySelectorAll('.source').forEach(n=>n.textContent=source+' · 시드 '+d.first+'~'+(d.first+d.maps-1));
+const terrain=['해안','숲','평지','광산','전초기지','미탐색','도시'],color=['#99d9ed','#95cdb1','#e2e8b8','#e8c193','#efb4a4','#dce2eb','#b9c5d9'];
+const initial=[0,0,1,6,1,2],score=[1,1,0,-1,-1,0,0];
+let ring=initial.slice();
+function draw(){
+ const appeal=ring.reduce((s,k)=>s+score[k],0),sea=ring.includes(0),valid=sea&&appeal>=4;
+ const shape='0,-50 43.3,-25 43.3,25 0,50 -43.3,25 -43.3,-25';
+ el('hex').innerHTML=[...ring,7].map((k,i)=>{
+  const a=i*Math.PI/3,r=i===6?0:89;
+  const label=i===6?'후보지':terrain[k],delta=i===6?String(appeal):signed(score[k]);
+  return '<g transform="translate('+(147+r*Math.cos(a))+','+(150+r*Math.sin(a))+')" '+(k<6?'role="button" tabindex="0" aria-label="인접 칸 '+(i+1)+' '+label+' 변경" data-pos="'+i+'"':'')+'><polygon fill="'+(color[k]||(valid?'#167761':'#a34640'))+'" points="'+shape+'"/><text fill="'+(i===6?'white':'#163747')+'" text-anchor="middle"><tspan x="0" y="-4">'+label+'</tspan><tspan x="0" y="17">'+delta+'</tspan></text></g>'
+ }).join('');
+ el('decision').innerHTML='<strong>매력도 '+appeal+' · '+(valid?'건설 가능':'건설 불가')+'</strong><br>'+(valid?'완공 후 한 턴에 관광 '+appeal+' 예상':sea?'매력도 '+(4-appeal)+' 부족':'인접한 해안이 필요함');
+}
+function change(e){
+ const g=e.target.closest('[data-pos]');if(!g)return;
+ const i=+g.dataset.pos;ring[i]=(ring[i]+1)%6;draw();el('hex').querySelector('[data-pos="'+i+'"]').focus()
+}
+el('hex').onclick=change;el('hex').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();change(e)}};
+el('reset').onclick=()=>{ring=initial.slice();draw()};draw();
+function table(id,headers,rows){
+ const t=document.createElement('table');
+ [headers,...rows].forEach((row,i)=>{const tr=t.insertRow();row.forEach(x=>{const cell=document.createElement(i?'td':'th');cell.textContent=x;tr.append(cell)})});
+ el(id).replaceChildren(t)
+}
+const max=Math.max(1,...keys.map(k=>avg(k).coast));
+el('bars').innerHTML=keys.map((k,i)=>'<div class="line"><span>'+names[i]+'</span><div><i style="width:'+avg(k).coast/max*100+'%"></i></div><span>'+fmt(avg(k).coast)+'</span></div>').join('');
+el('primary').textContent='판당 여덟 문명의 합 · 기존 L 대비 직접 건설 R의 변화는 '+signed(d.estimates.LR.delta)+(total('L').coast?' ('+signed((total('R').coast/total('L').coast-1)*100)+'%)':'')+'이다.';
+function details(){
+ const [a,b]=el('pair').value,m=d.estimates[a+b];
+ el('interval').textContent='누적 해안 관광 변화 '+signed(m.delta)+'　·　근사 95% 구간 '+signed(m.low)+' ~ '+signed(m.high);
+ table('counts',['지표','증가','동일','감소'],[['해안 관광 (판)',fmt(m.higher),fmt(count-m.higher-m.lower),fmt(m.lower)]]);
+ const note=document.createElement('p');note.textContent='외국인 관광객 합이 달라진 대국 '+fmt(m.changed.foreign)+'판 · 승자 변경 '+fmt(m.changed.winner)+'판 · 종료 턴 변경 '+fmt(m.changed.turn)+'판';el('counts').append(note);
+}
+el('pair').onchange=details;details();
+const r=total('R');
+el('paid').textContent='R에서 착공 '+fmt(r.starts)+'건 중 '+fmt(r.built)+'건을 완공했다. 한 곳 이상 완공한 대국은 '+fmt(r.any_built)+'/'+fmt(count)+'판이다. 전체 누적 관광 중 해변 리조트 비중은 '+fmt(100*r.coast/(r.coast+r.writing+r.artifacts))+'%다.';
+table('totals',['조건','시설당','방문객','과학','문화','무승부'],keys.map(k=>[k,fmt(d.cases[k].yield_per_turn),fmt(avg(k).foreign),fmt(result(k).science||0),fmt(result(k).culture||0),fmt(result(k).draw||0)]));
+for(const k of 'ABCDEFGH')el('strategy').add(new Option(k,k));
+function strategy(){
+ const p=el('strategy').value;
+ table('stats',['조건','해안 관광','외국인 관광객','완공','단독 승'],keys.map(k=>{
+  const x=d.cases[k].by_policy[p];return [k,fmt(x.coast/count),fmt(x.foreign/count),fmt(x.built/count),fmt(d.cases[k].wins[p]||0)]
+ }))
+}
+el('strategy').value='G';el('strategy').onchange=strategy;strategy();
+for(const k of Object.keys(d.examples))el('event').add(new Option({gain:'해안 관광 증가',loss:'해안 관광 감소',turn:'종료 턴 변경'}[k],k));
+function sample(){
+ const x=d.examples[el('event').value];
+ if(!x){el('context').textContent='해당 사례 없음';return}
+ el('context').textContent='시드 '+x.seed+' · 배정 '+x.rotation+' · 여덟 문명의 합';
+ table('example',['조건','종료 턴','해안 관광','외국인 관광객','완공'],keys.map(k=>[k,x.turns[k],fmt(x.values[k].coast),x.values[k].foreign,x.values[k].built]))
+}
+el('event').onchange=sample;sample();
+</script></html>
