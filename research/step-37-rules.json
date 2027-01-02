@@ -1,0 +1,46 @@
+{
+  "appeal_scaling": {
+    "BEACH_RESORT": 100,
+    "SKI_RESORT": 100
+  },
+  "base": {
+    "BASE_FROM_WONDER": 2,
+    "CONFLICTING_GOVERNMENT_MULTIPLIER": 3,
+    "CULTURE_PER_CITIZEN": 100,
+    "DIFFERENT_RELIGION_REDUCTION": 50,
+    "FROM_HOLY_CITY": 8,
+    "OPEN_BORDERS_BONUS": 25,
+    "TOURISM_TO_MOVE_CITIZEN": 150,
+    "TRADE_ROUTE_BONUS": 25
+  },
+  "cost": {
+    "ONLINE": 50,
+    "STANDARD": 100
+  },
+  "expansion2": {
+    "CONFLICTING_GOVERNMENT_MULTIPLIER": 1,
+    "TOURISM_TO_MOVE_CITIZEN": 200
+  },
+  "other_online_scales": {
+    "HALF": 66,
+    "SLIGHT": 80
+  },
+  "parameters": {
+    "BASE_FROM_WONDER": 2,
+    "CONFLICTING_GOVERNMENT_MULTIPLIER": 1,
+    "CULTURE_PER_CITIZEN": 100,
+    "DIFFERENT_RELIGION_REDUCTION": 50,
+    "FROM_HOLY_CITY": 8,
+    "OPEN_BORDERS_BONUS": 25,
+    "TOURISM_TO_MOVE_CITIZEN": 200,
+    "TRADE_ROUTE_BONUS": 25
+  },
+  "sha256": {
+    "Data/GameSpeeds.xml": "d353bba0323c6c32adda96c71df88d36114a9c5c7b600286f2d69a6d22275fab",
+    "Data/GlobalParameters.xml": "c3077c9149d5b4765088a27121390f63f47c74ac60133a0f297ad4caad686afc",
+    "Data/Improvements.xml": "23312be5bfaf582e68c00df7b6974f035bccd6cccf06d3beecafb15013378800",
+    "Data_dlc2/Expansion2_GlobalParameters.xml": "3f5c82e33bbb0b106119d1956c77a754b1c8538f05f0e37dad2883c84dc00825",
+    "Data_dlc2/Expansion2_Improvements.xml": "2951b5ee0fd3b35213be15d3bfe82cdd9dc0de8e00a029e5a75086f08ae63118"
+  },
+  "source": "public_xml_subset"
+}

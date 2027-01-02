@@ -154,7 +154,8 @@ int main(int argc,char** argv) try {
     int features=timing?int(std::size(feature_names)):choice_features;
     int decision_turn=choice_turn;
     Intervention intervention=Intervention::Route;
-    bool gap=mode=="gap";
+    int scales=mode.starts_with("scale-")?number(mode.substr(6),0,3):-1;
+    bool gap=mode=="gap" || scales>=0;
     int parity=gap?3:mode.starts_with("parity-")?number(mode.substr(7),0,3):-1;
     bool arena=parity>=0 || joint || opportunity || expansion || choice || (argc>1 && std::string_view(argv[1])=="arena");
     bool campaign=arena || search || field || study || (argc>1 && std::string_view(argv[1])=="campaign");
@@ -316,6 +317,10 @@ int main(int argc,char** argv) try {
                     TourismLog ledger;
                     GapLog gaps;
                     match->game.navigation.enabled=sailing;
+                    if(scales>=0) {
+                        match->tourism.unscaled_home=scales&1;
+                        match->tourism.unscaled_away=scales&2;
+                    }
                     if(parity>=0) {
                         match->tourism.writers.pool={5,4,5,5,6,2,2};
                         match->tourism.all_trade=parity&2;

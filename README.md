@@ -4,6 +4,14 @@
 
 [전체 목표와 작업 기준](AGENTS.md) · [단계별 연구일지](research/) · [엔진](src/) · [실험 도구](tools/) · [실전 비교 설정](profiles/online.json)
 
+## Step 37 · 온라인 속도와 관광객 환산
+
+같은 지도 256개에서 관광객 환산 기준 네 가지를 비교했습니다. 국내 관광객 1명당 문화 100, 외국인 관광객 1명당 상대별 관광 800에서만 4,096판 중 21판이 문화 승리였습니다. 공개 자료를 토대로 실전에서 먼저 확인할 기준은 100과 1,600입니다. 온라인 속도의 적용 방식은 아직 검증 중입니다.
+
+![네 조건에서 과학 승리·문화 승리·무승부를 비교한 표](research/step-37-cases.png)
+
+[Step 37 연구일지](research/step-37.md) · [전략별 보고서](research/step-37.html) · [집계](research/step-37.json) · [설치본 수치 추출](tools/tourism_rules.py) · [직접 실행](#직접-실행)
+
 ## Step 36 · 과학 승리 시점의 문화 승리 격차
 
 과학 승리가 결정된 평균 136.87턴에 문화 전략 B와 G의 외국인 관광객은 평균 72~74명 부족했습니다. 첫 턴부터 모든 생존 상대에게 관광을 전달했다고 가정해도 두 전략은 각각 두 판만 목표에 도달했습니다.
@@ -338,16 +346,16 @@ Linux에서는 C++20 컴파일러, Make, Python 3.10 이상이 필요합니다.
 
 ```sh
 make test
-make gap
+make scales
 ```
 
 Windows에서는 Python 3.10 이상과 g++ 또는 Visual Studio 2022 x64 개발자 명령 프롬프트를 사용합니다.
 
 ```powershell
 py -3 tools/laptop.py --games 100 --threads 1
-py -3 tools/gap.py
+py -3 tools/scales.py
 ```
 
 Step 35의 노트북용 5,376판을 실행하려면 빌드 후 `py -3 tools/generations.py --laptop --threads 1`을 사용합니다. 결과는 `out/generations-laptop/report.html`에 저장됩니다.
 
-기본 실행은 CPU 1스레드로 총 64판을 진행합니다. 결과는 `out/gap/report.html`에 저장됩니다. [Step 36 연구일지](research/step-36.md)와 [완성된 보고서](research/step-36.html)를 참고하세요. 이전 실험은 Step 35부터 순서대로 `make generations`, `make evolve`, `make league`, `make parity`, `make roster`, `make writers`, `make sources`, `make trade`, `make voyage`, `make reach`, `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.
+기본 실행은 CPU 1스레드로 총 256판을 진행합니다. 결과는 `out/scales/report.html`에 저장됩니다. [Step 37 연구일지](research/step-37.md)와 [완성된 보고서](research/step-37.html)를 참고하세요. 이전 실험은 Step 36부터 순서대로 `make gap`, `make generations`, `make evolve`, `make league`, `make parity`, `make roster`, `make writers`, `make sources`, `make trade`, `make voyage`, `make reach`, `make tourism`, `make culture`, `make once`, `make declare`, `make replicate`, `make gates`, `make outbreak`, `make mobilize`, `make recruit`, `make first`, `make roles`, `make supply`, `make joint`, `make opportunity`, `make expansion`, `make timing`, `make learn`, `make arena`, `make search`, `make field`, `make study`, `make campaign`으로 실행합니다.

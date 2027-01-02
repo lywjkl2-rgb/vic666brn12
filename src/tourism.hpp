@@ -41,6 +41,8 @@ inline int coastal_tourism(const Player& v) {
 // Engine-only counters. Row i accumulates tourism from destination i
 // toward each origin j. Neither this matrix nor its totals go to a policy.
 struct Tourism {
+    // Sensitivity switches only. Legacy experiments retain both online assumptions.
+    bool unscaled_home=false, unscaled_away=false;
     using Counts=std::array<int,majors>;
     std::array<Counts,majors> pressure{};
     std::array<std::bitset<majors>,majors> met{};
@@ -75,14 +77,14 @@ struct Tourism {
         foreign.fill(0);
         target.fill(0);
         for(int i=0;i<majors;++i) if(alive[i])
-            domestic[i]=culture[i]/culture_per_resident;
+            domestic[i]=culture[i]/(unscaled_home?100:culture_per_resident);
         for(int i=0;i<majors;++i) if(alive[i]) {
             int output=(i==0 && mode==TourismMode::MuteHome)?0:sources[i].total();
             for(int j=0;j<majors;++j) if(i!=j && alive[j]) {
                 // The extra route exists solely for scoring. Never write met[].
                 if(!met[i][j] && !(expand_home && (i==0 || j==0))) continue;
                 pressure[i][j]+=output;
-                int visitors=pressure[i][j]/tourism_per_visitor;
+                int visitors=pressure[i][j]/(unscaled_away?200*majors:tourism_per_visitor);
                 foreign[i]+=visitors;
                 domestic[j]=std::max(0,domestic[j]-visitors);
             }

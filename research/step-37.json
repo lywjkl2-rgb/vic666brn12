@@ -1,0 +1,477 @@
+{
+  "csv_sha256": {
+    "anchor_D": "395dbe3e1d90aa3fcf36f3afe079ead841781b75570535b2cb24a983d4480575",
+    "oldL00": "53f7f9abb208398833fca2fc423fa8caa1604df51785307f59778052f2c3f794",
+    "oldL01": "510006b845268407211fbbf06f1de28908d0c4756cd4214359da935ed1d5ac39",
+    "oldL02": "478710bdb86ebd6fc26831552cd95e1603bd9ea571c212385b8a0a420d5223f9",
+    "oldL03": "b1e5ea6ff0feefe54db91ce073d250bfdc89d544e7415c992d3b757972a13503",
+    "oldL04": "e4d3c5e90d41a511b2775d2d36f97064410ebe6b44942e83b5ed50d0cac03db6",
+    "oldL05": "32a1f12f6316d4feddfedd631d35360a91bec5568f917a0cc4ad4c4f137a6daf",
+    "oldL06": "67075605a13ff4c8045cc8777522d68153b5039b3dad17d4e54b61dc3a2951be",
+    "oldL07": "63a3313a6b9e6d441b7c30c6a005eac1693b6db42f7b469c775b6e9bbe679ff6",
+    "oldL10": "4ef78a34c9a0eedcd9f40c972d0ff8783fbeaa2778b845c20a1b423c038e5529",
+    "oldL11": "28fed168ca5661b1f63c059e1fae97d3c0332adc595e8df0e5adff48cd8ee640",
+    "oldL12": "0af8c76bc08adb4975e20399cf2523639473821442ba1fceea48d18b573c0fcf",
+    "oldL13": "49ab052a2f96e17ffc8421c796324eac06b58b5dec3e36e8740faace149a5c5c",
+    "oldL14": "aac6d5f9c1cbc191b9d18fe48357d3fd03316f131f58f8d7c079496dab3f5811",
+    "oldL15": "5b4f04b10e7ea741c36984beb5bebf48084788e3009e5a9793b202d1e9cf2417",
+    "oldL16": "a448971637638e13cb945ddb412c88d5e5f4e0abdad194daf0c8fc72e41a32ea",
+    "oldL17": "2af431951a80391ea187ed6b17cf357866c94f163a6bd07356aa162de524b37b",
+    "AL00": "28c4bfe52b57b80be0f7ca7b590fe5b143e6649233526ada3727b7a2972f30b9",
+    "AL01": "6457ea5cf74d46f6b4398ed7cd46dbd29af0c0a5616795a5e8b4b4340a0282b6",
+    "AL02": "e70b5d829ca380f3cc504b8d608cf6924effa5510d72e7affae509d5c58548cb",
+    "AL03": "c308a974edd850967723c91804c1d41e7108f483801fc79129b722caccabede3",
+    "AL04": "77adc392f467eb813c87ca58c879d0ae76fae89cd1740269a3d995e92d8ef71d",
+    "AL05": "7ad6847f4960bcef5a8ccf4cac8bb191f465c917a275f4aa8d285b429160dbbe",
+    "AL06": "b779a1630b802a36e94f7440ab91df6680b3d83106d528cb962b86ed672c5846",
+    "AL07": "e8d3ab0b689d2cf4423aa18a4353071df1b1e03bb363152a803ba15d1bf2b0a7",
+    "AL10": "187fc8fcadaf4f0d22d0515b818705f4f4ca9c0f15e8a72d54ab5a0e480a6213",
+    "AL11": "8b8e22be584df8233bbf0bf4e0de776dea8ce28844e039735e9f30518f183119",
+    "AL12": "741cabfdd87f9ea36be2036221e4598a84b7259c896f780869ae5b25e76848ec",
+    "AL13": "a24db4e5054ee41fb9b64e5e77e99700ecdaf9b2b24cec53682210b9e4b52b2c",
+    "AL14": "a8a6393c9e123f6039b4838270d406de9ee394b5d6904de0db3d0681f61d62e6",
+    "AL15": "92b0e20daf50b577e13b4c5e47aa7b5bbfcb8a2fcdc54b601b5b97c3a60c4c8e",
+    "AL16": "3fa3b94f631ee9c7afcb5c2e6c65525fb49c21a11957d9f20970615a8d37f72e",
+    "AL17": "b50ad79089459caf787154abd9775a50f0439553d277652e35581e3c38dbd394",
+    "BL00": "115c4d2e551b5807b5e8c0ff421b3b1da4f3f2c5d0b4d3c10ec686aee0235cca",
+    "BL01": "45f5ac39468e06ad2ecc31fd5a4ca7435fc0148205b7392957f30395e3a79f06",
+    "BL02": "4487302085beaa46da5fb9ed6d8edd44ce3075626800e1e1a31402cc63e41fa8",
+    "BL03": "7dc881e8bab47f5de495cd3833f5256c8cb27888f22511051a7bb31c5e20aaad",
+    "BL04": "a8069c07bc6765f04043decf98c003a5327b32064be309d988afcf8fd6be6a2d",
+    "BL05": "0a2af6ef299664bc3c7f5a935d6170163fb69f7cf5457444e4015eb69594fbb4",
+    "BL06": "677fc1437d71f43f99702f0d309b812e2f00cad25b8f569bd7794998db067f65",
+    "BL07": "3e620e6bffe8ac88132adbb70b1145acbe550995031434ac1c92b98c277b9d7a",
+    "BL10": "824c8f31ce6441276a41a9f190ff3615941b31d5c0544e189c2ef27a1cdab716",
+    "BL11": "9fa21c4d23ef6d197a99d90bd0f5f1570f7410535c1907bba42656b23a25ceca",
+    "BL12": "aa755c909dc04a00af6174594c5ba9c39efcb409bebcbac1037f30d87e0ccc5d",
+    "BL13": "94589e261bec1990e819a0aa140e00b4d9ff73aed555bd5f41e5befc8bedf137",
+    "BL14": "05e35d7dc49823fabffd8555b85e26ea16c5f295a5b40b21cb65eb28c9f0baa1",
+    "BL15": "f533c02402f91e9cff8daf16cd74095e9b2788616aff2ce90195a60452588b14",
+    "BL16": "1480fd1b27fafdfe4d0c425b7faf1eb0eb9e5046bd8ed5650d85c7bff23c5895",
+    "BL17": "2bfaccd5f7ebf81903094d74f9f1b623de855268af8d9e04e22a77d2faee873c",
+    "CL00": "1f76e5b043b6d2ba2dd7eec3a082b39227d7afd1bb50f16b05b2d2601af1fbaa",
+    "CL01": "ffae4ce75b8396d544efdece33e18f5e205ed5be6a9ee7534da7666621eae68a",
+    "CL02": "8ece6c07187335cba8bc40ca77c3326b47db3d331b71c3ca9007d3a82f9e27de",
+    "CL03": "91f9be84adf29b5df94eb7fd6ab348b8a776065b58c2a771b8bf63964ffd66dc",
+    "CL04": "98812dcc1738e152ae7af02b6fa958ab77104bd7c7cb99dc65f86e78c223da4b",
+    "CL05": "829cd73eb8171b318aa7c70e87333420c8803b4abce88830a7e8b85d7509a76b",
+    "CL06": "ed9b5e0c80cffee5630915ce4a9a60bb154da38b163cacfe3c83233849a95541",
+    "CL07": "b60ff9ccfefeb4d795ab025fe6af9e3bd06a261aafa66207f17bda14c174d5d7",
+    "CL10": "a04948f18dc7c79ed47c47e43254fe1b663c85c67e0ef524fa8aef95dc8c3e90",
+    "CL11": "c851c681076b7f6725debd6bfd98b4dd7182118417ed532700c1fed266c1c62c",
+    "CL12": "f16ef68a58723c2ebda1c46a79341dc2313770b047ddc0b64e1ce1f9c41f5a03",
+    "CL13": "e1a1f0769bb0ae70f087fcdd64eca0d447444b0654a5a98404590527c13203dc",
+    "CL14": "3a34cb08c4819d818f2d452ffd56fe4f01f9ab1639b2e2ddba54e0b8fb4934dc",
+    "CL15": "5960cfc623cb40472be8e2449f971588e78766fc9b80a557f550002b8c2b524c",
+    "CL16": "b61c850940d1c12ecee6c6466a3c2a1f7203b1c1610b47eaa37ddaad652073c8",
+    "CL17": "3e8b7524299cbf44b6ab6977f3e5d57e64207e3f6ccf90f6863d61060ea3f3d6",
+    "DL00": "d32bc955401ec5a8666703bf927a64ea8c7b4d24de22386873b1ffdffbb1da4e",
+    "DL01": "87c7de5976eb4a3ba9ab3dd228734a903709c2e23e0c7a2ad4ba655b67608597",
+    "DL02": "ec0b7638eccae9c5268d56232024cff0c69a5771fda3b48d794924ed606e5646",
+    "DL03": "6b77e239c7dbcf3840d12a419522e60ecf3b847c4f3dccdc4afc69434cf8b921",
+    "DL04": "48826a003df2e12084a82a833fc4256ca02768dc183b475fa24f3b399b4037bb",
+    "DL05": "c4dc47039b9dc5dc1c1f37525402c0a7d8939d2c9215b25a89f5e2573f68aef2",
+    "DL06": "55c213b011418b1003a0f17a0156f6fc039ff01a9709393577d56a73424e1a8b",
+    "DL07": "6510f23400abd3488f8334d676e59a20edf2f458329268fcad93cd6fd5005240",
+    "DL10": "c2c6df9c1bea57e597ee2e5c93ddf6b2a8d4ca498bc5881ab3249b1dfd87471d",
+    "DL11": "fcc3703ca8c0a21b6a521eaf5fab97b5160687c20b82d2886e1436379a07e927",
+    "DL12": "cbcbe7261317f3d661d13cd2e8a145e9d68dc3274704baa2d2e7d079d38ae900",
+    "DL13": "092fce094c1cd6596975961c9226905eb84a9d77ce4aaedc3edc98f8b25d49a6",
+    "DL14": "8c2d1e325294b43c2f76981272bbb4e14a737201a78309d2fb6c6f0c7c58e907",
+    "DL15": "a3d3d432b6259844c8977b184120b0feb69156881f9a612a6fcacfb6d58b41be",
+    "DL16": "f39c604e0d4bda9cbb032b31ec78369ddddd712e7299d653da2f38f20d0df301",
+    "DL17": "ba6f1db5b9e4a79b163e3e88d805286336f8a325ee0d617593ef65475a7aa8f6"
+  },
+  "engine_seconds": {
+    "old": 8.288069,
+    "A": 7.910077999999999,
+    "B": 7.413993999999999,
+    "C": 7.003775,
+    "D": 7.510117000000001
+  },
+  "threads": 4,
+  "first": 5600000,
+  "maps": 256,
+  "games": 16384,
+  "cases": {
+    "A": [
+      50,
+      800
+    ],
+    "B": [
+      100,
+      800
+    ],
+    "C": [
+      50,
+      1600
+    ],
+    "D": [
+      100,
+      1600
+    ]
+  },
+  "endings": {
+    "A": {
+      "science": 3773,
+      "draw": 323
+    },
+    "B": {
+      "science": 3754,
+      "draw": 321,
+      "culture": 21
+    },
+    "C": {
+      "science": 3773,
+      "draw": 323
+    },
+    "D": {
+      "science": 3773,
+      "draw": 323
+    }
+  },
+  "wins": {
+    "A": {
+      "A": 1000,
+      "C": 859,
+      "D": 1109,
+      "F": 359,
+      "H": 302,
+      "E": 144
+    },
+    "B": {
+      "A": 993,
+      "C": 855,
+      "D": 1103,
+      "F": 358,
+      "H": 302,
+      "E": 143,
+      "G": 17,
+      "B": 4
+    },
+    "C": {
+      "A": 1000,
+      "C": 859,
+      "D": 1109,
+      "F": 359,
+      "H": 302,
+      "E": 144
+    },
+    "D": {
+      "A": 1000,
+      "C": 859,
+      "D": 1109,
+      "F": 359,
+      "H": 302,
+      "E": 144
+    }
+  },
+  "changed": {
+    "AB": 21,
+    "CD": 0,
+    "AC": 0,
+    "BD": 21,
+    "AD": 0
+  },
+  "groups": {
+    "B": {
+      "maps": 256,
+      "games": 3745,
+      "averages": {
+        "A": {
+          "visitors": 13.01645,
+          "target": 87.17661,
+          "gap": 74.16017
+        },
+        "B": {
+          "visitors": 13.01645,
+          "target": 42.0171,
+          "gap": 29.00065
+        },
+        "C": {
+          "visitors": 5.6991,
+          "target": 89.84321,
+          "gap": 84.14412
+        },
+        "D": {
+          "visitors": 5.6991,
+          "target": 44.29125,
+          "gap": 38.59215
+        }
+      },
+      "differences": {
+        "AB": -45.15952,
+        "CD": -45.55197,
+        "AC": 9.98395,
+        "BD": 9.5915,
+        "AD": -35.56802
+      }
+    },
+    "G": {
+      "maps": 256,
+      "games": 3751,
+      "averages": {
+        "A": {
+          "visitors": 13.79308,
+          "target": 86.50341,
+          "gap": 72.71034
+        },
+        "B": {
+          "visitors": 13.79308,
+          "target": 41.74129,
+          "gap": 27.94821
+        },
+        "C": {
+          "visitors": 6.07438,
+          "target": 89.11927,
+          "gap": 83.04489
+        },
+        "D": {
+          "visitors": 6.07438,
+          "target": 43.95158,
+          "gap": 37.8772
+        }
+      },
+      "differences": {
+        "AB": -44.76213,
+        "CD": -45.16769,
+        "AC": 10.33455,
+        "BD": 9.92899,
+        "AD": -34.83314
+      }
+    }
+  },
+  "events": [
+    {
+      "case": "B",
+      "seed": 5600250,
+      "rotation": "L00",
+      "winner": "G",
+      "turn": 140,
+      "visitors": 35,
+      "target": 35,
+      "base": "science",
+      "base_turn": 141
+    },
+    {
+      "case": "B",
+      "seed": 5600070,
+      "rotation": "L02",
+      "winner": "G",
+      "turn": 131,
+      "visitors": 32,
+      "target": 31,
+      "base": "science",
+      "base_turn": 143
+    },
+    {
+      "case": "B",
+      "seed": 5600115,
+      "rotation": "L02",
+      "winner": "G",
+      "turn": 137,
+      "visitors": 37,
+      "target": 37,
+      "base": "science",
+      "base_turn": 142
+    },
+    {
+      "case": "B",
+      "seed": 5600169,
+      "rotation": "L02",
+      "winner": "G",
+      "turn": 135,
+      "visitors": 35,
+      "target": 35,
+      "base": "science",
+      "base_turn": 136
+    },
+    {
+      "case": "B",
+      "seed": 5600231,
+      "rotation": "L02",
+      "winner": "G",
+      "turn": 142,
+      "visitors": 39,
+      "target": 39,
+      "base": "science",
+      "base_turn": 146
+    },
+    {
+      "case": "B",
+      "seed": 5600096,
+      "rotation": "L03",
+      "winner": "B",
+      "turn": 142,
+      "visitors": 42,
+      "target": 42,
+      "base": "science",
+      "base_turn": 143
+    },
+    {
+      "case": "B",
+      "seed": 5600180,
+      "rotation": "L03",
+      "winner": "G",
+      "turn": 130,
+      "visitors": 30,
+      "target": 30,
+      "base": "science",
+      "base_turn": 146
+    },
+    {
+      "case": "B",
+      "seed": 5600238,
+      "rotation": "L03",
+      "winner": "B",
+      "turn": 138,
+      "visitors": 32,
+      "target": 32,
+      "base": "science",
+      "base_turn": 143
+    },
+    {
+      "case": "B",
+      "seed": 5600179,
+      "rotation": "L04",
+      "winner": "G",
+      "turn": 140,
+      "visitors": 35,
+      "target": 35,
+      "base": "science",
+      "base_turn": 142
+    },
+    {
+      "case": "B",
+      "seed": 5600254,
+      "rotation": "L05",
+      "winner": "G",
+      "turn": 128,
+      "visitors": 33,
+      "target": 33,
+      "base": "science",
+      "base_turn": 138
+    },
+    {
+      "case": "B",
+      "seed": 5600049,
+      "rotation": "L07",
+      "winner": "G",
+      "turn": 136,
+      "visitors": 39,
+      "target": 39,
+      "base": "science",
+      "base_turn": 137
+    },
+    {
+      "case": "B",
+      "seed": 5600146,
+      "rotation": "L07",
+      "winner": "B",
+      "turn": 125,
+      "visitors": 33,
+      "target": 32,
+      "base": "science",
+      "base_turn": 145
+    },
+    {
+      "case": "B",
+      "seed": 5600178,
+      "rotation": "L10",
+      "winner": "G",
+      "turn": 130,
+      "visitors": 33,
+      "target": 33,
+      "base": "science",
+      "base_turn": 138
+    },
+    {
+      "case": "B",
+      "seed": 5600180,
+      "rotation": "L11",
+      "winner": "G",
+      "turn": 123,
+      "visitors": 30,
+      "target": 30,
+      "base": "science",
+      "base_turn": 144
+    },
+    {
+      "case": "B",
+      "seed": 5600096,
+      "rotation": "L12",
+      "winner": "G",
+      "turn": 134,
+      "visitors": 36,
+      "target": 36,
+      "base": "draw",
+      "base_turn": 142
+    },
+    {
+      "case": "B",
+      "seed": 5600179,
+      "rotation": "L12",
+      "winner": "G",
+      "turn": 136,
+      "visitors": 36,
+      "target": 36,
+      "base": "science",
+      "base_turn": 141
+    },
+    {
+      "case": "B",
+      "seed": 5600146,
+      "rotation": "L13",
+      "winner": "B",
+      "turn": 133,
+      "visitors": 35,
+      "target": 34,
+      "base": "science",
+      "base_turn": 145
+    },
+    {
+      "case": "B",
+      "seed": 5600177,
+      "rotation": "L13",
+      "winner": "G",
+      "turn": 137,
+      "visitors": 40,
+      "target": 40,
+      "base": "science",
+      "base_turn": 138
+    },
+    {
+      "case": "B",
+      "seed": 5600247,
+      "rotation": "L13",
+      "winner": "G",
+      "turn": 130,
+      "visitors": 37,
+      "target": 37,
+      "base": "draw",
+      "base_turn": 148
+    },
+    {
+      "case": "B",
+      "seed": 5600254,
+      "rotation": "L13",
+      "winner": "G",
+      "turn": 143,
+      "visitors": 42,
+      "target": 41,
+      "base": "science",
+      "base_turn": 144
+    },
+    {
+      "case": "B",
+      "seed": 5600220,
+      "rotation": "L14",
+      "winner": "G",
+      "turn": 138,
+      "visitors": 38,
+      "target": 38,
+      "base": "science",
+      "base_turn": 139
+    }
+  ]
+}

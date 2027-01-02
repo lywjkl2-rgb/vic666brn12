@@ -472,6 +472,24 @@ void reach_visibility() {
     CHECK(r->tourism.foreign[0]>t->tourism.foreign[0]);
 }
 
+void tourism_scales() {
+    for(int k=0;k<4;++k) {
+        Tourism t;
+        t.unscaled_home=k&1;
+        t.unscaled_away=k&2;
+        t.alive.set(0).set(1).set(2);
+        t.met[0].set(1).set(2);
+        Tourism::Counts culture{100,200,200};
+        t.sources[0].writing=(k&2?1600:800)-1;
+        t.resolve(culture,TourismMode::Normal);
+        CHECK(t.foreign[0]==0 && t.domestic[0]==(k&1?1:2));
+        t.sources[0].writing=1;
+        t.resolve(culture,TourismMode::Normal);
+        CHECK(t.foreign[0]==2 && t.target[0]==(k&1?2:4));
+        CHECK(t.won(0)==bool(k&1));
+    }
+}
+
 void tourist_race() {
     Tourism t;
     t.alive.set(0).set(1).set(2);
@@ -2152,6 +2170,7 @@ int main() {
     tourism_links();
     tourism_onset();
     reach_visibility();
+    tourism_scales();
     tourist_race();
     tourist_visibility();
     tourist_sources();
@@ -2171,5 +2190,5 @@ int main() {
     siege();
     battle_invariants();
     replay_and_population();
-    std::cout<<"75 suites passed: seat visibility, seat access, writer roster, writer pool, writer slots, source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
+    std::cout<<"76 suites passed: tourism scales, seat visibility, seat access, writer roster, writer pool, writer slots, source timing, source elimination, source passive, trade paths, trade fog, trade settlement, trade campaign, sail technology, sail visibility, sail movement, sail history, tourism links, tourism onset, reach visibility, tourist race, tourist visibility, tourist sources, tourism control, culture milestones, passive culture log, single declaration, repeat observation, declaration choice, declaration visibility, independent thresholds, declaration observation, declaration orders, passive outbreak log, mobilization, mobilization visibility, peacetime training, combined orders, first decision, supply control, joint execution and constraints, opportunity visibility and limits, expansion visibility and windows, timing windows and controls, choice boundary and visibility, arena policies and visibility, strategy controls, observation, baselines, tactics, garrison, field visibility, upkeep, late regional wins, rotation, capital audit and policy, controls, industry, campaign visibility, diplomacy, endings, military visibility, siege, battle invariants, transit, geography, fog, hidden settlement conflict, raids, replay\n";
 }
