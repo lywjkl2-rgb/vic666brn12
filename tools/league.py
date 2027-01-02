@@ -34,19 +34,23 @@ def schedule():
     return games
 
 
+def run_lineup(plans, seats, rot, seed, n, threads):
+    binary = ROOT/"build"/("frontier.exe" if os.name == "nt" else "frontier")
+    lineup = "".join(" ".join(map(str, plans[x]))+"\n" for x in seats)
+    args = (seed, n, threads, 0, rot, 100)
+    run = subprocess.run([binary, "parity-3", *map(str, args)], input=lineup,
+                         text=True, capture_output=True, check=True)
+    return campaign.parse_run(run, seed, n, 200, extra=parity.EXTRA)
+
+
 def collect(folder, threads, full):
     check_profile(json.loads(PROFILE.read_text(encoding="utf-8")))
     folder.mkdir(parents=True, exist_ok=True)
-    binary = ROOT/"build"/("frontier.exe" if os.name == "nt" else "frontier")
     plans = {key: list(astuple(plan)) for key, plan in field().items()}
     hashes = {}
 
     def play(name, seats, rot, seed, n):
-        lineup = "".join(" ".join(map(str, plans[x]))+"\n" for x in seats)
-        args = (seed, n, threads, 0, rot, 100)
-        run = subprocess.run([binary, "parity-3", *map(str, args)], input=lineup,
-                             text=True, capture_output=True, check=True)
-        rows, elapsed, raw = campaign.parse_run(run, seed, n, 200, extra=parity.EXTRA)
+        rows, elapsed, raw = run_lineup(plans, seats, rot, seed, n, threads)
         hashes[name] = parity.save_csv(folder, name+".csv", raw)
         return rows, elapsed
 

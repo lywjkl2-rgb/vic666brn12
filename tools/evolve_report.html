@@ -1,0 +1,86 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 34 · 첫 세대 선발과 검증</title>
+<style>
+*{box-sizing:border-box}body{background:#eff4f7;color:#183550;font:16px/1.65 system-ui,sans-serif;margin:0}main{max-width:900px;margin:auto;padding:14px}
+section{background:white;margin:18px 0;border-radius:16px;padding:clamp(12px,3vw,32px)}h1,h2{line-height:1.35;margin:10px 0}b{color:#067967}p,small{color:#455e70}p{margin:12px 0 0}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #e0e9ee}th:first-child,td:first-child{text-align:left}
+td.bar{background:linear-gradient(to right,#c2eee4 var(--n),transparent var(--n))}button,input{font:inherit;border-radius:8px;border:1px solid #9fb6bf;padding:5px 9px}button{background:#125977;color:white;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;text-align:center;margin-top:14px}.grid span{padding:6px 0;border-radius:4px;background:#e1f1f5}.grid .draw{background:#ffebcf}
+@media(max-width:560px){main{padding:6px}table,.grid{font-size:12px}td,th{padding:5px 1px}h2{font-size:20px}input{max-width:125px}button{padding:4px}.grid{gap:2px}}
+tr.pick{background:#d7f5eb;color:#075948;font-weight:bold}
+tr.base{background:#edf3fc;font-weight:bold}
+.meter{background:#edf3f7;border-radius:6px;height:14px;margin:4px 0 12px;overflow:hidden}
+.meter i{display:block;height:100%;background:#167d70}
+#rates div:first-child i{background:#446995}
+.note{background:#f0f6fb;padding:12px;border-radius:8px}
+.grid span.win{background:#106f65;color:white}
+select{font:inherit;max-width:100%}
+</style>
+<main><b>FRONTIER LAB　/　34</b><h1>첫 세대에서 부모를 교체할까?</h1>
+<div id="intro"></div>
+<section id="screen"><b>01　/　후보 선발</b><h2>한 번에 설정 하나만 바꾼 10개 후보</h2>
+<div id="ranking"></div><p id="pick"></p>
+<p>선전포고와 평시 훈련은 행동을 허용하는 최소 도시 수다. 보급은 개척과 훈련에 쓰는 모의 자원이다. 방어 범위는 관측한 적에 대한 대응 거리다.</p>
+<small id="train"></small></section>
+<section id="validation"><b>02　/　독립 검증</b><h2 id="decision"></h2>
+<div id="rates"></div><div id="diff" class="note"></div>
+<p id="balance"></p><p id="switch"></p><p>선발에서 부모를 앞서고, 검증에서 두 배치 모두 승수가 늘고, 지도별 승률 차이의 근사 95% 구간 하한이 0보다 커야 교체한다.</p>
+<small class="source"></small></section>
+<section id="maps"><b>03　/　같은 지도에서의 승패</b><h2>어느 대국에서 승리가 달라졌을까?</h2>
+<div id="summary"></div>
+<p><label>지도 선택 <select id="filter"><option value="all">전체</option><option value="up">후보 우세</option><option value="tie">동률</option><option value="down">부모 우세</option></select></label></p>
+<p><label>시드 <input type="number" id="seed"></label> <button id="prev">이전</button> <button id="next">다음</button></p>
+<div id="matrix" class="grid"></div>
+<p id="score"></p>
+<p>Ⅰ·Ⅱ는 상대 배치 순서, 열은 자리 이동 횟수다. 같은 열에서 부모와 후보를 비교한다. 초록색 ‘승’은 단독 승리, ‘–’는 패배 또는 무승부다.</p><small class="source"></small></section>
+</main>
+<script>
+const d=__DATA__, el=id=>document.getElementById(id), m=d.selected, p=d.paired, fmt=x=>x.toLocaleString('ko-KR');
+const [[s,n],[v,h]]=d.batches, pct=(w,r)=> (100*w/(16*r)).toFixed(2)+'%', pp=x=>(x>0?'+':'')+x.toFixed(2);
+const title={declare_at:'선전포고',recruit_at:'평시 훈련',reserve:'비축 보급',army_limit:'평시 병력 상한',defense_range:'방어 범위',opening:'초반 방침'};
+function describe(k){
+ if(k==='D')return '부모 전략';
+ const f=Object.keys(title).find(x=>d.family.D[x]!==d.family[k][x]);
+ const value=x=>f==='opening'?['상황 대응','확장','경계'][x]:x;
+ return title[f]+' '+value(d.family.D[f])+' → '+value(d.family[k][f]);
+}
+const source=(first,len)=>'Frontier Lab 독립 시뮬레이션 · 시드 '+first+'~'+(first+len-1)+' · 전략당 '+fmt(16*len)+'판';
+el('train').textContent=source(s,n);
+document.querySelectorAll('.source').forEach(x=>x.textContent=source(v,h));
+el('intro').textContent=(d.full?'본 실험':'소규모 점검')+' · 고정 상대 7개 · 지도마다 두 배치 × 8회 순환 · 총 '+fmt(d.games)+'판';
+const keys=Object.keys(d.screen).sort((a,b)=>d.screen[b].wins-d.screen[a].wins);
+el('ranking').innerHTML='<table><thead><tr><th>전략</th><th>변경한 설정</th><th>단독 승</th><th>승률</th></tr></thead><tbody>'+keys.map(k=>{
+ const g=d.screen[k];return '<tr class="'+(k===m?'pick':k==='D'?'base':'')+'"><td>'+k+'</td><td>'+describe(k)+'</td><td>'+fmt(g.wins)+'</td><td>'+pct(g.wins,n)+'</td></tr>';
+}).join('')+'</tbody></table>';
+el('pick').textContent='선발된 '+m+'만 새 지도 '+fmt(h)+'개에서 D와 다시 비교했다.';
+el('decision').textContent=!d.full?'점검용 대국 · 교체 없음':d.active==='D'?'부모 D 유지':m+' 채택';
+el('rates').innerHTML=['D',m].map(k=>{
+ const a=d.validation[k];return '<div><strong>'+k+'　'+pct(a.wins,h)+'</strong>　'+fmt(a.wins)+'승 / '+fmt(16*h)+'판<div class="meter"><i style="width:'+pct(a.wins,h)+'"></i></div></div>';
+}).join('');
+el('diff').textContent='후보 − 부모　'+pp(p.delta_pp)+'%p　·　근사 95% 구간 '+p.ci95_pp.map(pp).join(' ~ ')+'%p';
+el('balance').textContent=[0,1].map(i=>'배치 '+['Ⅰ','Ⅱ'][i]+'　D '+fmt(d.validation.D.blocks[i])+'승 → '+m+' '+fmt(d.validation[m].blocks[i])+'승').join('　/　');
+el('summary').textContent='후보 우세 '+p.better+'개 · 동률 '+p.equal+'개 · 부모 우세 '+p.worse+'개';
+el('switch').textContent='같은 지도·같은 배정에서 후보만 이긴 대국 '+fmt(p.gain)+'판 · 부모만 이긴 대국 '+fmt(p.loss)+'판';
+const seed=el('seed'), filter=el('filter'), count=x=>x.toString(2).split('1').length-1;
+seed.min=v;seed.max=v+h-1;seed.value=v;
+function show(step){
+ const list=d.records.D.map((a,i)=>i).filter(i=>{
+  const gap=count(d.records[m][i])-count(d.records.D[i]);
+  return filter.value==='all'||filter.value===(gap>0?'up':gap<0?'down':'tie');
+ });
+ const target=Math.trunc(Number(seed.value))-v;
+ const i=list.find(x=>x>=target)??list.at(-1);
+ el('matrix').innerHTML='';
+ if(i===undefined){el('score').textContent='해당 지도가 없다.';return}
+ const j=list[Math.max(0,Math.min(list.length-1,list.indexOf(i)+step))];seed.value=v+j;
+ let cells=['이동',0,1,2,3,4,5,6,7];
+ for(let b=0;b<2;b++) for(const k of ['D',m]){
+  cells.push(['Ⅰ','Ⅱ'][b]+k);
+  for(let r=0;r<8;r++) cells.push((d.records[k][j]>>(b*8+r))&1?'승':'–');
+ }
+ el('matrix').innerHTML=cells.map(x=>'<span class="'+(x==='승'?'win':'')+'">'+x+'</span>').join('');
+ el('score').textContent=['D',m].map(k=>k+' '+count(d.records[k][j])+'승').join('　/　');
+}
+el('next').onclick=()=>show(1);el('prev').onclick=()=>show(-1);seed.onchange=()=>show(0);
+filter.onchange=()=>{seed.value=v;show(0)};show(0);
+</script></html>

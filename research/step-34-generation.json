@@ -1,0 +1,234 @@
+{
+  "active": "D",
+  "policy": {
+    "declare_at": 5,
+    "recruit_at": 4,
+    "reserve": 57,
+    "army_limit": 2,
+    "defense_range": 2,
+    "science_pct": 100,
+    "opening": 1
+  },
+  "archive": {
+    "A": [
+      1,
+      1,
+      38,
+      3,
+      138,
+      100,
+      0
+    ],
+    "B": [
+      1,
+      1,
+      38,
+      3,
+      138,
+      0,
+      0
+    ],
+    "C": [
+      1,
+      1,
+      0,
+      3,
+      138,
+      100,
+      0
+    ],
+    "D": [
+      5,
+      4,
+      57,
+      2,
+      2,
+      100,
+      1
+    ],
+    "E": [
+      5,
+      3,
+      57,
+      1,
+      138,
+      25,
+      2
+    ],
+    "F": [
+      3,
+      2,
+      19,
+      2,
+      2,
+      50,
+      1
+    ],
+    "G": [
+      4,
+      4,
+      19,
+      2,
+      2,
+      0,
+      1
+    ],
+    "H": [
+      3,
+      2,
+      19,
+      2,
+      2,
+      50,
+      0
+    ]
+  },
+  "selection": {
+    "parent": {
+      "declare_at": 5,
+      "recruit_at": 4,
+      "reserve": 57,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 100,
+      "opening": 1
+    },
+    "selected": "M02",
+    "child": {
+      "declare_at": 6,
+      "recruit_at": 4,
+      "reserve": 57,
+      "army_limit": 2,
+      "defense_range": 2,
+      "science_pct": 100,
+      "opening": 1
+    },
+    "screening": {
+      "D": {
+        "wins": 529,
+        "blocks": [
+          260,
+          269
+        ],
+        "endings": {
+          "draw": 158,
+          "science": 1890
+        }
+      },
+      "M01": {
+        "wins": 537,
+        "blocks": [
+          259,
+          278
+        ],
+        "endings": {
+          "draw": 157,
+          "science": 1891
+        }
+      },
+      "M02": {
+        "wins": 549,
+        "blocks": [
+          269,
+          280
+        ],
+        "endings": {
+          "draw": 146,
+          "science": 1902
+        }
+      },
+      "M03": {
+        "wins": 524,
+        "blocks": [
+          256,
+          268
+        ],
+        "endings": {
+          "draw": 158,
+          "science": 1890
+        }
+      },
+      "M04": {
+        "wins": 527,
+        "blocks": [
+          257,
+          270
+        ],
+        "endings": {
+          "draw": 162,
+          "science": 1886
+        }
+      },
+      "M05": {
+        "wins": 527,
+        "blocks": [
+          254,
+          273
+        ],
+        "endings": {
+          "draw": 155,
+          "science": 1893
+        }
+      },
+      "M06": {
+        "wins": 526,
+        "blocks": [
+          259,
+          267
+        ],
+        "endings": {
+          "draw": 159,
+          "science": 1889
+        }
+      },
+      "M07": {
+        "wins": 514,
+        "blocks": [
+          243,
+          271
+        ],
+        "endings": {
+          "draw": 155,
+          "science": 1893
+        }
+      },
+      "M08": {
+        "wins": 536,
+        "blocks": [
+          261,
+          275
+        ],
+        "endings": {
+          "draw": 158,
+          "science": 1890
+        }
+      },
+      "M09": {
+        "wins": 518,
+        "blocks": [
+          254,
+          264
+        ],
+        "endings": {
+          "draw": 163,
+          "science": 1885
+        }
+      },
+      "M10": {
+        "wins": 544,
+        "blocks": [
+          260,
+          284
+        ],
+        "endings": {
+          "science": 1868,
+          "draw": 180
+        }
+      }
+    },
+    "seeds": [
+      5000000,
+      128
+    ]
+  }
+}
